@@ -132,7 +132,7 @@
 (function () {
   // Apps Script web app that emails inquiries (see scripts/work-inquiry-apps-script.gs.js).
   // Paste the /exec URL or just the deployment ID. Until it's set, submitting says it isn't switched on yet.
-  var WORK_INQUIRY_DEPLOYMENT = 'AKfycbzTxpvHJjYrif1Nw1BHGW5X0xU30sLRDAZNd48wXKklh7OuRovqdQlwXzfBw8A3EaZT';
+  var WORK_INQUIRY_DEPLOYMENT = '{{ site.Params.inquiryDeployment }}';
   var live = WORK_INQUIRY_DEPLOYMENT !== 'REPLACE_WITH_YOUR_APPS_SCRIPT_URL';
   var endpoint = WORK_INQUIRY_DEPLOYMENT.indexOf('http') === 0
     ? WORK_INQUIRY_DEPLOYMENT

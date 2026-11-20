@@ -62,6 +62,15 @@ function updateFabIcons() {
     const ico = barView.querySelector('.sf-view-ico');
     if (ico) ico.innerHTML = mode === 'list' ? ICO.grid : ICO.list;
   }
+  // "New entries" is an Index thing: in the menu only while the Index is the chosen view (and always on its own page)
+  const menuNew = document.querySelector('.sf-menu-new');
+  if (menuNew) {
+    let stored = null;
+    try { stored = localStorage.getItem('view'); } catch (e) {}
+    const onListing = !!(document.getElementById('lView') || document.getElementById('cardView'));
+    const inIndex = onListing ? viewMode === 'list' : stored === 'index';
+    menuNew.hidden = !inIndex && !menuNew.classList.contains('pt-nav-link--active');
+  }
   // The phone-only copies in the Everything menu
   const menuView = document.querySelector('.sf-menu-view');
   if (menuView) {
