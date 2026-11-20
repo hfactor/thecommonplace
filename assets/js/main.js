@@ -85,6 +85,8 @@ function labelStartsWith(label, q) {
 }
 
 function entryMatches(e) {
+  if (e.indexOnly && viewMode !== 'list') return false;   // static pages: Index only
+  if (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.newOnly && !e._new) return false;
   if (typeof window.__LISTING__ !== 'undefined') {
     const L = window.__LISTING__;
     if (L.type && e.type !== L.type) return false;
@@ -122,14 +124,33 @@ function entryMatches(e) {
 
 const emptyState = () => `<div class="empty-state"><div class="empty-state-icon">◌</div>Nothing here.<br>Try a different filter or search.</div>`;
 
+// The chosen view is remembered across pages: 'index' (list) or 'log' (cards)
+const VIEW_KEY = 'view';
+function storedView() {
+  try { const v = localStorage.getItem(VIEW_KEY); return v === 'index' ? 'list' : v === 'log' ? 'card' : null; } catch (e) { return null; }
+}
 function setViewMode(mode) {
   viewMode = mode;
+  try { if (typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.listOnly) localStorage.setItem(VIEW_KEY, mode === 'list' ? 'index' : 'log'); } catch (e) {}
   kbClear();
   updateFabState();
   show();
 }
 
+// "New" = dated within the build-time window (NEW_SINCE to NEW_UNTIL, set in page-data.html), the same window the menu
+// count uses. Falls back to the last 25 days by the visitor's clock if the page carries no window.
+function markNew() {
+  const until = typeof NEW_UNTIL !== 'undefined' ? new Date(NEW_UNTIL + 'T23:59:59') : new Date();
+  const since = typeof NEW_SINCE !== 'undefined' ? new Date(NEW_SINCE + 'T00:00:00') : new Date(until.getTime() - 25 * 864e5);
+  Object.keys(DATA).forEach(k => DATA[k].forEach(e => {
+    e._ym = k;
+    const d = new Date(`${k}-${String(e.day || 1).padStart(2, '0')}T12:00:00`);
+    e._new = d <= until && d >= since;
+  }));
+}
+
 function rebuild() {
+  markNew();
   filteredKeys = Object.keys(DATA).sort().reverse()
     .filter(k => (DATA[k] || []).some(e => entryMatches(e)));
   buildCardView();
@@ -326,7 +347,7 @@ function cardHTML(e, idx) {
   if (tmpl === 'scenes') {
     const imgs = (e.images || []).slice(0, 4)
       .map((src, k) => `<img class="sc-pile-img" src="${src}" alt="" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('sc-pile-img--tall')" ${k === 0 ? imgLoad() : 'loading="lazy" decoding="async"'}>`).join('');
-    return `<a class="card" data-type="scenes" href="${e.permalink}" ${si}><div class="sc-pile">${imgs}</div><span class="sc-pile-title">${e.title}</span></a>`;
+    return `<a class="card" data-type="scenes" href="${e.permalink}" aria-label="${e.title}" ${si}><div class="sc-pile">${imgs}</div></a>`;
   }
 
   // ── lifelog (life log archive — plain text paragraph, no card chrome) ──
@@ -367,7 +388,7 @@ function cardHTML(e, idx) {
     if (e.type === 'uses') {
       const src = e.image || '';
       const img = src ? `<img class="gc-img" src="${src}" alt="${e.title}" ${imgLoad()}>` : `<div class="gc-img-blank"></div>`;
-      return `<div class="gc gc--uses" data-type="uses" data-uid="${uid}" ${si} onclick="openSheet(this.dataset.uid)"><div class="gc-img-wrap">${img}</div><div class="gc-uses-label">${e.title}</div></div>`;
+      return `<div class="gc gc--uses" data-type="uses" data-uid="${uid}" ${si} onclick="openSheet(this.dataset.uid)"><div class="gc-img-wrap">${img}</div></div>`;
     }
 
     if (e.type === 'projects') {
@@ -386,19 +407,10 @@ function cardHTML(e, idx) {
 
 // ── Card view (horizontal month groups) ──────────────────
 
-function activeGroupBy(field) {
-  // Derive grouping from TYPES_CFG based on the active filter type.
-  // Mixed / everything view defaults to month. `field` lets list view use a
-  // different grouping than card view (list_group_by) — most types don't
-  // set it, so it falls back to the shared group_by.
-  field = field || 'group_by';
-  const types = filteredKeys.flatMap(k => DATA[k] || []).map(e => e.type);
-  const unique = [...new Set(types)];
-  if (unique.length === 1) {
-    const cfg = typeCfg(unique[0]);
-    return cfg[field] || cfg.group_by || 'month';
-  }
-  return 'month';
+function activeGroupBy() {
+  // The Log (card) view's grouping comes from the type's group_by in types.yaml; a mixed list (Everything) is by month.
+  const unique = [...new Set(filteredKeys.flatMap(k => DATA[k] || []).map(e => e.type))];
+  return unique.length === 1 ? (typeCfg(unique[0]).group_by || 'month') : 'month';
 }
 
 function buildCardView() {
@@ -527,12 +539,16 @@ function buildCardView() {
 const LIST_TAG = {
   reading:    e => e.genre || '',
   bookmarks:  e => e.domain || '',
-  uses:       e => '',
-  projects:   e => e.tagline || '',
+  uses:       e => '',   // the index already groups Uses under their category
+  projects:   e => e.category || '',
   notes:      e => '',
 };
+// The quiet word at the right of an index row: the type on Everything, the type's own detail on a type page
+const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type)
+  ? (LIST_TAG[e.type] || (() => ''))(e)
+  : (typeCfg(e.type).label || '');
 
-function listRowHTML(e) {
+function listRowHTML(e, ix) {
   S[e.uid] = e;
   const title  = e.localTitle || e.title || '';
   // Everything (cross-type) shows the type itself (category); a single
@@ -540,7 +556,7 @@ function listRowHTML(e) {
   // instead, since the type is already implied there.
   const isEverything = typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.type;
   const tag = isEverything ? (typeCfg(e.type).label || '') : (LIST_TAG[e.type] || (() => ''))(e);
-  const rec    = isRec(e) ? '<span class="l-rec">✦</span>' : '';
+  const rec    = isRec(e) && !ix ? '<span class="l-rec">✦</span>' : '';
   const dataUid = `data-uid="${e.uid}"`;
 
   const onClick = typeCfg(e.type).on_click || 'sheet';
@@ -553,7 +569,9 @@ function listRowHTML(e) {
     external = !e.permalink && !!e.href;
   }
   const ext     = external ? `<span class="l-ext">${ICO.ext}</span>` : '';
-  const body = `<div class="l-title"><span class="l-title-text">${title}</span>${rec}${ext}</div><div class="l-tag">${tag}</div>`;
+  const body = ix
+    ? `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${e._new && !(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.newOnly) ? '<span class="ix-new">New</span>' : ''}${rec}${ext}</div><span class="ix-type">${ixWord(e)}</span>`
+    : `<div class="l-title"><span class="l-title-text">${title}</span>${rec}${ext}</div><div class="l-tag">${tag}</div>`;
 
   if (href) {
     const attrs = external ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`;
@@ -562,79 +580,142 @@ function listRowHTML(e) {
   return `<div class="l-row" data-type="${e.type}" ${dataUid} onclick="openSheet(this.dataset.uid)">${body}</div>`;
 }
 
+// Alphabetical index (the Everything list view): titles A to Z like the back of a
+// book, each letter a hanging "Aa" heading, with a letter strip to jump to one.
+// Items are filed under the title as shown (the local-script title when there is
+// one), so Malayalam and Tamil books form their own lettered sections after Z.
+const indexTitle = e => e.localTitle || e.title || '';
+function indexKey(t) {
+  return (t || '').trim().replace(/^[^\p{L}\p{N}]+/u, '').replace(/^(the|a|an)\s+/i, '').toLowerCase();
+}
+function indexLetter(t) {
+  const c = Array.from(indexKey(t))[0] || '';
+  if (/[a-z]/.test(c)) return c.toUpperCase();
+  if (/\p{L}/u.test(c) && !/\d/.test(c)) return c;   // a letter in another script
+  return '#';
+}
+const indexScript = l => /[\u0D00-\u0D7F]/.test(l) ? 1 : /[\u0B80-\u0BFF]/.test(l) ? 2 : 3;
+const indexOrder = (a, b) => {
+  const ra = a === '#' ? 0 : /^[A-Z]$/.test(a) ? 1 : 2 + indexScript(a);
+  const rb = b === '#' ? 0 : /^[A-Z]$/.test(b) ? 1 : 2 + indexScript(b);
+  return ra - rb || (a < b ? -1 : a > b ? 1 : 0);
+};
+// How the index is grouped comes from the type (index_group in types.yaml):
+//   alpha (default)  A to Z under a letter, with the letter line
+//   category         under each category's name (Uses)
+//   none             one flat run, newest first (Projects, Scenes)
+function indexParts(entries, mode) {
+  mode = mode || 'alpha';
+  const coll = new Intl.Collator('en', { numeric: true });
+  const byTitle = (a, b) => coll.compare(indexKey(indexTitle(a)), indexKey(indexTitle(b)));
+  const rowsOf = list => list.map(e => listRowHTML(e, true)).join('');
+  const section = (list, head, id, tab, extra) =>
+    `<section class="ix-sec${list.length <= 14 ? ' ix-sec--keep' : ''}${extra || ''}"><h3 class="ix-letter" id="${id}" data-tab="${tab}"><span class="ix-big${extra && extra.includes('named') ? '' : (/^[A-Z#]$/.test(head) ? '' : ' ix-big--local')}">${head}</span></h3>${rowsOf(list)}</section>`;
+
+  if (mode === 'none') {
+    const list = entries.slice().sort((a, b) => (b._ym || '').localeCompare(a._ym || '') || (b.day - a.day));
+    return { rail: '', cols: list.length ? `<section class="ix-sec ix-sec--flat">${rowsOf(list)}</section>` : '' };
+  }
+
+  if (mode === 'category') {
+    const groups = {};
+    entries.forEach(e => { (groups[e.subCategory || e.category || 'Other'] ||= []).push(e); });
+    const names = Object.keys(groups).sort((a, b) => a === 'Other' ? 1 : b === 'Other' ? -1 : a.localeCompare(b));
+    return { rail: '', cols: names.map(n => section(groups[n].sort(byTitle), n, `ix-c-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, n, ' ix-sec--named')).join('') };
+  }
+
+  const sorted = entries.slice().sort((a, b) => {
+    const la = indexLetter(indexTitle(a)), lb = indexLetter(indexTitle(b));
+    return indexOrder(la, lb) || byTitle(a, b);
+  });
+  const groups = {};
+  sorted.forEach(e => { (groups[indexLetter(indexTitle(e))] ||= []).push(e); });
+  const letters = Object.keys(groups).sort(indexOrder);
+  const idOf = l => l === '#' ? 'ix-num' : /^[A-Z]$/.test(l) ? `ix-${l}` : `ix-u${l.codePointAt(0).toString(16)}`;
+  // The letter line: only letters that have entries. Latin (# and A-Z) first, then Malayalam and Tamil letters.
+  const tabFor = l => `<a class="ix-jump" href="#${idOf(l)}" data-tab="${l}">${l}</a>`;
+  const latin = letters.filter(l => /^[A-Z#]$/.test(l));
+  const other = letters.filter(l => !/^[A-Z#]$/.test(l));
+  const rail = `<div class="ix-rail-col">${latin.map(tabFor).join('')}</div>` + (other.length ? `<div class="ix-rail-col ix-rail-col--local">${other.map(tabFor).join('')}</div>` : '');
+  // One continuous run of letter sections; CSS columns flow it like a printed page. The id sits on the big
+  // heading, so a jump lands on the letter itself.
+  return { rail, cols: letters.map(l => section(groups[l], l, idOf(l), l, '')).join('') };
+}
+
+function buildIndex(entries, mode) {
+  const p = indexParts(entries, mode);
+  const rail = p.rail ? `<nav class="ix-rail" id="ixRail" aria-label="Jump to letter">${p.rail}</nav>` : '';
+  return `<div class="ix"><div class="ix-find"><input type="search" class="ix-input" id="ixInput" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"><span class="ix-found" id="ixFound">${entries.length}</span></div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
+}
+
+// Live search along the top line: re-files only the entries that match
+function wireIndexSearch(entries, mode) {
+  const input = document.getElementById('ixInput');
+  if (!input) return;
+  const match = (e, q) => [e.title, e.localTitle, e.author, e.domain].filter(Boolean).join(' ').toLowerCase().includes(q);
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    const list = q ? entries.filter(e => match(e, q)) : entries;
+    const p = indexParts(list, mode);
+    const rail = document.getElementById('ixRail');
+    if (rail) rail.innerHTML = p.rail;
+    document.getElementById('ixCols').innerHTML = p.cols || '<div class="ix-none">Nothing matches.</div>';
+    document.getElementById('ixFound').textContent = list.length;
+    updateIndexRail();
+  });
+}
+
+// Marks the rail tabs whose letter headings are currently on screen
+let _ixRailWired = false, _ixRaf = 0;
+function updateIndexRail() {
+  _ixRaf = 0;
+  const on = new Set();
+  document.querySelectorAll('.ix-letter').forEach(h => {
+    const r = h.getBoundingClientRect();
+    if (r.bottom > 40 && r.top < innerHeight - 60) on.add(h.dataset.tab);
+  });
+  document.querySelectorAll('.ix-jump[data-tab]').forEach(a => a.classList.toggle('is-on', on.has(a.dataset.tab)));
+}
+function wireIndexRail() {
+  if (!_ixRailWired) {
+    _ixRailWired = true;
+    const queue = () => { if (!_ixRaf) _ixRaf = requestAnimationFrame(updateIndexRail); };
+    document.getElementById('lView').addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('scroll', queue, { passive: true });
+  }
+  updateIndexRail();
+}
+
+// A tap on a letter slides to that group without touching the URL
+document.addEventListener('click', ev => {
+  const j = ev.target.closest('.ix-jump[href]');
+  if (!j) return;
+  ev.preventDefault();
+  document.querySelector(j.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
 function buildList() {
   const lView = document.getElementById('lView');
   if (!lView) return;
-  const groupBy = activeGroupBy('list_group_by');
-  const sorted = k => (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day);
-
-  const allEntries = filteredKeys.flatMap(k => sorted(k));
+  const L = typeof window.__LISTING__ !== 'undefined' ? window.__LISTING__ : null;
+  const allEntries = Object.keys(DATA).flatMap(k => DATA[k]).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day);
   if (!allEntries.length) { lView.innerHTML = emptyState(); return; }
 
-  if (groupBy === 'none') {
-    lView.innerHTML = allEntries.map(e => listRowHTML(e)).join('');
-    return;
-  }
-
-  if (groupBy === 'kind') {
-    // Same fixed group order as buildCardView's 'kind' branch — Collections
-    // then Notes, latest-first inside each — so list and card view never
-    // disagree on how this type is organised.
+  // Notes keep their own list: notebooks first, then single notes
+  if (L && L.type === 'notes') {
     const groups = {};
-    allEntries.forEach(e => {
-      const g = e.category || 'Other';
-      if (!groups[g]) groups[g] = [];
-      groups[g].push(e);
-    });
+    allEntries.forEach(e => { (groups[e.category || 'Other'] ||= []).push(e); });
     const order = ['Collections', 'Notes'];
     const keys = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    lView.innerHTML = keys.map(g => {
-      return `<div class="l-group"><div class="l-month-label">${g}</div>${groups[g].map(e => listRowHTML(e)).join('')}</div>`;
-    }).join('');
+    lView.innerHTML = keys.map(g => `<div class="l-group"><div class="l-month-label">${g}</div>${groups[g].map(e => listRowHTML(e)).join('')}</div>`).join('');
     return;
   }
 
-  if (groupBy === 'category') {
-    const byCat = {};
-    allEntries.forEach(e => {
-      const cat = e.subCategory || e.category || 'Other';
-      if (!byCat[cat]) byCat[cat] = [];
-      byCat[cat].push(e);
-    });
-    lView.innerHTML = Object.keys(byCat).sort().map(cat => {
-      return `<div class="l-group"><div class="l-month-label">${cat}</div>${byCat[cat].map(e => listRowHTML(e)).join('')}</div>`;
-    }).join('');
-    return;
-  }
-
-  if (groupBy === 'year') {
-    const byYear = {};
-    allEntries.forEach(e => {
-      const y = ((e.date || '').match(/\d{4}/) || ['—'])[0];
-      if (!byYear[y]) byYear[y] = [];
-      byYear[y].push(e);
-    });
-    lView.innerHTML = Object.keys(byYear).sort((a, b) => b.localeCompare(a)).map(y => {
-      return `<div class="l-group"><div class="l-month-label">${y}</div>${byYear[y].map(e => listRowHTML(e)).join('')}</div>`;
-    }).join('');
-    return;
-  }
-
-  const CUTOFF = 2022;
-  const recentKeys = filteredKeys.filter(k => parseInt(k.split('-')[0], 10) > CUTOFF);
-  const oldKeys    = filteredKeys.filter(k => parseInt(k.split('-')[0], 10) <= CUTOFF);
-
-  let html = recentKeys.map(k => {
-    const entries = sorted(k);
-    if (!entries.length) return '';
-    return `<div class="l-group"><div class="l-month-label">${kFull(k)}</div>${entries.map(e => listRowHTML(e)).join('')}</div>`;
-  }).join('');
-
-  const oldEntries = oldKeys.flatMap(k => sorted(k));
-  if (oldEntries.length) {
-    html += `<div class="l-group"><div class="l-month-label">2022 & Earlier</div>${oldEntries.map(e => listRowHTML(e)).join('')}</div>`;
-  }
-  lView.innerHTML = html;
+  // Every other list is the index. On the New entries page it is one flat run, newest first.
+  const mode = (L && L.newOnly) ? 'none' : ((L && L.type && typeCfg(L.type).index_group) || 'alpha');
+  lView.innerHTML = buildIndex(allEntries, mode);
+  wireIndexSearch(allEntries, mode);
+  wireIndexRail();
 }
 
 
@@ -644,6 +725,8 @@ function openEntryByUid(uid) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
+  // Listing pages open in whichever view you last chose (Log by default)
+  if (!listOnly && typeof window.__LISTING__ !== 'undefined') viewMode = storedView() || 'card';
   if (listOnly) {
     viewMode = 'list';
     const viewAction = document.getElementById('viewAction');

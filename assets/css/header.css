@@ -214,8 +214,8 @@
 .sf-divider { width: 1px; height: 16px; flex-shrink: 0; margin: 0 2px; background: var(--border); }
 .sf-icon-btn { width: 32px; padding: 0; font-size: 16px; color: var(--ink2); border: none; background: none; cursor: pointer; }
 .sf-icon-btn:hover { color: var(--ink); }
-/* List/card and light/dark live in the bar on desktop; on phones they stay
-   in the ⌘K sheet, where the bar has no room. */
+/* Index/Log and light/dark live in the bar on desktop; on phones they sit at the foot of the Everything menu,
+   where the bar has no room. */
 .sf-tool { display: none; align-items: center; justify-content: center; }
 .sf-tool span { display: flex; }
 @media (min-width: 768px) {
@@ -223,4 +223,11 @@
 }
 @media (max-width: 479px) {
   .site-footer { gap: 0; max-width: calc(100vw - 16px); }
+}
+
+/* The phone-only copies of those two, inside the Everything menu */
+.sf-menu-tool { display: none; }
+.sf-menu-tool--first { border-top: 1px solid var(--border-light); margin-top: var(--space-1); padding-top: var(--space-2); }
+@media (max-width: 767px) {
+  .sf-menu-tool:not([hidden]) { display: flex; }
 }

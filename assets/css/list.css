@@ -33,4 +33,69 @@
 #lView:has(.l-row.kb-active) .l-row.kb-active .l-ext,
 .notes-reading:has(.l-row:hover) .l-row:hover .l-ext   { opacity: 1; }
 
+/* ── Alphabetical index (the list view) ─────────────────────────────────
+   The same language as the rest of the site: ink2 type that goes ink on hover, hairlines in --border-light, the
+   display face for the big names. Entries are listed A to Z under big ghost letters, the way the old list ghosted
+   its month names behind the first rows, in as many columns as the screen allows (up to four). A search line and
+   a letter line sit on top. */
+#lView:has(.ix) { padding-top: 0; padding-left: max(var(--gap), calc((100% - 1560px) / 2)); padding-right: max(var(--gap), calc((100% - 1560px) / 2)); }
+.ix-cols { columns: 4 300px; column-gap: var(--space-10); padding-bottom: 100px; }
+.ix-sec { position: relative; padding-top: 30px; min-height: 84px; }
+/* A short group stays whole in one column; only long ones run on into the next */
+.ix-sec--keep { break-inside: avoid; }
+/* The group's letter is the card view's month name (Nov '26) in miniature: the same jumbo display type, semibold,
+   tightly tracked, 5% ink, sitting behind the group's first lines. */
+.ix-letter { position: absolute; top: 0; left: 0; z-index: 0; margin: 0; scroll-margin-top: 56px; pointer-events: none; }
+.ix-big { display: block; font-family: var(--font-display); font-size: var(--text-jumbo); font-weight: var(--weight-semibold); letter-spacing: -0.03em; line-height: 1; color: var(--ink); opacity: 0.05; white-space: nowrap; user-select: none; }
+.ix-big--local { font-family: var(--font); letter-spacing: 0; }
+.ix .l-row { padding: 9px 0; border-bottom: 1px solid var(--border-light); }
+.ix .l-title { flex: 1; font-size: calc(var(--text-base) - 1px); }  /* one point under the site's text size */
+.ix .l-title-text { text-overflow: ellipsis; }
+.ix .l-rec, .ix .l-ext { margin-left: var(--space-1); }
+.ix-type { font-size: calc(var(--text-sm) - 1px); color: var(--ink2); white-space: nowrap; }
 
+/* Letter line: a ruled line of letters under the search line, pinned while you scroll.
+   Latin first, then the Malayalam and Tamil letters. */
+.ix-rail { position: sticky; top: 0; z-index: 20; display: flex; align-items: stretch; margin: var(--space-3) 0 var(--space-4); padding: 0; background: var(--bg); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.ix-rail::-webkit-scrollbar { display: none; }
+.ix-rail-col { display: contents; }
+.ix-jump { flex: 0 0 auto; min-width: 26px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); line-height: 1; color: var(--ink2); text-decoration: none; transition: color var(--dur-quick); }
+a.ix-jump:hover { color: var(--ink); }
+/* The letters on screen: ink, with a bar on the rule beneath */
+a.ix-jump.is-on { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+
+/* Search line: one line at the top, set in the display face like a title */
+.ix-find { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--gap) 0 0; border-bottom: 1px solid var(--border); }
+.ix-input { flex: 1; min-width: 0; padding: 6px 0 10px; border: 0; background: transparent; box-shadow: none; outline: none; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 32px); font-weight: var(--weight-normal); letter-spacing: -0.03em; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.ix-input::placeholder { color: var(--ink2); opacity: 0.6; }
+.ix-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.ix-found { font-size: var(--text-sm); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ix-none { padding: var(--space-8) 0; font-size: var(--text-base); color: var(--ink2); }
+
+/* "New" after the title of the ten newest entries: a soft accent tint with accent type and a small dot, in the
+   same sentence case as the rest of the site's type. Never squeezed by a long title (the title shortens first). */
+.ix-new { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; height: 19px; margin-left: var(--space-2); padding: 0 9px 0 7px; border-radius: 10px; background: var(--accent-subtle); color: var(--accent); font-size: calc(var(--text-sm) - 2px); font-weight: var(--weight-semibold); line-height: 1; letter-spacing: 0.01em; white-space: nowrap; }
+.ix-new::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+@media (max-width: 639px) {
+  /* On a phone the page itself scrolls inside an overflow wrapper, which breaks sticky, so pin the letter line */
+  .ix { padding-top: 38px; }
+  .ix-rail { position: fixed; top: 0; left: 0; right: 0; margin: 0; padding: 0 var(--gap-sm); }
+  .ix-cols { columns: 1; }
+}
+
+/* Index groups without a letter: a flat run (Projects, Scenes) flows straight into the columns, and a named group
+   (Uses by category) carries its category name as the ghost label, set a little smaller than a letter so a long
+   name fits. */
+.ix-sec--flat { padding-top: 12px; min-height: 0; }
+.ix-sec--named .ix-big { font-size: calc(var(--text-jumbo) * 0.8); }
+
+/* Index hover: the pointed-at line becomes a full dark cell with paper-coloured type. The other lines are left as
+   they are (the old list's "dull the others" is not used here). The keyboard selection looks the same. */
+#lView:has(.ix .l-row:hover) .ix .l-row, #lView:has(.ix .l-row.kb-active) .ix .l-row { opacity: 1; }
+/* The dark cell reaches 12px past the text on each side; the negative margin keeps the text itself on the column edge */
+.ix .l-row { padding-left: var(--space-3); padding-right: var(--space-3); margin: 0 calc(var(--space-3) * -1); }
+.ix .l-row:hover, .ix .l-row.kb-active { background: var(--ink); }
+#lView:has(.ix) .ix .l-row:hover .l-title, #lView:has(.ix) .ix .l-row.kb-active .l-title,
+.ix .l-row:hover .ix-type, .ix .l-row.kb-active .ix-type { color: var(--bg); }
+.ix .l-row:hover .l-ext, .ix .l-row.kb-active .l-ext { opacity: 1; }

@@ -5,12 +5,11 @@
 #                (independent of in_everything — Life Logs is in the feed
 #                but not offered as a filter option)
 # card_template: named rendering template — book | browser | product | notebook
-# view_mode:     dedicated page view — card | gallery
 # on_click:      what happens when a card/row is clicked — sheet | external | page
-# group_by:      card-view grouping — month | category | none
-# list_group_by: list-view grouping — defaults to group_by when omitted; set
-#                separately when a type should group differently per view
-#                (e.g. Life Logs groups by month in card view but not list view)
+# The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
+# group_by:      Log grouping — month | year | category | kind | none
+# index_group:   Index grouping — alpha (the default, A to Z under a letter) | category | none (one flat run, newest
+#                first). Everything and any type that omits it use alpha.
 #
 # Order here also drives the Everything type-dropdown order (after "Everything"
 # itself, which is hardcoded first in page-title.html): Reading, Projects, Notes,
@@ -21,7 +20,6 @@
   in_everything: true
   in_dropdown: true
   card_template: book
-  view_mode: card
   on_click: sheet
   group_by: month
 
@@ -30,16 +28,15 @@
   in_everything: true
   in_dropdown: true
   card_template: product
-  view_mode: gallery
   on_click: page
   group_by: none
+  index_group: none
 
 - id: notes
   label: Notes
   in_everything: true
   in_dropdown: false
   card_template: notebook
-  view_mode: gallery
   on_click: page
   group_by: kind
 
@@ -48,7 +45,6 @@
   in_everything: true
   in_dropdown: true
   card_template: browser
-  view_mode: card
   on_click: sheet
   group_by: month
 
@@ -57,34 +53,42 @@
   in_everything: true
   in_dropdown: true
   card_template: product
-  view_mode: gallery
   on_click: sheet
   group_by: category
+  index_group: category
 
 - id: lifelog
   label: Life Logs
   in_everything: true
   in_dropdown: false
   card_template: lifelog
-  view_mode: card
   on_click: page
   group_by: month
-  list_group_by: none
+  index_group: none
 
 - id: lists
   label: Lists
   in_everything: true
   in_dropdown: false
   card_template: lists
-  view_mode: gallery
   on_click: page
   group_by: none
+  index_group: none
 
 - id: scenes
   label: Scenes
   in_everything: true
   in_dropdown: true
   card_template: scenes
-  view_mode: card
   on_click: page
   group_by: month
+  index_group: none
+
+- id: pages
+  label: Pages
+  in_everything: true
+  in_dropdown: false
+  card_template: product
+  on_click: page
+  group_by: none
+  index_group: alpha

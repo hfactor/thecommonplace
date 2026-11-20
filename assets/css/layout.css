@@ -76,8 +76,7 @@ button { font-family: var(--font); }
   display: flex;
   align-items: center;
   gap: 40px;
-  z-index: 1;
-  position: relative;
+  position: relative;   /* no z-index: it would make a stacking context and stop the Uses blend seeing the page */
 }
 
 /* ── List view ────────────────────────────────────── */

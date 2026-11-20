@@ -57,14 +57,23 @@ function updateFabIcons() {
   if (barView) {
     const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
     barView.hidden = listOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
-    const m = mode === 'list' ? 'Switch to card view' : 'Switch to list view';
+    const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';
     barView.setAttribute('aria-label', m); barView.setAttribute('title', m);
     const ico = barView.querySelector('.sf-view-ico');
     if (ico) ico.innerHTML = mode === 'list' ? ICO.grid : ICO.list;
   }
+  // The phone-only copies in the Everything menu
+  const menuView = document.querySelector('.sf-menu-view');
+  if (menuView) {
+    const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
+    menuView.hidden = listOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
+    menuView.textContent = mode === 'list' ? 'Log view' : 'Index view';
+  }
+  const menuTheme = document.querySelector('.sf-menu-theme');
+  if (menuTheme) menuTheme.textContent = dark ? 'Light theme' : 'Dark theme';
   const viewBtn = document.getElementById('viewAction');
   if (viewBtn) {
-    const m = mode === 'list' ? 'Switch to card view' : 'Switch to list view';
+    const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';
     viewBtn.setAttribute('aria-label', m); viewBtn.setAttribute('title', m);
   }
 }

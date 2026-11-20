@@ -117,6 +117,7 @@ YAML-driven, not markdown content files.
 | `data/types.yaml` | Type system config — drives Explore panel, card rendering, and list routing |
 | `data/things.yaml` | `/uses` page |
 | `data/newsletter.yaml` | Newsletter entries in Everything view |
+| `data/pages.yaml` | Static pages listed in the Index view |
 | `data/uxfoss.yml` | `/uxfoss` page |
 | `data/colophon.yaml` | `/colophon` page |
 
@@ -124,11 +125,13 @@ YAML-driven, not markdown content files.
 
 ## Key Layouts
 
-### `layouts/partials/calendar-page.html`
-The core of the Everything view. Renders three view modes:
-- **Mobile** (`mWrap` / `mTrack`): horizontal scroll, one month per panel
-- **Desktop columns** (`dCols`): multi-column flex, one column per month
-- **List view** (`lView`): chronological rows
+### The two views: Index and Log
+Every listing page (`/everything/`, `/new/` and each type's page: Reading, Bookmarks, Projects, Scenes, Uses) is drawn in the browser from `DATA`, in one of two views. The choice is remembered across pages (`localStorage['view']` = `index` or `log`, default Log). Internally `viewMode` is `'list'` (Index) or `'card'` (Log).
+- **Log** (`cView`): cards, newest first, grouped by `group_by` (month by default). Horizontal scroll on phones, columns on desktop.
+- **Index** (`lView`): A to Z list under big ghost letters, with a search line and a letter rail. Grouped by `index_group`. Search exists only here (⌘K focuses it).
+- Server side the section pages draw no cards. `layouts/partials/section-page.html` outputs an empty shell plus a hidden `<nav class="entry-links">` of links (crawlable, and shown without JS). Each entry's own page stays server-rendered.
+- `layouts/new/list.html` is the New entries page. "New" means dated within 25 days before the build (`NEW_SINCE` / `NEW_UNTIL`). It is the last item in the Everything dropdown, with a count.
+- Static pages (About, Antilibrary, Colophon, Now, Personal Websites, Post Cards, UXFOSS) are listed in `data/pages.yaml` and appear in the Index only, never in Log.
 
 ### `layouts/partials/page-data.html`
 Critical partial. Aggregates all reading + bookmark + newsletter entries, groups them by month (YYYY-MM), and injects as a JS constant:
@@ -139,7 +142,7 @@ This is the data bridge between Hugo and JavaScript.
 
 ### `layouts/partials/views-data.html`
 Injects two JS constants from `data/types.yaml`:
-- `TYPES_CFG` — full type config array (id, label, card_template, view_mode, on_click, in_everything)
+- `TYPES_CFG` — full type config array (id, label, card_template, on_click, group_by, index_group, in_everything)
 - `VIEWS_CFG` — filtered to `in_everything: true` types + the "Everything" entry; used by `search.js` to build the Explore panel
 
 ### `layouts/partials/sheet.html`
@@ -232,11 +235,11 @@ Note: `--weight-semibold` is actually 500 (medium) — naming predates a heavier
 | `tokens.css` | All design tokens |
 | `layout.css` | Base layout, app shell, mobile/desktop column structure |
 | `header.css` | Top nav, filter UI, FAB, search, notes navigation, sheet panels |
-| `cards.css` | Reading/bookmark/newsletter cards used in Everything view |
+| `cards.css` | Cards used in the Log view (book, bookmark, scenes stack, uses, floppy) |
 | `pages.css` | Gallery grid (uses + projects), gallery header, card styles for both |
 | `panel.css` | Single-item reading view, notes content, colophon, antilibrary, now page |
 | `sheet.css` | Sheet/overlay panel styles |
-| `list.css` | List view rows (Everything list mode) |
+| `list.css` | Index view (A to Z list, letter rail, search line) |
 | `home.css` | Homepage only |
 | `animations.css` | Shared transitions and animations |
 
@@ -277,8 +280,10 @@ Each entry drives rendering end-to-end. Fields:
 | `label` | string | Explore panel label |
 | `in_everything` | bool | Whether it appears in Explore dropdown |
 | `card_template` | `book` \| `browser` \| `newsletter` \| `product` | Which named render function in `cardHTML()` |
-| `view_mode` | `cal` \| `gallery` | Dedicated page layout |
 | `on_click` | `sheet` \| `external` \| `page` | Click behaviour for cards and list rows |
+| `group_by` | `month` \| `year` \| `category` \| `kind` \| `none` | Log view grouping |
+| `index_group` | `alpha` (default) \| `category` \| `none` | Index view grouping: A to Z letters, by category, or one flat run |
+| `in_dropdown` | bool | Whether the type is offered in the Everything dropdown |
 
 **Adding a new type** (e.g. cinema):
 1. Add entry to `data/types.yaml` with the right `card_template` and `on_click`

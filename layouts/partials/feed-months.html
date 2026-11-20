@@ -275,4 +275,21 @@
   {{- end -}}
 {{- end -}}
 {{- end -}}
+{{/* ── Pages (data/pages.yaml) — static pages listed in the Index only. They have no date, so they sit under their
+     own "pages" key, and indexOnly keeps them out of the Log view. ───────────────────────────────────────── */}}
+{{- if eq $lt "" -}}
+{{- range hugo.Data.pages -}}
+  {{- $entry := dict
+    "uid"       (printf "pages/%s" (urlize .title))
+    "type"      "pages"
+    "indexOnly" true
+    "day"       0
+    "title"     .title
+    "permalink" .url
+  -}}
+  {{- $existing := slice -}}
+  {{- with index $months "pages" -}}{{- $existing = . -}}{{- end -}}
+  {{- $months = merge $months (dict "pages" ($existing | append $entry)) -}}
+{{- end -}}
+{{- end -}}
 {{- return $months -}}
