@@ -139,13 +139,10 @@
 }
 .sf-link--active:hover { background: var(--color-text); }
 .sf-link--active .pt-nav-caret { color: inherit; }
-/* The section pill keeps one width whatever its label says, so the bar never shifts */
-.sf-nav--sections > .pt-nav-toggle { width: 150px; justify-content: space-between; padding: 0 var(--space-3); }
 .sf-short { display: none; }
 @media (max-width: 479px) {
   /* On a phone the bar's words are the smallest size and sit closer, so everything fits: the logo, the four links and the two buttons */
   .sf-link { padding: 0 var(--space-2); font-size: var(--text-xs); }
-  .sf-nav--sections > .pt-nav-toggle { width: 96px; padding: 0 var(--space-2); gap: var(--space-1); }
   .sf-full { display: none; }
   .sf-short { display: inline; }
 }

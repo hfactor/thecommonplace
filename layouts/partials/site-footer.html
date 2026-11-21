@@ -20,7 +20,7 @@
   <a class="sf-avatar" href="{{ "everything/" | relURL }}" aria-label="Home">{{ .Content | safeHTML }}</a>
   <span class="sf-divider" aria-hidden="true"></span>
   {{- end }}
-  {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "short" $short "aria" "Switch section" "items" $sections "active" $lit "pill" true "toggle" true) }}
+  {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "short" $short "aria" "Switch section" "items" $sections "active" $lit "toggle" true) }}
   {{- range hugo.Data.nav }}
   {{- if .menu }}
   {{- $items := slice -}}
