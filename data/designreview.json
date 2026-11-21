@@ -59,8 +59,8 @@
    },
    {
     "finding": "Phone breakpoints other than 639px (narrow phone 479px is the one allowed step)",
-    "evidence": "<b>0</b>",
-    "action": "Passing"
+    "evidence": "<b>1</b>",
+    "action": "Fix"
    }
   ]
  }

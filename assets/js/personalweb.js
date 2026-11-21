@@ -17,28 +17,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const say = text => { msg.textContent = text; msg.hidden = !text; };
 
-  // Filter: All / Portfolio / Blog / Digital Garden, in the site's own dropdown
-  // (.pt-nav, the same one the bar uses). A site matches if its tags include the choice.
+  // Filter: All / Portfolio / Blog / Digital Garden, in the site's own dropdown (.pt-nav, opened and closed by menu.js).
+  // A site matches if its tags include the choice.
   const rows   = Array.from(items.querySelectorAll('.pw-item'));
-  const nav    = document.getElementById('pwNav');
-  const navBtn = document.getElementById('pwFilterBtn');
   const menu   = document.getElementById('pwFilterMenu');
   const label  = document.getElementById('pwFilterLabel');
-  const setMenu = open => {
-    nav.classList.toggle('pt-nav--open', open);
-    navBtn.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-hidden', String(!open));
-  };
-  navBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!nav.classList.contains('pt-nav--open')); });
-  document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   menu.querySelectorAll('.pt-nav-link').forEach(link => link.addEventListener('click', e => {
     e.preventDefault();
     const tag = link.dataset.tag;
     menu.querySelectorAll('.pt-nav-link').forEach(l => l.classList.toggle('pt-nav-link--active', l === link));
     label.textContent = link.dataset.label;
     rows.forEach(r => { r.hidden = !!tag && !(r.dataset.tags || '').split('|').includes(tag); });
-    setMenu(false);
   }));
 
   // Random: any site that is showing right now (so it follows the filter), in a new tab.

@@ -1,0 +1,15 @@
+{{- /* One dropdown in the bottom bar: a button and the menu it opens upward. Opening and closing is menu.js.
+       dict: id, label, short (optional), aria (optional name for the button), items (label, url, count, active, class), active (lights the button), pill (the fixed-width section button), toggle (shows the plus and minus). */ -}}
+<div class="pt-nav sf-nav{{ if .pill }} sf-nav--sections{{ end }}">
+  <button type="button" class="sf-link pt-nav-toggle{{ if .active }} sf-link--active{{ end }}" aria-haspopup="true" aria-expanded="false" aria-controls="{{ .id }}" aria-label="{{ .aria | default .label }}">
+    {{ .label }}
+    {{- if .toggle }}
+    {{ partial "icon-toggle.html" (dict "class" "pt-nav-caret" "small" true) }}
+    {{- end }}
+  </button>
+  <div class="pt-nav-menu sf-nav-menu" id="{{ .id }}" aria-hidden="true">
+    {{- range .items }}
+    <a class="pt-nav-link{{ if .active }} pt-nav-link--active{{ end }}{{ with .class }} {{ . }}{{ end }}" href="{{ .url }}">{{ .label }}{{ if isset . "count" }} <span class="mark">{{ .count }}</span>{{ end }}</a>
+    {{- end }}
+  </div>
+</div>

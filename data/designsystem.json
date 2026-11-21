@@ -11,7 +11,7 @@
     "does": "The frame all three buttons share: shape, border, font and the press. It is never used on its own.",
     "sample": "<span class=\"none\">the frame, no sample</span>",
     "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>border: <b>var(--line) solid transparent</b><br>border-radius: <b>var(--r-sm)</b>",
-    "used": "404.html, Antilibrary, Contact dialog and menus (every page), Personal Websites, Post Cards, Sheets, Work, single.html <span class=\"none\">(styled in panel.css)</span>"
+    "used": "404.html, Antilibrary, Personal Websites, Post Cards, Sheets, Work, contact-dialog.html, single.html <span class=\"none\">(styled in panel.css)</span>"
    },
    {
     "name": ".btn-primary",
@@ -43,7 +43,7 @@
     "does": "Every text field and the text area. 14px, and 16px on a phone so it does not zoom in.",
     "sample": "<input class=\"input\" placeholder=\"you@example.com\">",
     "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text)</b><br>background: <b>var(--color-bg)</b><br>border: <b>var(--line) solid var(--color-border)</b><br>border-radius: <b>var(--r-sm)</b><br>padding: <b>var(--space-2) var(--space-3)</b>",
-    "used": "Antilibrary, Personal Websites, Post Cards, Contact dialog and menus (every page), Work"
+    "used": "Antilibrary, Personal Websites, Post Cards, contact-dialog.html, Work"
    },
    {
     "name": ".input-line",
@@ -59,7 +59,7 @@
     "does": "A hidden field that only bots fill in. People never see it.",
     "sample": "<span class=\"none\">out of sight</span>",
     "defined": "height: <b>1px</b>",
-    "used": "Antilibrary, Personal Websites, Post Cards, Contact dialog and menus (every page), Work"
+    "used": "Antilibrary, Personal Websites, Post Cards, contact-dialog.html, Work"
    },
    {
     "name": ".tag",
@@ -91,7 +91,7 @@
     "does": "A small sign after a name, like a count.",
     "sample": "<span class=\"mark\">313</span>",
     "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Index and Log views, Personal Websites, Contact dialog and menus (every page) <span class=\"none\">(styled in header.css, list.css)</span>"
+    "used": "Index and Log views, Personal Websites, bar-menu.html <span class=\"none\">(styled in header.css, list.css)</span>"
    },
    {
     "name": ".mark-rec",
@@ -131,7 +131,7 @@
     "does": "",
     "sample": "<svg class=\"icon icon-sm\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon-sm)</b>",
-    "used": "Index and Log views, Bar and theme, 404.html, Personal Websites, Post Cards, single.html, notebook-render.html, search.html, section-page.html, sheet.html, Contact dialog and menus (every page), Work"
+    "used": "Index and Log views, Bar and theme, 404.html, Personal Websites, Post Cards, single.html, contact-dialog.html, notebook-render.html, search.html, section-page.html, sheet.html, Work"
    },
    {
     "name": ".title",
@@ -396,7 +396,7 @@
       "does": "The dimmed layer behind a dialog. Clicking it closes the dialog.",
       "sample": "<i class=\"sq\" style=\"background:var(--color-overlay);width:96px\"></i>",
       "defined": "background: <b>var(--color-overlay)</b><br>padding: <b>var(--space-6)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      },
      {
       "name": ".work-modal",
@@ -404,7 +404,7 @@
       "does": "The dialog card itself.",
       "sample": "<div class=\"work-modal\" style=\"position:static;max-width:200px;padding:var(--space-4)\">A dialog</div>",
       "defined": "max-width: <b>440px</b><br>background: <b>var(--color-bg)</b><br>border-radius: <b>var(--r)</b><br>padding: <b>var(--space-6)</b><br>box-shadow: <b>var(--shadow-4)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      },
      {
       "name": ".work-modal-close",
@@ -412,7 +412,7 @@
       "does": "The small cross at the top right of a dialog.",
       "sample": "<button type=\"button\" class=\"work-modal-close\" style=\"position:static\" aria-label=\"Close\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"1\" y1=\"1\" x2=\"11\" y2=\"11\"/><line x1=\"11\" y1=\"1\" x2=\"1\" y2=\"11\"/></svg></button>",
       "defined": "padding: <b>var(--space-1)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>none</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      }
     ]
    },
@@ -428,7 +428,7 @@
       "does": "The dialog&#x27;s heading, and the thank you heading after sending.",
       "sample": "<h3 class=\"wm-title\" style=\"margin:0\">Contact</h3>",
       "defined": "font-weight: <b>var(--weight-semibold)</b><br>font-size: <b>var(--text-lg)</b><br>color: <b>var(--color-text)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      },
      {
       "name": ".wm-copy",
@@ -436,7 +436,7 @@
       "does": "The paragraph under the heading.",
       "sample": "<p class=\"wm-copy\" style=\"margin:0\">Say hello, ask something or share an idea.</p>",
       "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      },
      {
       "name": ".wm-hint",
@@ -444,7 +444,7 @@
       "does": "A small quiet line for a message, like &#x27;That did not go through&#x27; or &#x27;That password isn&#x27;t right&#x27;.",
       "sample": "<p class=\"wm-hint\" style=\"margin:0\">That didn't go through.</p>",
       "defined": "font-size: <b>var(--text-sm)</b><br>color: <b>var(--color-text-muted)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      }
     ]
    },
@@ -468,7 +468,7 @@
       "does": "The stack of fields and the button.",
       "sample": "<div class=\"wm-form\"><label class=\"wm-field\"><span class=\"wm-label\">Email</span><input class=\"input\" placeholder=\"you@example.com\"></label><button type=\"button\" class=\"btn btn-primary\">Button</button></div>",
       "defined": "gap: <b>var(--space-3)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      },
      {
       "name": ".wm-field",
@@ -476,7 +476,7 @@
       "does": "One field with its label above it.",
       "sample": "<label class=\"wm-field\"><span class=\"wm-label\">Email</span><input class=\"input\" placeholder=\"you@example.com\"></label>",
       "defined": "gap: <b>var(--space-1)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      },
      {
       "name": ".wm-label",
@@ -484,7 +484,7 @@
       "does": "A field&#x27;s label.",
       "sample": "<span class=\"wm-label\">Email</span>",
       "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>color: <b>var(--color-text)</b>",
-      "used": "Post Cards, Contact dialog and menus (every page), Work"
+      "used": "Post Cards, contact-dialog.html, Work"
      },
      {
       "name": ".wm-optional",
@@ -646,8 +646,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-xs);line-height:1.1\">Aa</span>",
     "defined": "<code>12px</code>",
-    "used": "<b>22</b> <code>.card-cover .card-ext</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.tag</code>, <code>.tag-pill</code>, <code>.mark</code>, <code>.sp-text h6</code>, <code>.list-item-rec</code> <span class=\"none\">+15 more</span> ",
-    "count": 22,
+    "used": "<b>23</b> <code>.card-cover .card-ext</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.tag</code>, <code>.tag-pill</code>, <code>.mark</code>, <code>.sf-link</code>, <code>.sp-text h6</code> <span class=\"none\">+16 more</span> ",
+    "count": 23,
     "short": "12px"
    },
    {
@@ -1231,8 +1231,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
     "defined": "light <code>#e8e8e8</code><br>dark <code>#282828</code>",
-    "used": "<b>43</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.sf-divider</code> <span class=\"none\">+36 more</span> ",
-    "count": 43,
+    "used": "<b>42</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.sf-divider</code> <span class=\"none\">+35 more</span> ",
+    "count": 42,
     "short": ""
    },
    {

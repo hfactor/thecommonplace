@@ -69,15 +69,6 @@ function updateFabIcons() {
     const inIndex = onListing ? viewMode === 'list' : stored === 'index';
     menuNew.hidden = !inIndex && !menuNew.classList.contains('pt-nav-link--active');
   }
-  // The phone-only copies in the Everything menu
-  const menuView = document.querySelector('.sf-menu-view');
-  if (menuView) {
-    const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
-    menuView.hidden = listOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
-    menuView.textContent = mode === 'list' ? 'Log view' : 'Index view';
-  }
-  const menuTheme = document.querySelector('.sf-menu-theme');
-  if (menuTheme) menuTheme.textContent = dark ? 'Light theme' : 'Dark theme';
   const viewBtn = document.getElementById('viewAction');
   if (viewBtn) {
     const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';

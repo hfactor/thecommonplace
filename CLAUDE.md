@@ -247,6 +247,9 @@ Every icon is defined once in `data/icons.json` on a 16 by 16 grid and drawn by 
 - **A new sheet** follows the same order and the same foot. A new dialog uses the dialog parts.
 - **Index rows with a link** (Uses, Bookmarks): a row opens its sheet; the right side of the row (30% to 55%) is its own link to the page, drawn as the row's quiet tag (`.ix-link`). Reading shows its sub category, Projects and Scenes month and year.
 
+### The bottom bar
+Built from data, so it has no per-page code. `layouts/partials/site-footer.html` draws it: the logo, the section menu (Everything, every type with `in_dropdown` in `data/types.yaml`, New entries), then the links and the Connect menu from `data/nav.yaml`, then the theme and view buttons. Each dropdown is drawn by `partials/bar-menu.html`. The counts come from `partials/nav-counts.html`, worked out once per build. Every dropdown on the site (`.pt-nav`) opens and closes through one script, `assets/js/menu.js`. The Contact dialog is `partials/contact-dialog.html` with `assets/js/contact.js`; any link to `#contact` opens it. To add a link or a menu entry, edit `data/nav.yaml`. On a phone (479px and narrower) the words are 12px and the logo goes below 370px.
+
 ### Pages
 Every static page (About, Antilibrary, Colophon, Now, Personal Websites, Post Cards, UXFOSS) opens with the one `partials/page-head.html`: title, an optional "Updated" line, then the intro text. The first block after it is always 32px below. Work has its own header on purpose. What follows the head is the page's own (a form, a list, a grid), built from the shared `al-*` list parts where it is a list.
 `/design/` lists every static page and section as links (from `data/pages.yaml` and `data/types.yaml`, plus Work and 404 by hand). A new page goes in `data/pages.yaml` and then appears there and in the Index.

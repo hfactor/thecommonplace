@@ -1,196 +1,39 @@
+{{- /* The bottom bar. What it holds comes from data: the section menu from types.yaml, the links and the Connect menu from nav.yaml. The sums come from nav-counts.html. */ -}}
 {{- $cur := .RelPermalink -}}
+{{- $n := partialCached "nav-counts.html" . "global" -}}
+
+{{- /* The section menu: Everything, each type that is in the dropdown, then New entries */ -}}
+{{- $sections := slice (dict "label" "Everything" "url" ("everything/" | relURL) "count" $n.total "active" (eq $cur "/everything/")) -}}
+{{- range hugo.Data.types -}}
+  {{- if .in_dropdown -}}
+    {{- $sections = $sections | append (dict "label" .label "url" (printf "%s/" .id | relURL) "count" (index $n.by .id | default 0) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
+  {{- end -}}
+{{- end -}}
+{{- $sections = $sections | append (dict "label" "New entries" "url" ("new/" | relURL) "count" $n.new "active" (strings.HasPrefix $cur "/new/") "class" "sf-menu-new") -}}
 {{- $label := "Everything" -}}
-{{- $triggerActive := eq $cur "/everything/" -}}
-{{- if strings.HasPrefix $cur "/new/" -}}
-  {{- $label = "New entries" -}}
-  {{- $triggerActive = true -}}
-{{- end -}}
-{{- if ne $cur "/everything/" -}}
-  {{- range hugo.Data.types -}}
-    {{- if and .in_dropdown (strings.HasPrefix $cur (printf "/%s" .id)) -}}
-      {{- $label = .label -}}
-      {{- $triggerActive = true -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- /* "New entries": the entries dated within the 25 days before this build, counted from the same feed the page uses */ -}}
-{{- $newSince := time.AsTime ((now.AddDate 0 0 -25).Format "2006-01-02") -}}
-{{- $newCount := 0 -}}
-{{- range $k, $v := partialCached "feed-months.html" (dict "page" . "lt" "") "everything-feed" -}}
-  {{- if ne $k "pages" -}}
-  {{- range $v -}}
-    {{- $d := time.AsTime (printf "%s-%02d" $k (int .day)) -}}
-    {{- if and (not ($d.Before $newSince)) (not ($d.After (now.AddDate 0 0 1))) -}}{{- $newCount = add $newCount 1 -}}{{- end -}}
-  {{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- $notesActive := or (eq $cur "/notes/") (strings.HasPrefix $cur "/note/") -}}
-{{- /* Every count here comes from the Everything feed (the same data page-data.html hands
-       to the page), so a number can never disagree with what the page lists: Reading is
-       the 143 books listed, not the 148 files (the book being read now and the four
-       filter pages aren't entries). The Everything total is the sum of every type; the
-       section dropdown shows only the types with in_dropdown. */ -}}
-{{- $feed := partialCached "feed-months.html" (dict "page" . "lt" "") "everything-feed" -}}
-{{- $countFor := dict -}}
-{{- $everythingTotal := 0 -}}
-{{- range $feed -}}
-  {{- range . -}}
-    {{- $everythingTotal = add $everythingTotal 1 -}}
-    {{- $countFor = merge $countFor (dict .type (add (index $countFor .type | default 0) 1)) -}}
-  {{- end -}}
-{{- end -}}
-<nav class="site-footer">
+{{- $lit := false -}}
+{{- range $sections -}}{{- if .active -}}{{- $label = .label -}}{{- $lit = true -}}{{- end -}}{{- end -}}
+
+<nav class="site-footer" aria-label="Site">
   {{- with resources.Get "img/hiran-head.svg" }}
-  <a class="sf-avatar" href="{{ "everything" | relURL }}" aria-label="Home">{{ .Content | safeHTML }}</a>
+  <a class="sf-avatar" href="{{ "everything/" | relURL }}" aria-label="Home">{{ .Content | safeHTML }}</a>
   <span class="sf-divider" aria-hidden="true"></span>
   {{- end }}
-  <div class="pt-nav sf-nav">
-    <button type="button" class="sf-link pt-nav-toggle{{ if $triggerActive }} sf-link--active{{ end }}" aria-haspopup="true" aria-expanded="false" aria-label="Switch section">
-      {{ $label }}
-      {{ partial "icon-toggle.html" (dict "class" "pt-nav-caret" "small" true) }}
-    </button>
-    <div class="pt-nav-menu sf-nav-menu" aria-hidden="true">
-      <a class="pt-nav-link{{ if eq $cur "/everything/" }} pt-nav-link--active{{ end }}" href="{{ "everything" | relURL }}">Everything <span class="mark">{{ $everythingTotal }}</span></a>
-      {{- range hugo.Data.types }}
-        {{- if .in_dropdown }}
-        <a class="pt-nav-link{{ if strings.HasPrefix $cur (printf "/%s" .id) }} pt-nav-link--active{{ end }}" href="{{ .id | relURL }}">{{ .label }} <span class="mark">{{ index $countFor .id }}</span></a>
-        {{- end }}
-      {{- end }}
-      <a class="pt-nav-link sf-menu-new{{ if strings.HasPrefix $cur "/new/" }} pt-nav-link--active{{ end }}" href="{{ "new" | relURL }}">New entries <span class="mark">{{ $newCount }}</span></a>
-      {{- /* On phones the bar has no room for these two, so they sit at the foot of this menu (desktop has them in the bar) */}}
-      <a class="pt-nav-link sf-menu-tool sf-menu-tool--first sf-menu-view" href="#" onclick="fabToggleView(); return false" hidden>Log view</a>
-      <a class="pt-nav-link sf-menu-tool sf-menu-theme" href="#" onclick="fabToggleTheme(); return false">Dark theme</a>
-    </div>
-  </div>
-  <a class="sf-link{{ if $notesActive }} sf-link--active{{ end }}" href="{{ "notes" | relURL }}">Notes</a>
-  <a class="sf-link{{ if eq $cur "/now/" }} sf-link--active{{ end }}" href="{{ "now" | relURL }}"><span class="sf-full">NowPage</span><span class="sf-short">Now</span></a>
-  <div class="pt-nav sf-nav sf-nav--connect">
-    <button type="button" class="sf-link pt-nav-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Connect">
-      Connect
-    </button>
-    <div class="pt-nav-menu sf-nav-menu" aria-hidden="true">
-      <a class="pt-nav-link{{ if eq $cur "/about/" }} pt-nav-link--active{{ end }}" href="{{ "about" | relURL }}">About</a>
-      <a class="pt-nav-link" href="#contact" id="contactOpen">Contact</a>
-    </div>
-  </div>
+  {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "aria" "Switch section" "items" $sections "active" $lit "pill" true "toggle" true) }}
+  {{- range hugo.Data.nav }}
+  {{- if .menu }}
+  {{- $items := slice -}}
+  {{- range .menu }}{{ $items = $items | append (dict "label" .label "url" (cond (hasPrefix .url "#") .url (.url | relURL)) "active" (and (not (hasPrefix .url "#")) (strings.HasPrefix $cur .url))) }}{{ end }}
+  {{ partial "bar-menu.html" (dict "id" (printf "sfMenu%s" (.label | urlize)) "label" .label "items" $items) }}
+  {{- else }}
+  {{- $on := strings.HasPrefix $cur .url -}}
+  {{- range .also }}{{ if strings.HasPrefix $cur . }}{{ $on = true }}{{ end }}{{ end }}
+  <a class="sf-link{{ if $on }} sf-link--active{{ end }}" href="{{ .url | relURL }}">{{ if .short }}<span class="sf-full">{{ .label }}</span><span class="sf-short">{{ .short }}</span>{{ else }}{{ .label }}{{ end }}</a>
+  {{- end }}
+  {{- end }}
   <span class="sf-divider" aria-hidden="true"></span>
   <button type="button" class="sf-link sf-icon-btn sf-tool sf-theme-btn" onclick="fabToggleTheme()" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="pt-theme"></span></button>
   <button type="button" class="sf-link sf-icon-btn sf-tool sf-view-btn" onclick="fabToggleView()" aria-label="Switch to index view" title="Switch to index view" hidden><span class="sf-view-ico"></span></button>
 </nav>
 
-<div class="work-modal-backdrop" id="contactBackdrop" hidden>
-  <div class="work-modal" role="dialog" aria-modal="true" aria-labelledby="contactLabel">
-    <button type="button" class="work-modal-close" id="contactClose" aria-label="Close">
-      {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
-    </button>
-    <div class="wm-body">
-      <h2 class="wm-title" id="contactLabel" data-contact-intro>Contact</h2>
-      <p class="wm-copy" data-contact-intro>Say hello, ask something or share an idea. I'll reply to the email you leave.</p>
-      <form class="wm-form" id="contactForm">
-        <label class="wm-field">
-          <span class="wm-label">Email</span>
-          <input type="email" class="input" id="contactEmail" autocomplete="email" placeholder="you@example.com" required>
-        </label>
-        <label class="wm-field">
-          <span class="wm-label">Message</span>
-          <textarea class="input" id="contactMessage" rows="4" placeholder="Your message" required></textarea>
-        </label>
-        <input type="text" name="company" id="contactCompany" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn btn-primary" id="contactSubmit">Send message</button>
-        <p class="wm-hint" id="contactHint" hidden></p>
-      </form>
-      <div id="contactDone" role="status" hidden>
-        <h3 class="wm-title">Thanks, got it.</h3>
-        <p class="wm-copy">I'll reply to the email you shared.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function () {
-  document.querySelectorAll('.sf-nav').forEach(function (wrap) {
-    var btn  = wrap.querySelector('.pt-nav-toggle');
-    var menu = wrap.querySelector('.pt-nav-menu');
-    if (!btn || !menu) return;
-
-    function open() {
-      wrap.classList.add('pt-nav--open');
-      btn.setAttribute('aria-expanded', 'true');
-      menu.setAttribute('aria-hidden', 'false');
-    }
-    function close() {
-      wrap.classList.remove('pt-nav--open');
-      btn.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-hidden', 'true');
-    }
-
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      wrap.classList.contains('pt-nav--open') ? close() : open();
-    });
-    document.addEventListener('click', function (e) {
-      if (wrap.classList.contains('pt-nav--open') && !wrap.contains(e.target)) close();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
-    });
-  });
-})();
-</script>
-
-<script>
-(function () {
-  // Same Apps Script as the work inquiry (config.toml, params.inquiryDeployment): it logs the message and emails it to me
-  var dep = '{{ site.Params.inquiryDeployment }}';
-  var endpoint = dep.indexOf('http') === 0 ? dep : 'https://script.google.com/macros/s/' + dep + '/exec';
-  var backdrop = document.getElementById('contactBackdrop');
-  var form = document.getElementById('contactForm');
-  var submit = document.getElementById('contactSubmit');
-  var hint = document.getElementById('contactHint');
-  var done = document.getElementById('contactDone');
-  var opener = document.getElementById('contactOpen');
-  if (!backdrop || !opener) return;
-
-  function intro(show) { backdrop.querySelectorAll('[data-contact-intro]').forEach(function (el) { el.hidden = !show; }); }
-  function open(e) {
-    e.preventDefault();
-    var nav = opener.closest('.pt-nav'); if (nav) nav.classList.remove('pt-nav--open');
-    form.reset(); intro(true); form.hidden = false; done.hidden = true; hint.hidden = true;
-    submit.disabled = false; submit.textContent = 'Send message';
-    backdrop.hidden = false;
-    document.getElementById('contactEmail').focus();
-  }
-  function close() { backdrop.hidden = true; opener.focus(); }
-
-  opener.addEventListener('click', open);
-  // Any link to #contact in a page's text opens the same form
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href="#contact"]');
-    if (a && a !== opener) open(e);
-  });
-  document.getElementById('contactClose').addEventListener('click', close);
-  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !backdrop.hidden) close(); });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (document.getElementById('contactCompany').value) return;   // honeypot
-    submit.disabled = true; submit.textContent = 'Sending…';
-    fetch(endpoint, { method: 'POST', body: JSON.stringify({
-      email: document.getElementById('contactEmail').value.trim(),
-      message: document.getElementById('contactMessage').value.trim(),
-      about: 'Contact'
-    }) })
-      .then(function (res) { return res.text(); })
-      .then(function (text) {
-        if (text !== 'ok' && text !== 'duplicate') throw new Error(text);
-        intro(false); form.hidden = true; done.hidden = false;
-      })
-      .catch(function () {
-        submit.disabled = false; submit.textContent = 'Send message';
-        hint.hidden = false; hint.textContent = 'That didn\'t go through. Please try again.';
-      });
-  });
-})();
-</script>
+{{ partial "contact-dialog.html" . }}

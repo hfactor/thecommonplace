@@ -1,0 +1,16 @@
+# The bottom bar, left to right: the logo, the section menu, these links, the buttons.
+# The section menu (Everything, every type with in_dropdown in types.yaml, New entries) is built from types.yaml, so it is not listed here.
+# label: what it says. short: a shorter word for a narrow phone. url: where it goes. also: other address starts that light it up.
+# menu: a dropdown of label and url. A url of #contact opens the Contact dialog.
+- label: Notes
+  url: /notes/
+  also: [/note/]
+- label: NowPage
+  short: Now
+  url: /now/
+- label: Connect
+  menu:
+    - label: About
+      url: /about/
+    - label: Contact
+      url: "#contact"

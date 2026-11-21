@@ -140,12 +140,12 @@
 .sf-link--active:hover { background: var(--color-text); }
 .sf-link--active .pt-nav-caret { color: inherit; }
 /* The section pill keeps one width whatever its label says, so the bar never shifts */
-.sf-nav:not(.sf-nav--connect) > .pt-nav-toggle { width: 118px; justify-content: space-between; padding: 0 var(--space-3); }
+.sf-nav--sections > .pt-nav-toggle { width: 118px; justify-content: space-between; padding: 0 var(--space-3); }
 .sf-short { display: none; }
 @media (max-width: 479px) {
-  .sf-link { padding: 0 var(--space-2); }
-  /* The section pill is a little narrower on a narrow phone, so the theme and view icons keep their full size inside the bar */
-  .sf-nav:not(.sf-nav--connect) > .pt-nav-toggle { width: 110px; }
+  /* On a phone the bar's words are the smallest size and sit closer, so everything fits: the logo, the four links and the two buttons */
+  .sf-link { padding: 0 var(--space-2); font-size: var(--text-xs); }
+  .sf-nav--sections > .pt-nav-toggle { width: 96px; padding: 0 var(--space-2); gap: var(--space-1); }
   .sf-full { display: none; }
   .sf-short { display: inline; }
 }
@@ -161,9 +161,8 @@
   right: auto;
   transform-origin: bottom left;
 }
-/* Connect sits at the right end of the footer pill — open its menu rightward
-   from the same anchor instead of overflowing past the screen edge. */
-.sf-nav--connect .sf-nav-menu {
+/* The last menu sits at the right end of the bar: open it from its right edge, so it does not run past the screen. */
+.site-footer > .sf-nav:last-of-type .sf-nav-menu {
   left: auto;
   right: 0;
   transform-origin: bottom right;
@@ -195,20 +194,15 @@
 .sf-divider { width: 1px; height: 16px; flex-shrink: 0; margin: 0 var(--space-half); background: var(--color-border); }
 .sf-icon-btn { width: var(--size-control); padding: 0; font-size: var(--text-base); color: var(--color-text-muted); border: none; background: none; cursor: pointer; }
 .sf-icon-btn:hover { color: var(--color-text); }
-/* Index/Log and light/dark live in the bar on desktop; on phones they sit at the foot of the Everything menu,
-   where the bar has no room. */
-.sf-tool { display: none; align-items: center; justify-content: center; }
+/* Index/Log and light/dark live in the bar, on every screen size. */
+.sf-icon-btn.sf-tool { display: none; align-items: center; justify-content: center; }
+.sf-icon-btn.sf-tool:not([hidden]) { display: flex; }
 .sf-tool span { display: flex; }
-@media (min-width: 640px) {
-  .sf-tool:not([hidden]) { display: flex; }
-}
 @media (max-width: 479px) {
   .site-footer { gap: 0; max-width: calc(100vw - 16px); }
 }
 
-/* The phone-only copies of those two, inside the Everything menu */
-.sf-menu-tool { display: none; }
-.sf-menu-tool--first { border-top: var(--line) solid var(--color-border); margin-top: var(--space-1); padding-top: var(--space-2); }
-@media (max-width: 639px) {
-  .sf-menu-tool:not([hidden]) { display: flex; }
+/* Up to 369px wide the avatar makes way for the two buttons; the Everything pill goes to the same place */
+@media (max-width: 369px) {
+  .sf-avatar, .sf-avatar + .sf-divider { display: none; }
 }
