@@ -107,7 +107,7 @@
     "does": "",
     "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon)</b>",
-    "used": "Bar and theme, icon.html <span class=\"none\">(styled in panel.css)</span>"
+    "used": "Bar and theme, bar-menu.html, icon.html <span class=\"none\">(styled in panel.css)</span>"
    },
    {
     "name": ".icon-toggle",
@@ -377,9 +377,9 @@
     "short": ""
    },
    {
-    "name": "mail",
+    "name": "chat",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><rect x=\"2\" y=\"3.5\" width=\"12\" height=\"9\" rx=\"1.5\"/><path d=\"M2.5 5l5.5 4 5.5-4\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3 3h10a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8.5L5.5 14v-2.5H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -853,8 +853,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>52</b> <code>.card-label</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.home-p</code>, <code>.empty-state</code>, <code>#cvTrack</code>, <code>.cv-month</code> <span class=\"none\">+45 more</span> ",
-    "count": 52,
+    "used": "<b>53</b> <code>.card-label</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.sf-link--icon</code>, <code>.home-p</code>, <code>.empty-state</code>, <code>#cvTrack</code> <span class=\"none\">+46 more</span> ",
+    "count": 53,
     "short": "24px"
    },
    {

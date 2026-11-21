@@ -197,5 +197,7 @@
 .sf-tool span { display: flex; }
 @media (max-width: 479px) {
   .site-footer { gap: 0; max-width: calc(100vw - 16px); }
+  /* The three icons in the bar (Connect, theme, view) are one size and one footprint, so they read as a set and none is squeezed by the others */
+  .sf-link--icon, .sf-icon-btn { flex: 0 0 var(--space-6); width: var(--space-6); min-width: var(--space-6); padding: 0; justify-content: center; }
 }
 

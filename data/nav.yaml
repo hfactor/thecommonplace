@@ -8,7 +8,7 @@
 - label: Now
   url: /now/
 - label: Connect
-  icon: mail
+  icon: chat
   menu:
     - label: About
       url: /about/
