@@ -250,7 +250,7 @@ Every static page (About, Antilibrary, Colophon, Now, Personal Websites, Post Ca
 
 ### How to check, and how to extend
 - Run `python3 scripts/design-system.py`. It discovers every token, local variable and shared class from the CSS, searches the CSS, templates, scripts and content for where each is used, prints anything unused, and runs the checks (raw colours, font sizes, radii, spacing, letter spacing, line height, opacity, inline typefaces, inline styles, extra breakpoints). All checks should stay at zero.
-- Look at `/design/` while `hugo server` runs. It is plain tiles drawn with the live stylesheet, a fixed side list and a short review part. It is hidden from search and shows nothing in a production build. Its data is `data/designsystem.json` and `data/designreview.json`, written by the script.
+- Look at `/design/` while `hugo server` runs. It is plain tiles drawn with the live stylesheet, a fixed side list and a short review part. It is not built in production at all (`config/production/config.toml`), so the live address is a 404; it is also marked noindex and kept out of the sitemap. Its data is `data/designsystem.json` and `data/designreview.json`, written by the script.
 - Adding a content type or a new look: see "Type System" below for the data side. For the look, build it from tokens, keep any colours that belong only to it in `objects.css`, add a recipe to `components.css` only if two places need it, and run the script.
 
 ### Link and hover conventions

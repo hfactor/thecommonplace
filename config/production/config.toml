@@ -1,0 +1,7 @@
+# The /design/ page is for hugo server only. In a production build it is not built at all, so the address is a 404.
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "never"
+  [cascade._target]
+    path = "/design"
