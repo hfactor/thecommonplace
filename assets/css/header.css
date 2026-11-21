@@ -202,7 +202,7 @@
   .site-footer { gap: 0; max-width: calc(100vw - 16px); }
 }
 
-/* Up to 369px wide the avatar makes way for the two buttons; the Everything pill goes to the same place */
-@media (max-width: 369px) {
+/* On a phone the logo makes way for the two buttons; the Everything pill goes to the same place */
+@media (max-width: 479px) {
   .sf-avatar, .sf-avatar + .sf-divider { display: none; }
 }
