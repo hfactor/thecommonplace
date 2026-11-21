@@ -167,6 +167,11 @@
   function close() { backdrop.hidden = true; opener.focus(); }
 
   opener.addEventListener('click', open);
+  // Any link to #contact in a page's text opens the same form
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#contact"]');
+    if (a && a !== opener) open(e);
+  });
   document.getElementById('contactClose').addEventListener('click', close);
   backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !backdrop.hidden) close(); });
