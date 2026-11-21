@@ -606,8 +606,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>51</b> <code>.bm-bar</code>, <code>.gc-body</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.pt-nav-link</code> <span class=\"none\">+44 more</span> ",
-    "count": 51,
+    "used": "<b>52</b> <code>.bm-bar</code>, <code>.gc-body</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.pt-nav-link</code> <span class=\"none\">+45 more</span> ",
+    "count": 52,
     "short": "12px"
    },
    {
