@@ -25,7 +25,7 @@
   {{- if .menu }}
   {{- $items := slice -}}
   {{- range .menu }}{{ $items = $items | append (dict "label" .label "url" (cond (hasPrefix .url "#") .url (.url | relURL)) "active" (and (not (hasPrefix .url "#")) (strings.HasPrefix $cur .url))) }}{{ end }}
-  {{ partial "bar-menu.html" (dict "id" (printf "sfMenu%s" (.label | urlize)) "label" .label "items" $items) }}
+  {{ partial "bar-menu.html" (dict "id" (printf "sfMenu%s" (.label | urlize)) "label" .label "icon" .icon "aria" .label "items" $items) }}
   {{- else }}
   {{- $on := strings.HasPrefix $cur .url -}}
   {{- range .also }}{{ if strings.HasPrefix $cur . }}{{ $on = true }}{{ end }}{{ end }}

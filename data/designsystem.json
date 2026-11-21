@@ -375,6 +375,15 @@
     "used": "",
     "count": 0,
     "short": ""
+   },
+   {
+    "name": "mail",
+    "note": "",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><rect x=\"2\" y=\"3.5\" width=\"12\" height=\"9\" rx=\"1.5\"/><path d=\"M2.5 5l5.5 4 5.5-4\"/></svg>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
    }
   ]
  },
