@@ -318,8 +318,8 @@
     "note": "",
     "sample": "<span style=\"font-family:var(--font-display);font-size:var(--text-lg);line-height:1.3\">The quick brown fox</span>",
     "defined": "<code>&#x27;Bricolage Grotesque&#x27;, var(--font-malayalam), sans-serif</code>",
-    "used": "<b>14</b> <code>.input-line</code>, <code>.title</code>, <code>.pt-nav-link</code>, <code>.home-name</code>, <code>.l-month-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> <span class=\"none\">+7 more</span> ",
-    "count": 14,
+    "used": "<b>13</b> <code>.input-line</code>, <code>.title</code>, <code>.pt-nav-link</code>, <code>.home-name</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code>, <code>.pc-gplace</code> <span class=\"none\">+6 more</span> ",
+    "count": 13,
     "short": "Bricolage Grotesque, then Manjari"
    },
    {
@@ -363,8 +363,8 @@
     "note": "",
     "sample": "<span style=\"font-weight:var(--weight-semibold)\">The quick brown fox</span>",
     "defined": "<code>500</code>",
-    "used": "<b>25</b> <code>[data-tooltip]::after</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.btn</code>, <code>.tag-pill</code>, <code>.title</code>, <code>.pt-nav-link--active</code> <span class=\"none\">+18 more</span> ",
-    "count": 25,
+    "used": "<b>24</b> <code>[data-tooltip]::after</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.btn</code>, <code>.tag-pill</code>, <code>.title</code>, <code>.pt-nav-link--active</code> <span class=\"none\">+17 more</span> ",
+    "count": 24,
     "short": "500"
    }
   ]
@@ -471,8 +471,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-jumbo);line-height:1\">Aa</span>",
     "defined": "<code>clamp(36px, 6vw, 72px)</code>",
-    "used": "<b>8</b> <code>.cv-label</code>, <code>.l-month-label</code>, <code>.content--feed .cv-label</code>, <code>.ix-big</code>, <code>.ix-sec--named .ix-big</code>, <code>.about-email-jumbo</code>, <code>.err404-code</code> <span class=\"none\">+1 more</span> ",
-    "count": 8,
+    "used": "<b>7</b> <code>.cv-label</code>, <code>.content--feed .cv-label</code>, <code>.ix-big</code>, <code>.ix-sec--named .ix-big</code>, <code>.about-email-jumbo</code>, <code>.err404-code</code>, <code>.work-quote::before</code> ",
+    "count": 7,
     "short": "clamp(36px, 6vw, 72px)"
    },
    {
@@ -480,8 +480,8 @@
     "note": "The big display type",
     "sample": "<span style=\"letter-spacing:var(--tracking-display);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
     "defined": "<code>-0.03em</code>",
-    "used": "<b>5</b> <code>.input-line</code>, <code>.cv-label</code>, <code>.l-month-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
-    "count": 5,
+    "used": "<b>4</b> <code>.input-line</code>, <code>.cv-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
+    "count": 4,
     "short": "-0.03em"
    },
    {
@@ -507,8 +507,8 @@
     "note": "the watermark: month and category names in the Log, letters in the Index. Stronger in dark, where a pale word on a dark page vanishes",
     "sample": "<span style=\"opacity:var(--ghost-opacity);font-size:var(--text-jumbo);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa</span>",
     "defined": "light <code>0.06</code><br>dark <code>0.16</code>",
-    "used": "<b>4</b> <code>.cv-label</code>, <code>.l-month-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
-    "count": 4,
+    "used": "<b>3</b> <code>.cv-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
+    "count": 3,
     "short": "0.06"
    },
    {
@@ -633,8 +633,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-8);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>32px</code>",
-    "used": "<b>38</b> <code>.notes-reading.home-reading</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>#lView</code>, <code>.l-group</code>, <code>.content--feed #cvTrack</code>, <code>.content--feed .cv-month</code> <span class=\"none\">+30 more</span> <span class=\"none\">in section-page.html</span>",
-    "count": 38,
+    "used": "<b>37</b> <code>.notes-reading.home-reading</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>#lView</code>, <code>.content--feed #cvTrack</code>, <code>.content--feed .cv-month</code>, <code>#lView:has(.ix)</code> <span class=\"none\">+29 more</span> <span class=\"none\">in section-page.html</span>",
+    "count": 37,
     "short": "32px"
    },
    {
@@ -993,8 +993,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
     "defined": "light <code>#111111</code><br>dark <code>#ededed</code>",
-    "used": "<b>77</b> <code>[data-tooltip]::after</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.gc-title</code>, <code>.note-card-title</code>, <code>.lg-para:hover</code> <span class=\"none\">+70 more</span> ",
-    "count": 77,
+    "used": "<b>76</b> <code>[data-tooltip]::after</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.gc-title</code>, <code>.note-card-title</code>, <code>.lg-para:hover</code> <span class=\"none\">+69 more</span> ",
+    "count": 76,
     "short": ""
    },
    {

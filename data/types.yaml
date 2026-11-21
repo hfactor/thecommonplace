@@ -39,6 +39,7 @@
   card_template: notebook
   on_click: page
   group_by: kind
+  index_group: category
 
 - id: bookmarks
   label: Bookmarks

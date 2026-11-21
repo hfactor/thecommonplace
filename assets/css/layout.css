@@ -80,10 +80,6 @@ button { font-family: var(--font); }
 /* ── List view ────────────────────────────────────── */
 #lView { display: none; height: 100%; overflow-y: auto; padding: var(--space-8) max(var(--space-8), calc((100% - var(--content-w)) / 2)) var(--clear-bar); }
 
-/* Month labels (list view) */
-.l-group { position: relative; padding-top: var(--space-8); }
-.l-month-label { position: absolute; top: 0; left: 0; font-size: var(--text-jumbo); font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-display); color: var(--color-text); opacity: var(--ghost-opacity); white-space: nowrap; pointer-events: none; z-index: 0; line-height: 1; user-select: none; }
-
 /* Empty state */
 .empty-state { padding: var(--space-12) var(--space-6); text-align: center; }
 .empty-state-icon { font-size: var(--text-lg); opacity: var(--opacity-faint); margin-bottom: var(--space-3); }

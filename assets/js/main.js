@@ -706,16 +706,6 @@ function buildList() {
   const allEntries = Object.keys(DATA).flatMap(k => DATA[k]).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day);
   if (!allEntries.length) { lView.innerHTML = emptyState(); return; }
 
-  // Notes keep their own list: notebooks first, then single notes
-  if (L && L.type === 'notes') {
-    const groups = {};
-    allEntries.forEach(e => { (groups[e.category || 'Other'] ||= []).push(e); });
-    const order = ['Collections', 'Notes'];
-    const keys = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    lView.innerHTML = keys.map(g => `<div class="l-group"><div class="l-month-label">${g}</div>${groups[g].map(e => listRowHTML(e)).join('')}</div>`).join('');
-    return;
-  }
-
   // Every other list is the index. On the New entries page it is one flat run, newest first.
   const mode = (L && L.newOnly) ? 'none' : ((L && L.type && typeCfg(L.type).index_group) || 'alpha');
   lView.innerHTML = buildIndex(allEntries, mode);
