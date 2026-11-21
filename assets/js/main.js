@@ -124,14 +124,14 @@ function entryMatches(e) {
 
 const emptyState = () => `<div class="empty-state"><div class="empty-state-icon">◌</div>Nothing here.<br>Try a different filter or search.</div>`;
 
-// The chosen view is remembered across pages: 'index' (list) or 'log' (cards)
+// The chosen view is remembered across pages for the visit: 'index' (list) or 'log' (cards). A new visit opens in Log.
 const VIEW_KEY = 'view';
 function storedView() {
-  try { const v = localStorage.getItem(VIEW_KEY); return v === 'index' ? 'list' : v === 'log' ? 'card' : null; } catch (e) { return null; }
+  try { const v = sessionStorage.getItem(VIEW_KEY); return v === 'index' ? 'list' : v === 'log' ? 'card' : null; } catch (e) { return null; }
 }
 function setViewMode(mode) {
   viewMode = mode;
-  try { if (typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.listOnly) localStorage.setItem(VIEW_KEY, mode === 'list' ? 'index' : 'log'); } catch (e) {}
+  try { if (typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.listOnly) sessionStorage.setItem(VIEW_KEY, mode === 'list' ? 'index' : 'log'); } catch (e) {}
   kbClear();
   updateFabState();
   show();
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-const FLOPPY_LABEL_COLORS = ['#1c3461', '#6b1c24', '#1a4a2e', '#4a2a0a', '#2a1a4a', '#0a3a4a'];
+const FLOPPY_LABEL_COLORS = [1, 2, 3, 4, 5, 6].map(n => `var(--color-floppy-stripe-${n})`);   // colours live in objects.css
 function floppyLabelColor(title) {
   let h = 0;
   for (let i = 0; i < title.length; i++) h = (h * 31 + title.charCodeAt(i)) >>> 0;
@@ -315,7 +315,7 @@ function cardHTML(e, idx) {
   const si   = `style="--i:${idx || 0}"`;
   const cfg  = typeCfg(e.type);
   const tmpl = cfg.card_template || e.type;
-  const recEl = isRec(e) ? `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="#A67C00"/></svg><span class="card-rec-label">Recommended</span>` : '';
+  const recEl = isRec(e) ? `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="currentColor"/></svg><span class="card-rec-label">Recommended</span>` : '';
 
   // ── book ─────────────────────────────────────────────
   if (tmpl === 'book') {
@@ -387,7 +387,7 @@ function cardHTML(e, idx) {
 
     if (e.type === 'uses') {
       const src = e.image || '';
-      const img = src ? `<img class="gc-img" src="${src}" alt="${e.title}" ${imgLoad()}>` : `<div class="gc-img-blank"></div>`;
+      const img = src ? `<img class="gc-img" src="${src}" alt="${e.title}" onload="var r=this.naturalHeight/this.naturalWidth;if(r>1.2||r<.83)this.classList.add('gc-img--off')" ${imgLoad()}>` : `<div class="gc-img-blank"></div>`;
       return `<div class="gc gc--uses" data-type="uses" data-uid="${uid}" ${si} onclick="openSheet(this.dataset.uid)"><div class="gc-img-wrap">${img}</div></div>`;
     }
 
@@ -536,11 +536,16 @@ function buildCardView() {
 
 // ── List view ─────────────────────────────────────────────
 
+// Month and year of an entry, like "Nov 2026"
+const monthYear = e => e._ym ? new Date(e._ym + '-01T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+// The quiet word at the right of an index row, by type: Reading its sub category, Projects and Scenes their month and year,
+// Bookmarks their address, Uses a link icon when the product has a link. Everything and New show the type itself.
 const LIST_TAG = {
   reading:    e => e.genre || '',
-  bookmarks:  e => e.domain || '',
-  uses:       e => '',   // the index already groups Uses under their category
-  projects:   e => e.category || '',
+  bookmarks:  e => e.domain && e.href ? `<a class="ix-link" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e.domain}</a>` : (e.domain || ''),
+  uses:       e => (e.href || e.url) ? `<a class="ix-link" href="${withRef(e.href || e.url)}" target="_blank" rel="noopener" aria-label="Open product link" onclick="event.stopPropagation()">${ICO.ext}</a>` : '',
+  projects:   e => monthYear(e),
+  scenes:     e => monthYear(e),
   notes:      e => '',
 };
 // The quiet word at the right of an index row: the type on Everything, the type's own detail on a type page
@@ -556,7 +561,7 @@ function listRowHTML(e, ix) {
   // instead, since the type is already implied there.
   const isEverything = typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.type;
   const tag = isEverything ? (typeCfg(e.type).label || '') : (LIST_TAG[e.type] || (() => ''))(e);
-  const rec    = isRec(e) && !ix ? '<span class="l-rec">✦</span>' : '';
+  const rec    = isRec(e) && !ix ? '<span class="mark mark-rec">✦</span>' : '';
   const dataUid = `data-uid="${e.uid}"`;
 
   const onClick = typeCfg(e.type).on_click || 'sheet';
@@ -570,8 +575,8 @@ function listRowHTML(e, ix) {
   }
   const ext     = external ? `<span class="l-ext">${ICO.ext}</span>` : '';
   const body = ix
-    ? `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${e._new && !(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.newOnly) ? '<span class="ix-new">New</span>' : ''}${rec}${ext}</div><span class="ix-type">${ixWord(e)}</span>`
-    : `<div class="l-title"><span class="l-title-text">${title}</span>${rec}${ext}</div><div class="l-tag">${tag}</div>`;
+    ? `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${e._new && !(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.newOnly) ? '<span class="tag tag-pill tag-dot ix-new">New</span>' : ''}${rec}${ext}</div><span class="tag">${ixWord(e)}</span>`
+    : `<div class="l-title"><span class="l-title-text">${title}</span>${rec}${ext}</div><div class="tag">${tag}</div>`;
 
   if (href) {
     const attrs = external ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`;
@@ -645,7 +650,7 @@ function indexParts(entries, mode) {
 function buildIndex(entries, mode) {
   const p = indexParts(entries, mode);
   const rail = p.rail ? `<nav class="ix-rail" id="ixRail" aria-label="Jump to letter">${p.rail}</nav>` : '';
-  return `<div class="ix"><div class="ix-find"><input type="search" class="ix-input" id="ixInput" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"><span class="ix-found" id="ixFound">${entries.length}</span></div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
+  return `<div class="ix"><div class="ix-find"><input type="search" class="input-line" id="ixInput" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"><span class="ix-found" id="ixFound">${entries.length}</span></div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
 }
 
 // Live search along the top line: re-files only the entries that match
@@ -725,7 +730,7 @@ function openEntryByUid(uid) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
-  // Listing pages open in whichever view you last chose (Log by default)
+  // Listing pages open in whichever view you chose earlier in this visit (Log by default)
   if (!listOnly && typeof window.__LISTING__ !== 'undefined') viewMode = storedView() || 'card';
   if (listOnly) {
     viewMode = 'list';
