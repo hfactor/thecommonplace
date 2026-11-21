@@ -1,12 +1,7 @@
 {{ define "main" }}
 {{ partial "readable-open.html" (dict) }}
 
-      {{ partial "page-title.html" (dict "cur" .RelPermalink) }}
-      <div class="sp-header">
-        <h1 class="page-title">{{ .Title }}</h1>
-      </div>
-
-      <div class="sp-text">{{ .Content }}</div>
+      {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
 
       {{- /* Status labels, shown as the icon's hover tooltip. Single source for the
              server-rendered rows and the JS-rendered ones. */ -}}
@@ -16,12 +11,12 @@
       <script>window.AL_ICONS = {{ $icons | jsonify | safeJS }}; window.AL_LABELS = {{ $labels | jsonify | safeJS }}; window.AL_KIND_ICONS = {{ $kindIcons | jsonify | safeJS }};</script>
 
       <div class="al-wrap" id="alWrap">
-        <form id="alForm" class="al-form recommend-form" autocomplete="off">
+        <form id="alForm" class="al-form form-stack" autocomplete="off">
           <h2 class="al-form-title"><button type="button" class="al-toggle" id="alToggle" aria-expanded="true" aria-controls="alGrid">Add to my Antilibrary<span class="al-toggle-ico" aria-hidden="true"></span></button></h2>
           <div class="al-grid" id="alGrid">
             <label class="al-f">
               <span>Type</span>
-              <select name="kind" class="recommend-input al-select">
+              <select name="kind" class="input al-select">
                 <option value="Book">Book</option>
                 <option value="Film/Series">Film / Series</option>
                 <option value="Link">Link</option>
@@ -29,14 +24,14 @@
               </select>
             </label>
             <div class="al-fields" id="alFields">
-              <label class="al-f al-f--title"><span id="alF1Label">Title</span><input type="text" name="f1" class="recommend-input" maxlength="300"></label>
-              <label class="al-f al-f--wide"><span id="alF2Label">Author</span><input type="text" name="f2" class="recommend-input" maxlength="200"></label>
+              <label class="al-f al-f--title"><span id="alF1Label">Title</span><input type="text" name="f1" class="input" maxlength="300"></label>
+              <label class="al-f al-f--wide"><span id="alF2Label">Author</span><input type="text" name="f2" class="input" maxlength="200"></label>
             </div>
-            <label class="al-f al-f--name"><span>Your name</span><input type="text" name="recommendedBy" class="recommend-input" maxlength="100" autocomplete="name"></label>
-            <label class="al-f al-f--c2"><span id="alLinkLabel">Your profile or website</span><input type="url" name="link" class="recommend-input" maxlength="500"></label>
-            <div class="al-f al-f--add"><span aria-hidden="true">&nbsp;</span><button type="submit" class="recommend-submit">Add</button></div>
+            <label class="al-f al-f--name"><span>Your name</span><input type="text" name="recommendedBy" class="input" maxlength="100" autocomplete="name"></label>
+            <label class="al-f al-f--c2"><span id="alLinkLabel">Your profile or website</span><input type="url" name="link" class="input" maxlength="500"></label>
+            <div class="al-f al-f--add"><span aria-hidden="true">&nbsp;</span><button type="submit" class="btn btn-secondary">Add</button></div>
           </div>
-          <input type="text" name="company" class="recommend-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="text" name="company" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="al-msg" id="alMsg" role="status" hidden></p>
         </form>
 

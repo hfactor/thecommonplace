@@ -1,13 +1,8 @@
 {{ define "main" }}
 {{ partial "readable-open.html" (dict) }}
 
-      {{ partial "page-title.html" (dict "cur" .RelPermalink) }}
-      <div class="sp-header">
-        <h1 class="page-title">{{ .Title }}</h1>
-      </div>
-
-      <div class="sp-text">{{ .Content }}</div>
-      <p class="pc-ask-wrap"><button type="button" class="pc-ask" id="pcModalOpen">Share your address</button></p>
+      {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
+      <p class="pc-ask-wrap"><button type="button" class="btn btn-ghost" id="pcModalOpen">Share your address</button></p>
 
       <div class="al-wrap pc-wrap">
         <ul class="pc-cards">
@@ -60,22 +55,22 @@
             <form class="wm-form" id="pcForm">
               <label class="wm-field">
                 <span class="wm-label">Name</span>
-                <input type="text" class="wm-input" id="pcName" autocomplete="name" required>
+                <input type="text" class="input" id="pcName" autocomplete="name" required>
               </label>
               <label class="wm-field">
                 <span class="wm-label">Postal address</span>
-                <textarea class="wm-input wm-textarea" id="pcAddress" rows="4" autocomplete="street-address" placeholder="House, street, city, PIN or postal code, country" required></textarea>
+                <textarea class="input" id="pcAddress" rows="4" autocomplete="street-address" placeholder="House, street, city, PIN or postal code, country" required></textarea>
               </label>
               <label class="wm-field">
                 <span class="wm-label">Email <span class="wm-optional">(optional)</span></span>
-                <input type="email" class="wm-input" id="pcEmail" autocomplete="email">
+                <input type="email" class="input" id="pcEmail" autocomplete="email">
               </label>
-              <input type="text" name="company" id="pcCompany" class="wm-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <button type="submit" class="wm-primary" id="pcSubmit">Send address</button>
+              <input type="text" name="company" id="pcCompany" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="submit" class="btn btn-primary" id="pcSubmit">Send address</button>
               <p class="wm-hint" id="pcHint" hidden></p>
             </form>
-            <div class="wm-done" id="pcDone" role="status" hidden>
-              <h3 class="wm-done-title">Thanks, got it.</h3>
+            <div id="pcDone" role="status" hidden>
+              <h3 class="wm-title">Thanks, got it.</h3>
               <p class="wm-copy">A postcard is on its way, eventually. Let me know when it arrives.</p>
             </div>
           </div>

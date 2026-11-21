@@ -1,13 +1,7 @@
 {{ define "main" }}
 {{ partial "readable-open.html" (dict) }}
 
-      {{ partial "page-title.html" (dict "cur" .RelPermalink) }}
-      <div class="sp-header">
-        <h1 class="page-title">{{ .Title }}</h1>
-        {{ if .Params.updated }}<p class="sp-updated">Updated {{ .Params.updated }}</p>{{ end }}
-      </div>
-
-      <div class="sp-text sp-text--lede">{{ .Content }}</div>
+      {{ partial "page-head.html" (dict "title" .Title "content" .Content "updated" .Params.updated) }}
 
       {{ if eq .RelPermalink "/about/" }}
       <a class="about-email-jumbo" href="mailto:hiran.v@gmail.com">hiran.v@gmail.com</a>

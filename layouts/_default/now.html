@@ -1,17 +1,9 @@
 {{ define "main" }}
 {{ partial "readable-open.html" (dict) }}
 
-      {{ partial "page-title.html" (dict "cur" .RelPermalink) }}
-      <div class="sp-header">
-        <h1 class="page-title">{{ .Title }}</h1>
-      </div>
-
       {{- $latest := partialCached "lifelog-latest.html" . "global" -}}
-      {{- if $latest -}}
-      <div class="sp-text">{{ $latest.Content }}</div>
-      {{- else -}}
-      <div class="sp-text">{{ .Content }}</div>
-      {{- end -}}
+      {{- $intro := .Content -}}{{- with $latest -}}{{- $intro = .Content -}}{{- end }}
+      {{ partial "page-head.html" (dict "title" .Title "content" $intro) }}
 
       <div class="now-reading">
         <a class="now-reading-link" href="{{ "lifelog" | relURL }}">Now Archive →</a>

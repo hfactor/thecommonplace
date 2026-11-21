@@ -1,0 +1,9 @@
+{{- /* The head every static page shares: the title, an optional "Updated" line, then the intro text.
+       dict: title (string), content (HTML, the intro), updated (optional string). */ -}}
+<div class="sp-header">
+  <h1 class="page-title">{{ .title }}</h1>
+  {{- with .updated }}<p class="sp-updated">Updated {{ . }}</p>{{ end }}
+</div>
+{{- with .content }}
+<div class="sp-text">{{ . }}</div>
+{{- end }}

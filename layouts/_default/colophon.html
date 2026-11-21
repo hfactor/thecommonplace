@@ -1,12 +1,7 @@
 {{ define "main" }}
 {{ partial "readable-open.html" (dict) }}
 
-      {{ partial "page-title.html" (dict "cur" .RelPermalink) }}
-      <div class="sp-header">
-        <h1 class="page-title">{{ .Title }}</h1>
-      </div>
-
-      <div class="sp-text">{{ .Content }}</div>
+      {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
 
       {{ range hugo.Data.colophon.tool_groups }}
       <div class="colo-group">
