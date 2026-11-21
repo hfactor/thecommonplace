@@ -23,7 +23,34 @@
       "author"      (default "" .Params.author)
       "localTitle"  (default "" .Params.localTitle)
       "language"    (default "" .Params.language)
-      "genre"       (default "" .Params.genre)
+      "recommended" (or (eq .Params.recommended true) (eq (lower (printf "%v" (default "" .Params.recommended))) "yes"))
+      "image"       (default "" .Params.image)
+      "link"        (default "" .Params.link)
+      "content"     (printf "%s" .Content)
+      "permalink"   .RelPermalink
+    -}}
+    {{- $existing := slice -}}
+    {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
+    {{- $months = merge $months (dict $key ($existing | append $entry)) -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/* ── Cinema ────────────────────────────────────────── */}}
+{{- if or (eq $lt "") (eq $lt "cinema") -}}
+{{- range where $page.Site.RegularPages "Section" "cinema" -}}
+  {{- if ne .Params.layout "listing" -}}
+    {{- $key := dateFormat "2006-01" .Date -}}
+    {{- $uid := printf "cinema/%s" .File.ContentBaseName -}}
+    {{- $entry := dict
+      "uid"         $uid
+      "type"        "cinema"
+      "day"         (int (dateFormat "2" .Date))
+      "title"       .Title
+      "date"        (dateFormat "Jan 2, 2006" .Date)
+      "director"    (default "" .Params.director)
+      "year"        (printf "%v" (default "" .Params.year))
+      "language"    (default "" .Params.language)
       "recommended" (or (eq .Params.recommended true) (eq (lower (printf "%v" (default "" .Params.recommended))) "yes"))
       "image"       (default "" .Params.image)
       "link"        (default "" .Params.link)

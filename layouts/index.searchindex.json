@@ -19,6 +19,19 @@
   {{- end -}}
 {{- end -}}
 
+{{- range where site.RegularPages "Section" "cinema" -}}
+  {{- if ne .Params.layout "listing" -}}
+    {{- $items = $items | append (dict
+      "title"   .Title
+      "type"    "cinema"
+      "date"    .Date
+      "extra"   (delimit (slice (default "" .Params.director) (printf "%v" (default "" .Params.year))) " ")
+      "labels"  (slice (default "" .Params.language))
+      "permalink" .RelPermalink
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- range where site.RegularPages "Section" "bookmarks" -}}
   {{- $domain := .Params.domain | default (replaceRE "^https?://([^/?#]+).*" "$1" (default "" .Params.href)) -}}
   {{- $items = $items | append (dict

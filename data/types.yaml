@@ -23,6 +23,14 @@
   on_click: sheet
   group_by: month
 
+- id: cinema
+  label: Watching
+  in_everything: true
+  in_dropdown: true
+  card_template: poster
+  on_click: sheet
+  group_by: month
+
 - id: projects
   label: Projects
   in_everything: true

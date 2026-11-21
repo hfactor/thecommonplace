@@ -228,6 +228,9 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
   margin-top: var(--space-4);
 }
 
+/* A note of more than one paragraph keeps a line between them */
+.modal-body p { margin: 0 0 var(--space-3); }
+.modal-body p:last-child { margin-bottom: 0; }
 .modal-body a {
   color: var(--color-accent);
   display: inline;

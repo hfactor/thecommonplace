@@ -32,6 +32,14 @@
     {{- end -}}
   {{- end -}}
 
+{{- else if eq $lt "cinema" -}}
+  {{- range .Site.RegularPages.ByDate -}}
+    {{- $p := . -}}
+    {{- if and (eq $p.Section "cinema") (ne $p.Params.layout "listing") -}}
+      {{- $pages = $pages | append $p -}}
+    {{- end -}}
+  {{- end -}}
+
 {{- else if eq $lt "bookmarks" -}}
   {{- range .Site.RegularPages.ByDate -}}
     {{- $p := . -}}

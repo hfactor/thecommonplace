@@ -83,6 +83,30 @@ function openSheet(uid) {
       </div>
     </div>`;
 
+  } else if (e.type === 'cinema') {
+    wide = true;
+    const rUrl   = e.link || e.url;
+    const metaParts = [e.language, e.year, e.director].filter(Boolean)
+      .map(v => metaLink(v, 'cinema')).join('');
+    const body   = parseWikilinks(e.content || '');
+    const art = e.image
+      ? `<img class="modal-cover-img" src="${e.image}" alt="${e.title}">`
+      : `<div class="modal-cover-blank"></div>`;
+    const artWrap = `<div class="modal-poster-art">${art}</div>`;
+    const coverWrap = rUrl ? `<a class="modal-cover-hit" href="${withRef(rUrl)}" target="_blank" rel="noopener" aria-label="View film">${artWrap}</a>` : artWrap;
+    const dateEl = e.date
+      ? (e.permalink ? `<a class="modal-date-inline" href="${e.permalink}">${e.date}</a>` : `<div class="modal-date-inline">${e.date}</div>`)
+      : '';
+    html = `<div class="modal-book modal-poster">
+      <div class="modal-cover-col">${coverWrap}</div>
+      <div class="modal-body-col">
+        <div class="modal-title">${e.title}</div>
+        <div class="modal-meta">${metaParts}${recPill(e, 'cinema')}</div>
+        ${body ? `<div class="modal-body">${body}</div>` : ''}
+        <div class="modal-foot">${sheetAction(rUrl, 'View film')}${dateEl}</div>
+      </div>
+    </div>`;
+
   } else if (e.type === 'bookmarks') {
     const rUrl  = e.href;
     const body  = parseWikilinks(e.content || '');

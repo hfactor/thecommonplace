@@ -5,7 +5,7 @@
 {{- /* The section menu: Everything, each type that is in the dropdown, then New entries */ -}}
 {{- $sections := slice (dict "label" "Everything" "url" ("everything/" | relURL) "count" $n.total "active" (eq $cur "/everything/")) -}}
 {{- range hugo.Data.types -}}
-  {{- if .in_dropdown -}}
+  {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
     {{- $sections = $sections | append (dict "label" .label "url" (printf "%s/" .id | relURL) "count" (index $n.by .id | default 0) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
   {{- end -}}
 {{- end -}}

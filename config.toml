@@ -23,6 +23,7 @@ ignoreFiles = [
   notes     = "/note/:slug"
   categories = "/note/:slug"
   reading   = "/reading/:slug"
+  cinema    = "/cinema/:slug"
   bookmarks = "/bookmarks/:slug"
 
 [params]
@@ -39,6 +40,8 @@ ignoreFiles = [
   [params.sections.projects]
     render = true
   [params.sections.reading]
+    render = true
+  [params.sections.cinema]
     render = true
   [params.sections.bookmarks]
     render = true
