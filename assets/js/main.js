@@ -158,6 +158,32 @@ function rebuild() {
   show();
 }
 
+// The page's own name, in the same ghost type as a month's name, at the top of the Log: Reading, Projects, Everything, New entries
+function listingTitle() {
+  const L = typeof window.__LISTING__ !== 'undefined' ? window.__LISTING__ : null;
+  if (!L) return '';
+  if (L.newOnly) return 'New entries';
+  return L.type ? (typeCfg(L.type).label || '') : 'Everything';
+}
+// The page's own name, big and faint, at the top left of the Log, written as a path: /Reading, /Projects, /Everything, /New entries.
+// It belongs to the page, not to a month, and is hidden in the Index (whose search line already names the page).
+function showPageTitle() {
+  const feed = document.querySelector('.content--feed');
+  if (!feed || document.getElementById('cardView')?.classList.contains('cv-home')) return;
+  let t = feed.querySelector('.cv-title');
+  if (!t) { t = document.createElement('div'); t.className = 'cv-title'; t.setAttribute('aria-hidden', 'true'); feed.prepend(t); }
+  const name = listingTitle();
+  t.textContent = name ? '/' + name : '';
+  t.hidden = viewMode === 'list' || !name;
+  // It is not pinned: it travels sideways with the strip, so it leaves the screen as the first months do
+  const cv = document.getElementById('cardView');
+  if (cv && !cv.dataset.titleScroll) {
+    cv.dataset.titleScroll = '1';
+    cv.addEventListener('scroll', () => feed.querySelector('.cv-title')?.style.setProperty('--scroll-x', cv.scrollLeft), { passive: true });
+  }
+  t.style.setProperty('--scroll-x', cv ? cv.scrollLeft : 0);
+}
+
 function show() {
   const cv    = document.getElementById('cardView');
   const lView = document.getElementById('lView');
@@ -182,6 +208,7 @@ function show() {
     lView.style.display = 'none';
   }
   document.querySelector('.content')?.classList.toggle('cv-active', viewMode !== 'list');
+  showPageTitle();
   updateLatestVisibility();
   updateTitleTruncation();
 }

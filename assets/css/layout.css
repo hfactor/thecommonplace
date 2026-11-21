@@ -70,6 +70,27 @@ button { font-family: var(--font); }
   user-select: none;
 }
 
+/* The page's name, big and faint, in the top left corner of the screen and a little cut off by it (about 5% of the letters run off the top
+   and the left edge), written as a path (/Reading). The display face, the large ghost size, as faint as the month names below. */
+.cv-title {
+  position: absolute;
+  top: -0.2em;     /* the capitals' tops run about 5% off the top edge */
+  left: -0.025em;   /* and the slash about 5% off the left edge */
+  font-family: var(--font-display);
+  font-size: calc(var(--text-jumbo) * 1.4);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  opacity: var(--ghost-opacity);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+  user-select: none;
+  transform: translateX(calc(var(--scroll-x, 0) * -1px));
+}
+.cv-title[hidden] { display: none; }
+
 .cv-items {
   display: flex;
   align-items: center;
@@ -100,7 +121,8 @@ button { font-family: var(--font); }
      card, like the list view) and each month's cards run one per row,
      centred. */
   .content--feed #cardView { height: auto; margin: 0; overflow: visible; }
-  .content--feed #cvTrack { flex-direction: column; height: auto; padding: var(--space-8) var(--space-6) var(--clear-bar); }
+  /* the top padding leaves room for the page's name in the corner above the first month */
+  .content--feed #cvTrack { flex-direction: column; height: auto; padding: calc(var(--text-jumbo) * 1.4 + var(--space-6)) var(--space-6) var(--clear-bar); }
   .content--feed .cv-month { display: block; padding: var(--space-10) 0 var(--space-8); border-right: none; border-bottom: var(--line) solid var(--color-border); }
   .content--feed .cv-month:last-child { border-bottom: none; }
   .content--feed .cv-label { top: 0; bottom: auto; font-size: var(--text-jumbo); }
