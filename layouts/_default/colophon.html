@@ -17,7 +17,7 @@
 
       {{ with hugo.Data.colophon.people_heading }}<div class="colo-section-label">{{ . }}</div>{{ end }}
       {{ with hugo.Data.colophon.people_intro }}<div class="sp-text colo-people-intro">{{ . | markdownify }}</div>{{ end }}
-      <div class="people-badges" id="peopleBadges">
+      <div class="people-badges people-grid" id="peopleBadges">
         {{ range hugo.Data.colophon.people }}
           {{ partial "people-badge.html" (dict "person" . "linkable" true) }}
         {{ end }}

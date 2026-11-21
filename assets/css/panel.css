@@ -188,6 +188,9 @@
 .people-badge { position: relative; text-decoration: none; flex-shrink: 0; }
 /* Every badge overlaps its neighbour by 8px, including the first of each wrapped row, so rows start flush. The container's left padding cancels the overhang. */
 .people-badges .people-badge { margin-left: calc(var(--space-2) * -1); }
+/* The Colophon's people: an even grid with the same 12px gap across and down, starting at the left edge of the column. (The overlapping cluster above stays for the UXFOSS cards.) */
+.people-grid { display: grid; grid-template-columns: repeat(auto-fill, 36px); justify-content: start; gap: var(--space-3); padding-left: 0; }
+.people-grid .people-badge { margin-left: 0; }
 .people-badge-plain { cursor: default; }
 .people-avatar { width: 36px; height: 36px; border-radius: var(--r-round); object-fit: cover; display: block; background: var(--color-surface); border: var(--line-strong) solid var(--color-bg); transition: transform var(--duration-ui) var(--ease-ui); }
 .people-avatar--sm { width: var(--size-badge); height: var(--size-badge); border-width: var(--line); }
