@@ -36,7 +36,7 @@ window.__DATA_URL__ = "{{ "reading/data.json" | relURL }}";
 {{- $icoExt := `<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>` -}}
 <div class="sheet-overlay open" id="sheetOverlay" onclick="closeSheetOutside(event)">
   <div class="sheet sheet--wide" id="sheet">
-    <button class="sheet-close" onclick="closeSheet()" aria-label="Close">✕</button>
+    <button class="sheet-close" onclick="closeSheet()" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>
     <div class="sheet-inner" id="sheetInner">
 <div class="modal-book">
   <div class="modal-cover-col">
@@ -47,25 +47,22 @@ window.__DATA_URL__ = "{{ "reading/data.json" | relURL }}";
       <div class="modal-book-spine"></div>
     </div>
     {{- if $rUrl -}}</a>{{- end -}}
-    {{- if $rUrl -}}<a class="modal-ext-btn" href="{{ $rUrl }}" target="_blank" rel="noopener">{{ $icoExt | safeHTML }} View book</a>{{- end -}}
   </div>
   <div class="modal-body-col">
-    <div class="modal-type-badge">Reading</div>
-    {{- if $rUrl -}}
-    <a class="modal-title modal-title--link" href="{{ $rUrl }}" target="_blank" rel="noopener">{{ $title }} {{ $icoExt | safeHTML }}</a>
-    {{- else -}}
     <div class="modal-title">{{ $title }}</div>
-    {{- end -}}
     <div class="modal-meta">
       {{- $parts := slice -}}
-      {{- range split (.Params.author | default "") "," -}}{{- with strings.TrimSpace . -}}{{- $parts = $parts | append (printf `<a class="modal-meta-tag" href="/reading/?q=%s">%s</a>` (urlquery .) (htmlEscape .)) -}}{{- end -}}{{- end -}}
-      {{- with .Params.language -}}{{- $parts = $parts | append (printf `<a class="modal-meta-tag" href="/reading/?q=%s">%s</a>` (urlquery .) (htmlEscape .)) -}}{{- end -}}
-      {{- with .Params.genre -}}{{- $parts = $parts | append (printf `<a class="modal-meta-tag" href="/reading/?q=%s">%s</a>` (urlquery .) (htmlEscape .)) -}}{{- end -}}
+      {{- range split (.Params.author | default "") "," -}}{{- with strings.TrimSpace . -}}{{- $parts = $parts | append (printf `<a class="tag tag-pill tag-quiet" href="/reading/?q=%s">%s</a>` (urlquery .) (htmlEscape .)) -}}{{- end -}}{{- end -}}
+      {{- with .Params.language -}}{{- $parts = $parts | append (printf `<a class="tag tag-pill tag-quiet" href="/reading/?q=%s">%s</a>` (urlquery .) (htmlEscape .)) -}}{{- end -}}
+      {{- with .Params.genre -}}{{- $parts = $parts | append (printf `<a class="tag tag-pill tag-quiet" href="/reading/?q=%s">%s</a>` (urlquery .) (htmlEscape .)) -}}{{- end -}}
       {{- delimit $parts "" | safeHTML -}}
-      {{- if $isRec -}}<a class="modal-meta-tag modal-meta-tag--rec" href="/reading/?q=recommended">✦ Recommended</a>{{- end -}}
+      {{- if $isRec -}}<a class="tag tag-pill tag-rec" href="/reading/?q=recommended">✦ Recommended</a>{{- end -}}
     </div>
     {{- with .Content -}}<div class="modal-body">{{ . }}</div>{{- end -}}
-    <a class="modal-date-inline" href="{{ .RelPermalink }}">{{ .Date | dateFormat "Jan 2006" }}</a>
+    <div class="modal-foot">
+      {{- if $rUrl -}}<a class="btn btn-primary" href="{{ $rUrl }}" target="_blank" rel="noopener">{{ $icoExt | safeHTML }} View book</a>{{- end -}}
+      <a class="modal-date-inline" href="{{ .RelPermalink }}">{{ .Date | dateFormat "Jan 2006" }}</a>
+    </div>
   </div>
 </div>
     </div>

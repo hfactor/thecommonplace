@@ -19,14 +19,19 @@ let _sheetUid     = null;
 function metaLink(value, type, extraClass) {
   if (!value) return '';
   const url = `/${type}/?q=${encodeURIComponent(value)}`;
-  const cls = extraClass ? `modal-meta-tag ${extraClass}` : 'modal-meta-tag';
+  const cls = extraClass ? `tag tag-pill tag-quiet ${extraClass}` : 'tag tag-pill tag-quiet';
   return `<a class="${cls}" href="${url}">${value}</a>`;
+}
+
+// The one way every sheet offers the thing itself: a single button at the foot of the text
+function sheetAction(url, label) {
+  return url ? `<a class="btn btn-primary" href="${withRef(url)}" target="_blank" rel="noopener">${ICO.ext} ${label}</a>` : '';
 }
 
 function recPill(e, type) {
   if (!e.recommended) return '';
   const url = `/${type}/?q=recommended`;
-  return `<a class="modal-meta-tag modal-meta-tag--rec" href="${url}">✦ Recommended</a>`;
+  return `<a class="tag tag-pill tag-rec" href="${url}">✦ Recommended</a>`;
 }
 
 function openSheet(uid) {
@@ -63,24 +68,18 @@ function openSheet(uid) {
       : `<div class="modal-cover-blank"></div>`;
     const coverBook = `<div class="modal-book-3d"><div class="modal-book-pages"></div>${coverInner}<div class="modal-book-spine"></div></div>`;
     const coverWrap = rUrl ? `<a class="modal-cover-hit" href="${withRef(rUrl)}" target="_blank" rel="noopener" aria-label="View book">${coverBook}</a>` : coverBook;
-    const extBtn = rUrl ? `<a class="modal-ext-btn" href="${withRef(rUrl)}" target="_blank" rel="noopener">${ICO.ext} View book</a>` : '';
-    const coverCol = `<div class="modal-cover-col">${coverWrap}${extBtn}</div>`;
-    const extBadge = rUrl ? `<a class="modal-ext-standalone" href="${withRef(rUrl)}" target="_blank" rel="noopener">${ICO.ext}</a>` : '';
-    const titleEl = `<div class="modal-title-row">` +
-      (rUrl ? `<a class="modal-title modal-title--link" href="${withRef(rUrl)}" target="_blank" rel="noopener">${title}</a>` : `<span class="modal-title">${title}</span>`) +
-      extBadge +
-      `</div>`;
+    const coverCol = `<div class="modal-cover-col">${coverWrap}</div>`;
+    const titleEl = `<div class="modal-title">${title}</div>`;
     const dateEl = e.date
       ? (e.permalink ? `<a class="modal-date-inline" href="${e.permalink}">${e.date}</a>` : `<div class="modal-date-inline">${e.date}</div>`)
       : '';
     html = `<div class="modal-book">
       ${coverCol}
       <div class="modal-body-col">
-        <div class="modal-type-badge">Reading</div>
         ${titleEl}
         <div class="modal-meta">${metaParts}${recTag}</div>
         ${body ? `<div class="modal-body">${body}</div>` : ''}
-        ${dateEl}
+        <div class="modal-foot">${sheetAction(rUrl, 'View book')}${dateEl}</div>
       </div>
     </div>`;
 
@@ -91,18 +90,12 @@ function openSheet(uid) {
     const dateEl = e.date
       ? `<div class="modal-date-inline">${e.date}</div>`
       : '';
-    // Always a div, never an anchor — the note body can contain its own
-    // markdown links, and nesting a real <a> inside another <a> is invalid
-    // HTML that browsers silently mangle. Click-to-visit is handled by the
-    // delegated #sheetInner listener below instead.
-    const bodyAttrs = rUrl ? ` data-href="${withRef(rUrl)}"` : '';
     html = `<div class="modal-bm">
       <div class="modal-bm-bar">${dots}<span class="modal-bm-url">${e.domain || ''}</span></div>
-      <div class="modal-body-col${rUrl ? ' modal-body-col--link' : ''}"${bodyAttrs}>
-        <div class="modal-type-badge">Bookmark</div>
-        <div class="modal-title">${e.title} ${rUrl ? ICO.ext : ''}</div>
+      <div class="modal-body-col">
+        <div class="modal-title">${e.title}</div>
         ${body ? `<div class="modal-body">${body}</div>` : ''}
-        ${dateEl}
+        <div class="modal-foot">${sheetAction(rUrl, 'Visit page')}${dateEl}</div>
       </div>
     </div>`;
 
@@ -112,19 +105,16 @@ function openSheet(uid) {
       ? `<img class="modal-uses-img" src="${e.image}" alt="${e.title}">`
       : `<div class="modal-uses-img-blank"></div>`;
     const imgWrapped = e.href
-      ? `<a class="modal-cover-link" href="${withRef(e.href)}" target="_blank" rel="noopener">${imgEl}<span class="modal-ext-badge">${ICO.ext}</span></a>`
+      ? `<a class="modal-cover-link" href="${withRef(e.href)}" target="_blank" rel="noopener">${imgEl}</a>`
       : imgEl;
-    const usesTitleEl = e.href
-      ? `<a class="modal-title modal-title--link" href="${withRef(e.href)}" target="_blank" rel="noopener">${e.title} ${ICO.ext}</a>`
-      : `<div class="modal-title">${e.title}</div>`;
     const dateEl = e.date ? `<div class="modal-date-inline">${e.date}</div>` : '';
     html = `<div class="modal-uses">
       <div class="modal-uses-img-col">${imgWrapped}</div>
       <div class="modal-body-col">
-        <div class="modal-type-row"><div class="modal-type-badge">Uses</div>${metaLink(e.subCategory, 'uses')}</div>
-        ${usesTitleEl}
+        <div class="modal-title">${e.title}</div>
+        ${e.subCategory ? `<div class="modal-meta">${metaLink(e.subCategory, 'uses')}</div>` : ''}
         ${e.note ? `<div class="modal-body">${e.note}</div>` : ''}
-        ${dateEl}
+        <div class="modal-foot">${sheetAction(e.href, 'View product')}${dateEl}</div>
       </div>
     </div>`;
   }
@@ -187,11 +177,5 @@ document.addEventListener('DOMContentLoaded', () => {
     const wl = ev.target.closest('.wikilink[data-uid]');
     if (wl) { ev.preventDefault(); openEntryByUid(wl.dataset.uid); return; }
 
-    // modal-body-col--link is a div, not an anchor (see openSheet's bookmark
-    // branch) — a real inner link (a note's own markdown link) still wins.
-    const bodyLink = ev.target.closest('.modal-body-col--link[data-href]');
-    if (bodyLink && !ev.target.closest('a')) {
-      window.open(bodyLink.dataset.href, '_blank', 'noopener');
-    }
   });
 });
