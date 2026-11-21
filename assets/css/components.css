@@ -1,0 +1,76 @@
+/* ── Components: the parts every page draws the same way ────────────────────────────────────────────────────
+   Button, input, tag and mark. A page may place them, never restyle them. Sizes, radii, colours and speeds all
+   come from tokens.css. */
+
+/* Button ─ four kinds, one frame. Primary and secondary are filled, ghost is outlined, link is plain text. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-family: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: var(--lh-display); border: var(--line) solid transparent; border-radius: var(--r-sm); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background var(--duration-ui) var(--ease-ui), border-color var(--duration-ui) var(--ease-ui), transform var(--duration-ui) var(--ease-ui), opacity var(--duration-ui) var(--ease-ui); }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: var(--opacity-muted); cursor: default; }
+/* Primary and secondary: a filled action. Primary is the one action of a dialog, sheet or form; secondary sits beside other things (Add, Submit). */
+.btn-primary, .btn-secondary { padding: var(--space-2) var(--space-4); color: var(--color-bg); background: var(--color-text); }
+/* Filled buttons soften a little on hover and press in. Nothing changes colour. */
+.btn-primary:hover:not(:disabled), .btn-secondary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-text) 82%, var(--color-bg)); }
+/* Ghost: outlined, for any action that should not shout (Visit Random, Resume, Share your address). */
+.btn-ghost { padding: var(--space-2) var(--space-4); color: var(--color-text); background: none; border-color: var(--color-border); }
+.btn-ghost:hover:not(:disabled), .pt-nav--open > .btn-ghost { border-color: var(--color-text); }
+
+/* Link: plain small text that acts as a button, like Have a password? Muted, and darker when pointed at. */
+.btn-link { padding: 0; font-weight: var(--weight-normal); color: var(--color-text-muted); background: none; }
+.btn-link:hover:not(:disabled) { color: var(--color-text); }
+
+/* Input ─ a text field, a select or a text area, inline in a page or in a dialog. */
+.input { width: 100%; font-family: inherit; font-size: var(--text-sm); color: var(--color-text); background: var(--color-bg); border: var(--line) solid var(--color-border); border-radius: var(--r-sm); padding: var(--space-2) var(--space-3); outline: none; transition: border-color var(--duration-ui), box-shadow var(--duration-ui); }
+.input::placeholder { color: var(--color-text-muted); opacity: var(--opacity-muted); }
+.input:focus, .input:focus-visible { border-color: var(--color-accent); outline: none; box-shadow: none; }   /* one border, no ring */
+textarea.input { resize: vertical; min-height: 88px; line-height: var(--lh-relaxed); }
+/* A phone zooms into any field under 16px, so fields are 16px there */
+@media (max-width: 639px) { .input { font-size: var(--text-base); } }
+/* The search line: no box, set like a title. */
+.input-line { flex: 1; min-width: 0; padding: var(--space-2) 0 var(--space-3); border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-normal); letter-spacing: var(--tracking-display); color: var(--color-text); -webkit-appearance: none; appearance: none; }
+.input-line::placeholder { color: var(--color-text-muted); opacity: var(--opacity-muted); }
+.input-line::-webkit-search-cancel-button { -webkit-appearance: none; }
+/* A trap for bots: out of sight and out of reach for a real visitor */
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Tag ─ a short label beside a title: the type of a row, the kind of a site, "New". Plain by default. */
+.tag { font-size: var(--text-xs); line-height: var(--lh-display); color: var(--color-text-muted); white-space: nowrap; }
+/* Pill: the tag in a soft accent tint. Add .tag-dot for a small dot before it ("New"). */
+.tag-pill { display: inline-flex; align-items: center; gap: var(--space-1); height: 19px; padding: 0 var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: normal; color: var(--color-accent); background: var(--color-accent-soft); border-radius: var(--r-round); }
+.tag-dot { padding-left: var(--space-2); }
+.tag-dot::before { content: ""; width: 5px; height: 5px; border-radius: var(--r-round); background: currentColor; }
+
+/* Mark ─ a small sign after a name: a count (313) or the recommended star. Same size, calm by default. */
+.mark { font-size: var(--text-xs); line-height: 1; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.mark-rec { color: var(--color-recommend); }
+
+/* An icon inside a button */
+.btn svg { width: 12px; height: 12px; stroke: currentColor; flex-shrink: 0; }
+
+/* Heading ─ the one recipe for every heading: the display face, semibold, tight letter spacing. Size, colour and margins stay
+   with the place the heading sits, because a heading in a dialog and a heading on a page are cousins, not twins. */
+.title, .page-title, .sp-text h1, .sp-text h2, .sp-text h3, .sp-text h4, .sp-text h5, .sp-text h6, .nb-card-anchor, .err404-title, .work-title-name, .work-section-label,
+.wm-title, .al-form-title, .fn-card-title, .torn-card-title, .note-card-title { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); }
+
+/* Text ─ the three paragraph recipes (size, colour, leading). Long is for reading, short is a line or two, small is a note.
+   Margins and widths stay with the place the text sits. */
+.text, .sp-text, .home-p, .work-role-body, .work-community-intro, .work-contact-copy { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--lh-prose); }
+.text-short, .empty-state, .err404-copy, .wm-copy { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--lh-relaxed); }
+.text-small, .sp-footer, .now-meta, .wl-preview-text, .work-tags { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--lh-relaxed); }
+
+/* Icon button ─ a bare icon or cross that acts as a button: no box, muted, darker when pointed at. Where it sits (and its size)
+   stays with the place, so the sheet's cross and a dialog's cross are cousins. */
+.btn-icon, .sheet-close, .search-close, .work-modal-close { appearance: none; -webkit-appearance: none; padding: var(--space-1); color: var(--color-text-muted); background: none; border: none; cursor: pointer; text-decoration: none; transition: color var(--duration-ui) var(--ease-ui); }
+.btn-icon:hover, .sheet-close:hover, .search-close:hover, .work-modal-close:hover { color: var(--color-text); }
+
+/* Tag variants ─ quiet is a grey pill (a link to a search, like Uses or Analog). rec is the recommended yellow pill. */
+.tag-quiet, .tag-rec { font-weight: var(--weight-normal); }
+.tag-quiet { color: var(--color-text-muted); background: var(--color-surface); text-decoration: none; transition: color var(--duration-ui) var(--ease-ui), background var(--duration-ui) var(--ease-ui); }
+a.tag-quiet:hover { color: var(--color-accent); background: var(--color-accent-soft); }
+.tag-rec { color: var(--color-text-muted); background: color-mix(in srgb, var(--color-recommend) 12%, transparent); text-decoration: none; }
+a.tag-rec:hover { background: color-mix(in srgb, var(--color-recommend) 20%, transparent); }
+
+/* Round icon button ─ a bare icon in a circle that fills in on hover: the bar's icons and the search actions share one size. */
+.btn-icon-round, .sf-icon-btn, .search-act, .nb-card-permalink { display: inline-flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control); border-radius: var(--r-round); }
+
+/* Focus ─ one ring for anything a keyboard can land on. It shows for keyboard users only, never after a mouse click. */
+:focus-visible { outline: var(--line-strong) solid var(--color-accent); outline-offset: 2px; }

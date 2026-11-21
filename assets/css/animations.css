@@ -7,7 +7,7 @@
 /* The fade-up runs on the page content, not on .app itself, so the fixed bar
    sits outside it: it is solid from the first paint, and its background no
    longer fades in a beat after its labels. */
-.app > :not(.site-footer) { animation: page-in var(--dur-entrance) ease backwards; }
+.app > :not(.site-footer) { animation: page-in var(--duration-page) var(--ease-ui) backwards; }
 
 /* Custom tooltips */
 [data-tooltip] { position: relative; }
@@ -17,17 +17,17 @@
   bottom: calc(100% + 7px);
   left: 50%;
   transform: translateX(-50%) translateY(3px);
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--color-text);
+  color: var(--color-bg);
   font-size: var(--text-sm);
-  font-weight: 500;
-  padding: 4px 8px;
-  border-radius: 6px;
+  font-weight: var(--weight-semibold);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--r-sm);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--dur-fast), transform var(--dur-fast);
-  z-index: 200;
+  transition: opacity var(--duration-ui), transform var(--duration-ui);
+  z-index: var(--z-dialog);
 }
 /* Touch has no real hover — a tap simulates one that only clears on the
    next tap elsewhere, so tooltips would otherwise get stuck open after

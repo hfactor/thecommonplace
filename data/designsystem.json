@@ -1,0 +1,1361 @@
+[
+ {
+  "id": "components",
+  "title": "Components",
+  "kind": "component",
+  "note": "Every class in components.css. Buttons: primary and secondary are filled, ghost is outlined, and filled buttons soften on hover. One .input for every field. A tag is a plain label and a pill is its tinted form. A mark is a count or the recommended star.",
+  "rows": [
+   {
+    "name": ".btn",
+    "note": "",
+    "does": "The frame all three buttons share: shape, border, font and the press. It is never used on its own.",
+    "sample": "<span class=\"none\">the frame, no sample</span>",
+    "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>border: <b>var(--line) solid transparent</b><br>border-radius: <b>var(--r-sm)</b>",
+    "used": "404.html, Antilibrary, Contact dialog and menus (every page), Personal Websites, Post Cards, Sheets, Work, single.html <span class=\"none\">(styled in panel.css)</span>"
+   },
+   {
+    "name": ".btn-primary",
+    "note": "",
+    "does": "The one main action of a dialog or a form. Large and filled.",
+    "sample": "<button type=\"button\" class=\"btn btn-primary\">Button</button>",
+    "defined": "padding: <b>var(--space-2) var(--space-4)</b><br>color: <b>var(--color-bg)</b><br>background: <b>var(--color-text)</b>",
+    "used": "Also styles <code>.btn-secondary</code>, <code>.btn-secondary:hover:not(:disabled)</code>"
+   },
+   {
+    "name": ".btn-ghost",
+    "note": "",
+    "does": "An outlined action that should not shout, like Visit random or View.",
+    "sample": "<button type=\"button\" class=\"btn btn-ghost\">Button</button>",
+    "defined": "padding: <b>var(--space-2) var(--space-4)</b><br>color: <b>var(--color-text)</b><br>background: <b>none</b><br>border-color: <b>var(--color-border)</b>",
+    "used": "Also styles <code>.pt-nav--open &gt; .btn-ghost</code>"
+   },
+   {
+    "name": ".btn-link",
+    "note": "",
+    "does": "Plain small text that acts as a button, like Have a password? Muted, and darker when pointed at.",
+    "sample": "<button type=\"button\" class=\"btn btn-link\">Button</button>",
+    "defined": "padding: <b>0</b><br>font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>none</b>",
+    "used": "Work"
+   },
+   {
+    "name": ".input",
+    "note": "",
+    "does": "Every text field and the text area. 14px, and 16px on a phone so it does not zoom in.",
+    "sample": "<input class=\"input\" placeholder=\"you@example.com\">",
+    "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text)</b><br>background: <b>var(--color-bg)</b><br>border: <b>var(--line) solid var(--color-border)</b><br>border-radius: <b>var(--r-sm)</b><br>padding: <b>var(--space-2) var(--space-3)</b>",
+    "used": "Antilibrary, Personal Websites, Post Cards, Contact dialog and menus (every page), Work"
+   },
+   {
+    "name": ".input-line",
+    "note": "",
+    "does": "The big search line in the Index. No box, set like a title.",
+    "sample": "<input class=\"input-line\" placeholder=\"Search\">",
+    "defined": "padding: <b>var(--space-2) 0 var(--space-3)</b><br>border: <b>0</b><br>border-radius: <b>0</b><br>background: <b>transparent</b><br>box-shadow: <b>none</b><br>font-size: <b>var(--text-lg)</b><br>font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text)</b>",
+    "used": "Index and Log views"
+   },
+   {
+    "name": ".honeypot",
+    "note": "",
+    "does": "A hidden field that only bots fill in. People never see it.",
+    "sample": "<span class=\"none\">out of sight</span>",
+    "defined": "height: <b>1px</b>",
+    "used": "Antilibrary, Personal Websites, Post Cards, Contact dialog and menus (every page), Work"
+   },
+   {
+    "name": ".tag",
+    "note": "",
+    "does": "A short plain label beside a title, like the type of a row.",
+    "sample": "<span class=\"tag\">Reading</span>",
+    "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
+    "used": "Index and Log views, Sheets, Personal Websites, single.html <span class=\"none\">(styled in list.css)</span>"
+   },
+   {
+    "name": ".tag-pill",
+    "note": "",
+    "does": "A tag in a soft tint of the accent.",
+    "sample": "<span class=\"tag tag-pill\">Portfolio</span>",
+    "defined": "height: <b>19px</b><br>padding: <b>0 var(--space-2)</b><br>font-size: <b>var(--text-xs)</b><br>font-weight: <b>var(--weight-semibold)</b><br>color: <b>var(--color-accent)</b><br>background: <b>var(--color-accent-soft)</b><br>border-radius: <b>var(--r-round)</b>",
+    "used": "Index and Log views, Sheets, Personal Websites, single.html"
+   },
+   {
+    "name": ".tag-dot",
+    "note": "",
+    "does": "A pill with a small dot before it. Used for New.",
+    "sample": "<span class=\"tag tag-pill tag-dot\">New</span>",
+    "defined": "",
+    "used": "Index and Log views"
+   },
+   {
+    "name": ".mark",
+    "note": "",
+    "does": "A small sign after a name, like a count.",
+    "sample": "<span class=\"mark\">313</span>",
+    "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
+    "used": "Index and Log views, Personal Websites, Contact dialog and menus (every page) <span class=\"none\">(styled in header.css, list.css)</span>"
+   },
+   {
+    "name": ".mark-rec",
+    "note": "",
+    "does": "The same mark in the recommended yellow. The star.",
+    "sample": "<span class=\"mark mark-rec\">✦</span>",
+    "defined": "color: <b>var(--color-recommend)</b>",
+    "used": "Index and Log views"
+   },
+   {
+    "name": ".title",
+    "note": "",
+    "does": "The one heading recipe: the display face, semibold, tight letter spacing. Size and colour stay with the place.",
+    "sample": "<h3 class=\"title\" style=\"margin:0;font-size:var(--text-lg)\">Heading</h3>",
+    "defined": "font-weight: <b>var(--weight-semibold)</b>",
+    "used": "Also styles <code>.page-title</code>, <code>.sp-text h1</code>, <code>.sp-text h2</code>, <code>.sp-text h3</code>, <code>.sp-text h4</code>, <code>.sp-text h5</code>, <code>.sp-text h6</code>, <code>.nb-card-anchor</code>, <code>.err404-title</code>, <code>.work-title-name</code>, <code>.work-section-label</code>, <code>.wm-title</code> <span class=\"none\">+4 more</span>"
+   },
+   {
+    "name": ".text",
+    "note": "",
+    "does": "Paragraph for reading: base size, muted, airy leading.",
+    "sample": "<p class=\"text\" style=\"margin:0\">A paragraph for reading.</p>",
+    "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
+    "used": "Also styles <code>.sp-text</code>, <code>.home-p</code>, <code>.work-role-body</code>, <code>.work-community-intro</code>, <code>.work-contact-copy</code>"
+   },
+   {
+    "name": ".text-short",
+    "note": "",
+    "does": "A line or two of text: base size, muted.",
+    "sample": "<p class=\"text-short\" style=\"margin:0\">A line or two of text.</p>",
+    "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
+    "used": "Also styles <code>.empty-state</code>, <code>.err404-copy</code>, <code>.wm-copy</code>"
+   },
+   {
+    "name": ".text-small",
+    "note": "",
+    "does": "A small note: 14px, muted.",
+    "sample": "<p class=\"text-small\" style=\"margin:0\">A small note.</p>",
+    "defined": "font-size: <b>var(--text-sm)</b><br>color: <b>var(--color-text-muted)</b>",
+    "used": "Also styles <code>.sp-footer</code>, <code>.now-meta</code>, <code>.wl-preview-text</code>, <code>.work-tags</code>"
+   },
+   {
+    "name": ".btn-icon",
+    "note": "",
+    "does": "A bare icon or cross that acts as a button: no box, muted, darker when pointed at.",
+    "sample": "<button type=\"button\" class=\"btn-icon\" aria-label=\"Close\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"1\" y1=\"1\" x2=\"11\" y2=\"11\"/><line x1=\"11\" y1=\"1\" x2=\"1\" y2=\"11\"/></svg></button>",
+    "defined": "padding: <b>var(--space-1)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>none</b><br>border: <b>none</b>",
+    "used": "Also styles <code>.sheet-close</code>, <code>.search-close</code>, <code>.work-modal-close</code>, <code>.sheet-close:hover</code>, <code>.search-close:hover</code>, <code>.work-modal-close:hover</code>"
+   },
+   {
+    "name": ".tag-quiet",
+    "note": "",
+    "does": "A grey pill, for a link to a search like Uses or Analog.",
+    "sample": "<span class=\"tag tag-pill tag-quiet\">Analog</span>",
+    "defined": "font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>var(--color-surface)</b>",
+    "used": "Also styles <code>.tag-rec</code>"
+   },
+   {
+    "name": ".tag-rec",
+    "note": "",
+    "does": "The recommended yellow pill.",
+    "sample": "<span class=\"tag tag-pill tag-rec\">✦ Recommended</span>",
+    "defined": "font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>color-mix(in srgb, var(--color-recommend) 12%, transparent)</b>",
+    "used": "Sheets, single.html"
+   },
+   {
+    "name": ".btn-icon-round",
+    "note": "",
+    "does": "A bare icon in a 32px circle: the bar icons and the search actions share it.",
+    "sample": "<button type=\"button\" class=\"btn-icon-round btn-icon\" aria-label=\"Theme\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><circle cx=\"7\" cy=\"7\" r=\"6\"/><path d=\"M7,1 A6,6 0 0,1 7,13 Z\" fill=\"currentColor\" stroke=\"none\"/></svg></button>",
+    "defined": "height: <b>var(--size-control)</b><br>border-radius: <b>var(--r-round)</b>",
+    "used": "Also styles <code>.sf-icon-btn</code>, <code>.search-act</code>, <code>.nb-card-permalink</code>"
+   }
+  ]
+ },
+ {
+  "id": "dialog",
+  "title": "Dialog and form parts",
+  "kind": "component",
+  "note": "The frame every dialog uses (Work, Post Cards, Contact) and the form stack. Open the Contact dialog from the Connect menu to see them together.",
+  "subsections": [
+   {
+    "id": "dialog-frame",
+    "title": "Frame",
+    "kind": "component",
+    "note": "The dimmed layer, the card and the cross that closes it.",
+    "rows": [
+     {
+      "name": ".work-modal-backdrop",
+      "note": "",
+      "does": "The dimmed layer behind a dialog. Clicking it closes the dialog.",
+      "sample": "<i class=\"sq\" style=\"background:var(--color-overlay);width:96px\"></i>",
+      "defined": "background: <b>var(--color-overlay)</b><br>padding: <b>var(--space-6)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     },
+     {
+      "name": ".work-modal",
+      "note": "",
+      "does": "The dialog card itself.",
+      "sample": "<div class=\"work-modal\" style=\"position:static;max-width:200px;padding:var(--space-4)\">A dialog</div>",
+      "defined": "max-width: <b>440px</b><br>background: <b>var(--color-bg)</b><br>border-radius: <b>var(--r)</b><br>padding: <b>var(--space-6)</b><br>box-shadow: <b>var(--shadow-4)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     },
+     {
+      "name": ".work-modal-close",
+      "note": "",
+      "does": "The small cross at the top right of a dialog.",
+      "sample": "<button type=\"button\" class=\"work-modal-close\" style=\"position:static\" aria-label=\"Close\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"1\" y1=\"1\" x2=\"11\" y2=\"11\"/><line x1=\"11\" y1=\"1\" x2=\"1\" y2=\"11\"/></svg></button>",
+      "defined": "padding: <b>var(--space-1)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>none</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     }
+    ]
+   },
+   {
+    "id": "dialog-words",
+    "title": "Words",
+    "kind": "component",
+    "note": "The heading (also used for the thank you), the paragraph under it, and a quiet message line (also used for a wrong password).",
+    "rows": [
+     {
+      "name": ".wm-title",
+      "note": "",
+      "does": "The dialog&#x27;s heading, and the thank you heading after sending.",
+      "sample": "<h3 class=\"wm-title\" style=\"margin:0\">Contact</h3>",
+      "defined": "font-weight: <b>var(--weight-semibold)</b><br>font-size: <b>var(--text-lg)</b><br>color: <b>var(--color-text)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     },
+     {
+      "name": ".wm-copy",
+      "note": "",
+      "does": "The paragraph under the heading.",
+      "sample": "<p class=\"wm-copy\" style=\"margin:0\">Say hello, ask something or share an idea.</p>",
+      "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     },
+     {
+      "name": ".wm-hint",
+      "note": "",
+      "does": "A small quiet line for a message, like &#x27;That did not go through&#x27; or &#x27;That password isn&#x27;t right&#x27;.",
+      "sample": "<p class=\"wm-hint\" style=\"margin:0\">That didn't go through.</p>",
+      "defined": "font-size: <b>var(--text-sm)</b><br>color: <b>var(--color-text-muted)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     }
+    ]
+   },
+   {
+    "id": "dialog-fields",
+    "title": "Fields",
+    "kind": "component",
+    "note": "A form: its stack, a field, its label and the optional mark.",
+    "rows": [
+     {
+      "name": ".form-stack",
+      "note": "",
+      "does": "Stacks a form&#x27;s fields in a column with an even gap.",
+      "sample": "<div class=\"form-stack\"><input class=\"input\" placeholder=\"Field\"><input class=\"input\" placeholder=\"Field\"></div>",
+      "defined": "gap: <b>var(--space-3)</b>",
+      "used": "Antilibrary, Personal Websites"
+     },
+     {
+      "name": ".wm-form",
+      "note": "",
+      "does": "The stack of fields and the button.",
+      "sample": "<div class=\"wm-form\"><label class=\"wm-field\"><span class=\"wm-label\">Email</span><input class=\"input\" placeholder=\"you@example.com\"></label><button type=\"button\" class=\"btn btn-primary\">Button</button></div>",
+      "defined": "gap: <b>var(--space-3)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     },
+     {
+      "name": ".wm-field",
+      "note": "",
+      "does": "One field with its label above it.",
+      "sample": "<label class=\"wm-field\"><span class=\"wm-label\">Email</span><input class=\"input\" placeholder=\"you@example.com\"></label>",
+      "defined": "gap: <b>var(--space-1)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     },
+     {
+      "name": ".wm-label",
+      "note": "",
+      "does": "A field&#x27;s label.",
+      "sample": "<span class=\"wm-label\">Email</span>",
+      "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>color: <b>var(--color-text)</b>",
+      "used": "Post Cards, Contact dialog and menus (every page), Work"
+     },
+     {
+      "name": ".wm-optional",
+      "note": "",
+      "does": "Marks a field as optional, in lighter text.",
+      "sample": "<span class=\"wm-label\">Message <span class=\"wm-optional\">(optional)</span></span>",
+      "defined": "font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b>",
+      "used": "Post Cards, Work"
+     }
+    ]
+   }
+  ],
+  "rows": []
+ },
+ {
+  "id": "fonts",
+  "title": "Fonts",
+  "kind": "token",
+  "grid": true,
+  "note": "Two typefaces. Bricolage Grotesque is for titles and the big display type. Public Sans is for everything we read. Manjari steps in behind Public Sans for Malayalam.",
+  "rows": [
+   {
+    "name": "--font-malayalam",
+    "note": "the Malayalam typeface: both stacks below fall back to it for Malayalam",
+    "sample": "<span style=\"font-family:var(--font-malayalam);font-size:var(--text-lg);line-height:1.3\">മലയാളം<br>ഇതൊരു ഉദാഹരണമാണ്</span>",
+    "defined": "<code>&#x27;Manjari&#x27;</code>",
+    "used": "<b>1</b> <code>:root (tokens.css)</code> ",
+    "count": 1,
+    "short": "Manjari"
+   },
+   {
+    "name": "--font",
+    "note": "",
+    "sample": "<span style=\"font-family:var(--font);font-size:var(--text-lg);line-height:1.3\">The quick brown fox<br>മലയാളം</span>",
+    "defined": "<code>&#x27;Public Sans&#x27;, var(--font-malayalam), -apple-system, sans-serif</code>",
+    "used": "<b>5</b> <code>.home-email-tip</code>, <code>html</code>, <code>button</code>, <code>.ix-big--local</code>, <code>.wikilink-dead::after</code> ",
+    "count": 5,
+    "short": "Public Sans, then Manjari"
+   },
+   {
+    "name": "--font-display",
+    "note": "",
+    "sample": "<span style=\"font-family:var(--font-display);font-size:var(--text-lg);line-height:1.3\">The quick brown fox</span>",
+    "defined": "<code>&#x27;Bricolage Grotesque&#x27;, var(--font-malayalam), sans-serif</code>",
+    "used": "<b>14</b> <code>.input-line</code>, <code>.title</code>, <code>.pt-nav-link</code>, <code>.home-name</code>, <code>.l-month-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> <span class=\"none\">+7 more</span> ",
+    "count": 14,
+    "short": "Bricolage Grotesque, then Manjari"
+   },
+   {
+    "name": "--font-mono",
+    "note": "code",
+    "sample": "<span style=\"font-family:var(--font-mono);font-size:var(--text-lg);line-height:1.3\">The quick brown fox</span>",
+    "defined": "<code>ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace</code>",
+    "used": "<b>1</b> <code>.sp-text code</code> ",
+    "count": 1,
+    "short": "ui-monospace, then SF Mono, then Menlo, then Consolas, then monospace"
+   },
+   {
+    "name": "--font-serif",
+    "note": "the big quote mark on the Work page",
+    "sample": "<span style=\"font-family:var(--font-serif);font-size:var(--text-lg);line-height:1.3\">The quick brown fox</span>",
+    "defined": "<code>Georgia, &#x27;Times New Roman&#x27;, serif</code>",
+    "used": "<b>1</b> <code>.work-quote::before</code> ",
+    "count": 1,
+    "short": "Georgia, then Times New Roman"
+   }
+  ]
+ },
+ {
+  "id": "weights",
+  "title": "Weights",
+  "kind": "token",
+  "grid": true,
+  "note": "The two weights.",
+  "rows": [
+   {
+    "name": "--weight-normal",
+    "note": "",
+    "sample": "<span style=\"font-weight:var(--weight-normal)\">The quick brown fox</span>",
+    "defined": "<code>400</code>",
+    "used": "<b>15</b> <code>.gc-title</code>, <code>.btn-link</code>, <code>.input-line</code>, <code>.tag-quiet</code>, <code>.home-email-tip</code>, <code>.tip-check</code>, <code>.l-title</code> <span class=\"none\">+8 more</span> ",
+    "count": 15,
+    "short": "400"
+   },
+   {
+    "name": "--weight-semibold",
+    "note": "",
+    "sample": "<span style=\"font-weight:var(--weight-semibold)\">The quick brown fox</span>",
+    "defined": "<code>500</code>",
+    "used": "<b>25</b> <code>[data-tooltip]::after</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.btn</code>, <code>.tag-pill</code>, <code>.title</code>, <code>.pt-nav-link--active</code> <span class=\"none\">+18 more</span> ",
+    "count": 25,
+    "short": "500"
+   }
+  ]
+ },
+ {
+  "id": "leading",
+  "title": "Line heights",
+  "kind": "token",
+  "grid": true,
+  "note": "The four line heights.",
+  "rows": [
+   {
+    "name": "--lh-display",
+    "note": "",
+    "sample": "<span style=\"line-height:var(--lh-display);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
+    "defined": "<code>1.2</code>",
+    "used": "<b>19</b> <code>.bm-note</code>, <code>.lg-para</code>, <code>.floppy-tagline</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code>, <code>.btn</code>, <code>.tag</code>, <code>.page-title</code> <span class=\"none\">+12 more</span> ",
+    "count": 19,
+    "short": "1.2"
+   },
+   {
+    "name": "--lh-tight",
+    "note": "",
+    "sample": "<span style=\"line-height:var(--lh-tight);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
+    "defined": "<code>1.35</code>",
+    "used": "<b>17</b> <code>.bm-title</code>, <code>.gc-title</code>, <code>.fn-card-title</code>, <code>.note-card-title</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.torn-card-title</code>, <code>.floppy-name</code> <span class=\"none\">+10 more</span> ",
+    "count": 17,
+    "short": "1.35"
+   },
+   {
+    "name": "--lh-normal",
+    "note": "the page default",
+    "sample": "<span style=\"line-height:var(--lh-normal);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
+    "defined": "<code>1.5</code>",
+    "used": "<b>1</b> <code>html</code> ",
+    "count": 1,
+    "short": "1.5"
+   },
+   {
+    "name": "--lh-relaxed",
+    "note": "",
+    "sample": "<span style=\"line-height:var(--lh-relaxed);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
+    "defined": "<code>1.6</code>",
+    "used": "<b>7</b> <code>.gc-tagline</code>, <code>textarea.input</code>, <code>.text-short</code>, <code>.text-small</code>, <code>.sp-text pre</code>, <code>.pc-text</code>, <code>.work-quote-text</code> ",
+    "count": 7,
+    "short": "1.6"
+   },
+   {
+    "name": "--lh-prose",
+    "note": "",
+    "sample": "<span style=\"line-height:var(--lh-prose);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
+    "defined": "<code>1.75</code>",
+    "used": "<b>5</b> <code>.text</code>, <code>.sp-text li</code>, <code>.pc-text</code>, <code>.modal-body</code>, <code>.work-community-body</code> ",
+    "count": 5,
+    "short": "1.75"
+   }
+  ]
+ },
+ {
+  "id": "type",
+  "title": "Type",
+  "kind": "token",
+  "grid": true,
+  "note": "Four steps and one display size. No other font size is written anywhere, in CSS, templates or scripts.",
+  "rows": [
+   {
+    "name": "--text-xs",
+    "note": "",
+    "sample": "<span style=\"font-size:var(--text-xs);line-height:1.1\">Aa</span>",
+    "defined": "<code>12px</code>",
+    "used": "<b>22</b> <code>.card-cover .card-ext</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.tag</code>, <code>.tag-pill</code>, <code>.mark</code>, <code>.sp-text h6</code>, <code>.list-item-rec</code> <span class=\"none\">+15 more</span> ",
+    "count": 22,
+    "short": "12px"
+   },
+   {
+    "name": "--text-sm",
+    "note": "",
+    "sample": "<span style=\"font-size:var(--text-sm);line-height:1.1\">Aa</span>",
+    "defined": "<code>14px</code>",
+    "used": "<b>60</b> <code>[data-tooltip]::after</code>, <code>.bm-url</code>, <code>.bm-note</code>, <code>.bm-title</code>, <code>.gc-body</code>, <code>.floppy-name</code>, <code>.floppy-tagline</code> <span class=\"none\">+53 more</span> ",
+    "count": 60,
+    "short": "14px"
+   },
+   {
+    "name": "--text-base",
+    "note": "",
+    "sample": "<span style=\"font-size:var(--text-base);line-height:1.1\">Aa</span>",
+    "defined": "<code>16px</code>",
+    "used": "<b>25</b> <code>.bm-title</code>, <code>.note-card-title</code>, <code>.lg-para</code>, <code>.input</code>, <code>.text</code>, <code>.text-short</code>, <code>.sf-icon-btn</code> <span class=\"none\">+18 more</span> ",
+    "count": 25,
+    "short": "16px"
+   },
+   {
+    "name": "--text-lg",
+    "note": "",
+    "sample": "<span style=\"font-size:var(--text-lg);line-height:1.1\">Aa</span>",
+    "defined": "<code>20px</code>",
+    "used": "<b>23</b> <code>.fn-card-title</code>, <code>.torn-card-title</code>, <code>.input-line</code>, <code>.empty-state-icon</code>, <code>.page-title</code>, <code>.page-modal .page-title</code>, <code>.page-modal .page-title.nb-card-title .nb-card-anchor</code> <span class=\"none\">+16 more</span> ",
+    "count": 23,
+    "short": "20px"
+   },
+   {
+    "name": "--text-jumbo",
+    "note": "",
+    "sample": "<span style=\"font-size:var(--text-jumbo);line-height:1\">Aa</span>",
+    "defined": "<code>clamp(36px, 6vw, 72px)</code>",
+    "used": "<b>8</b> <code>.cv-label</code>, <code>.l-month-label</code>, <code>.content--feed .cv-label</code>, <code>.ix-big</code>, <code>.ix-sec--named .ix-big</code>, <code>.about-email-jumbo</code>, <code>.err404-code</code> <span class=\"none\">+1 more</span> ",
+    "count": 8,
+    "short": "clamp(36px, 6vw, 72px)"
+   },
+   {
+    "name": "--tracking-display",
+    "note": "The big display type",
+    "sample": "<span style=\"letter-spacing:var(--tracking-display);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
+    "defined": "<code>-0.03em</code>",
+    "used": "<b>5</b> <code>.input-line</code>, <code>.cv-label</code>, <code>.l-month-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
+    "count": 5,
+    "short": "-0.03em"
+   },
+   {
+    "name": "--tracking-tight",
+    "note": "Headings and titles",
+    "sample": "<span style=\"letter-spacing:var(--tracking-tight);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
+    "defined": "<code>-0.02em</code>",
+    "used": "<b>2</b> <code>.title</code>, <code>.modal-title</code> ",
+    "count": 2,
+    "short": "-0.02em"
+   },
+   {
+    "name": "--tracking-wide",
+    "note": "Small capitals and numbers",
+    "sample": "<span style=\"letter-spacing:var(--tracking-wide);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
+    "defined": "<code>0.06em</code>",
+    "used": "<b>5</b> <code>.sp-text h6</code>, <code>.colo-group-label</code>, <code>.colo-section-label</code>, <code>.pc-seal-date</code>, <code>.pc-seal-code</code> ",
+    "count": 5,
+    "short": "0.06em"
+   },
+   {
+    "name": "--ghost-opacity",
+    "note": "the watermark: month and category names in the Log, letters in the Index. Stronger in dark, where a pale word on a dark page vanishes",
+    "sample": "<span style=\"opacity:var(--ghost-opacity);font-size:var(--text-jumbo);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa</span>",
+    "defined": "light <code>0.06</code><br>dark <code>0.16</code>",
+    "used": "<b>4</b> <code>.cv-label</code>, <code>.l-month-label</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
+    "count": 4,
+    "short": "0.06"
+   },
+   {
+    "name": "h1 · text-lg",
+    "note": "",
+    "sample": "<div class=\"sp-text\"><h1 style=\"margin:0\">Heading</h1></div>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   },
+   {
+    "name": "h2 · text-lg",
+    "note": "",
+    "sample": "<div class=\"sp-text\"><h2 style=\"margin:0\">Heading</h2></div>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   },
+   {
+    "name": "h3 · text-lg",
+    "note": "",
+    "sample": "<div class=\"sp-text\"><h3 style=\"margin:0\">Heading</h3></div>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   },
+   {
+    "name": "h4 · text-base",
+    "note": "",
+    "sample": "<div class=\"sp-text\"><h4 style=\"margin:0\">Heading</h4></div>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   },
+   {
+    "name": "h5 · text-sm",
+    "note": "",
+    "sample": "<div class=\"sp-text\"><h5 style=\"margin:0\">Heading</h5></div>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   },
+   {
+    "name": "h6 · text-xs, capitals",
+    "note": "",
+    "sample": "<div class=\"sp-text\"><h6 style=\"margin:0\">Heading</h6></div>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   }
+  ]
+ },
+ {
+  "id": "spacing",
+  "title": "Spacing",
+  "kind": "token",
+  "grid": true,
+  "note": "A 4px grid with one half step. Padding, margin and gap use only these. Anything else is a width, a height or a position.",
+  "rows": [
+   {
+    "name": "--space-half",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-half);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>2px</code>",
+    "used": "<b>16</b> <code>.bm-url</code>, <code>.gc-body</code>, <code>.floppy-label-body</code>, <code>.site-footer</code>, <code>.sf-divider</code>, <code>.sp-text a[href^=&quot;http&quot;]::after</code>, <code>.list-item</code> <span class=\"none\">+9 more</span> ",
+    "count": 16,
+    "short": "2px"
+   },
+   {
+    "name": "--space-1",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-1);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>4px</code>",
+    "used": "<b>37</b> <code>[data-tooltip]::after</code>, <code>.bm-bar</code>, <code>.bm-dots</code>, <code>.bm-note a</code>, <code>.gc-title-row</code>, <code>.floppy-label-body</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code> <span class=\"none\">+30 more</span> ",
+    "count": 37,
+    "short": "4px"
+   },
+   {
+    "name": "--space-2",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>8px</code>",
+    "used": "<b>60</b> <code>[data-tooltip]::after</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.gc-body</code>, <code>.lg-para</code>, <code>.torn-card-paper</code>, <code>.floppy-label-body</code> <span class=\"none\">+53 more</span> ",
+    "count": 60,
+    "short": "8px"
+   },
+   {
+    "name": "--space-3",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>12px</code>",
+    "used": "<b>51</b> <code>.bm-bar</code>, <code>.gc-body</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.pt-nav-link</code> <span class=\"none\">+44 more</span> ",
+    "count": 51,
+    "short": "12px"
+   },
+   {
+    "name": "--space-4",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>16px</code>",
+    "used": "<b>54</b> <code>.card</code>, <code>.bm-body</code>, <code>.gc</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code>, <code>.fn-card</code>, <code>.note-card</code>, <code>.torn-card-paper</code> <span class=\"none\">+47 more</span> ",
+    "count": 54,
+    "short": "16px"
+   },
+   {
+    "name": "--space-6",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>24px</code>",
+    "used": "<b>51</b> <code>.page-nav</code>, <code>.site-footer</code>, <code>.home-p</code>, <code>.empty-state</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>#lView</code> <span class=\"none\">+44 more</span> ",
+    "count": 51,
+    "short": "24px"
+   },
+   {
+    "name": "--space-8",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-8);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>32px</code>",
+    "used": "<b>38</b> <code>.notes-reading.home-reading</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>#lView</code>, <code>.l-group</code>, <code>.content--feed #cvTrack</code>, <code>.content--feed .cv-month</code> <span class=\"none\">+30 more</span> <span class=\"none\">in section-page.html</span>",
+    "count": 38,
+    "short": "32px"
+   },
+   {
+    "name": "--space-10",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-10);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>40px</code>",
+    "used": "<b>12</b> <code>.cv-items</code>, <code>.content--feed .cv-month</code>, <code>.ix-cols</code>, <code>.ix</code>, <code>.sp-text h2</code>, <code>.sp-text h1</code>, <code>.sp-footer</code> <span class=\"none\">+5 more</span> ",
+    "count": 12,
+    "short": "40px"
+   },
+   {
+    "name": "--space-12",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-12);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>48px</code>",
+    "used": "<b>3</b> <code>.empty-state</code>, <code>.notes-reading</code>, <code>.notes-reading:has(.work-header)</code> ",
+    "count": 3,
+    "short": "48px"
+   },
+   {
+    "name": "--space-16",
+    "note": "",
+    "sample": "<i style=\"display:block;height:12px;width:var(--space-16);background:var(--color-text);border-radius:2px\"></i>",
+    "defined": "<code>64px</code>",
+    "used": "<b>3</b> <code>.pc-greeting .pc-msg</code>, <code>.work-intro</code>, <code>.work-timeline</code> ",
+    "count": 3,
+    "short": "64px"
+   }
+  ]
+ },
+ {
+  "id": "radius",
+  "title": "Radius",
+  "kind": "token",
+  "grid": true,
+  "note": "Four values.",
+  "rows": [
+   {
+    "name": "--r-xxs",
+    "note": "The edge of paper things: books, photos and notebooks",
+    "sample": "<i class=\"sq\" style=\"border-radius:var(--r-xxs)\"></i>",
+    "defined": "<code>2px</code>",
+    "used": "<b>21</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.fn-card</code>, <code>.note-card</code>, <code>.floppy-wp-l::before</code> <span class=\"none\">+14 more</span> ",
+    "count": 21,
+    "short": "2px"
+   },
+   {
+    "name": "--r-sm",
+    "note": "Controls and small surfaces, like buttons, fields and chips",
+    "sample": "<i class=\"sq\" style=\"border-radius:var(--r-sm)\"></i>",
+    "defined": "<code>8px</code>",
+    "used": "<b>25</b> <code>[data-tooltip]::after</code>, <code>.card-spine</code>, <code>.bm-url</code>, <code>.bm-note a</code>, <code>.gc-img-blank</code>, <code>.sc-pile-img</code>, <code>.floppy-rw</code> <span class=\"none\">+18 more</span> ",
+    "count": 25,
+    "short": "8px"
+   },
+   {
+    "name": "--r",
+    "note": "Panels, like cards, dialogs, sheets and menus",
+    "sample": "<i class=\"sq\" style=\"border-radius:var(--r)\"></i>",
+    "defined": "<code>12px</code>",
+    "used": "<b>13</b> <code>.bm-card</code>, <code>.gc</code>, <code>.fn-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.pt-nav-menu</code>, <code>.proj-sp-cover</code>, <code>.sp-text img</code> <span class=\"none\">+6 more</span> ",
+    "count": 13,
+    "short": "12px"
+   },
+   {
+    "name": "--r-round",
+    "note": "Pills and circles",
+    "sample": "<i class=\"sq\" style=\"border-radius:var(--r-round)\"></i>",
+    "defined": "<code>999px</code>",
+    "used": "<b>22</b> <code>.card-cover .card-ext</code>, <code>.bm-dots span</code>, <code>.gc-ext-link</code>, <code>.tag-pill</code>, <code>.tag-dot::before</code>, <code>.btn-icon-round</code>, <code>.site-footer</code> <span class=\"none\">+15 more</span> ",
+    "count": 22,
+    "short": "999px"
+   }
+  ]
+ },
+ {
+  "id": "shadow",
+  "title": "Shadow",
+  "kind": "token",
+  "grid": true,
+  "note": "Four elevations. A book's 3D (leaves of paper, cast shadow, page edge, spine, tilt) is the book's own, not a token: see .card-cover in cards.css.",
+  "rows": [
+   {
+    "name": "--shadow-1",
+    "note": "Notebooks, notes, cards, photos and bookmarks at rest",
+    "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-1);border-color:transparent\"></i>",
+    "defined": "all <code>-3px 4px 10px rgba(0,0,0,.12)</code><br>dark <code>-3px 4px 10px rgba(0,0,0,.35)</code>",
+    "used": "<b>7</b> <code>.sc-pile-img</code>, <code>.fn-card</code>, <code>.note-card</code>, <code>.torn-card-paper</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-card</code>, <code>.pc-card</code> ",
+    "count": 7,
+    "short": "at rest"
+   },
+   {
+    "name": "--shadow-2",
+    "note": "The same objects when you point at them",
+    "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-2);border-color:transparent\"></i>",
+    "defined": "all <code>-5px 8px 16px rgba(0,0,0,.20)</code><br>dark <code>-5px 8px 16px rgba(0,0,0,.5)</code>",
+    "used": "<b>7</b> <code>.card:hover .bm-card</code>, <code>.card:active .bm-card</code>, <code>.fn-card:hover</code>, <code>.note-card:hover</code>, <code>.torn-card:hover .torn-card-paper</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]:hover .sc-pile-img</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;]:hover .bm-card</code> ",
+    "count": 7,
+    "short": "raised"
+   },
+   {
+    "name": "--shadow-3",
+    "note": "Floating things, like menus, previews, the bar and tooltips",
+    "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-3);border-color:transparent\"></i>",
+    "defined": "all <code>0 0 0 0.5px rgba(0,0,0,0.07), 0 1px 0 0 rgba(255,255,255,0.85) inset, 0 -1px 0 0 rgba(0,0,0,0.04) inset, 0 4px 16px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06)</code><br>dark <code>0 0 0 0.5px rgba(255,255,255,0.10), 0 1px 0 0 rgba(255,255,255,0.10) inset, 0 4px 16px rgba(0,0,0,0.35), 0 12px 40px rgba(0,0,0,0.28)</code>",
+    "used": "<b>5</b> <code>.pt-nav-menu</code>, <code>.site-footer</code>, <code>.home-email-tip</code>, <code>.wl-preview</code>, <code>.err404-link-badge</code> ",
+    "count": 5,
+    "short": "floating"
+   },
+   {
+    "name": "--shadow-4",
+    "note": "Dialogs and sheets",
+    "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-4);border-color:transparent\"></i>",
+    "defined": "all <code>0 8px 40px rgba(0,0,0,0.18)</code><br>dark <code>0 8px 40px rgba(0,0,0,0.50)</code>",
+    "used": "<b>3</b> <code>.sheet</code>, <code>.search-box</code>, <code>.work-modal</code> ",
+    "count": 3,
+    "short": "overlay"
+   }
+  ]
+ },
+ {
+  "id": "motion",
+  "title": "Motion",
+  "kind": "token",
+  "grid": true,
+  "note": "Named by what moves. Hover a bar.",
+  "rows": [
+   {
+    "name": "--duration-ui",
+    "note": "Every change in the interface, like a hover or a menu opening",
+    "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
+    "defined": "<code>0.2s</code>",
+    "used": "<b>79</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.bm-card</code>, <code>.bm-ext</code>, <code>.bm-note a</code> <span class=\"none\">+72 more</span> ",
+    "count": 79,
+    "short": "0.2s"
+   },
+   {
+    "name": "--duration-page",
+    "note": "A page arriving",
+    "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-page) var(--ease-ui)\"></div>",
+    "defined": "<code>0.9s</code>",
+    "used": "<b>1</b> <code>.app &gt; :not(.site-footer)</code> ",
+    "count": 1,
+    "short": "0.9s"
+   },
+   {
+    "name": "--ease-ui",
+    "note": "The usual curve",
+    "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
+    "defined": "<code>cubic-bezier(0.4, 0, 0.2, 1)</code>",
+    "used": "<b>25</b> <code>.app &gt; :not(.site-footer)</code>, <code>.gc-img</code>, <code>.fn-card</code>, <code>.floppy-card .floppy-tab</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.btn</code> <span class=\"none\">+18 more</span> ",
+    "count": 25,
+    "short": "the usual curve"
+   },
+   {
+    "name": "--ease-arrive",
+    "note": "Dialogs and tooltips, with a small overshoot",
+    "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-arrive)\"></div>",
+    "defined": "<code>cubic-bezier(0.34, 1.2, 0.64, 1)</code>",
+    "used": "<b>6</b> <code>.home-email-tip</code>, <code>.page-modal</code>, <code>.err404-board.is-win-flash</code>, <code>.err404-link-badge</code>, <code>.sheet</code>, <code>.search-box</code> ",
+    "count": 6,
+    "short": "small overshoot"
+   }
+  ]
+ },
+ {
+  "id": "opacity",
+  "title": "Opacity",
+  "kind": "token",
+  "grid": true,
+  "note": "Two values, for things that are dimmed.",
+  "rows": [
+   {
+    "name": "--opacity-faint",
+    "note": "Hints and dimmed rows",
+    "sample": "",
+    "defined": "<code>0.4</code>",
+    "used": "<b>6</b> <code>.empty-state-icon</code>, <code>#lView:has(.l-row:hover) .l-row</code>, <code>.about-email-jumbo:hover</code>, <code>0%</code>, <code>.err404-code</code>, <code>.work-quote::before</code> ",
+    "count": 6,
+    "short": "0.4"
+   },
+   {
+    "name": "--opacity-muted",
+    "note": "Secondary icons and notes",
+    "sample": "",
+    "defined": "<code>0.6</code>",
+    "used": "<b>22</b> <code>.card:active</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code>, <code>.lg-para</code>, <code>.gc-ext-link</code>, <code>.btn:disabled</code> <span class=\"none\">+15 more</span> ",
+    "count": 22,
+    "short": "0.6"
+   }
+  ]
+ },
+ {
+  "id": "layout",
+  "title": "Layout and layers",
+  "kind": "token",
+  "grid": false,
+  "note": "The reading column, the bar height, the room above and below a page, three sizes for icons and controls, and the three layers.",
+  "rows": [
+   {
+    "name": "--ftr-h",
+    "note": "The height of the bar at the bottom of the screen",
+    "sample": "",
+    "defined": "<code>76px</code>",
+    "used": "<b>2</b> <code>.notes-reading</code>, <code>:root (tokens.css)</code> ",
+    "count": 2,
+    "short": "76px"
+   },
+   {
+    "name": "--clear-bar",
+    "note": "Room left under a page so the bar never covers the last line",
+    "sample": "",
+    "defined": "<code>calc(var(--ftr-h) + var(--space-6))</code>",
+    "used": "<b>3</b> <code>#lView</code>, <code>.content--feed #cvTrack</code>, <code>.ix-cols</code> ",
+    "count": 3,
+    "short": "bar height + 24px"
+   },
+   {
+    "name": "--page-top",
+    "note": "The room above a reading page",
+    "sample": "",
+    "defined": "<code>clamp(56px, 11vh, 112px)</code>",
+    "used": "<b>1</b> <code>.notes-reading</code> ",
+    "count": 1,
+    "short": "clamp(56px, 11vh, 112px)"
+   },
+   {
+    "name": "--size-icon",
+    "note": "A small glyph",
+    "sample": "",
+    "defined": "<code>16px</code>",
+    "used": "<b>4</b> <code>.bm-ext</code>, <code>.al-sk-ico</code>, <code>.al-sk-state</code>, <code>.pw-ico</code> ",
+    "count": 4,
+    "short": "16px"
+   },
+   {
+    "name": "--size-badge",
+    "note": "A round badge or icon button",
+    "sample": "",
+    "defined": "<code>20px</code>",
+    "used": "<b>6</b> <code>.card-cover .card-ext</code>, <code>.gc-ext-link</code>, <code>.people-avatar--sm</code>, <code>.nb-card-permalink</code>, <code>.wl-preview-open</code>, <code>.sh-pin a::after</code> ",
+    "count": 6,
+    "short": "20px"
+   },
+   {
+    "name": "--size-control",
+    "note": "The height of a bar control, and a round icon button",
+    "sample": "",
+    "defined": "<code>32px</code>",
+    "used": "<b>6</b> <code>.btn-icon-round</code>, <code>.sf-link</code>, <code>.sf-avatar</code>, <code>.sf-icon-btn</code>, <code>.err404-link-badge</code>, <code>.search-act</code> ",
+    "count": 6,
+    "short": "32px"
+   },
+   {
+    "name": "--content-w",
+    "note": "The width of the reading column",
+    "sample": "",
+    "defined": "<code>560px</code>",
+    "used": "<b>4</b> <code>.page-nav</code>, <code>#cvTrack</code>, <code>#lView</code>, <code>.notes-reading</code> ",
+    "count": 4,
+    "short": "560px"
+   },
+   {
+    "name": "--z-page",
+    "note": "Anything raised inside a page: a sticky rail, a sticker, a tooltip",
+    "sample": "",
+    "defined": "<code>20</code>",
+    "used": "<b>6</b> <code>.site-footer</code>, <code>.ix-rail</code>, <code>.people-tip</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code>, <code>.sh--inline::after</code> ",
+    "count": 6,
+    "short": "20"
+   },
+   {
+    "name": "--z-dialog",
+    "note": "Menus and dialogs",
+    "sample": "",
+    "defined": "<code>400</code>",
+    "used": "<b>3</b> <code>[data-tooltip]::after</code>, <code>.pt-nav</code>, <code>.work-modal-backdrop</code> ",
+    "count": 3,
+    "short": "400"
+   },
+   {
+    "name": "--z-sheet",
+    "note": "The side sheet and pinned stickers, above everything",
+    "sample": "",
+    "defined": "<code>500</code>",
+    "used": "<b>4</b> <code>.q-back-btn</code>, <code>.sheet-overlay</code>, <code>.search-overlay</code>, <code>.sh-pin</code> ",
+    "count": 4,
+    "short": "500"
+   }
+  ]
+ },
+ {
+  "id": "colour",
+  "title": "Shared colours",
+  "kind": "token",
+  "grid": false,
+  "note": "In tokens.css, two themes. Every page uses these and nothing else. Every colour token is named --color-{what it is used as}.",
+  "rows": [
+   {
+    "name": "--color-overlay",
+    "note": "behind dialogs",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-overlay)\"></i>",
+    "defined": "all <code>rgba(0,0,0,0.30)</code><br>dark <code>rgba(0,0,0,0.55)</code>",
+    "used": "<b>5</b> <code>.card-cover .card-ext</code>, <code>.gc-ext-link</code>, <code>.sheet-overlay</code>, <code>.search-overlay</code>, <code>.work-modal-backdrop</code> ",
+    "count": 5,
+    "short": ""
+   },
+   {
+    "name": "--color-shade",
+    "note": "a dark overlay for edges, spines and drop shadows. A softer one is mixed from it",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-shade)\"></i>",
+    "defined": "<code>rgba(0,0,0,0.36)</code>",
+    "used": "<b>15</b> <code>.card-rec</code>, <code>.card-cover</code>, <code>[data-theme=&quot;ink&quot;] .card-cover</code>, <code>.card-cover::before</code>, <code>.card-spine</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-spine</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover::before</code> <span class=\"none\">+8 more</span> ",
+    "count": 15,
+    "short": ""
+   },
+   {
+    "name": "--color-shade-light",
+    "note": "a white overlay for a sheen or an edge",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-shade-light)\"></i>",
+    "defined": "<code>rgba(255,255,255,0.20)</code>",
+    "used": "<b>3</b> <code>.card-cover .card-ext</code>, <code>.card-cover::after</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-spine</code> ",
+    "count": 3,
+    "short": ""
+   },
+   {
+    "name": "--color-recommend",
+    "note": "recommended: one yellow in both themes",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-recommend)\"></i>",
+    "defined": "<code>#f0b429</code>",
+    "used": "<b>5</b> <code>.card-rec</code>, <code>.mark-rec</code>, <code>.tag-rec</code>, <code>a.tag-rec:hover</code>, <code>.list-item-rec</code> ",
+    "count": 5,
+    "short": ""
+   },
+   {
+    "name": "--color-bg",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-bg)\"></i>",
+    "defined": "light <code>#ffffff</code><br>dark <code>#0f0f0f</code>",
+    "used": "<b>27</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.gc-ext-link</code>, <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.input</code>, <code>.sf-link:hover</code> <span class=\"none\">+19 more</span> <span class=\"none\">in al-icon.html</span>",
+    "count": 27,
+    "short": ""
+   },
+   {
+    "name": "--color-surface",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-surface)\"></i>",
+    "defined": "light <code>#f5f5f5</code><br>dark <code>#1f1f1f</code>",
+    "used": "<b>35</b> <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.bm-card</code>, <code>.bm-bar</code>, <code>.bm-url</code>, <code>.gc</code>, <code>.gc-img-blank</code> <span class=\"none\">+28 more</span> ",
+    "count": 35,
+    "short": ""
+   },
+   {
+    "name": "--color-text",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
+    "defined": "light <code>#111111</code><br>dark <code>#ededed</code>",
+    "used": "<b>77</b> <code>[data-tooltip]::after</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.gc-title</code>, <code>.note-card-title</code>, <code>.lg-para:hover</code> <span class=\"none\">+70 more</span> ",
+    "count": 77,
+    "short": ""
+   },
+   {
+    "name": "--color-text-muted",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
+    "defined": "light <code>#555555</code><br>dark <code>#aaaaaa</code>",
+    "used": "<b>84</b> <code>.bm-url</code>, <code>.bm-ext</code>, <code>.bm-note</code>, <code>.gc-meta</code>, <code>.gc-tagline</code>, <code>.gc-rec</code>, <code>.lg-para</code> <span class=\"none\">+77 more</span> ",
+    "count": 84,
+    "short": ""
+   },
+   {
+    "name": "--color-border",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
+    "defined": "light <code>#e8e8e8</code><br>dark <code>#282828</code>",
+    "used": "<b>43</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.sf-divider</code> <span class=\"none\">+36 more</span> ",
+    "count": 43,
+    "short": ""
+   },
+   {
+    "name": "--color-accent",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-accent)\"></i>",
+    "defined": "light <code>#113e9f</code><br>dark <code>#5b8fff</code>",
+    "used": "<b>26</b> <code>.bm-note a:hover</code>, <code>.cv-items .gc:hover .gc-title</code>, <code>.input:focus</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>:focus-visible</code>, <code>.link-scribble-path</code> <span class=\"none\">+19 more</span> ",
+    "count": 26,
+    "short": ""
+   },
+   {
+    "name": "--color-accent-soft",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-accent-soft)\"></i>",
+    "defined": "light <code>rgba(91, 143, 255, 0.15)</code><br>dark <code>rgba(91, 143, 255, 0.30)</code>",
+    "used": "<b>4</b> <code>.bm-note a</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>body::after</code> ",
+    "count": 4,
+    "short": ""
+   }
+  ]
+ },
+ {
+  "id": "local",
+  "title": "Local variables",
+  "kind": "token",
+  "note": "Everything that belongs to one thing and not to the whole system: the colours of objects with their own look, and the variables a component defines for itself. Grouped by what they are for. A raw colour is written only here and in tokens.css.",
+  "subsections": [
+   {
+    "id": "local-paper",
+    "title": "Paper and cover",
+    "kind": "token",
+    "note": "The cream of notes and torn cards, and the dark cover of a notebook. They are different colours, because they are different things, but they belong together: the notes sit inside the notebooks.",
+    "rows": [
+     {
+      "name": "--color-paper-white",
+      "note": "an off-white that stays the same in both themes: text on a cover, the greeting card",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-paper-white)\"></i>",
+      "defined": "<code>#f4f4f2</code>",
+      "used": "<b>3</b> <code>.fn-card::before</code>, <code>.fn-card-title</code>, <code>.pc-greeting</code> "
+     },
+     {
+      "name": "--color-cover",
+      "note": "a dark cover",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-cover)\"></i>",
+      "defined": "<code>#33343b</code>",
+      "used": "<b>1</b> <code>.fn-card</code> "
+     },
+     {
+      "name": "--color-paper",
+      "note": "cream paper: torn card, note, the edge of a book",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-paper)\"></i>",
+      "defined": "light <code>#f1ebdc</code><br>dark <code>#2d2b25</code>",
+      "used": "<b>7</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.note-card</code>, <code>.torn-card-paper</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover::before</code>, <code>.err404-board::before</code>, <code>.modal-book-pages</code> "
+     }
+    ]
+   },
+   {
+    "id": "local-book",
+    "title": "Book",
+    "kind": "token",
+    "note": "A book's own 3D: the leaves of paper under the cover and the cast shadow.",
+    "rows": [
+     {
+      "name": "--book-leaves",
+      "note": "cards.css",
+      "sample": "",
+      "defined": "<code>0 1px 0 var(--color-paper), 0 2px 0 color-mix(in srgb, var(--color-paper) 88%, black), 0 3px 0 var(--color-paper)</code><br><span class=\"none\">cards.css: .card-cover, .err404-board</span>",
+      "used": "<b>2</b> <code>.card-cover</code>, <code>[data-theme=&quot;ink&quot;] .card-cover</code> "
+     },
+     {
+      "name": "--book-shadow",
+      "note": "cards.css",
+      "sample": "",
+      "defined": "all <code>var(--book-leaves), -7px 6px 14px color-mix(in srgb, var(--color-shade) 40%, transparent), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code><br>dark <code>var(--book-leaves), -7px 6px 14px var(--color-shade), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code>",
+      "used": "<b>3</b> <code>.card-cover</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover</code>, <code>.err404-board</code> "
+     },
+     {
+      "name": "--book-shadow-hover",
+      "note": "cards.css",
+      "sample": "",
+      "defined": "all <code>var(--book-leaves), -10px 10px 20px color-mix(in srgb, var(--color-shade) 40%, transparent), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code><br>dark <code>var(--book-leaves), -10px 10px 20px var(--color-shade), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code>",
+      "used": "<b>4</b> <code>.card:hover .card-cover</code>, <code>.card:active .card-cover</code>, <code>.cv-items .card[data-type=&quot;reading&quot;]:hover .card-cover</code>, <code>.err404-board.is-solved</code> "
+     }
+    ]
+   },
+   {
+    "id": "local-floppy",
+    "title": "Floppy disk",
+    "kind": "token",
+    "note": "One fixed palette in both themes, because a floppy is a physical object. The darker and lighter shades are mixed from it.",
+    "rows": [
+     {
+      "name": "--color-floppy-shell",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-shell)\"></i>",
+      "defined": "<code>#3e4049</code>",
+      "used": "<b>4</b> <code>.floppy</code>, <code>.floppy-rw</code>, <code>.floppy-label-stripe</code>, <code>.floppy-wp-r</code> "
+     },
+     {
+      "name": "--color-floppy-shell-dark",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-shell-dark)\"></i>",
+      "defined": "<code>#16171b</code>",
+      "used": "<b>4</b> <code>.floppy-shutter-zone</code>, <code>.floppy-card:hover .floppy-rw</code>, <code>.floppy-wp-l::before</code>, <code>.floppy-wp-r::before</code> "
+     },
+     {
+      "name": "--color-floppy-metal",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-metal)\"></i>",
+      "defined": "<code>#b0b0b0</code>",
+      "used": "<b>1</b> <code>.floppy-shutter</code> "
+     },
+     {
+      "name": "--color-floppy-metal-light",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-metal-light)\"></i>",
+      "defined": "<code>#d4d4d4</code>",
+      "used": "<b>1</b> <code>.floppy-shutter</code> "
+     },
+     {
+      "name": "--color-floppy-slot",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-slot)\"></i>",
+      "defined": "<code>#eaeaea</code>",
+      "used": "<b>1</b> <code>.floppy-shutter</code> "
+     },
+     {
+      "name": "--color-floppy-slot-edge",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-slot-edge)\"></i>",
+      "defined": "<code>#c8c8c8</code>",
+      "used": "<b>1</b> <code>.floppy-shutter</code> "
+     },
+     {
+      "name": "--color-floppy-screw",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-screw)\"></i>",
+      "defined": "<code>#a8a8a8</code>",
+      "used": "<b>1</b> <code>.floppy-shutter</code> "
+     },
+     {
+      "name": "--color-floppy-label",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-label)\"></i>",
+      "defined": "<code>#e2dfd2</code>",
+      "used": "<b>1</b> <code>.floppy-label</code> "
+     },
+     {
+      "name": "--color-floppy-label-rule",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-label-rule)\"></i>",
+      "defined": "<code>#2a2b30</code>",
+      "used": "<b>2</b> <code>.floppy-divider</code>, <code>.floppy-wp-l</code> "
+     },
+     {
+      "name": "--color-floppy-ink",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-ink)\"></i>",
+      "defined": "<code>#222018</code>",
+      "used": "<b>1</b> <code>.floppy-name</code> "
+     },
+     {
+      "name": "--color-floppy-ink-2",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-ink-2)\"></i>",
+      "defined": "<code>#6a6050</code>",
+      "used": "<b>1</b> <code>.floppy-tagline</code> "
+     },
+     {
+      "name": "--color-floppy-stripe-1",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-stripe-1)\"></i>",
+      "defined": "<code>#1c3461</code>",
+      "used": "<b>1</b> <span class=\"none\">in main.js</span>"
+     },
+     {
+      "name": "--color-floppy-stripe-2",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-stripe-2)\"></i>",
+      "defined": "<code>#6b1c24</code>",
+      "used": "<b>1</b> <span class=\"none\">in main.js</span>"
+     },
+     {
+      "name": "--color-floppy-stripe-3",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-stripe-3)\"></i>",
+      "defined": "<code>#1a4a2e</code>",
+      "used": "<b>1</b> <span class=\"none\">in main.js</span>"
+     },
+     {
+      "name": "--color-floppy-stripe-4",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-stripe-4)\"></i>",
+      "defined": "<code>#4a2a0a</code>",
+      "used": "<b>1</b> <span class=\"none\">in main.js</span>"
+     },
+     {
+      "name": "--color-floppy-stripe-5",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-stripe-5)\"></i>",
+      "defined": "<code>#2a1a4a</code>",
+      "used": "<b>1</b> <span class=\"none\">in main.js</span>"
+     },
+     {
+      "name": "--color-floppy-stripe-6",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-floppy-stripe-6)\"></i>",
+      "defined": "<code>#0a3a4a</code>",
+      "used": "<b>1</b> <span class=\"none\">in main.js</span>"
+     }
+    ]
+   },
+   {
+    "id": "local-postcard",
+    "title": "Post card",
+    "kind": "token",
+    "note": "Card stock and ink, the same in both themes, and the postmark.",
+    "rows": [
+     {
+      "name": "--color-card-stock",
+      "note": "post card paper",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-card-stock)\"></i>",
+      "defined": "<code>#F0E2B6</code>",
+      "used": "<b>1</b> <code>.pc-card</code> "
+     },
+     {
+      "name": "--color-card-stock-ink",
+      "note": "post card ink",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-card-stock-ink)\"></i>",
+      "defined": "<code>#2b2416</code>",
+      "used": "<b>4</b> <code>.pc-card</code>, <code>.pc-place</code>, <code>.pc-pin span</code>, <code>.pc-gplace</code> "
+     },
+     {
+      "name": "--color-card-stock-line",
+      "note": "post card rules and boxes",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-card-stock-line)\"></i>",
+      "defined": "<code>#5a3a1e</code>",
+      "used": "<b>4</b> <code>.pc-card::before</code>, <code>.pc-line</code>, <code>.pc-pin span</code>, <code>.pc-pin-label</code> "
+     },
+     {
+      "name": "--color-stamp",
+      "note": "the postmark",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-stamp)\"></i>",
+      "defined": "<code>#1f4aa8</code>",
+      "used": "<b>1</b> <code>.pc-seal</code> "
+     },
+     {
+      "name": "--pc-paper",
+      "note": "panel.css",
+      "sample": "",
+      "defined": "all <code>var(--color-card-stock)</code><br>all <code>var(--color-paper-white)</code>",
+      "used": "<b>2</b> <code>.pc-card</code>, <code>.pc-seal</code> "
+     },
+     {
+      "name": "--seal",
+      "note": "panel.css",
+      "sample": "",
+      "defined": "all <code>92px</code><br>all <code>76px</code>",
+      "used": "<b>2</b> <code>.pc-greeting .pc-msg</code>, <code>.pc-seal</code> "
+     },
+     {
+      "name": "--pc-ink2",
+      "note": "panel.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--pc-ink2)\"></i>",
+      "defined": "<code>color-mix(in srgb, var(--color-card-stock-ink) 70%, var(--pc-paper))</code><br><span class=\"none\">panel.css: .pc-card</span>",
+      "used": "<b>4</b> <code>.pc-card</code>, <code>.pc-text</code>, <code>.pc-arrived</code>, <code>.pc-gfoot</code> "
+     }
+    ]
+   },
+   {
+    "id": "local-window",
+    "title": "Bookmark window",
+    "kind": "token",
+    "note": "The three dots of a browser window.",
+    "rows": [
+     {
+      "name": "--color-dot-red",
+      "note": "a window dot",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-dot-red)\"></i>",
+      "defined": "<code>#ff5f57</code>",
+      "used": "<b>1</b> <code>.bm-dots span:nth-child(1)</code> "
+     },
+     {
+      "name": "--color-dot-yellow",
+      "note": "a window dot",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-dot-yellow)\"></i>",
+      "defined": "<code>#febc2e</code>",
+      "used": "<b>1</b> <code>.bm-dots span:nth-child(2)</code> "
+     },
+     {
+      "name": "--color-dot-green",
+      "note": "a window dot",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-dot-green)\"></i>",
+      "defined": "<code>#28c840</code>",
+      "used": "<b>1</b> <code>.bm-dots span:nth-child(3)</code> "
+     }
+    ]
+   },
+   {
+    "id": "local-script",
+    "title": "Scripts",
+    "kind": "token",
+    "note": "Variables a script writes while the page runs, like the keyboard height or a label colour.",
+    "rows": [
+     {
+      "name": "--sheet-max",
+      "note": "sheet.css",
+      "sample": "",
+      "defined": "<code>min(88dvh, calc(100dvh - var(--kb, 0px) - 12px))</code><br><span class=\"none\">sheet.css: .search-overlay</span>",
+      "used": "<b>2</b> <code>.search-box</code>, <code>.search-results</code> "
+     },
+     {
+      "name": "--kb",
+      "note": "a script",
+      "sample": "",
+      "defined": "<span class=\"none\">set from script</span>",
+      "used": "<b>2</b> <code>.search-overlay</code> <span class=\"none\">in search.js</span>"
+     },
+     {
+      "name": "--lc",
+      "note": "a script",
+      "sample": "",
+      "defined": "<span class=\"none\">set from script</span>",
+      "used": "<b>2</b> <code>.floppy-label-stripe</code> <span class=\"none\">in main.js</span>"
+     },
+     {
+      "name": "--rot",
+      "note": "a script",
+      "sample": "<i class=\"sq\" style=\"border-radius:var(--rot)\"></i>",
+      "defined": "<span class=\"none\">set from script</span>",
+      "used": "<b>3</b> <code>.sh--inline::after</code>, <code>.sh-pin img</code> <span class=\"none\">in home-archive.html</span>"
+     },
+     {
+      "name": "--w",
+      "note": "a script",
+      "sample": "",
+      "defined": "<span class=\"none\">set from script</span>",
+      "used": "<b>2</b> <code>.sh-pin img</code> <span class=\"none\">in home-archive.html</span>"
+     }
+    ]
+   }
+  ],
+  "rows": []
+ }
+]

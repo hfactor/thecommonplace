@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!live) { say('Adding isn’t switched on yet. Try again soon.'); return; }
 
-    const btn = form.querySelector('.recommend-submit');
+    const btn = form.querySelector('.btn-secondary');
     btn.disabled = true;
 
     fetch(ANTILIBRARY_ENDPOINT, { method: 'POST', body: JSON.stringify(entry) })

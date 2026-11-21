@@ -1,0 +1,122 @@
+{{ define "main" }}
+{{- /* The design system, drawn with the live stylesheet. Only `hugo server` shows it; a production build prints a short line. Data: data/designsystem.json and data/designreview.json, written by scripts/design-system.py */ -}}
+{{ partial "readable-open.html" (dict "extraClass" "ds-wide") }}
+<style>
+  .notes-reading.ds-wide { max-width: 1480px; padding-inline: var(--space-8); box-sizing: border-box; }
+  .ds-layout { padding-left: 232px; }
+  .ds-side { position: fixed; top: var(--space-12); left: max(var(--space-8), calc(50vw - 740px + var(--space-8))); width: 200px; max-height: calc(100vh - var(--space-16)); overflow-y: auto; display: flex; flex-direction: column; font-size: var(--text-xs); }
+  .ds-side a { padding: 3px var(--space-2); border-radius: var(--r-sm); color: var(--color-text-muted); text-decoration: none; line-height: var(--lh-tight); }
+  .ds-side a:hover { color: var(--color-text); }
+  .ds-side a.is-on { color: var(--color-text); background: var(--color-surface); }
+  .ds-side .ds-rule { margin: var(--space-2) var(--space-2); border-top: var(--line) solid var(--color-border); }
+
+  .ds h1 { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); margin: 0 0 var(--space-6); }
+  .ds h2 { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); margin: var(--space-12) 0 var(--space-3); }
+  .ds h3 { font-family: var(--font-display); font-size: var(--text-base); font-weight: var(--weight-semibold); margin: var(--space-6) 0 var(--space-2); }
+
+  .ds-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-6) var(--space-4); }
+  .ds-tiles--wide { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .ds-tile { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+  .ds-tile-s { display: flex; align-items: center; min-height: 56px; padding: var(--space-3); background: var(--color-surface); border-radius: var(--r-sm); overflow: hidden; }
+  .ds-tile-s:empty { display: none; }
+  .ds-tile code { font: var(--text-xs) var(--font-mono); color: var(--color-text); }
+  .ds-tile span:not(.ds-tile-s) { font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ds .sq { display: block; width: 64px; height: 48px; background: var(--color-bg); border: var(--line) solid var(--color-border); }
+  .ds .sw { display: block; width: 64px; height: 28px; border: var(--line) solid var(--color-border); border-radius: var(--r-sm); }
+  .ds .dur { width: 48px; height: 16px; background: var(--color-text); border-radius: var(--r-sm); }
+  .ds .dur:hover { transform: translateX(120px); }
+  .ds .none { opacity: var(--opacity-muted); }
+
+  .ds-pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2) var(--space-4); }
+  .ds-pages li { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: var(--line) solid var(--color-border); font-size: var(--text-sm); }
+  .ds-pages a { color: var(--color-text); text-decoration: none; }
+  .ds-pages a:hover { color: var(--color-accent); }
+  .ds-pages code { font: var(--text-xs) var(--font-mono); color: var(--color-text-muted); }
+  .ds-review { list-style: none; margin: 0; padding: 0; }
+  .ds-review li { display: grid; grid-template-columns: 300px 1fr 300px; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: var(--line) solid var(--color-border); font-size: var(--text-xs); line-height: var(--lh-relaxed); color: var(--color-text-muted); }
+  .ds-review strong { font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: var(--lh-tight); color: var(--color-text); }
+  .ds-review code { font: var(--text-xs) var(--font-mono); color: var(--color-text); background: var(--color-surface); padding: 1px var(--space-1); border-radius: var(--r-xxs); }
+  @media (max-width: 639px) { .ds-layout { padding-left: 0; } .ds-side { display: none; } }
+</style>
+<div class="ds-layout">
+{{- if hugo.IsServer }}
+<aside class="ds-side" aria-label="Contents">
+  {{- range hugo.Data.designsystem }}
+  <a href="#{{ .id }}">{{ .title }}</a>
+  {{- end }}
+  <span class="ds-rule"></span>
+  <a href="#pages">Pages</a>
+  <a href="#review">Review</a>
+</aside>
+<div class="ds">
+  <h1>Design</h1>
+
+  {{ range hugo.Data.designsystem }}
+  <h2 id="{{ .id }}">{{ .title }}</h2>
+  {{ if .subsections }}
+  {{ range .subsections }}
+  <h3 id="{{ .id }}">{{ .title }}</h3>
+  <div class="ds-tiles{{ if eq .kind "component" }} ds-tiles--wide{{ end }}">
+    {{- range .rows }}
+    <div class="ds-tile"><div class="ds-tile-s">{{ .sample | safeHTML }}</div><code>{{ .name }}</code>{{ if and .short (not .sample) }}<span>{{ .short }}</span>{{ end }}</div>
+    {{- end }}
+  </div>
+  {{ end }}
+  {{ else }}
+  <div class="ds-tiles{{ if eq .kind "component" }} ds-tiles--wide{{ end }}">
+    {{- range .rows }}
+    <div class="ds-tile"><div class="ds-tile-s">{{ .sample | safeHTML }}</div><code>{{ .name }}</code>{{ if and .short (not .sample) }}<span>{{ .short }}</span>{{ end }}</div>
+    {{- end }}
+  </div>
+  {{ end }}
+  {{ end }}
+
+  <h2 id="pages">Pages</h2>
+  <h3>Static pages</h3>
+  <ul class="ds-pages">
+    {{- range hugo.Data.pages }}
+    <li><a href="{{ .url | relURL }}">{{ .title }}</a><code>{{ .url }}</code></li>
+    {{- end }}
+    <li><a href="{{ "work/" | relURL }}">Work</a><code>/work/</code></li>
+    <li><a href="{{ "404.html" | relURL }}">404</a><code>/404.html</code></li>
+  </ul>
+  <h3>Sections</h3>
+  <ul class="ds-pages">
+    <li><a href="{{ "everything/" | relURL }}">Everything</a><code>/everything/</code></li>
+    {{- range hugo.Data.types }}{{ if ne .id "pages" }}
+    <li><a href="{{ printf "%s/" .id | relURL }}">{{ .label }}</a><code>/{{ .id }}/</code></li>
+    {{- end }}{{ end }}
+    <li><a href="{{ "new/" | relURL }}">New entries</a><code>/new/</code></li>
+  </ul>
+
+  <h2 id="review">Review</h2>
+  {{ range hugo.Data.designreview }}
+  <h3>{{ .title }}</h3>
+  <ul class="ds-review">
+    {{- range .items }}
+    <li><strong>{{ .finding }}</strong><span>{{ .evidence | safeHTML }}</span><span>{{ .action | safeHTML }}</span></li>
+    {{- end }}
+  </ul>
+  {{ end }}
+</div>
+{{- else }}
+<div class="ds"><p>Nothing here.</p></div>
+{{- end }}
+</div>
+<script>
+(function () {
+  var side = document.querySelector('.ds-side'); if (!side) return;
+  var links = {}; side.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var root = document.querySelector('.notes-scroll-area');
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.ds h2[id]')).filter(function (h) { return links[h.id]; });
+  function mark() {
+    var top = (root ? root.getBoundingClientRect().top : 0) + 80, cur = heads[0];
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top <= top) cur = h; });
+    side.querySelectorAll('a.is-on').forEach(function (a) { a.classList.remove('is-on'); });
+    if (cur && links[cur.id]) { links[cur.id].classList.add('is-on'); links[cur.id].scrollIntoView({ block: 'nearest' }); }
+  }
+  (root || window).addEventListener('scroll', mark, { passive: true }); mark();
+})();
+</script>
+{{ partial "readable-close.html" (dict "page" .) }}
+{{ end }}

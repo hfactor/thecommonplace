@@ -1,0 +1,49 @@
+/* ── Colours of objects: the edge cases ──────────────────────────────────────────────────────────────────────
+   tokens.css holds the shared palette that every page uses (--color-bg, -surface, -text, -text-muted, -border, -accent,
+   -recommend, -overlay). This file holds the colours of things with their own look: paper, a cover, metal, a post
+   card, a window dot. They are NOT part of the shared palette.
+   Naming: every colour token is --color-{what it is used as}. Never the object it first appeared on: a cream fill is
+   --color-paper whether it is a torn card, a note or the edge of a book's pages.
+   Rules: a raw colour is written here or in tokens.css and nowhere else. A darker or lighter version of one of these is
+   mixed with color-mix, not added as a new colour. The floppy disk keeps one fixed palette in both themes: it is a
+   physical object and does not swap colours. */
+
+:root {
+  /* The floppy disk is a physical object, so it looks the same in both themes: no swap. These are its original light-theme colours. */
+  --color-floppy-shell: #3e4049;  --color-floppy-shell-dark: #16171b;
+  --color-floppy-metal: #b0b0b0;  --color-floppy-metal-light: #d4d4d4;
+  --color-floppy-slot: #eaeaea;   --color-floppy-slot-edge: #c8c8c8;  --color-floppy-screw: #a8a8a8;
+  --color-floppy-label: #e2dfd2;  --color-floppy-label-rule: #2a2b30;
+  --color-floppy-ink: #222018;    --color-floppy-ink-2: #6a6050;
+  /* The stripe across the top of a floppy label: one of six, chosen from the project's title */
+  --color-floppy-stripe-1: #1c3461;  --color-floppy-stripe-2: #6b1c24;  --color-floppy-stripe-3: #1a4a2e;
+  --color-floppy-stripe-4: #4a2a0a;  --color-floppy-stripe-5: #2a1a4a;  --color-floppy-stripe-6: #0a3a4a;
+
+  /* An off-white that stays the same in both themes: text on a dark cover, and the greeting card */
+  --color-paper-white: #f4f4f2;
+
+  /* A dark cover, the same in both themes: the notebook */
+  --color-cover:     #33343b;
+
+  /* Post card stock: light cardstock with ink, the same in both themes */
+  --color-card-stock:      #F0E2B6;
+  --color-card-stock-ink:  #2b2416;
+  --color-card-stock-line: #5a3a1e;   /* the rules and boxes */
+  --color-stamp:           #1f4aa8;   /* the postmark */
+
+  /* The three dots of a window (the bookmark card) */
+  --color-dot-red:    #ff5f57;
+  --color-dot-yellow: #febc2e;
+  --color-dot-green:  #28c840;
+
+}
+
+[data-theme="chalk"] {
+  --color-paper:     #f1ebdc;   /* cream: torn card, note, the edge of a book's pages */
+
+}
+
+[data-theme="ink"] {
+  --color-paper:     #2d2b25;
+
+}

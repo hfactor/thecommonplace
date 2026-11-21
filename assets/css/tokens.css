@@ -1,20 +1,31 @@
 :root {
   /* ── Typefaces ──────────────────────────────────── */
-  --font:         'Public Sans', 'Manjari', -apple-system, sans-serif;
-  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-malayalam: 'Manjari';   /* the Malayalam typeface: both stacks below fall back to it for Malayalam */
+  --font:         'Public Sans', var(--font-malayalam), -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font-malayalam), sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* code */
+  --font-serif:   Georgia, 'Times New Roman', serif;                    /* the big quote mark on the Work page */
 
-  /* ── Type scale · true Major Second (1.125) · 16px base ─
-     Each step is base × 1.125^n, rounded to the nearest px:
-     sm 14 · base 16 · md 18 · lg 20 · xl 22. Capped at xl — no 2xl/3xl. ── */
+  /* ── Type scale · four steps ───────────────────────
+     xs 12 (tags, captions, the smallest) · sm 14 (small text, the Index) · base 16 (text) · lg 20 (every heading).
+     No other size is written anywhere. ── */
+  --text-xs:   12px;
   --text-sm:   14px;
   --text-base: 16px;
-  --text-md:   18px;
   --text-lg:   20px;
-  --text-xl:   22px;
 
-  /* ── Jumbo — decorative watermark numerals only (month/category labels
-     behind the card scroller and list view), not part of the reading scale ── */
+  /* ── Jumbo: decorative watermark numerals only (month and category labels, Index letters), not part of the reading scale ── */
   --text-jumbo: clamp(36px, 6vw, 72px);
+
+  /* ── Letter spacing · three ───────────────────────── */
+  --tracking-display: -0.03em;   /* the big display type */
+  --tracking-tight:   -0.02em;   /* headings and titles */
+  --tracking-wide:    0.06em;    /* small capitals and numbers */
+
+  /* ── Opacity · two ─────────────────────────────────
+     faint: hints and things that should recede. muted: secondary icons, notes and anything slightly dimmed. ── */
+  --opacity-faint:  0.4;
+  --opacity-muted:  0.6;
 
   /* ── Weights ────────────────────────────────────── */
   --weight-normal:   400;
@@ -23,27 +34,42 @@
   /* ── Line heights ───────────────────────────────── */
   --lh-display: 1.2;
   --lh-tight:   1.35;
+  --lh-normal:  1.5;   /* the page default */
   --lh-relaxed: 1.6;
   --lh-prose:   1.75;
 
+  /* ── Lines · two ───────────────────────────────────
+     line: the hairline around and between things. line-strong: a rule that should be seen (a quote, an avatar ring). ── */
+  --line:        1px;
+  --line-strong: 2px;
+
   /* ── Border radius ──────────────────────────────── */
-  --r-xs:   4px;
-  --r-sm:   8px;
-  --r:      12px;
-  --r-pill: 20px;
-  --r-full: 50%;
+  --r-xxs:  2px;     /* paper edges: books, photos, notebooks */
+  --r-sm:   8px;     /* controls and small surfaces: buttons, fields, menu items, chips */
+  --r:      12px;    /* panels: cards, dialogs, sheets, menus */
+  --r-round: 999px;  /* pills and circles */
+
+  /* ── Screen sizes ──────────────────────────────────
+     A media query cannot read a variable, so these are written out. One size matters: PHONE is max-width 639px (and
+     640px and up is everything else). The bar has one extra step, NARROW PHONE, max-width 479px, where its labels
+     shorten. No other width is used. ── */
 
   /* ── Layout ─────────────────────────────────────── */
   --ftr-h:     76px; /* fixed footer pill height + bottom offset — content
                          needs this much clearance so the pill never overlaps
                          the last line of text */
-  --gap:       28px;
-  --gap-sm:    20px;
+  --clear-bar: calc(var(--ftr-h) + var(--space-6));   /* the room left under a page so the bar never covers the last line */
+  --page-top:  clamp(56px, 11vh, 112px);   /* the room above a reading page */
+  --size-icon:    16px;   /* a small glyph */
+  --size-badge:   20px;   /* a round badge or icon button */
+  --size-control: 32px;   /* the height of a bar control or a round icon button */
   --content-w: 560px; /* shared reading-column width — static pages, notes,
                           list view, card track, and the header row all
                           center on this same value */
 
-  /* ── Spacing scale ──────────────────────────────── */
+  /* ── Spacing · a 4px grid with one half step ────────
+     padding, margin and gap use only these. Anything else is a width, a height or a position, not spacing. ── */
+  --space-half: 2px;
   --space-1:  4px;
   --space-2:  8px;
   --space-3:  12px;
@@ -52,138 +78,69 @@
   --space-8:  32px;
   --space-10: 40px;
   --space-12: 48px;
+  --space-16: 64px;
 
-  /* ── Z-index layers ─────────────────────────────── */
-  --z-elevated: 10;
-  --z-header:   20;
-  --z-tooltip:  50;
-  --z-sheet:    500;
-  --z-modal:    400;
+  /* ── Layers · three ──────────────────────────────────
+     page: anything raised inside a page (a sticky rail, a sticker, a tooltip). dialog: menus and dialogs.
+     sheet: the side sheet and pinned stickers, above everything. ── */
+  --z-page:   20;
+  --z-dialog: 400;
+  --z-sheet:  500;
 
-  /* ── Transitions ────────────────────────────────── */
-  --dur-fast:     0.12s;
-  --dur-quick:    0.15s;
-  --dur-base:     0.2s;
-  --dur-med:      0.18s;
-  --dur-reveal:   0.22s;
-  --dur-hover:    0.25s;
-  --dur-slow:     0.3s;
-  --dur-entrance: 0.9s;
+  /* ── Motion · named by what moves ───────────────────
+     duration-ui: every change in the interface (hover colour, a menu opening, a card lifting). duration-page: a page arriving.
+     ease-ui: the usual curve. ease-arrive: things that arrive with a small overshoot (dialogs, tooltips). ── */
+  --duration-ui:   0.2s;
+  --duration-page: 0.9s;
+  --ease-ui:       cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-arrive:   cubic-bezier(0.34, 1.2, 0.64, 1);
 
-  /* ── Easing curves ──────────────────────────────── */
-  --ease-bounce:       cubic-bezier(0.34, 1.2, 0.64, 1);
-  --ease-snap:         cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-reveal:       cubic-bezier(0.7, 0, 0.3, 1);
-  --ease-reveal-hover: cubic-bezier(0.8, 1, 0.7, 1);
+  /* ── Shadow · four elevations ────────────────────────
+     1 rest: objects lying on the page (notebooks, notes, cards, photos, bookmarks).
+     2 raised: the same objects when you point at them.
+     3 floating: menus, previews, the bar, tooltips.
+     4 overlay: dialogs and sheets.
+     Light falls from the upper right, so shadows fall to the lower left. A book's own 3D is not here (cards.css). ── */
+  --shadow-1: -3px 4px 10px rgba(0,0,0,.12);
+  --shadow-2: -5px 8px 16px rgba(0,0,0,.20);
+  --shadow-3: 0 0 0 0.5px rgba(0,0,0,0.07), 0 1px 0 0 rgba(255,255,255,0.85) inset, 0 -1px 0 0 rgba(0,0,0,0.04) inset, 0 4px 16px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06);
+  --shadow-4: 0 8px 40px rgba(0,0,0,0.18);
+  --color-overlay:  rgba(0,0,0,0.30);   /* behind dialogs */
+  --color-shade:        rgba(0,0,0,0.36);        /* a dark overlay for edges, spines and drop shadows. A softer one is mixed from it */
+  --color-shade-light:  rgba(255,255,255,0.20);   /* a white overlay for a sheen or an edge */
+  --color-recommend: #f0b429;   /* recommended: one yellow in both themes */
 
-  /* ── Shadows ────────────────────────────────────── */
-  --shadow-sm:  0 2px 12px rgba(0,0,0,0.08);
-  --shadow-md:  0 4px 20px rgba(0,0,0,0.12);
-  --shadow-lg:  0 8px 40px rgba(0,0,0,0.18);
-  --overlay:    rgba(0,0,0,0.30);
 
-  /* ── Mac traffic-light dots (bookmark card) ─────── */
-  --mac-dot-red:    #ff5f57;
-  --mac-dot-yellow: #febc2e;
-  --mac-dot-green:  #28c840;
 }
 
 /* ── Chalk — light ──────────────────────────────────── */
 [data-theme="chalk"] {
-  --bg:            #ffffff;
-  --surface:       #fafafa;
-  --surface2:      #f3f3f3;
-  --ink:           #111111;
-  --ink2:          #555555;
-  --border:        #e0e0e0;
-  --border-light:  #efefef;
-  --accent:        #113e9f;
-  --accent-subtle: rgba(91, 143, 255, 0.15);
-
-  /* ── Recommendation badge ───────────────────────── */
-  --rec-color:       #8a6000;
-  --rec-color-hover: #6b4a00;
-  --rec-bg:          rgba(166,124,0,0.09);
-  --rec-bg-hover:    rgba(166,124,0,0.16);
-
-  /* ── Book spine ─────────────────────────────────── */
-  --spine-from: #dedad2;
-  --spine-to:   #ede8e0;
-
-  /* ── Floppy disk ────────────────────────────────── */
-  --floppy-body:          #3e4049;
-  --floppy-body-dark:     #16171b;
-  --floppy-metal:         #b0b0b0;
-  --floppy-metal-light:   #d4d4d4;
-  --floppy-slot:          #eaeaea;
-  --floppy-slot-edge:     #c8c8c8;
-  --floppy-screw:         #a8a8a8;
-  --floppy-label-bg:      #e2dfd2;
-  --floppy-label-divider: #2a2b30;
-  --floppy-text:          #222018;
-  --floppy-text2:         #6a6050;
-
-  /* ── Field-note cover (notebook cards) ──────────── */
-  --fn-cover:  #26272c;
-  --fn-title:  #f2f0ea;
-  --fn-thread: rgba(255, 255, 255, 0.32);
-
-  /* ── Torn paper (list cards) ─────────────────────── */
-  --paper-bg:    #f7f2e4;
-  --paper-text:  #2a2818;
-  --paper-shadow: rgba(0, 0, 0, 0.16);
+  --ghost-opacity: 0.06;   /* the watermark: month and category names in the Log, letters in the Index. Stronger in dark, where a pale word on a dark page vanishes */
+  --color-bg:            #ffffff;
+  --color-surface:       #f5f5f5;
+  --color-text:           #111111;
+  --color-text-muted:          #555555;
+  --color-border:        #e8e8e8;
+  --color-accent:        #113e9f;
+  --color-accent-soft: rgba(91, 143, 255, 0.15);
 
 }
 
 /* ── Ink — dark ─────────────────────────────────────── */
 [data-theme="ink"] {
-  --bg:            #0f0f0f;
-  --surface:       #1a1a1a;
-  --surface2:      #242424;
-  --ink:           #ededed;
-  --ink2:          #aaaaaa;
-  --border:        #2e2e2e;
-  --border-light:  #222222;
-  --accent:        #5b8fff;
-  --accent-subtle: rgba(91, 143, 255, 0.30);
+  --ghost-opacity: 0.16;
+  --color-bg:            #0f0f0f;
+  --color-surface:       #1f1f1f;
+  --color-text:           #ededed;
+  --color-text-muted:          #aaaaaa;
+  --color-border:        #282828;
+  --color-accent:        #5b8fff;
+  --color-accent-soft: rgba(91, 143, 255, 0.30);
 
-  --shadow-sm:  0 2px 12px rgba(0,0,0,0.40);
-  --shadow-md:  0 4px 20px rgba(0,0,0,0.45);
-  --shadow-lg:  0 8px 40px rgba(0,0,0,0.50);
-  --overlay:    rgba(0,0,0,0.55);
-
-  /* ── Recommendation badge ───────────────────────── */
-  --rec-color:       #f0b429;
-  --rec-color-hover: #f5c842;
-  --rec-bg:          rgba(240,180,41,0.15);
-  --rec-bg-hover:    rgba(240,180,41,0.22);
-
-  /* ── Book spine ─────────────────────────────────── */
-  --spine-from: #2a2824;
-  --spine-to:   #3a3830;
-
-  /* ── Floppy disk ────────────────────────────────── */
-  --floppy-body:          #2a2b30;
-  --floppy-body-dark:     #0f0f12;
-  --floppy-metal:         #555560;
-  --floppy-metal-light:   #6a6a78;
-  --floppy-slot:          #1a1a20;
-  --floppy-slot-edge:     #333340;
-  --floppy-screw:         #444455;
-  --floppy-label-bg:      #2a2820;
-  --floppy-label-divider: #1a1814;
-  --floppy-text:          #ccc8b8;
-  --floppy-text2:         #8a8070;
-
-  /* ── Field-note cover (notebook cards) ──────────── */
-  --fn-cover:  #37383f;
-  --fn-title:  #f2f0ea;
-  --fn-thread: rgba(255, 255, 255, 0.22);
-
-  /* ── Torn paper (list cards) ─────────────────────── */
-  --paper-bg:    #2b2924;
-  --paper-text:  #e9e4d2;
-  --paper-shadow: rgba(0, 0, 0, 0.45);
+  --shadow-1: -3px 4px 10px rgba(0,0,0,.35);
+  --shadow-2: -5px 8px 16px rgba(0,0,0,.5);
+  --shadow-3: 0 0 0 0.5px rgba(255,255,255,0.10), 0 1px 0 0 rgba(255,255,255,0.10) inset, 0 4px 16px rgba(0,0,0,0.35), 0 12px 40px rgba(0,0,0,0.28);
+  --shadow-4: 0 8px 40px rgba(0,0,0,0.50);
+  --color-overlay:  rgba(0,0,0,0.55);
 
 }

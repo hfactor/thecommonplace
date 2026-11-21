@@ -43,7 +43,7 @@
 <meta name="description" content="{{ $desc }}">
 {{ with $keywords }}<meta name="keywords" content="{{ . }}">{{ end }}
 <meta name="author" content="Hiran Venugopalan">
-<meta name="robots" content="{{ if eq .Section "work" }}noindex, nofollow{{ else }}index, follow{{ end }}">
+<meta name="robots" content="{{ if or (eq .Section "work") .Params.noindex }}noindex, nofollow{{ else }}index, follow{{ end }}">
 <link rel="canonical" href="{{ $canonicalURL }}">
 
 <!-- Open Graph -->

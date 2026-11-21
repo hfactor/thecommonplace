@@ -9,9 +9,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 hugo server          # local dev at localhost:1313
 hugo --minify        # production build → public/
+python3 scripts/design-system.py   # refresh /design/ and run the design checks (see the Design section)
 ```
 
 No npm, no build pipeline. Pure Hugo + vanilla JS + CSS.
+
+**Before touching any style, read the "Design: what we are building" section below.** It says what the design is for, what finished looks like, and where each kind of value lives.
 
 ---
 
@@ -126,7 +129,7 @@ YAML-driven, not markdown content files.
 ## Key Layouts
 
 ### The two views: Index and Log
-Every listing page (`/everything/`, `/new/` and each type's page: Reading, Bookmarks, Projects, Scenes, Uses) is drawn in the browser from `DATA`, in one of two views. The choice is remembered across pages (`localStorage['view']` = `index` or `log`, default Log). Internally `viewMode` is `'list'` (Index) or `'card'` (Log).
+Every listing page (`/everything/`, `/new/` and each type's page: Reading, Bookmarks, Projects, Scenes, Uses) is drawn in the browser from `DATA`, in one of two views. The choice is remembered across pages (`sessionStorage['view']` = `index` or `log`; every new visit opens in Log). Internally `viewMode` is `'list'` (Index) or `'card'` (Log).
 - **Log** (`cView`): cards, newest first, grouped by `group_by` (month by default). Horizontal scroll on phones, columns on desktop.
 - **Index** (`lView`): A to Z list under big ghost letters, with a search line and a letter rail. Grouped by `index_group`. Search exists only here (⌘K focuses it).
 - Server side the section pages draw no cards. `layouts/partials/section-page.html` outputs an empty shell plus a hidden `<nav class="entry-links">` of links (crawlable, and shown without JS). Each entry's own page stays server-rendered.
@@ -197,51 +200,78 @@ URL reflects active state: `/reading/`, `/bookmarks/`, `/everything/`, etc. Hist
 
 ---
 
-## CSS System (`assets/css/`)
+## Design: what we are building
 
-### `tokens.css`
-Single source of truth for all design tokens.
+### The beliefs behind every choice
+1. **Personal website.** This is one person's corner of the internet, not a product and not a template. It should feel made by someone.
+2. **Readability first, and the mobile experience.** The words come first. Most people read on a phone, so the phone is where every page has to work well.
+3. **Celebrate the content type.** A book, a bookmark, a project, a scene and a note are different things, so each has its own design. Books look like books, projects look like floppy disks, scenes look like a stack of photos. Respect what a thing is (an Indian post card keeps its shape) and never redesign one without being asked.
+4. **Let the design change with the context.** Things that are alike do not have to be identical. A tag in a list and a tag in a dialog are cousins. A few shared values give them a family resemblance, and each place decides the rest.
+5. **Scalable.** A few more content types tomorrow, or a hundred more notes, should work the same way without redoing the design.
 
-**Type scale** (Major Second, 14px base, responsive clamp):
-`--text-sm` → `--text-base` → `--text-md` → `--text-lg` → `--text-xl` → `--text-2xl` → `--text-3xl`
+### The end state (what "done" means)
+The design is finished when all of this is true, and `scripts/design-system.py` checks most of it:
+- **One small system.** Every value on every page (colour, text size, spacing, radius, shadow, motion, opacity, line weight) comes from a token in `tokens.css`, and every repeated part (button, field, tag, heading, paragraph) comes from a recipe in `components.css`. There is no raw colour, font size, radius, padding or duration written in a rule.
+- **Content types keep their own character.** What belongs to one thing (a book's 3D, the floppy's colours, the post card's paper) lives with that thing, in `objects.css` or in that thing's own block, and is named as local. Nothing outside it reaches for it.
+- **Nothing unused and nothing missing.** If it exists in the CSS it is listed on `/design/`. If it is not used anywhere, it is deleted.
+- **Both themes and the phone work.** Light and dark carry the same meaning in every colour (a physical object like the floppy does not swap). One phone breakpoint. No text below 12px.
+- **A new type is cheap.** Adding a type means adding data and, if it needs its own look, one small block of its own CSS built from the tokens. It never means changing the system.
 
-**Weights**: `--weight-normal: 400`, `--weight-semibold: 500`
-Note: `--weight-semibold` is actually 500 (medium) — naming predates a heavier semibold being added.
+### Three layers
+1. **Global system** (`tokens.css` and `components.css`). Used by every page, same meaning everywhere.
+2. **Local, by content type or object** (`objects.css`, plus a type's own block in `cards.css`, `panel.css` and so on). The look of one thing. Allowed to differ, by belief 3 and 4.
+3. **Pages** (`layout.css`, `header.css`, `list.css`, `sheet.css`, `home.css` and the rest). They place parts (width, grid, position) and never restyle a global part.
 
-**Colors** (two themes, `data-theme="chalk"` / `data-theme="ink"`):
-- `--ink` — primary text
-- `--ink2` — secondary/muted text (no `--ink3`, it does not exist)
-- `--bg`, `--surface`, `--surface2` — backgrounds, lightest to darkest
-- `--accent` — interactive highlight colour
-- `--accent-subtle` — light accent tint for inline link backgrounds
-- `--border`, `--border-light`
+**Where does a new value go?** If two different content types or pages need it for the same meaning, it is global. If it defines how one content type looks, it is local to that type and is named by what it is used as, not by the page. If a place needs a slightly different version of a global part, give it a variant of that part, not a copy.
 
-**Glass tokens** (per theme — used by `.pill-hdr`):
-- `--glass-bg` — semi-transparent background (dark: white 5%, light: black 4%)
-- `--glass-border` — subtle edge border
-- `--glass-shadow` — inset top-edge highlight + outer drop shadow
-- `--glass-highlight` — `::before` specular gradient, fades from top
+### The tokens and recipes (all in `tokens.css` and `components.css`)
+- **Colour.** Every colour token is `--color-{what it is used as}`. Global, nine plus two overlays, two themes: `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-accent`, `--color-accent-soft`, `--color-recommend`, `--color-overlay`, `--color-shade` (a softer one is mixed with `color-mix`), `--color-shade-light`. Local, in `objects.css`: paper (`--color-paper`, `--color-paper-white`), the notebook cover (`--color-cover`), the floppy's fixed palette (`--color-floppy-*`, including six label stripes), the post card (`--color-card-stock*`, `--color-stamp`) and the window dots (`--color-dot-*`). A darker or lighter version of a colour is mixed, never added. A raw colour is written only in those two files.
+- **Type.** Four steps and a display size, never a raw size. `--text-xs` 12 (tags, captions, the smallest), `--text-sm` 14, `--text-base` 16, `--text-lg` 20 (headings), `--text-jumbo` (the watermark only). Typefaces `--font` (Public Sans), `--font-display` (Bricolage Grotesque), `--font-malayalam` (Manjari, the fallback in both stacks), `--font-mono`, `--font-serif`. Weights `--weight-normal` 400 and `--weight-semibold` 500. Letter spacing `--tracking-display`, `-tight`, `-wide`. Line height `--lh-display` 1.2, `--lh-tight` 1.35, `--lh-normal` 1.5 (the page default), `--lh-relaxed` 1.6, `--lh-prose` 1.75.
+- **Headings** in content (inside `.sp-text`): h1, h2 and h3 are 20px, h4 is 16px, h5 is 14px, h6 is 12px in capitals. All semibold, display face. One recipe, `.title`, sets the face, weight and tracking.
+- **Spacing.** A 4px grid with one half step: `--space-half` 2, then 4, 8, 12, 16, 24, 32, 40, 48, 64 as `--space-1` to `--space-16`. Padding, margin and gap use only these (a hairline `1px` or `0` is the exception). `--clear-bar` is the room under a page so the bar never covers the last line.
+- **Lines.** `--line` 1px (a hairline) and `--line-strong` 2px (a rule that should be seen).
+- **Radius.** `--r-xxs` 2 (paper edges), `--r-sm` 8 (controls), `--r` 12 (panels), `--r-round` (pills and circles).
+- **Shadow.** Four elevations, 1 rest, 2 raised, 3 floating (menus, the bar), 4 overlay (dialogs, sheets). Light falls from the upper right, so shadows fall to the lower left. A book's 3D is the book's own property in `cards.css`, not a token.
+- **Motion.** `--duration-ui` 0.2s (every change in the interface) and `--duration-page` 0.9s (a page arriving). Curves `--ease-ui` and `--ease-arrive` (dialogs and tooltips). The loading skeleton is the one loop.
+- **Opacity.** `--opacity-faint` 0.4 and `--opacity-muted` 0.6. The watermark has its own `--ghost-opacity`, stronger in dark.
+- **Layout and layers.** `--content-w`, `--ftr-h`, `--page-top`, icon sizes `--size-icon` 16, `--size-badge` 20, `--size-control` 32, and three layers `--z-page`, `--z-dialog`, `--z-sheet`.
+- **Screen sizes.** Phone is `max-width: 639px` and everything else is 640 and up. The bar has one extra step, narrow phone `max-width: 479px`. A media query cannot read a variable, so these are written out. A component changes its layout on a phone rather than shrinking its text.
+- **Components** (`components.css`). Buttons `.btn` plus `.btn-primary` and `.btn-secondary` (one size, 14px, a filled action), `.btn-ghost`, `.btn-link`; icon buttons `.btn-icon` and `.btn-icon-round`; `.input` and `.input-line`; `.tag`, `.tag-pill`, `.tag-dot`, `.tag-quiet`, `.tag-rec`; `.mark` and `.mark-rec`; heading `.title`; text `.text`, `.text-short`, `.text-small`; `.honeypot`. A focus ring (`:focus-visible`) is global, for keyboard users. Dialogs are `.work-modal-backdrop` > `.work-modal` with the `.wm-*` parts, used by Work, Post Cards and Contact.
 
-### Link/hover conventions
-- Nav and content links: `--ink2` default → `--ink` on hover
-- Inline text links: `--ink` + `background: var(--accent-subtle)` → `--accent` on hover
-- Interactive accent: `--accent` (filter active states, wikilinks, backlinks)
-- Cards: image `scale(1.05)` on hover + title → `--accent`
-- No `text-decoration: underline` on any link (removed for consistency)
+### Sheets and dialogs (one pattern each)
+- **Content sheets** (Reading, Bookmarks, Uses) open in the one `#sheetOverlay`, built in `assets/js/sheet.js`; Reading and Bookmark pages repeat the same markup server side (`layouts/reading/single.html`, `layouts/bookmarks/single.html`). Every sheet reads **Title, Tags, Content, then a foot**. The foot (`.modal-foot`) holds one `.btn-primary` on the left ("View book", "Visit page", "View product", made by `sheetAction()`) and the date on the right. No type badge. Titles are plain text, never links; the cover or product image may link. The look of the object (the book's cover, the bookmark's browser bar, the Uses tile at 50:50) stays with that type.
+- **Dialogs** (Work, Post Cards, Contact) are `.work-modal-backdrop` > `.work-modal` with the `.wm-*` parts.
+- **A new sheet** follows the same order and the same foot. A new dialog uses the dialog parts.
+- **Index rows with a link** (Uses, Bookmarks): a row opens its sheet; the right side of the row (30% to 55%) is its own link to the page, drawn as the row's quiet tag (`.ix-link`). Reading shows its sub category, Projects and Scenes month and year.
+
+### Pages
+Every static page (About, Antilibrary, Colophon, Now, Personal Websites, Post Cards, UXFOSS) opens with the one `partials/page-head.html`: title, an optional "Updated" line, then the intro text. The first block after it is always 32px below. Work has its own header on purpose. What follows the head is the page's own (a form, a list, a grid), built from the shared `al-*` list parts where it is a list.
+`/design/` lists every static page and section as links (from `data/pages.yaml` and `data/types.yaml`, plus Work and 404 by hand). A new page goes in `data/pages.yaml` and then appears there and in the Index.
+
+### How to check, and how to extend
+- Run `python3 scripts/design-system.py`. It discovers every token, local variable and shared class from the CSS, searches the CSS, templates, scripts and content for where each is used, prints anything unused, and runs the checks (raw colours, font sizes, radii, spacing, letter spacing, line height, opacity, inline typefaces, inline styles, extra breakpoints). All checks should stay at zero.
+- Look at `/design/` while `hugo server` runs. It is plain tiles drawn with the live stylesheet, a fixed side list and a short review part. It is hidden from search and shows nothing in a production build. Its data is `data/designsystem.json` and `data/designreview.json`, written by the script.
+- Adding a content type or a new look: see "Type System" below for the data side. For the look, build it from tokens, keep any colours that belong only to it in `objects.css`, add a recipe to `components.css` only if two places need it, and run the script.
+
+### Link and hover conventions
+- Nav and content links: `--color-text-muted` default, `--color-text` on hover.
+- Inline text links: `--color-text` with `--color-accent-soft` behind, `--color-accent` on hover.
+- Filled buttons soften slightly on hover and never change colour. Log cards deepen their shadow, and only the book keeps a slight tilt. Index rows turn into a dark cell.
+- No underline on any link.
 
 ### File breakdown
 | File | Covers |
 |---|---|
-| `tokens.css` | All design tokens |
-| `layout.css` | Base layout, app shell, mobile/desktop column structure |
-| `header.css` | Top nav, filter UI, FAB, search, notes navigation, sheet panels |
-| `cards.css` | Cards used in the Log view (book, bookmark, scenes stack, uses, floppy) |
-| `pages.css` | Gallery grid (uses + projects), gallery header, card styles for both |
-| `panel.css` | Single-item reading view, notes content, colophon, antilibrary, now page |
-| `sheet.css` | Sheet/overlay panel styles |
-| `list.css` | Index view (A to Z list, letter rail, search line) |
-| `home.css` | Homepage only |
-| `animations.css` | Shared transitions and animations |
+| `tokens.css` | Every global token, light and dark |
+| `objects.css` | Colours that belong to one object (paper, cover, floppy, post card, window dots) |
+| `components.css` | The shared parts and recipes: button, input, tag, mark, heading, text, icon button, focus |
+| `layout.css` | Base layout, app shell, column structure |
+| `header.css` | The bar and its menus, search, notes navigation |
+| `cards.css` | The Log cards (book, bookmark, scenes stack, uses, floppy, notebook, torn card) |
+| `panel.css` | Content pages, notes, colophon, antilibrary, post cards, now |
+| `sheet.css` | The side sheet and the search overlay |
+| `list.css` | The Index view |
+| `home.css`, `work.css`, `stickers.css`, `animations.css` | The home page, the Work page and its dialogs, stickers, shared animations |
 
 ---
 

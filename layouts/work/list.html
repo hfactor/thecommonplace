@@ -9,7 +9,7 @@
           <span class="work-title-eyebrow">Design, Product &amp; Technology</span>
           <span class="work-title-name">Hiran Venugopalan</span>
         </h1>
-        <a class="work-resume" href="{{ "resume/Hiran-Venugopalan-Resume.pdf" | relURL }}" download>
+        <a class="btn btn-ghost" href="{{ "resume/Hiran-Venugopalan-Resume.pdf" | relURL }}" download>
           <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9"/></svg>
           Resume
         </a>
@@ -30,7 +30,7 @@
             {{- range .paras }}
             <p class="work-role-body">{{ . }}</p>
             {{- end }}
-            {{- if .private }}<button type="button" class="work-role-case" data-work-modal-open data-role="{{ .role }}" data-org="{{ .org }}" aria-label="Inquire about this role"><svg class="work-role-case-icon" viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="8" height="6" rx="1.5"/><path d="M5 6.5V4.5a2 2 0 0 1 4 0v2"/></svg>Inquire</button>{{ end }}
+            {{- if .private }}<button type="button" class="btn btn-ghost" data-work-modal-open data-role="{{ .role }}" data-org="{{ .org }}" aria-label="Inquire about this role"><svg class="work-role-case-icon" viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="8" height="6" rx="1.5"/><path d="M5 6.5V4.5a2 2 0 0 1 4 0v2"/></svg>Inquire</button>{{ end }}
             {{- with .quote }}
             {{- $parts := split .name " " }}
             {{- $initials := upper (printf "%s%s" (substr (index $parts 0) 0 1) (substr (index $parts (sub (len $parts) 1)) 0 1)) }}
@@ -100,28 +100,28 @@
             <form class="wm-form" id="workInterestForm">
               <label class="wm-field">
                 <span class="wm-label">Work email</span>
-                <input type="email" class="wm-input" id="workInterestEmail" autocomplete="email" placeholder="you@company.com" required>
+                <input type="email" class="input" id="workInterestEmail" autocomplete="email" placeholder="you@company.com" required>
               </label>
               <label class="wm-field">
                 <span class="wm-label">Message <span class="wm-optional">(optional)</span></span>
-                <textarea class="wm-input wm-textarea" id="workInterestMessage" rows="3" placeholder="What are you building, or what would you like to see?"></textarea>
+                <textarea class="input" id="workInterestMessage" rows="3" placeholder="What are you building, or what would you like to see?"></textarea>
               </label>
-              <input type="text" name="company" id="workInterestCompany" class="wm-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <button type="submit" class="wm-primary" id="workInterestSubmit">Send message</button>
+              <input type="text" name="company" id="workInterestCompany" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="submit" class="btn btn-primary" id="workInterestSubmit">Send message</button>
               <p class="wm-hint" id="workInterestHint" hidden></p>
             </form>
-            <div class="wm-done" id="workInterestDone" role="status" hidden>
-              <h3 class="wm-done-title">Thanks, got it.</h3>
+            <div id="workInterestDone" role="status" hidden>
+              <h3 class="wm-title">Thanks, got it.</h3>
               <p class="wm-copy">I'll get back to you on the email you shared.</p>
             </div>
 
-            <div class="wm-alt" data-wm-intro>
-              <button type="button" class="wm-toggle" id="workGateToggle" aria-expanded="false">Have a password?</button>
-              <form class="wm-gate" id="workGateForm" hidden>
-                <input type="password" class="wm-input" id="workGatePassword" placeholder="Password" autocomplete="off" aria-label="Password">
-                <button type="submit" class="wm-secondary work-gate-submit">View</button>
+            <div class="work-gate" data-wm-intro>
+              <button type="button" class="btn btn-link" id="workGateToggle" aria-expanded="false">Have a password?</button>
+              <form class="work-gate-row" id="workGateForm" hidden>
+                <input type="password" class="input" id="workGatePassword" placeholder="Password" autocomplete="off" aria-label="Password">
+                <button type="submit" class="btn btn-ghost work-gate-submit">View</button>
               </form>
-              <p class="wm-error" id="workGateError" role="alert" hidden>That password isn't right.</p>
+              <p class="wm-hint" id="workGateError" role="alert" hidden>That password isn't right.</p>
             </div>
           </div>
         </div>

@@ -53,13 +53,13 @@
       </svg>
     </button>
     <div class="pt-nav-menu sf-nav-menu" aria-hidden="true">
-      <a class="pt-nav-link{{ if eq $cur "/everything/" }} pt-nav-link--active{{ end }}" href="{{ "everything" | relURL }}">Everything <span class="pt-nav-count">{{ $everythingTotal }}</span></a>
+      <a class="pt-nav-link{{ if eq $cur "/everything/" }} pt-nav-link--active{{ end }}" href="{{ "everything" | relURL }}">Everything <span class="mark">{{ $everythingTotal }}</span></a>
       {{- range hugo.Data.types }}
         {{- if .in_dropdown }}
-        <a class="pt-nav-link{{ if strings.HasPrefix $cur (printf "/%s" .id) }} pt-nav-link--active{{ end }}" href="{{ .id | relURL }}">{{ .label }} <span class="pt-nav-count">{{ index $countFor .id }}</span></a>
+        <a class="pt-nav-link{{ if strings.HasPrefix $cur (printf "/%s" .id) }} pt-nav-link--active{{ end }}" href="{{ .id | relURL }}">{{ .label }} <span class="mark">{{ index $countFor .id }}</span></a>
         {{- end }}
       {{- end }}
-      <a class="pt-nav-link sf-menu-new{{ if strings.HasPrefix $cur "/new/" }} pt-nav-link--active{{ end }}" href="{{ "new" | relURL }}">New entries <span class="pt-nav-count">{{ $newCount }}</span></a>
+      <a class="pt-nav-link sf-menu-new{{ if strings.HasPrefix $cur "/new/" }} pt-nav-link--active{{ end }}" href="{{ "new" | relURL }}">New entries <span class="mark">{{ $newCount }}</span></a>
       {{- /* On phones the bar has no room for these two, so they sit at the foot of this menu (desktop has them in the bar) */}}
       <a class="pt-nav-link sf-menu-tool sf-menu-tool--first sf-menu-view" href="#" onclick="fabToggleView(); return false" hidden>Log view</a>
       <a class="pt-nav-link sf-menu-tool sf-menu-theme" href="#" onclick="fabToggleTheme(); return false">Dark theme</a>
@@ -92,18 +92,18 @@
       <form class="wm-form" id="contactForm">
         <label class="wm-field">
           <span class="wm-label">Email</span>
-          <input type="email" class="wm-input" id="contactEmail" autocomplete="email" placeholder="you@example.com" required>
+          <input type="email" class="input" id="contactEmail" autocomplete="email" placeholder="you@example.com" required>
         </label>
         <label class="wm-field">
           <span class="wm-label">Message</span>
-          <textarea class="wm-input wm-textarea" id="contactMessage" rows="4" placeholder="Your message" required></textarea>
+          <textarea class="input" id="contactMessage" rows="4" placeholder="Your message" required></textarea>
         </label>
-        <input type="text" name="company" id="contactCompany" class="wm-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="wm-primary" id="contactSubmit">Send message</button>
+        <input type="text" name="company" id="contactCompany" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-primary" id="contactSubmit">Send message</button>
         <p class="wm-hint" id="contactHint" hidden></p>
       </form>
-      <div class="wm-done" id="contactDone" role="status" hidden>
-        <h3 class="wm-done-title">Thanks, got it.</h3>
+      <div id="contactDone" role="status" hidden>
+        <h3 class="wm-title">Thanks, got it.</h3>
         <p class="wm-copy">I'll reply to the email you shared.</p>
       </div>
     </div>

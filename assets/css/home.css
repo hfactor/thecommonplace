@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--gap) var(--gap);
+  padding: var(--space-8) var(--space-8);
 }
 
 @media (max-width: 639px) {
@@ -14,22 +14,17 @@
 
 /* ─── Paragraphs ─────────────────────────────────── */
 .home-p {
-  font-family: var(--font);
-  font-size: var(--text-base);
-  color: var(--ink2);
-  line-height: var(--lh-prose);
   margin: 0 0 var(--space-6) 0;
 }
 .home-p:last-child { margin-bottom: 0; }
 .home-name { font-family: var(--font-display); font-weight: var(--weight-semibold); }
-.home-sh-inline { display: inline; white-space: normal; }
 
 
 /* ─── Inline links ───────────────────────────────── */
-.link-scribble-path { stroke: var(--accent); stroke-width: 1.5px; }
+.link-scribble-path { stroke: var(--color-accent); stroke-width: 1.5px; }
 .home-link,
 .home-email {
-  color: var(--accent);
+  color: var(--color-accent);
   text-decoration: none;
   position: relative;
   display: inline;
@@ -42,15 +37,15 @@
   pointer-events: none;
   overflow: hidden;
   clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--dur-slow) var(--ease-reveal);
+  transition: clip-path var(--duration-ui) var(--ease-ui);
 }
 .home-link:hover .link-scribble,
 .home-email:hover .link-scribble,
 .sh[data-stk]:hover .link-scribble,
 .sh--inline:hover .link-scribble {
   clip-path: inset(0 0% 0 0);
-  transition-timing-function: var(--ease-reveal-hover);
-  transition-duration: var(--dur-reveal);
+  transition-timing-function: var(--ease-ui);
+  transition-duration: var(--duration-ui);
 }
 
 /* ─── Email copy button ───────────────────────────── */
@@ -69,27 +64,27 @@
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%) translateY(6px);
-  background: var(--bg);
-  color: var(--ink2);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
   font-family: var(--font);
   font-size: var(--text-sm);
   font-weight: var(--weight-normal);
-  padding: 5px 12px;
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--r-sm);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
+  border: var(--line) solid var(--color-border);
+  box-shadow: var(--shadow-3);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--dur-med) ease, transform var(--dur-reveal) var(--ease-bounce);
+  transition: opacity var(--duration-ui) var(--ease-ui), transform var(--duration-ui) var(--ease-arrive);
 }
 .home-email-tip.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
 .tip-check {
-  color: var(--accent);
+  color: var(--color-accent);
   font-weight: var(--weight-normal);
-  margin-right: 3px;
+  margin-right: var(--space-1);
 }
 

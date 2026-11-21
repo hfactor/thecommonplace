@@ -2,29 +2,29 @@
 .sheet-overlay {
   position: fixed;
   inset: 0;
-  background: var(--overlay);
+  background: var(--color-overlay);
   z-index: var(--z-sheet);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: var(--space-6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-.sheet-overlay.open { display: flex; animation: fade-in 0.16s ease forwards; }
+.sheet-overlay.open { display: flex; animation: fade-in var(--duration-ui) var(--ease-ui) forwards; }
 
 /* ── Modal box ───────────────────────────────────── */
 .sheet {
   width: 100%;
   max-width: 480px;
   max-height: 90dvh;
-  background: var(--bg);
+  background: var(--color-bg);
   border-radius: var(--r);
-  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  box-shadow: var(--shadow-4);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modal-in var(--dur-reveal) cubic-bezier(0.34, 1.15, 0.64, 1);
+  animation: modal-in var(--duration-ui) var(--ease-arrive);
   position: relative;
 }
 
@@ -35,18 +35,10 @@
 .sheet-close {
   position: absolute;
   top: 14px; right: 14px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--ink2);
   font-size: var(--text-base);
   line-height: 1;
   z-index: 2;
-  padding: 4px;
-  text-decoration: none;
-  transition: color var(--dur-fast);
 }
-.sheet-close:hover { color: var(--ink); }
 
 @keyframes modal-in {
   from { opacity: 0; transform: scale(0.96) translateY(6px); }
@@ -54,7 +46,7 @@
 }
 
 /* ── Inner padding ───────────────────────────────── */
-.sheet-inner { padding: 28px 28px 32px; overflow-y: auto; flex: 1; }
+.sheet-inner { padding: var(--space-8) var(--space-8) var(--space-8); overflow-y: auto; flex: 1; }
 /* Book/bookmark/uses modals bleed to sheet edges — no inner
    padding, so the close button sits flush over the image corner. */
 .sheet-inner:has(.modal-book),
@@ -70,10 +62,10 @@
     max-height: 88dvh;
     border-radius: var(--r) var(--r) 0 0;
     border-bottom: none;
-    animation: slide-up 0.26s var(--ease-snap);
+    animation: slide-up var(--duration-ui) var(--ease-ui);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  .sheet-inner { padding: 20px 20px 32px; }
+  .sheet-inner { padding: var(--space-6) var(--space-6) var(--space-8); }
 }
 
 /* ── Book modal: two-column layout ──────────────── */
@@ -87,13 +79,13 @@
   position: relative;
   width: 200px;
   flex-shrink: 0;
-  background: var(--bg);
+  background: var(--color-bg);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 32px 24px;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-6);
   overflow: hidden;
 }
 
@@ -110,23 +102,6 @@
    .modal-cover-link IS the .modal-cover-col (reading modal), that class
    already governs sizing — width:100% here would fight it. */
 .modal-uses-img-col .modal-cover-link { width: 100%; height: 100%; }
-.modal-cover-link .modal-ext-badge {
-  position: absolute;
-  bottom: 8px; right: 8px;
-  width: 20px; height: 20px;
-  border-radius: var(--r-full);
-  background: var(--overlay);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid rgba(255,255,255,0.25);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--bg);
-  opacity: 0;
-  transition: opacity var(--dur-quick);
-  z-index: 2;
-  pointer-events: none;
-}
-.modal-cover-link:hover .modal-ext-badge { opacity: 1; }
 
 /* Book 3D wrapper — same tilt as the grid card's .card-cover on hover,
    but always on here (a static display object, not something to interact
@@ -135,7 +110,7 @@
    so the book's depth needs to be visible from the start). */
 .modal-book-3d {
   position: relative;
-  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.18));
+  filter: drop-shadow(0 8px 24px color-mix(in srgb, var(--color-shade) 40%, transparent));
   transform: perspective(900px) rotateY(-8deg);
   transform-origin: left center;
 }
@@ -146,9 +121,9 @@
   position: absolute;
   right: -9px; top: 3px; bottom: 3px;
   width: 9px;
-  border-radius: 0 2px 2px 0;
-  background: linear-gradient(to right, var(--spine-from), var(--spine-to));
-  box-shadow: inset -1px 0 2px rgba(0,0,0,0.08);
+  border-radius: 0 var(--r-xxs) var(--r-xxs) 0;
+  background: linear-gradient(to right, color-mix(in srgb, var(--color-paper) 88%, black), var(--color-paper));
+  box-shadow: inset -1px 0 2px color-mix(in srgb, var(--color-shade) 40%, transparent);
   pointer-events: none;
   z-index: 0;
 }
@@ -158,8 +133,8 @@
   position: absolute;
   left: 0; top: 0; bottom: 0;
   width: 18px;
-  border-radius: 2px 0 0 2px;
-  background: linear-gradient(to right, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.12) 55%, transparent);
+  border-radius: var(--r-xxs) 0 0 var(--r-xxs);
+  background: linear-gradient(to right, var(--color-shade) 0%, color-mix(in srgb, var(--color-shade) 40%, transparent) 55%, transparent);
   pointer-events: none;
 }
 
@@ -168,42 +143,38 @@
   max-height: 320px;
   object-fit: contain;
   display: block;
-  border-radius: 2px 1px 1px 2px;
+  border-radius: var(--r-xxs);
 }
 
 .modal-cover-blank {
   width: 100%;
   aspect-ratio: 2/3;
-  background: var(--surface);
-  border-radius: 2px;
+  background: var(--color-surface);
+  border-radius: var(--r-xxs);
 }
 
 .modal-body-col {
   flex: 1;
   min-width: 0;
-  padding: 32px 28px 32px 24px;
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   overflow-y: auto;
   text-decoration: none;
   color: inherit;
 }
-.modal-body-col--link { cursor: pointer; }
-.modal-body-col--link:hover .modal-title { color: var(--accent); }
 
 @media (max-width: 639px) {
   .modal-book { flex-direction: column; }
   .modal-cover-col {
     width: 100%;
-    padding: 36px 20px 20px;
+    padding: var(--space-10) var(--space-6) var(--space-6);
     max-height: 220px;
   }
   .modal-cover-img { max-height: 180px; width: auto; max-width: 100%; }
-  .modal-body-col { padding: 20px 20px 24px; }
+  .modal-body-col { padding: var(--space-6) var(--space-6) var(--space-6); }
 
-  /* The whole cover is the link on mobile, so the separate button goes. */
-  .modal-book .modal-cover-col .modal-ext-btn { display: none; }
 }
 
 /* ── Bookmark modal ──────────────────────────────── */
@@ -213,202 +184,80 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 12px 16px;
-  background: var(--surface2);
-  border-bottom: 1px solid var(--border-light);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: var(--line) solid var(--color-border);
 }
 
 .modal-bm-url {
   font-size: var(--text-sm);
-  color: var(--ink2);
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
-.modal-bm .modal-body-col { padding: 24px 28px 28px; }
+.modal-bm .modal-body-col { padding: var(--space-6) var(--space-8) var(--space-8); }
 
 /* ── Shared modal typography ─────────────────────── */
 .modal-title {
-  font-size: var(--text-md);
+  font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
-  color: var(--ink);
+  color: var(--color-text);
   line-height: var(--lh-display);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-tight);
 }
-.modal-title--link {
-  text-decoration: none;
-  transition: color var(--dur-quick);
-}
-.modal-title--link:hover { color: var(--accent); }
 
 /* Ribbon — top-right of the cover column, flush with modal top */
 .modal-cover-col { position: relative; overflow: visible; }
-.modal-rec-ribbon {
-  position: absolute;
-  top: -6px;
-  right: 16px;
-  width: 16px;
-  height: 38px;
-  z-index: 10;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22));
-  pointer-events: none;
-}
 
-/* Type badge — subtle, just a label */
-.modal-type-row { display: flex; align-items: flex-start; gap: 8px; }
-.modal-title-row { display: flex; align-items: baseline; gap: 6px; }
-/* The Uses popup keeps its category tag beside the "Uses" label, so the tag
-   pill and the label text need to share a centre line. */
-.modal-uses .modal-type-row { align-items: center; }
-.modal-type-badge {
-  font-size: var(--text-sm);
-  color: var(--ink2);
-  opacity: 0.4;
-}
-.modal-ext-standalone {
-  color: var(--ink2);
-  opacity: 0.5;
-  text-decoration: none;
-  transition: opacity var(--dur-fast);
-  font-size: 0.75em;
-  display: inline;
-  vertical-align: middle;
-  margin-left: 4px;
-}
-.modal-ext-standalone:hover { opacity: 1; }
-@media (max-width: 639px) {
-  .modal-type-badge { display: none; }
-}
 
 /* Clickable meta tags */
-.modal-meta { font-size: var(--text-sm); color: var(--ink2); margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.modal-meta-tag {
-  color: var(--ink2);
-  text-decoration: none;
-  background: var(--surface2);
-  border-radius: var(--r-pill);
-  padding: 1px 8px;
-  font-size: var(--text-sm);
-  transition: color var(--dur-quick), background var(--dur-quick);
-}
-.modal-meta-tag:hover { color: var(--accent); background: var(--accent-subtle); }
-.modal-meta-tag--rec { color: var(--rec-color); background: var(--rec-bg); }
-.modal-meta-tag--rec:hover { color: var(--rec-color-hover); background: var(--rec-bg-hover); }
-.modal-meta-sep { opacity: 0.4; }
+.modal-meta { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-1); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
 
 /* Date as permalink */
 a.modal-date-inline {
   text-decoration: none;
-  transition: color var(--dur-quick);
+  transition: color var(--duration-ui);
 }
-a.modal-date-inline:hover { color: var(--accent); opacity: 1; }
-.modal-date { font-size: var(--text-sm); color: var(--ink2); opacity: 0.6; }
-
-.modal-rule {
-  border: none;
-  border-top: 1px solid var(--border-light);
-  margin: 16px 0;
-}
+a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
 
 .modal-body {
-  font-size: 15px;
-  color: var(--ink2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
   line-height: var(--lh-prose);
   flex: 1;
   margin-top: var(--space-4);
 }
 
 .modal-body a {
-  color: var(--accent);
+  color: var(--color-accent);
   display: inline;
   white-space: normal;
   text-decoration-line: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
-  transition: text-decoration-color var(--dur-reveal) var(--ease-reveal);
+  transition: text-decoration-color var(--duration-ui) var(--ease-ui);
 }
-.modal-body a:hover { text-decoration-color: var(--accent); transition-duration: var(--dur-quick); }
+.modal-body a:hover { text-decoration-color: var(--color-accent); transition-duration: var(--duration-ui); }
 
-/* ── Recommend modal ─────────────────────────────── */
-.modal-recommend { display: flex; flex-direction: column; }
-.modal-recommend .modal-title { font-size: var(--text-md); }
-.recommend-desc { font-size: var(--text-sm); color: var(--ink2); line-height: var(--lh-relaxed); margin-top: var(--space-2); }
-.recommend-form { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
-.recommend-input {
-  width: 100%;
-  font-family: inherit;
-  font-size: var(--text-sm);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--r-sm);
-  padding: 9px 12px;
-  resize: vertical;
-  transition: border-color var(--dur-fast);
-}
-.recommend-input::placeholder { color: var(--ink2); opacity: 0.7; }
-.recommend-input:focus { outline: none; border-color: var(--accent); }
-/* Honeypot — off-screen, never shown to a real visitor, never reachable by tab */
-.recommend-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.recommend-submit {
-  align-self: flex-start;
-  font-family: inherit;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--bg);
-  background: var(--ink);
-  border: none;
-  border-radius: var(--r-sm);
-  padding: 8px 16px;
-  cursor: pointer;
-  transition: opacity var(--dur-fast);
-}
-.recommend-submit:hover { opacity: 0.85; }
-.recommend-submit:disabled { opacity: 0.6; cursor: default; }
-.recommend-success,
-.recommend-error { font-size: var(--text-sm); color: var(--ink2); margin-top: var(--space-5); }
+/* A form that stacks its fields (Antilibrary, Personal Websites) */
+.form-stack { display: flex; flex-direction: column; gap: var(--space-3); }
 
-.modal-ext-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 16px;
-  border-radius: 6px;
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  color: var(--ink);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-normal);
-  font-family: var(--font);
-  text-decoration: none;
-  transition: border-color var(--dur-quick), color var(--dur-quick);
-}
-.modal-ext-btn:hover { border-color: var(--ink); }
-
-/* When inside cover col, full width but smaller for books only */
-.modal-book .modal-cover-col .modal-ext-btn { width: 100%; padding: 6px 12px; font-size: 12px; }
-
-/* When inside body col (bookmarks), left-aligned */
-.modal-body-col .modal-ext-btn { width: auto; margin-top: 16px; }
+/* The foot of every sheet: the action button on the left, the date on the right, on one line */
+.modal-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-4); }
+.modal-foot .modal-date-inline { margin-top: 0; margin-left: auto; }
 
 /* Date shown as small trailing info after body */
 .modal-date-inline {
   font-size: var(--text-sm);
-  color: var(--ink2);
-  opacity: 0.5;
-  margin-top: 12px;
+  color: var(--color-text-muted);
+  opacity: var(--opacity-muted);
+  margin-top: var(--space-3);
   text-align: right;
 }
 
 /* Close button inside bm-bar */
-.sheet-close--bar {
-  position: static;
-  margin-left: auto;
-  background: none;
-  flex-shrink: 0;
-}
-.sheet-close--bar:hover { background: none; }
+
 
 /* ── Uses modal: two-column 50/50 ───────────────── */
 .modal-uses {
@@ -419,13 +268,13 @@ a.modal-date-inline:hover { color: var(--accent); opacity: 1; }
 .modal-uses-img-col {
   width: 50%;
   flex-shrink: 0;
-  background: var(--surface2);
+  background: var(--color-surface);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 32px 24px;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-6);
   position: relative;
 }
 
@@ -436,13 +285,14 @@ a.modal-date-inline:hover { color: var(--accent); opacity: 1; }
   display: block;
   mix-blend-mode: multiply;
 }
-[data-theme="ink"] .modal-uses-img { mix-blend-mode: screen; }
+/* the same tile as the Log card: a white-background photo needs a light ground on a dark page */
+[data-theme="ink"] .modal-uses-img-col { background: var(--color-text); }
 
 .modal-uses-img-blank {
   width: 100%;
   aspect-ratio: 1;
-  background: var(--surface);
-  border-radius: var(--r-xs);
+  background: var(--color-surface);
+  border-radius: var(--r-sm);
 }
 
 @media (max-width: 639px) {
@@ -455,37 +305,37 @@ a.modal-date-inline:hover { color: var(--accent); opacity: 1; }
 .search-overlay {
   position: fixed;
   inset: 0;
-  background: var(--overlay);
+  background: var(--color-overlay);
   z-index: var(--z-sheet);
   display: none;
   align-items: flex-start;
   justify-content: center;
-  padding: 12vh 20px 20px;
+  padding: 12vh var(--space-6) var(--space-6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-.search-overlay.open { display: flex; animation: fade-in 0.16s ease forwards; }
+.search-overlay.open { display: flex; animation: fade-in var(--duration-ui) var(--ease-ui) forwards; }
 
 .search-box {
   width: 100%;
   max-width: 560px;
   max-height: 70vh;
-  background: var(--bg);
+  background: var(--color-bg);
   border-radius: var(--r);
-  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  box-shadow: var(--shadow-4);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modal-in var(--dur-reveal) cubic-bezier(0.34, 1.15, 0.64, 1);
+  animation: modal-in var(--duration-ui) var(--ease-arrive);
 }
 
 .search-input-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-light);
-  color: var(--ink2);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--line) solid var(--color-border);
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 .search-input-row svg { flex-shrink: 0; width: 13px; height: 13px; }
@@ -496,44 +346,33 @@ a.modal-date-inline:hover { color: var(--accent); opacity: 1; }
   outline: none;
   font-family: inherit;
   font-size: var(--text-base);
-  color: var(--ink);
+  color: var(--color-text);
 }
-.search-input::placeholder { color: var(--ink2); }
+.search-input::placeholder { color: var(--color-text-muted); }
 .search-close {
-  appearance: none;
-  -webkit-appearance: none;
-  background: none;
-  border: none;
-  color: var(--ink2);
-  cursor: pointer;
   font-size: var(--text-sm);
-  padding: 4px;
-  text-decoration: none;
-  transition: color var(--dur-fast);
 }
-.search-close:hover { color: var(--ink); }
 
 /* Fixed to exactly seven rows so the start screen and any search (however
    many results) always give the same box height; extra results scroll, and
    unlike the rest of the site this list keeps a visible scrollbar. */
-.search-overlay { --sr-row: 36px; }
 .search-results {
   overflow-y: auto;
-  padding: 8px;
+  padding: var(--space-2);
   box-sizing: border-box;
-  height: calc(var(--sr-row) * 7 + 16px);
+  height: calc(36px * 7 + var(--space-4));
   scrollbar-width: auto; /* undo the global hide; the webkit rules below style it */
 }
 .search-results::-webkit-scrollbar { display: block; width: 6px; }
-.search-results::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.search-results::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--r-xxs); }
 .search-results::-webkit-scrollbar-track { background: transparent; }
 
 .search-suggestions {
   display: flex;
   flex-direction: column;
-  padding-bottom: 6px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--border-light);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-bottom: var(--line) solid var(--color-border);
 }
 .search-suggestion {
   appearance: none;
@@ -541,22 +380,22 @@ a.modal-date-inline:hover { color: var(--accent); opacity: 1; }
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-3);
   width: 100%;
   background: none;
   border: none;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-sm);
   font-family: inherit;
   font-size: var(--text-sm);
-  color: var(--ink);
+  color: var(--color-text);
   text-align: left;
-  padding: 7px 10px;
+  padding: var(--space-2) var(--space-3);
   cursor: pointer;
-  transition: background var(--dur-fast);
+  transition: background var(--duration-ui);
 }
-.search-suggestion:hover { background: var(--surface2); }
+.search-suggestion:hover { background: var(--color-surface); }
 .search-suggestion-meta {
-  color: var(--ink2);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   white-space: nowrap;
   flex-shrink: 0;
@@ -564,31 +403,31 @@ a.modal-date-inline:hover { color: var(--accent); opacity: 1; }
 .search-result {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: var(--sr-row);
-  padding: 0 10px;
-  border-radius: var(--r-xs);
+  gap: var(--space-3);
+  height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--r-sm);
   text-decoration: none;
   color: inherit;
 }
 .search-result:hover,
-.search-result.kb-active { background: var(--surface2); }
+.search-result.kb-active { background: var(--color-surface); }
 .search-result-title {
-  color: var(--ink);
+  color: var(--color-text);
   font-size: var(--text-sm);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .search-result-meta {
-  color: var(--ink2);
-  font-size: 12px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
   margin-left: auto;
   white-space: nowrap;
   flex-shrink: 0;
 }
 #searchHome[hidden], #searchPopular[hidden] { display: none; }
-.search-back .search-result-title { color: var(--ink2); }
+.search-back .search-result-title { color: var(--color-text-muted); }
 button.search-result { width: 100%; border: none; background: none; font-family: inherit; text-align: left; cursor: pointer; }
 
 /* Footer: the shortcut hint on the left, a small icon pill (view, theme)
@@ -597,51 +436,51 @@ button.search-result { width: 100%; border: none; background: none; font-family:
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  border-top: 1px solid var(--border-light);
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--line) solid var(--color-border);
 }
-.search-hint { font-size: 12px; color: var(--ink2); }
+.search-hint { font-size: var(--text-xs); color: var(--color-text-muted); }
 .search-hint kbd {
   font-family: inherit;
-  font-size: 11px;
-  padding: 2px 6px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-xs);
-  background: var(--surface);
-  color: var(--ink2);
+  font-size: var(--text-xs);
+  padding: var(--space-half) var(--space-2);
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
 }
 @media (hover: none) { .search-hint { visibility: hidden; } }
 .search-actions {
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
-  background: var(--surface2);
-  border-radius: var(--r-pill);
+  gap: var(--space-half);
+  padding: var(--space-1);
+  background: var(--color-surface);
+  border-radius: var(--r-round);
 }
 .search-act {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: var(--size-control);
+  height: var(--size-control);
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   background: none;
-  color: var(--ink2);
+  color: var(--color-text-muted);
   cursor: pointer;
-  transition: background var(--dur-fast), color var(--dur-fast);
+  transition: background var(--duration-ui), color var(--duration-ui);
 }
-.search-act:hover { background: var(--bg); color: var(--ink); }
+.search-act:hover { background: var(--color-bg); color: var(--color-text); }
 .search-act[hidden] { display: none; }
 .search-act span { display: flex; }
 .search-act-latest { display: none; }
 .search-act-latest.is-visible { display: flex; }
 .search-empty {
-  padding: 28px 16px;
-  color: var(--ink2);
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   text-align: center;
 }
@@ -651,7 +490,7 @@ button.search-result { width: 100%; border: none; background: none; font-family:
      the on-screen keyboard's height (set by search.js), so the sheet sits just
      above the keyboard and shrinks to fit, instead of going full screen. */
   .search-overlay { --sheet-max: min(88dvh, calc(100dvh - var(--kb, 0px) - 12px)); padding: 0 0 var(--kb, 0px); align-items: flex-end; }
-  .search-box { max-width: 100%; height: auto; max-height: var(--sheet-max); border-radius: 16px 16px 0 0; animation: slide-up var(--dur-reveal) ease; }
+  .search-box { max-width: 100%; height: auto; max-height: var(--sheet-max); border-radius: var(--r) var(--r) 0 0; animation: slide-up var(--duration-ui) var(--ease-ui); }
   .search-results { flex: 0 1 auto; max-height: calc(var(--sheet-max) - 130px); }
   /* Bigger touch targets for the close button and the view / theme icons. */
   .search-close { min-width: 44px; min-height: 44px; }
