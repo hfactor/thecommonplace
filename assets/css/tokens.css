@@ -61,6 +61,7 @@
   --clear-bar: calc(var(--ftr-h) + var(--space-6));   /* the room left under a page so the bar never covers the last line */
   --page-top:  clamp(56px, 11vh, 112px);   /* the room above a reading page */
   --size-icon:    16px;   /* a small glyph */
+  --size-icon-sm: 12px;   /* the small size of an icon */
   --size-badge:   20px;   /* a round badge or icon button */
   --size-control: 32px;   /* the height of a bar control or a round icon button */
   --content-w: 560px; /* shared reading-column width — static pages, notes,

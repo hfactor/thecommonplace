@@ -10,7 +10,7 @@
           <span class="work-title-name">Hiran Venugopalan</span>
         </h1>
         <a class="btn btn-ghost" href="{{ "resume/Hiran-Venugopalan-Resume.pdf" | relURL }}" download>
-          <svg viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9"/></svg>
+          {{ partial "icon.html" (dict "name" "download") }}
           Resume
         </a>
       </div>
@@ -30,7 +30,7 @@
             {{- range .paras }}
             <p class="work-role-body">{{ . }}</p>
             {{- end }}
-            {{- if .private }}<button type="button" class="btn btn-ghost" data-work-modal-open data-role="{{ .role }}" data-org="{{ .org }}" aria-label="Inquire about this role"><svg class="work-role-case-icon" viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="8" height="6" rx="1.5"/><path d="M5 6.5V4.5a2 2 0 0 1 4 0v2"/></svg>Inquire</button>{{ end }}
+            {{- if .private }}<button type="button" class="btn btn-ghost" data-work-modal-open data-role="{{ .role }}" data-org="{{ .org }}" aria-label="Inquire about this role">{{ partial "icon.html" (dict "name" "lock" "class" "icon-sm") }}Inquire</button>{{ end }}
             {{- with .quote }}
             {{- $parts := split .name " " }}
             {{- $initials := upper (printf "%s%s" (substr (index $parts 0) 0 1) (substr (index $parts (sub (len $parts) 1)) 0 1)) }}
@@ -90,7 +90,7 @@
       <div class="work-modal-backdrop" id="workModalBackdrop" hidden>
         <div class="work-modal" role="dialog" aria-modal="true" aria-labelledby="workModalLabel">
           <button type="button" class="work-modal-close" id="workModalClose" aria-label="Close">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+            {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
           </button>
 
           <div class="wm-body" id="workModalGate">

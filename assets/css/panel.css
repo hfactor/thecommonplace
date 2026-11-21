@@ -90,6 +90,7 @@
   transition: color var(--duration-ui);
 }
 .sp-proj-url:hover { color: var(--color-accent); }
+.sp-proj-url .icon { vertical-align: middle; }
 .sp-updated { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-2) 0 var(--space-8); }
 /* On /now this line sits at the very end of the page (after Currently
    Reading), not right under the title — needs the same generous top
@@ -317,7 +318,7 @@
   -webkit-appearance: none;
   padding-right: var(--space-8);
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8a8a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%238a8a8a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
 }
@@ -459,9 +460,7 @@ a.al-title:hover .l-ext { opacity: 1; }
   /* On phones the heading is a button that opens the fields underneath. */
   .al-toggle { cursor: pointer; pointer-events: auto; padding: var(--space-1) 0; }
   .al-toggle:focus-visible { outline: var(--line-strong) solid var(--color-accent); outline-offset: 4px; border-radius: var(--r-sm); }
-  .al-toggle-ico { display: inline-flex; font-size: var(--text-lg); line-height: 1; font-weight: var(--weight-normal); color: var(--color-text-muted); }
-  .al-toggle-ico::before { content: "+"; }
-  .al-toggle[aria-expanded="true"] .al-toggle-ico::before { content: "\2212"; }
+  .al-toggle-ico { display: inline-flex; color: var(--color-text-muted); }
   .al-form:not(.is-open) .al-grid { display: none; }
   .al-grid { grid-template-columns: 1fr; }
   .al-grid .al-f, .al-grid .al-f--title, .al-grid .al-f--wide, .al-grid .al-f--name, .al-grid .al-f--c2, .al-grid .al-f--add { grid-column: 1; }

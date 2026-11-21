@@ -47,7 +47,7 @@
       <div class="work-modal-backdrop" id="pcModalBackdrop" hidden>
         <div class="work-modal" role="dialog" aria-modal="true" aria-labelledby="pcModalLabel">
           <button type="button" class="work-modal-close" id="pcModalClose" aria-label="Close">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+            {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
           </button>
           <div class="wm-body">
             <h2 class="wm-title" id="pcModalLabel" data-pc-intro>Want a postcard?</h2>

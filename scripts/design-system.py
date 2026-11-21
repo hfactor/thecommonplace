@@ -14,14 +14,14 @@ os.chdir(ROOT)
 
 CSS = {f: open(f).read() for f in sorted(glob.glob('assets/css/*.css'))}
 OTHER = {f: open(f).read() for f in sorted(
-    glob.glob('layouts/**/*.html', recursive=True) + glob.glob('assets/js/*.js') + glob.glob('content/**/*.md', recursive=True))
+    glob.glob('layouts/**/*.html', recursive=True) + glob.glob('assets/js/*.js') + glob.glob('content/**/*.md', recursive=True) + ['data/icons.json'])
     if not f.endswith('design.html')}
 
 PAGES = {
     'layouts/_default/antilibrary.html': 'Antilibrary', 'assets/js/antilibrary.js': 'Antilibrary',
     'layouts/_default/personalweb.html': 'Personal Websites', 'assets/js/personalweb.js': 'Personal Websites',
     'layouts/_default/postcards.html': 'Post Cards', 'layouts/work/list.html': 'Work',
-    'layouts/partials/site-footer.html': 'Contact dialog and menus (every page)',
+    'layouts/partials/site-footer.html': 'Contact dialog and menus (every page)', 'data/icons.json': 'The icon set',
     'assets/js/main.js': 'Index and Log views', 'assets/js/sheet.js': 'Sheets', 'assets/js/search.js': 'Search',
     'assets/js/theme.js': 'Bar and theme', 'assets/js/notes.js': 'Notes',
 }
@@ -356,6 +356,10 @@ SAMPLES = {
     'text': ('raw', '<p class="text" style="margin:0">A paragraph for reading.</p>', ''),
     'text-short': ('raw', '<p class="text-short" style="margin:0">A line or two of text.</p>', ''),
     'text-small': ('raw', '<p class="text-small" style="margin:0">A small note.</p>', ''),
+    'icon': ('raw', '<svg class="icon" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>', ''),
+    'icon-sm': ('raw', '<svg class="icon icon-sm" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>', ''),
+    'icon-toggle': ('raw', '<span class="icon-toggle"><svg class="icon icon-plus" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg><svg class="icon icon-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span> <span class="none">closed shows +</span> <button type="button" aria-expanded="true" style="all:unset"><span class="icon-toggle"><svg class="icon icon-plus" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg><svg class="icon icon-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span></button> <span class="none">open shows −</span>', ''),
+    'icon-minus': ('raw', '<span class="none">the open half of .icon-toggle</span>', ''),
     'tag-quiet': ('raw', '<span class="tag tag-pill tag-quiet">Analog</span>', ''),
     'tag-rec': ('raw', '<span class="tag tag-pill tag-rec">✦ Recommended</span>', ''),
     'btn-icon-round': ('raw', '<button type="button" class="btn-icon-round btn-icon" aria-label="Theme"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="6"/><path d="M7,1 A6,6 0 0,1 7,13 Z" fill="currentColor" stroke="none"/></svg></button>', ''),
@@ -368,7 +372,8 @@ SAMPLES = {
 def class_uses(cls):
     pat = re.compile(r'(?<![\w-])' + re.escape(cls) + r'(?![\w-])')
     pages, other = [], []
-    attr = re.compile(r'class=["\'][^"\']*(?<![\w-])' + re.escape(cls) + r'(?![\w-])')
+    # a class on markup, passed to the icon partial as "class" "...", or given to icon(name, '...') in a script
+    attr = re.compile(r'(?:class=["\'][^"\']*|"class"\s+"[^"]*|icon\([^)]*,\s*["\'][^"\']*)(?<![\w-])' + re.escape(cls) + r'(?![\w-])')
     for f, t in OTHER.items():
         dyn = re.compile(r"classList\.\w+\([^)]*['\"`]" + re.escape(cls) + r"['\"`]|querySelector(?:All)?\([^)]*\." + re.escape(cls) + r"(?![\w-])|className[^;\n]*(?<![\w-])" + re.escape(cls) + r"(?![\w-])")
         if attr.search(t) or dyn.search(t):
@@ -492,6 +497,13 @@ for sid, title, note, pred in GROUPS:
     sec, u = token_section(sid, title, note, pred); sections.append(sec); all_unused += u
 loc, u = local_section(); sections.append(loc); all_unused += u
 
+# the icon set (data/icons.json): every icon defined once, drawn with the live stylesheet
+import json as _json
+_icons = _json.load(open(os.path.join(ROOT, 'data', 'icons.json')))
+sections.insert(1, {'id': 'icons', 'title': 'Icons', 'kind': 'icon',
+    'note': 'The whole icon set, from data/icons.json. One style: a 16 by 16 grid, a 1.5px line, round ends, no fill, the colour of the text around it. Two sizes, 16 and small (12). Templates draw one with the icon partial, scripts with icon(name).',
+    'rows': [{'name': n, 'note': '', 'sample': f'<svg class="icon" viewBox="0 0 16 16" style="width:24px;height:24px">{inner}</svg>', 'defined': '', 'used': '', 'count': 0, 'short': ''} for n, inner in _icons.items()]})
+
 # the heading levels h1 to h6, drawn the way content draws them (inside .sp-text)
 HEADINGS = [('h1', 'text-lg'), ('h2', 'text-lg'), ('h3', 'text-lg'), ('h4', 'text-base'), ('h5', 'text-sm'), ('h6', 'text-xs, capitals')]
 for sec in sections:
@@ -582,6 +594,7 @@ def review():
         ('Raw corner radii', count(r'border-radius:[^;]*\d+px', ('tokens.css',))),
         ('Padding, margin or gap off the spacing scale', sum(1 for f, sel, d in rl if f != 'tokens.css' for k in d if re.fullmatch(r'(padding|margin|gap).*', k) and re.search(r'(?<![\w.-])(?:[2-9]|[1-9]\d+)px', re.sub(r'calc\([^)]*\)|var\([^)]*\)|clamp\([^)]*\)', '', d[k])))),
         ('Raw colours in templates and scripts', sum(len(re.findall(r'#[0-9a-fA-F]{6}\b|rgba?\(|hsla?\(', t)) for f, t in OTHER.items() if f.endswith(('.html', '.js')))),
+        ('Icons drawn inline instead of from the icon set', sum(len(re.findall(r'<svg\\b(?![^>]*(?:nb-card-tab-bg|link-scribble|card-rec|class="icon))', t)) for f, t in OTHER.items() if f.endswith(('.html', '.js')) and not f.endswith(('icon.html', 'theme.js')))),
         ('Inline styles with raw pixels or colours in templates', sum(len(re.findall(r'style="(?!--)[^"]*(?:\d+px|#[0-9a-fA-F]{3,6}|rgb)', t)) for f, t in OTHER.items() if f.endswith('.html'))),
         ('Letter spacing outside the three tokens', ls),
         ('Line height written as a raw number', lh),

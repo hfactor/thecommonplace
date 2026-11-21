@@ -44,7 +44,14 @@ textarea.input { resize: vertical; min-height: 88px; line-height: var(--lh-relax
 .mark-rec { color: var(--color-recommend); }
 
 /* An icon inside a button */
-.btn svg { width: 12px; height: 12px; stroke: currentColor; flex-shrink: 0; }
+/* Icon ─ every icon on the site, drawn from data/icons.json on a 16 by 16 grid. One style: a 1.5px line (kept at 1.5px at any size), round ends, no fill, the colour of the text around it. Two sizes: 16 and small (12). */
+.icon { width: var(--size-icon); height: var(--size-icon); flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon * { vector-effect: non-scaling-stroke; }
+.icon-toggle { display: inline-flex; }
+.icon-toggle .icon-minus, [aria-expanded="true"] .icon-toggle .icon-plus, .pt-nav--open .icon-toggle .icon-plus { display: none; }
+[aria-expanded="true"] .icon-toggle .icon-minus, .pt-nav--open .icon-toggle .icon-minus { display: inline-block; }
+.icon-sm { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.btn svg { width: var(--size-icon-sm); height: var(--size-icon-sm); stroke: currentColor; flex-shrink: 0; }
 
 /* Heading ─ the one recipe for every heading: the display face, semibold, tight letter spacing. Size, colour and margins stay
    with the place the heading sits, because a heading in a dialog and a heading on a page are cousins, not twins. */

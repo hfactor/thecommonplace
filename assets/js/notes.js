@@ -19,7 +19,7 @@
     openEl.setAttribute('aria-label', 'Open note');
     // Same external-link glyph used everywhere else (card-ext, bm-ext, etc.) —
     // matches the site's design language instead of a bespoke text link.
-    openEl.innerHTML = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polyline points="5.5,1 9,1 9,4.5"/><line x1="9" y1="1" x2="3.5" y2="6.5"/><polyline points="4,3 1,3 1,9 7,9 7,6"/></svg>';
+    openEl.innerHTML = ICO.ext;
     headEl.appendChild(openEl);
 
     popover.appendChild(headEl);

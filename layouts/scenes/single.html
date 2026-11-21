@@ -13,7 +13,7 @@
             <span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span>
             {{- with $link -}}
             {{- $parsed := urls.Parse . -}}
-            <span style="opacity:0.4">·</span> <a class="sp-proj-url" href="{{ . }}" target="_blank" rel="noopener">{{ $parsed.Host }} <svg width="9" height="9" viewBox="0 0 10 10" fill="none" style="vertical-align:middle"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span style="opacity:0.4">·</span> <a class="sp-proj-url" href="{{ . }}" target="_blank" rel="noopener">{{ $parsed.Host }} {{ partial "icon.html" (dict "name" "ext" "class" "icon-sm") }}</a>
             {{- end -}}
           </span>
         </div>

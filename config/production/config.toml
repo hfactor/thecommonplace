@@ -3,5 +3,5 @@
   [cascade.build]
     render = "never"
     list = "never"
-  [cascade._target]
+  [cascade.target]
     path = "/design"

@@ -32,8 +32,6 @@
    as ambiguous ("which way does this point?"); a minus sign unambiguously
    means "this is open, click to collapse". */
 .pt-nav-caret { display: block; flex-shrink: 0; color: var(--color-text-muted); }
-.pt-nav-caret-v { transform-origin: center; transition: opacity var(--duration-ui), transform var(--duration-ui); }
-.pt-nav--open .pt-nav-caret-v { opacity: 0; transform: scaleY(0); }
 
 .pt-nav-menu {
   position: absolute;
@@ -146,6 +144,8 @@
 .sf-short { display: none; }
 @media (max-width: 479px) {
   .sf-link { padding: 0 var(--space-2); }
+  /* The section pill is a little narrower on a narrow phone, so the theme and view icons keep their full size inside the bar */
+  .sf-nav:not(.sf-nav--connect) > .pt-nav-toggle { width: 110px; }
   .sf-full { display: none; }
   .sf-short { display: inline; }
 }

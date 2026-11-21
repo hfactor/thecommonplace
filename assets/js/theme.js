@@ -1,15 +1,11 @@
 'use strict';
 
-const ICO = {
-  ext:  `<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polyline points="5.5,1 9,1 9,4.5"/><line x1="9" y1="1" x2="3.5" y2="6.5"/><polyline points="4,3 1,3 1,9 7,9 7,6"/></svg>`,
-  // Log: two cards side by side and the edge of the next, a row you scroll sideways
-  grid: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="4.5" height="10" rx="1.2"/><rect x="7.5" y="2" width="4.5" height="10" rx="1.2"/><line x1="13.5" y1="3.5" x2="13.5" y2="10.5"/></svg>`,
-  // Index: a heavy mark for the letter, then the lines under it
-  list: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="1.5" y1="2" x2="4" y2="2" stroke-width="2.2"/><line x1="6.5" y1="2" x2="12.5" y2="2" stroke-width="1.3"/><line x1="1.5" y1="7" x2="4" y2="7" stroke-width="2.2"/><line x1="6.5" y1="7" x2="12.5" y2="7" stroke-width="1.3"/><line x1="1.5" y1="12" x2="4" y2="12" stroke-width="2.2"/><line x1="6.5" y1="12" x2="12.5" y2="12" stroke-width="1.3"/></svg>`,
-  // Half-filled circle — same glyph for both themes, CSS rotates it 180deg
-  // between chalk/ink so the filled half flips to show the current state.
-  circle: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="6" /><path d="M7,1 A6,6 0 0,1 7,13 Z" fill="currentColor" stroke="none"/></svg>`,
-};
+// Icons for scripts: the same set the templates use (data/icons.json, sent as window.ICONS)
+function icon(name, cls) {
+  return '<svg class="icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 16 16" aria-hidden="true">' + ((window.ICONS || {})[name] || '') + '</svg>';
+}
+// ext: the external-link arrow. log and index: the other view's icon on the view button. theme: the half-filled circle, which CSS turns over between chalk and ink.
+const ICO = { ext: icon('ext', 'icon-sm'), grid: icon('log'), list: icon('index'), circle: icon('theme') };
 
 const THEMES = ['chalk', 'ink'];
 

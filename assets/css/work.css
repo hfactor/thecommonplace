@@ -80,7 +80,6 @@
 .work-role-body + .work-role-body { margin-top: var(--space-3); }
 
 /* Inquire: quiet button at the end of a role */
-.work-role-case-icon { width: 11px; height: 11px; flex-shrink: 0; stroke: currentColor; }
 
 /* Communities: two-column cards */
 .work-community-intro {

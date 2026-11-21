@@ -1,0 +1,3 @@
+{{- /* The one way to draw an icon. Every icon is defined once in data/icons.json on a 16 by 16 grid; its style (1.5px line, round ends, no fill, the colour of the text around it) comes from .icon in components.css.
+       dict: name (a key of data/icons.json), class (optional: icon-sm for the small size). The same set reaches scripts as window.ICONS, drawn with icon(name, class) in theme.js. */ -}}
+<svg class="icon{{ with .class }} {{ . }}{{ end }}" viewBox="0 0 16 16" aria-hidden="true">{{ index hugo.Data.icons .name | safeHTML }}</svg>

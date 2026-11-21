@@ -28,6 +28,11 @@
     "action": "Passing"
    },
    {
+    "finding": "Icons drawn inline instead of from the icon set",
+    "evidence": "<b>0</b>",
+    "action": "Passing"
+   },
+   {
     "finding": "Inline styles with raw pixels or colours in templates",
     "evidence": "<b>0</b>",
     "action": "Passing"

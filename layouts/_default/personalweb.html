@@ -3,7 +3,7 @@
 
       {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
 
-      {{- $icoExt := `<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>` -}}
+      {{- $icoExt := partial "icon.html" (dict "name" "ext" "class" "icon-sm") -}}
 
       <div class="al-wrap pw-wrap">
         <div class="pw-cta">
@@ -13,10 +13,7 @@
           <div class="pt-nav pw-nav" id="pwNav">
             <button type="button" class="pt-nav-toggle btn btn-ghost" id="pwFilterBtn" aria-haspopup="true" aria-expanded="false" aria-label="Filter by type">
               <span id="pwFilterLabel">All</span>
-              <svg class="pt-nav-caret" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                <line x1="1" y1="5" x2="9" y2="5"/>
-                <line class="pt-nav-caret-v" x1="5" y1="1" x2="5" y2="9"/>
-              </svg>
+              {{ partial "icon-toggle.html" (dict "class" "pt-nav-caret" "small" true) }}
             </button>
             <div class="pt-nav-menu pw-nav-menu" id="pwFilterMenu" role="menu" aria-hidden="true">
               <a class="pt-nav-link pt-nav-link--active" href="#" role="menuitem" data-tag="" data-label="All">All <span class="mark">{{ len $all }}</span></a>

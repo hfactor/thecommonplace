@@ -47,10 +47,7 @@
   <div class="pt-nav sf-nav">
     <button type="button" class="sf-link pt-nav-toggle{{ if $triggerActive }} sf-link--active{{ end }}" aria-haspopup="true" aria-expanded="false" aria-label="Switch section">
       {{ $label }}
-      <svg class="pt-nav-caret" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <line x1="1" y1="5" x2="9" y2="5"/>
-        <line class="pt-nav-caret-v" x1="5" y1="1" x2="5" y2="9"/>
-      </svg>
+      {{ partial "icon-toggle.html" (dict "class" "pt-nav-caret" "small" true) }}
     </button>
     <div class="pt-nav-menu sf-nav-menu" aria-hidden="true">
       <a class="pt-nav-link{{ if eq $cur "/everything/" }} pt-nav-link--active{{ end }}" href="{{ "everything" | relURL }}">Everything <span class="mark">{{ $everythingTotal }}</span></a>
@@ -84,7 +81,7 @@
 <div class="work-modal-backdrop" id="contactBackdrop" hidden>
   <div class="work-modal" role="dialog" aria-modal="true" aria-labelledby="contactLabel">
     <button type="button" class="work-modal-close" id="contactClose" aria-label="Close">
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+      {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
     </button>
     <div class="wm-body">
       <h2 class="wm-title" id="contactLabel" data-contact-intro>Contact</h2>

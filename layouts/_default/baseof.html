@@ -46,6 +46,7 @@
 {{ block "sheet" . }}{{ partial "sheet.html" . }}{{ end }}
 {{ partial "search.html" . }}
 
+<script>window.ICONS = {{ hugo.Data.icons | jsonify | safeJS }};</script>
 {{ partialCached "views-data.html" . "global" }}
 {{ $js := slice
   (resources.Get "js/theme.js")

@@ -1,0 +1,21 @@
+{
+ "ext": "<path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/>",
+ "close": "<path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\"/>",
+ "plus": "<path d=\"M3 8h10M8 3v10\"/>",
+ "minus": "<path d=\"M3 8h10\"/>",
+ "back": "<path d=\"M10 3L5 8l5 5\"/>",
+ "up": "<path d=\"M8 13V3M4 7l4-4 4 4\"/>",
+ "down": "<path d=\"M3.5 6l4.5 4.5L12.5 6\"/>",
+ "search": "<circle cx=\"7\" cy=\"7\" r=\"4.5\"/><path d=\"M10.5 10.5L14 14\"/>",
+ "download": "<path d=\"M8 2v8M5 7l3 3 3-3M3 13.5h10\"/>",
+ "lock": "<rect x=\"3.5\" y=\"7.5\" width=\"9\" height=\"6.5\" rx=\"1.5\"/><path d=\"M5.5 7.5v-2a2.5 2.5 0 0 1 5 0v2\"/>",
+ "link": "<path d=\"M6.5 9.5l3-3\"/><path d=\"M7.4 4.6l.8-.8a2.5 2.5 0 0 1 3.5 3.5l-.8.8\"/><path d=\"M8.6 11.4l-.8.8a2.5 2.5 0 0 1-3.5-3.5l.8-.8\"/>",
+ "book": "<path d=\"M3.5 3A1.5 1.5 0 0 1 5 1.5h7.5v10.5H5a1.5 1.5 0 0 0-1.5 1.5V3Z\"/><path d=\"M3.5 13.5A1.5 1.5 0 0 0 5 15h7.5v-3\"/>",
+ "play": "<rect x=\"1.75\" y=\"3\" width=\"12.5\" height=\"10\" rx=\"1.75\"/><path d=\"M6.75 6v4l3.25-2z\" fill=\"currentColor\"/>",
+ "done": "<circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"currentColor\"/><path d=\"M5 8.2l2 2 4-4.4\" style=\"stroke: var(--color-bg)\"/>",
+ "half": "<circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M8 4a4 4 0 0 1 0 8z\" fill=\"currentColor\" stroke=\"none\"/>",
+ "open": "<circle cx=\"8\" cy=\"8\" r=\"6.25\" stroke-dasharray=\"2.2 2.2\"/>",
+ "theme": "<circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M8 1.75a6.25 6.25 0 0 1 0 12.5z\" fill=\"currentColor\" stroke=\"none\"/>",
+ "log": "<rect x=\"1\" y=\"2.5\" width=\"5\" height=\"11\" rx=\"1.3\"/><rect x=\"8\" y=\"2.5\" width=\"5\" height=\"11\" rx=\"1.3\"/><path d=\"M15 4.5v7\"/>",
+ "index": "<path d=\"M2 3.5h2M6.5 3.5H14M2 8h2M6.5 8H14M2 12.5h2M6.5 12.5H14\"/>"
+}

@@ -1,0 +1,4 @@
+{{- /* The open and close mark of a toggle: a plus while it is closed, a minus while it is open. It follows aria-expanded="true" on the button around it. Both icons come from the icon set.
+       dict: class (optional, on the wrapper), small (optional, true for the small size). */ -}}
+{{- $c := cond (.small | default false) "icon-sm " "" -}}
+<span class="icon-toggle{{ with .class }} {{ . }}{{ end }}">{{ partial "icon.html" (dict "name" "plus" "class" (printf "%sicon-plus" $c)) }}{{ partial "icon.html" (dict "name" "minus" "class" (printf "%sicon-minus" $c)) }}</span>
