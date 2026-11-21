@@ -650,7 +650,12 @@ function indexParts(entries, mode) {
 function buildIndex(entries, mode) {
   const p = indexParts(entries, mode);
   const rail = p.rail ? `<nav class="ix-rail" id="ixRail" aria-label="Jump to letter">${p.rail}</nav>` : '';
-  return `<div class="ix"><div class="ix-find"><input type="search" class="input-line" id="ixInput" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search"><span class="ix-found" id="ixFound">${entries.length}</span></div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
+  // On a type's own page the line says what it searches, with a way back to all of it
+  const L = typeof window.__LISTING__ !== 'undefined' ? window.__LISTING__ : null;
+  const scope = L && L.newOnly ? 'New entries' : (L && L.type ? typeCfg(L.type).label : '');
+  const back = scope ? `<a class="btn-icon ix-back" href="/everything/" aria-label="Back to Everything"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8,1.5 3.5,6 8,10.5"/></svg></a>` : '';
+  const label = scope ? `Search ${scope}` : 'Search';
+  return `<div class="ix"><div class="ix-find">${back}<input type="search" class="input-line" id="ixInput" placeholder="${label}" autocomplete="off" spellcheck="false" aria-label="${label}"><span class="ix-found" id="ixFound">${entries.length}</span></div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
 }
 
 // Live search along the top line: re-files only the entries that match

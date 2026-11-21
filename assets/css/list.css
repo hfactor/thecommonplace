@@ -64,6 +64,8 @@ a.ix-jump.is-on { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--col
 
 /* Search line: one line at the top, set in the display face like a title */
 .ix-find { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-8) 0 0; border-bottom: var(--line) solid var(--color-border); }
+/* The back arrow takes the same padding as the search text, so the two share a centre line; its tip sits on the column edge */
+.ix-back { align-self: stretch; flex-shrink: 0; display: inline-flex; align-items: center; padding: var(--space-2) 0 var(--space-3); margin-left: calc(-1 * var(--space-1)); }
 .ix-found { font-size: var(--text-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .ix-none { padding: var(--space-8) 0; font-size: var(--text-base); color: var(--color-text-muted); }
 
@@ -80,7 +82,9 @@ a.ix-jump.is-on { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--col
 /* Index groups without a letter: a flat run (Projects, Scenes) flows straight into the columns, and a named group
    (Uses by category) carries its category name as the ghost label, set a little smaller than a letter so a long
    name fits. */
-.ix-sec--flat { padding-top: var(--space-3); min-height: 0; }
+/* A flat run has no letter headings. The gap above it sits on the columns, not on the section, so every column starts on the same line. */
+.ix-sec--flat { padding-top: 0; min-height: 0; }
+.ix-cols:has(.ix-sec--flat) { padding-top: var(--space-3); }
 .ix-sec--named .ix-big { font-size: var(--text-jumbo); }
 
 /* Index hover: the pointed-at line becomes a full dark cell with paper-coloured type. The other lines are left as
