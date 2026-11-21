@@ -9,6 +9,7 @@
   /* ── Type scale · four steps ───────────────────────
      xs 12 (tags, captions, the smallest) · sm 14 (small text, the Index) · base 16 (text) · lg 20 (every heading).
      No other size is written anywhere. ── */
+  --text-micro: 10px;   /* the keys printed on a coffee label (REGION, DATE, WEB) and nothing else: never reading text */
   --text-xs:   12px;
   --text-sm:   14px;
   --text-base: 16px;

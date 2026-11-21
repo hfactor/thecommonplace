@@ -58,7 +58,7 @@
 }
 .card:hover .card-cover,
 .card.kb-active .card-cover {
-  transform: perspective(700px) rotateY(-4deg) translateY(-2px);
+  transform: perspective(700px) rotateY(-7deg);
   box-shadow: var(--book-shadow-hover);
 }
 /* Gloss sheen */
@@ -117,6 +117,30 @@
 .card:hover .card-poster .card-ext { opacity: 1; }
 .card-poster .card-rec { z-index: 3; }
 
+/* ── Coffee label (Coffee) ───────────────────────
+   A roaster is a bag label, set the way roasters set them: a long landscape label, a ruled table, flat colour, dark ink, and a
+   generous margin all round so it reads as print, not as a box. Every label is the same size, so a long name is set smaller instead
+   of growing the label. Row one is the name (condensed capitals) and the region, row two the date, row three the website; the keys
+   (REGION, DATE, WEB) are small and quiet and the values line up. The top right of row one is kept clear for the site's Recommended
+   ribbon, which is inside the label and moves with it. It floats above the page: its shadow falls to the lower right, this object's own
+   (the rest of the site's fall to the lower left). Three colours (objects.css), one per roaster. */
+.card-label { position: relative; display: grid; grid-template-rows: 1.5fr 1fr 1fr; width: 100%; aspect-ratio: 7 / 3; padding: var(--space-4) var(--space-6); color: var(--color-label-ink); background: var(--label-color, var(--color-label-1)); border-radius: var(--r-xxs); box-shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 30%, transparent), 8px 12px 22px color-mix(in srgb, var(--color-shade) 40%, transparent); transition: transform var(--duration-ui), box-shadow var(--duration-ui); }
+.card:hover .card-label, .card.kb-active .card-label { transform: scale(1.03); box-shadow: 3px 5px 4px color-mix(in srgb, var(--color-shade) 28%, transparent), 12px 18px 30px color-mix(in srgb, var(--color-shade) 40%, transparent); }
+.cl-row { display: grid; grid-template-columns: var(--space-8) 1fr; column-gap: var(--space-1); align-items: center; min-width: 0; }
+.cl-row { position: relative; }
+/* The rules are printed ink, not drawn lines: lighter than the type, and broken here and there where the ink did not take */
+.card-label { --label-rule: color-mix(in srgb, var(--color-label-ink) 55%, transparent); }
+.cl-row + .cl-row::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--line); background: linear-gradient(90deg, var(--label-rule) 0 21%, transparent 21% 22.2%, var(--label-rule) 22.2% 58%, transparent 58% 58.8%, var(--label-rule) 58.8% 100%); }
+.cl-row + .cl-row + .cl-row::before { background: linear-gradient(90deg, var(--label-rule) 0 36%, transparent 36% 37.4%, var(--label-rule) 37.4% 81%, transparent 81% 82%, var(--label-rule) 82% 100%); }
+.cl-row--head { grid-template-columns: 3fr 2fr; column-gap: var(--space-2); }
+.cl-name { min-width: 0; font-family: var(--font-display); font-stretch: 75%; font-size: var(--cl-name-size, var(--text-base)); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-display); text-transform: uppercase; }
+.cl-side { position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--space-half); align-self: stretch; padding-left: var(--space-2); padding-right: var(--space-4); }
+.cl-side::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--line); background: linear-gradient(180deg, var(--label-rule) 0 64%, transparent 64% 68%, var(--label-rule) 68% 100%); }
+.cl-key { font-size: var(--text-micro); font-weight: var(--weight-normal); letter-spacing: var(--tracking-wide); line-height: var(--lh-display); text-transform: uppercase; opacity: var(--opacity-faint); }
+.cl-val { font-family: var(--font-display); font-stretch: 75%; font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-tight); text-transform: uppercase; }
+.cl-val--small { font-variant-numeric: tabular-nums; }
+.card-label .card-rec { top: 0; left: auto; right: var(--space-4); }
+
 /* ── Bookmark card ───────────────────────────────── */
 .card[data-type="bookmarks"] { width: 210px; }
 .bm-card { border-radius: var(--r); overflow: hidden; border: var(--line) solid var(--color-border); background: var(--color-surface); transition: border-color var(--duration-ui), box-shadow var(--duration-ui); }
@@ -144,7 +168,7 @@
 /* Touch devices */
 @media (hover: none) {
   .card:active .card-cover {
-    transform: perspective(700px) rotateY(-4deg) translateY(-2px);
+    transform: perspective(700px) rotateY(-7deg);
     box-shadow: var(--book-shadow-hover);
   }
   .card:active .bm-card { border-color: var(--color-border); box-shadow: var(--shadow-2); }
@@ -181,6 +205,8 @@
 /* Card sizes within cv-items */
 /* Books */
 .cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: 180px; margin-bottom: 0; flex-shrink: 0; }
+/* A label lies on its side, like the roasters' own: it is wider than a cover, and no text on it is under 12px */
+.cv-items .card[data-type="coffee"] { width: 320px; margin-bottom: 0; flex-shrink: 0; }
 
 /* Bookmarks — fixed size, body centred vertically */
 .cv-items .card[data-type="bookmarks"] { width: 260px; height: 190px; margin-bottom: 0; flex-shrink: 0; }
@@ -295,6 +321,7 @@
 
 @media (max-width: 639px) {
   .cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: 130px; }
+  .cv-items .card[data-type="coffee"] { width: 280px; }
   /* Phones: the note is cut to two smaller lines (three on wider screens). The
      card is as tall as its content instead of a fixed 170px. */
   .cv-items .card[data-type="bookmarks"] { width: 220px; height: auto; }
@@ -545,7 +572,7 @@
    lower left. Pointing at it straightens it a little and lifts it. */
 .cv-items .card[data-type="reading"] .card-cover { border-radius: var(--r-xxs); isolation: isolate; transform: perspective(700px) rotateY(-4deg); transform-origin: left center; box-shadow: var(--book-shadow); }
 .cv-items .card[data-type="reading"]:hover .card-cover,
-.cv-items .card[data-type="reading"].kb-active .card-cover { transform: perspective(700px) rotateY(-4deg) translateY(-3px); box-shadow: var(--book-shadow-hover); }
+.cv-items .card[data-type="reading"].kb-active .card-cover { transform: perspective(700px) rotateY(-7deg); box-shadow: var(--book-shadow-hover); }
 .cv-items .card[data-type="reading"] .card-cover-img,
 .cv-items .card[data-type="reading"] .card-cover-blank { border-radius: var(--r-xxs); }
 .cv-items .card[data-type="reading"] .card-spine { border-radius: var(--r-xxs) 0 0 var(--r-xxs); width: 16px; background: linear-gradient(to right, var(--color-shade) 0, color-mix(in srgb, var(--color-shade) 40%, transparent) 6px, var(--color-shade-light) 8px, color-mix(in srgb, var(--color-shade) 40%, transparent) 10px, transparent 16px); }

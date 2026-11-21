@@ -112,7 +112,7 @@ function entryMatches(e) {
       // language, category) match from the start of a word only, with a
       // hyphen counting as part of the word, so "fiction" doesn't also pull
       // in "non-fiction".
-      const text = [e.title, e.localTitle, e.author, e.director, e.year, e.domain]
+      const text = [e.title, e.localTitle, e.author, e.director, e.year, e.city, e.domain]
         .filter(Boolean).join(' ').toLowerCase();
       const labelHit = [e.language, e.genre, e.subCategory].filter(Boolean)
         .some(v => labelStartsWith(v.toLowerCase(), q));
@@ -337,6 +337,27 @@ function pasteMarks(seed) {
   return `<svg class="poster-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`;
 }
 
+// The site's Recommended ribbon, kept inside the label so it moves with it
+const RIBBON = `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="currentColor"/></svg>`;
+// A roaster's label, set like the roasters' own: a ruled table in condensed capitals. Row one is the name and the region, row two the date,
+// row three the website. Used by the Log card and the sheet. One of three colours, the same one every time for the same roaster.
+function labelHTML(e) {
+  // The colour is the roaster's place in the alphabet among all the roasters, round the three, so neighbours differ and it never changes by view
+  const rank = Object.values(S).filter(x => x.type === 'coffee').sort((a, b) => String(a.title).localeCompare(String(b.title))).findIndex(x => x.uid === e.uid);
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const host = e.link ? e.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') : '';
+  const dm = String(e.date || '').match(/^(\w{3}) (\d{1,2}), (\d{4})$/);
+  const day = dm ? `${dm[2].padStart(2, '0')} ${dm[1]} ${dm[3]}` : '';
+  const size = Math.max(12, Math.min(16, 440 / String(e.title).length));   // a long name is set smaller so it stays in two lines and every label is the same size
+  return `<div class="card-label" style="--label-color:var(--color-label-${(Math.max(rank, 0) % 3) + 1});--cl-name-size:${size.toFixed(1)}px">` +
+    `<div class="cl-row cl-row--head"><div class="cl-name">${esc(e.title)}</div>` +
+    (e.city ? `<div class="cl-side"><span class="cl-key">Region</span><span class="cl-val">${esc(e.city)}</span></div>` : '') + `</div>` +
+    `<div class="cl-row"><span class="cl-key">Date</span><span class="cl-val cl-val--small">${day}</span></div>` +
+    `<div class="cl-row"><span class="cl-key">Web</span><span class="cl-val cl-val--small">${esc(host)}</span></div>` +
+    (e.recommended ? RIBBON : '') +
+  `</div>`;
+}
+
 function cardHTML(e, idx) {
   const uid  = e.uid;
   const si   = `style="--i:${idx || 0}"`;
@@ -353,6 +374,11 @@ function cardHTML(e, idx) {
     const extBadge = e.link ? `<a class="card-ext" href="${withRef(e.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a>` : '';
     // Both recEl and extBadge inside card-cover so they tilt with the 3D hover
     return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="card-cover">${img}<div class="card-spine"></div>${recEl}${extBadge}</div></div>`;
+  }
+
+  // ── label ────────────────────────────────────────────
+  if (tmpl === 'label') {
+    return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)">${labelHTML(e)}</div>`;
   }
 
   // ── poster ───────────────────────────────────────────
@@ -581,6 +607,7 @@ const monthYear = e => e._ym ? new Date(e._ym + '-01T00:00:00').toLocaleDateStri
 const LIST_TAG = {
   reading:    e => e.genre || '',
   cinema:     e => e.year || '',
+  coffee:     e => e.city || '',
   bookmarks:  e => e.domain && e.href ? `<a class="ix-link" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e.domain}</a>` : (e.domain || ''),
   uses:       e => (e.href || e.url) ? `<a class="ix-link" href="${withRef(e.href || e.url)}" target="_blank" rel="noopener" aria-label="Open product link" onclick="event.stopPropagation()">${ICO.ext}</a>` : '',
   projects:   e => monthYear(e),
@@ -701,7 +728,7 @@ function buildIndex(entries, mode) {
 function wireIndexSearch(entries, mode) {
   const input = document.getElementById('ixInput');
   if (!input) return;
-  const match = (e, q) => [e.title, e.localTitle, e.author, e.director, e.year, e.domain].filter(Boolean).join(' ').toLowerCase().includes(q);
+  const match = (e, q) => [e.title, e.localTitle, e.author, e.director, e.year, e.city, e.domain].filter(Boolean).join(' ').toLowerCase().includes(q);
   input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
     const list = q ? entries.filter(e => match(e, q)) : entries;

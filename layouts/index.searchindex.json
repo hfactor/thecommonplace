@@ -32,6 +32,19 @@
   {{- end -}}
 {{- end -}}
 
+{{- range where site.RegularPages "Section" "coffee" -}}
+  {{- if ne .Params.layout "listing" -}}
+    {{- $items = $items | append (dict
+      "title"   .Title
+      "type"    "coffee"
+      "date"    .Date
+      "extra"   (default "" .Params.city)
+      "labels"  (slice (default "" .Params.city))
+      "permalink" .RelPermalink
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- range where site.RegularPages "Section" "bookmarks" -}}
   {{- $domain := .Params.domain | default (replaceRE "^https?://([^/?#]+).*" "$1" (default "" .Params.href)) -}}
   {{- $items = $items | append (dict

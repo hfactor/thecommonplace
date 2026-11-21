@@ -31,6 +31,15 @@
   on_click: sheet
   group_by: month
 
+- id: coffee
+  label: Coffee Roasters
+  short: Coffee   # the bar's button on a phone
+  in_everything: true
+  in_dropdown: true
+  card_template: label
+  on_click: sheet
+  group_by: month
+
 - id: projects
   label: Projects
   in_everything: true

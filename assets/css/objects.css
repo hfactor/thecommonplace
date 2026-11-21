@@ -9,6 +9,8 @@
    physical object and does not swap colours. */
 
 :root {
+  /* The coffee label (Coffee) is a printed label, so it looks the same in both themes: three flat colours (a blue, a brown, a green) and one dark ink. Each roaster gets one of the three, the same one every time. None is yellow, so the site's yellow Recommended ribbon always shows on it. */
+  --color-label-1: #86a8c0;  --color-label-2: #b98557;  --color-label-3: #8fa96d;  --color-label-ink: #1b2c35;
   /* The floppy disk is a physical object, so it looks the same in both themes: no swap. These are its original light-theme colours. */
   --color-floppy-shell: #3e4049;  --color-floppy-shell-dark: #16171b;
   --color-floppy-metal: #b0b0b0;  --color-floppy-metal-light: #d4d4d4;

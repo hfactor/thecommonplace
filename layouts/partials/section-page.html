@@ -40,6 +40,14 @@
     {{- end -}}
   {{- end -}}
 
+{{- else if eq $lt "coffee" -}}
+  {{- range .Site.RegularPages.ByDate -}}
+    {{- $p := . -}}
+    {{- if and (eq $p.Section "coffee") (ne $p.Params.layout "listing") -}}
+      {{- $pages = $pages | append $p -}}
+    {{- end -}}
+  {{- end -}}
+
 {{- else if eq $lt "bookmarks" -}}
   {{- range .Site.RegularPages.ByDate -}}
     {{- $p := . -}}

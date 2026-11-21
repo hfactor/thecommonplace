@@ -24,6 +24,7 @@ ignoreFiles = [
   categories = "/note/:slug"
   reading   = "/reading/:slug"
   cinema    = "/cinema/:slug"
+  coffee    = "/coffee/:slug"
   bookmarks = "/bookmarks/:slug"
 
 [params]
@@ -42,6 +43,8 @@ ignoreFiles = [
   [params.sections.reading]
     render = true
   [params.sections.cinema]
+    render = true
+  [params.sections.coffee]
     render = true
   [params.sections.bookmarks]
     render = true

@@ -228,6 +228,10 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
   margin-top: var(--space-4);
 }
 
+/* A roaster's cover or logo, when it has one; without one the sheet shows its seal */
+/* A roaster with no image has no cover column: the sheet is text only, like a bookmark */
+.modal-book--plain .modal-body-col { padding: var(--space-8); }
+.modal-roaster-img { display: block; width: 100%; max-height: 200px; object-fit: contain; border-radius: var(--r-sm); }
 /* A note of more than one paragraph keeps a line between them */
 .modal-body p { margin: 0 0 var(--space-3); }
 .modal-body p:last-child { margin-bottom: 0; }

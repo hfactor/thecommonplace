@@ -107,6 +107,24 @@ function openSheet(uid) {
       </div>
     </div>`;
 
+  } else if (e.type === 'coffee') {
+    wide = !!e.image;
+    const rUrl = e.link || e.url;
+    const body = parseWikilinks(e.content || '');
+    const dateEl = e.date
+      ? (e.permalink ? `<a class="modal-date-inline" href="${e.permalink}">${e.date}</a>` : `<div class="modal-date-inline">${e.date}</div>`)
+      : '';
+    // The sheet shows the roaster's image when it has one (a cover, a logo, a photo); the label belongs to the Log, not here
+    html = `<div class="modal-book${e.image ? '' : ' modal-book--plain'}">
+      ${e.image ? `<div class="modal-cover-col"><img class="modal-roaster-img" src="${e.image}" alt="${e.title}"></div>` : ''}
+      <div class="modal-body-col">
+        <div class="modal-title">${e.title}</div>
+        <div class="modal-meta">${metaLink(e.city, 'coffee')}${recPill(e, 'coffee')}</div>
+        ${body ? `<div class="modal-body">${body}</div>` : ''}
+        <div class="modal-foot">${sheetAction(rUrl, 'Visit roaster')}${dateEl}</div>
+      </div>
+    </div>`;
+
   } else if (e.type === 'bookmarks') {
     const rUrl  = e.href;
     const body  = parseWikilinks(e.content || '');
