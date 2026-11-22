@@ -173,7 +173,7 @@ function showPageTitle() {
   let t = feed.querySelector('.cv-title');
   if (!t) { t = document.createElement('div'); t.className = 'cv-title'; t.setAttribute('aria-hidden', 'true'); feed.prepend(t); }
   const name = listingTitle();
-  t.textContent = name ? '/' + name : '';
+  t.textContent = name ? '/' + name.replace(/ /g, '-') : '';   // a path has hyphens, not spaces
   t.hidden = viewMode === 'list' || !name;
   // It is not pinned: it travels sideways with the strip, so it leaves the screen as the first months do
   const cv = document.getElementById('cardView');

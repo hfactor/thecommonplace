@@ -75,11 +75,12 @@ button { font-family: var(--font); }
 .cv-title {
   position: absolute;
   top: -0.2em;     /* the capitals' tops run about 5% off the top edge */
-  left: -0.025em;   /* and the slash about 5% off the left edge */
+  left: -0.08em;   /* and the slash sits right on the left edge, a little cut by it */
   font-family: var(--font-display);
   font-size: calc(var(--text-jumbo) * 1.4);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-display);
+  text-transform: lowercase;   /* the name in the corner is written in small case, like a path */
   color: var(--color-text);
   opacity: var(--ghost-opacity);
   white-space: nowrap;

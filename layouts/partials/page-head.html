@@ -1,6 +1,6 @@
 {{- /* The head every static page shares: the title (big and faint in the top left corner, as on the type pages; the h1 stays for readers and search engines), an optional "Updated" line, then the intro text.
        dict: title (string), content (HTML, the intro), updated (optional string). */ -}}
-<div class="cv-title" aria-hidden="true">/{{ .title }}</div>
+<div class="cv-title" aria-hidden="true">/{{ replace .title " " "-" }}</div>
 <div class="sp-header">
   <h1 class="page-title sr-only">{{ .title }}</h1>
   {{- with .updated }}<p class="sp-updated">Updated {{ . }}</p>{{ end }}
