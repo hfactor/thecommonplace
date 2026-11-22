@@ -86,4 +86,5 @@ ignoreFiles = [
 
 [outputs]
   home    = ["HTML", "RSS", "Feed", "SearchIndex"]
-  section = ["HTML", "RSS"]
+  section = ["HTML"]   # only Reading, Projects and Scenes also have a feed (their _index.md says so); the whole site has /feed.xml
+  term    = ["HTML"]

@@ -215,9 +215,6 @@
 .wikilink-dead::after { content: 'Private link'; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--color-text); color: var(--color-bg); font-family: var(--font); font-size: var(--text-sm); font-weight: var(--weight-normal); padding: var(--space-1) var(--space-2); border-radius: var(--r-sm); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--duration-ui); z-index: var(--z-page); }
 .wikilink-dead:hover::after { opacity: 1; }
 
-/* Notes index: space between description and list */
-.sp-text + .l-row { margin-top: var(--space-8); }
-
 /* Notes pages — shared scroll + reading layout */
 .notes-scroll-area {
   position: relative;   /* the page's name (.cv-title) sits in its top left corner and scrolls away with the page */
@@ -713,7 +710,7 @@ a.al-title:hover .l-ext { opacity: 1; }
 .sk-item a:hover img, .sk-open:hover img { box-shadow: var(--shadow-2); }
 @media (max-width: 639px) { .sk-grid { column-count: 2; column-gap: var(--space-3); } .sk-item { margin-bottom: var(--space-3); } }
 
-/* ── Sitemap — groups of Index rows ── */
-.sm-label { margin: var(--space-10) 0 var(--space-3); font-size: var(--text-lg); line-height: var(--lh-display); }
-.sm-wrap .sm-label:first-child { margin-top: 0; }
-.sm-items .al-item { padding: var(--space-3) 0; }
+/* ── Sitemap — drawn like the Index view (list.css): big ghost group names over their rows, in columns ── */
+.notes-reading.sm-wide { max-width: 1560px; padding-left: var(--space-8); padding-right: var(--space-8); }
+.sm-wide .ix-cols { padding-top: var(--space-8); }
+@media (max-width: 639px) { .notes-reading.sm-wide { padding-left: var(--space-6); padding-right: var(--space-6); } }

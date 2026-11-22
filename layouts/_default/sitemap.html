@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "readable-open.html" (dict) }}
+{{ partial "readable-open.html" (dict "extraClass" "sm-wide") }}
 
       {{ partial "page-head.html" (dict "title" .Title) }}
 
@@ -10,7 +10,10 @@
         (dict "title" "Contact" "url" "#contact" "kind" "Page")
         (dict "title" "Everything" "url" (relURL "everything/") "kind" "Section")
         (dict "title" "New entries" "url" (relURL "new/") "kind" "Section")
-        (dict "title" "RSS feed" "url" (relURL "feed.xml") "kind" "Feed")
+        (dict "title" "Site feed" "url" (relURL "feed.xml") "kind" "Feed")
+        (dict "title" "Reading feed" "url" (relURL "reading/index.xml") "kind" "Feed")
+        (dict "title" "Projects feed" "url" (relURL "projects/index.xml") "kind" "Feed")
+        (dict "title" "Scenes feed" "url" (relURL "scenes/index.xml") "kind" "Feed")
       -}}
       {{- range hugo.Data.pages }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "Page") }}{{ end -}}
       {{- range hugo.Data.types }}{{ if ne .id "pages" }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
@@ -19,17 +22,20 @@
       {{- $sorted := slice -}}
       {{- range $rows }}{{ $sorted = $sorted | append (merge . (dict "key" (lower .title))) }}{{ end -}}
 
-      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Notes" "kind" "Notes") (dict "name" "Lists" "kind" "List") (dict "name" "Feed" "kind" "Feed") -}}
-      <div class="al-wrap sm-wrap">
-        {{- range $groups }}
-        {{- $kind := .kind -}}
-        <h2 class="sm-label">{{ .name }}</h2>
-        <ul class="al-items sm-items">
-          {{- range where (sort $sorted "key") "kind" $kind }}
-          <li class="al-item"><a class="al-title" href="{{ .url }}">{{ .title }}</a></li>
+      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Notes" "kind" "Notes") (dict "name" "Lists" "kind" "List") (dict "name" "Feeds" "kind" "Feed") -}}
+      {{- /* Drawn like the Index view: each group a big ghost name over its rows, in columns. */ -}}
+      <div class="ix">
+        <div class="ix-cols">
+          {{- range $groups }}
+          {{- $kind := .kind -}}
+          <section class="ix-sec ix-sec--keep ix-sec--named">
+            <h3 class="ix-letter"><span class="ix-big">{{ .name }}</span></h3>
+            {{- range where (sort $sorted "key") "kind" $kind }}
+            <a class="l-row" href="{{ .url }}"><div class="l-title"><span class="l-title-text">{{ .title }}</span></div></a>
+            {{- end }}
+          </section>
           {{- end }}
-        </ul>
-        {{- end }}
+        </div>
       </div>
 
 {{ partial "readable-close.html" (dict "page" .) }}

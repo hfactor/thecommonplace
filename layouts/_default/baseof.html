@@ -40,6 +40,8 @@
   | resources.Concat "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/feed.xml">
+{{- if and .IsSection (not .IsHome) }}{{ with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ $.Title }}" href="{{ .RelPermalink }}">{{ end }}{{ end }}
 </head>
 <body>
 {{ block "main" . }}{{ end }}
