@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ partial "readable-open.html" (dict) }}
+
+      {{ partial "page-head.html" (dict "title" .Title) }}
+
+      {{- /* Everything built, in groups, A to Z inside each, from the data that builds it: the pages (pages.yaml, Work, the resume, Contact), every section (types.yaml), the notes collections, the lists (lists.yaml) and the feed.  A new page, type or list shows up here by itself. */ -}}
+      {{- $rows := slice
+        (dict "title" "Work" "url" (relURL "work/") "kind" "Page")
+        (dict "title" "Resume" "url" (relURL "resume/Hiran-Venugopalan-Resume.pdf") "kind" "Page")
+        (dict "title" "Contact" "url" "#contact" "kind" "Page")
+        (dict "title" "Everything" "url" (relURL "everything/") "kind" "Section")
+        (dict "title" "New entries" "url" (relURL "new/") "kind" "Section")
+        (dict "title" "RSS feed" "url" (relURL "feed.xml") "kind" "Feed")
+      -}}
+      {{- range hugo.Data.pages }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "Page") }}{{ end -}}
+      {{- range hugo.Data.types }}{{ if ne .id "pages" }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
+      {{- range partialCached "notebook-list.html" . "global" }}{{ $rows = $rows | append (dict "title" .title "url" .permalink "kind" "Notes") }}{{ end -}}
+      {{- range hugo.Data.lists }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "List") }}{{ end -}}
+      {{- $sorted := slice -}}
+      {{- range $rows }}{{ $sorted = $sorted | append (merge . (dict "key" (lower .title))) }}{{ end -}}
+
+      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Notes" "kind" "Notes") (dict "name" "Lists" "kind" "List") (dict "name" "Feed" "kind" "Feed") -}}
+      <div class="al-wrap sm-wrap">
+        {{- range $groups }}
+        {{- $kind := .kind -}}
+        <h2 class="sm-label">{{ .name }}</h2>
+        <ul class="al-items sm-items">
+          {{- range where (sort $sorted "key") "kind" $kind }}
+          <li class="al-item"><a class="al-title" href="{{ .url }}">{{ .title }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+
+{{ partial "readable-close.html" (dict "page" .) }}
+{{ end }}

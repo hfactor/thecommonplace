@@ -712,3 +712,8 @@ a.al-title:hover .l-ext { opacity: 1; }
 .sk-item img { display: block; width: 100%; height: auto; border-radius: var(--r-xxs); box-shadow: var(--shadow-1); transition: box-shadow var(--duration-ui); }
 .sk-item a:hover img, .sk-open:hover img { box-shadow: var(--shadow-2); }
 @media (max-width: 639px) { .sk-grid { column-count: 2; column-gap: var(--space-3); } .sk-item { margin-bottom: var(--space-3); } }
+
+/* ── Sitemap — groups of Index rows ── */
+.sm-label { margin: var(--space-10) 0 var(--space-3); font-size: var(--text-lg); line-height: var(--lh-display); }
+.sm-wrap .sm-label:first-child { margin-top: 0; }
+.sm-items .al-item { padding: var(--space-3) 0; }
