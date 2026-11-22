@@ -1,7 +1,7 @@
 # Lists: curation, shown on /lists and (the views) in the Popular Searches of Cmd+K.
 # kind: page = a page that is itself a list (the small word reads List); view = a saved filter of a section (the address carries the filter).
 # One line each: title, url, kind, and meta (the small line under the title).
-- title: Personal Websites
+- title: Personal Web
   url: /personal-web/
   kind: page
   meta: List

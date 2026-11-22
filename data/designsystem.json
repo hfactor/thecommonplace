@@ -700,8 +700,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-jumbo);line-height:1\">Aa</span>",
     "defined": "<code>clamp(36px, 6vw, 72px)</code>",
-    "used": "<b>9</b> <code>.cv-label</code>, <code>.cv-title</code>, <code>.content--feed #cvTrack</code>, <code>.content--feed .cv-label</code>, <code>.ix-big</code>, <code>.ix-sec--named .ix-big</code>, <code>.about-email-jumbo</code> <span class=\"none\">+2 more</span> ",
-    "count": 9,
+    "used": "<b>10</b> <code>.cv-label</code>, <code>.cv-title</code>, <code>.content--feed #cvTrack</code>, <code>.content--feed .cv-label</code>, <code>.ix-big</code>, <code>.ix-sec--named .ix-big</code>, <code>.about-email-jumbo</code> <span class=\"none\">+3 more</span> ",
+    "count": 10,
     "short": "clamp(36px, 6vw, 72px)"
    },
    {
@@ -853,8 +853,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>53</b> <code>.card-label</code>, <code>.list-card</code>, <code>.list-card-title</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.sf-link--icon</code>, <code>.home-p</code> <span class=\"none\">+46 more</span> ",
-    "count": 53,
+    "used": "<b>54</b> <code>.card-label</code>, <code>.list-card</code>, <code>.list-card-title</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.sf-link--icon</code>, <code>.home-p</code> <span class=\"none\">+47 more</span> ",
+    "count": 54,
     "short": "24px"
    },
    {
@@ -1042,8 +1042,8 @@
     "note": "Hints and dimmed rows",
     "sample": "",
     "defined": "<code>0.4</code>",
-    "used": "<b>7</b> <code>.cl-key</code>, <code>.empty-state-icon</code>, <code>#lView:has(.l-row:hover) .l-row</code>, <code>.about-email-jumbo:hover</code>, <code>0%</code>, <code>.err404-code</code>, <code>.work-quote::before</code> ",
-    "count": 7,
+    "used": "<b>8</b> <code>.cl-key</code>, <code>.empty-state-icon</code>, <code>#lView:has(.l-row:hover) .l-row</code>, <code>.about-email-jumbo:hover</code>, <code>.notes-reading .cv-title</code>, <code>0%</code>, <code>.err404-code</code> <span class=\"none\">+1 more</span> ",
+    "count": 8,
     "short": "0.4"
    },
    {
@@ -1087,8 +1087,8 @@
     "note": "The room above a reading page",
     "sample": "",
     "defined": "<code>clamp(56px, 11vh, 112px)</code>",
-    "used": "<b>1</b> <code>.notes-reading</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.notes-reading</code>, <code>.notes-reading:has(.cv-title)</code> ",
+    "count": 2,
     "short": "clamp(56px, 11vh, 112px)"
    },
    {

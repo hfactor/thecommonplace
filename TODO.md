@@ -44,14 +44,14 @@ Tick `[x]` when done. Numbers stay fixed, so say "do 3".
   - [ ] Uses
   - [ ] Scenes
   - [ ] Life Logs
-- [ ] 13. Static pages show their title top-left, like `/Reading`
-  - [ ] About
-  - [ ] Antilibrary
-  - [ ] Colophon
-  - [ ] Now
-  - [ ] Personal Websites
-  - [ ] Post Cards
-  - [ ] UXFOSS
+- [x] 13. Static pages show their title top-left, like `/Reading`
+  - [x] About
+  - [x] Antilibrary
+  - [x] Colophon
+  - [x] Now
+  - [x] Personal Web
+  - [x] Post Cards
+  - [x] UXFOSS
 - [x] 14. Remove the old Lists type
 - [x] 15. Lists: a page at `/lists` for curation
   - [x] Static lists move here (Personal Websites, Post Cards and the like), so static pages are only pages
