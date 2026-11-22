@@ -2,7 +2,7 @@
        self-reference. Shared body for the site-wide feed, rendered at both
        /index.xml and /feed.xml.
 
-       Notes and Lists are evergreen — edited in place, no fixed "published"
+       Notes are evergreen — edited in place, no fixed "published"
        moment — so they're excluded here. A feed reader would otherwise
        re-surface the same note every time a typo gets fixed. Reading,
        Bookmarks, Projects, and Life Logs are each a one-time dated entry,
@@ -29,7 +29,6 @@
 {{- else -}}
   {{- $pages = where site.RegularPages "Section" "!=" "" -}}
   {{- $pages = where $pages "Section" "!=" "notes" -}}
-  {{- $pages = where $pages "Section" "!=" "lists" -}}
   {{- $pages = where $pages "Section" "!=" "scenes" -}}
   {{- $scenes := where site.RegularPages "Section" "scenes" -}}
   {{- $pages = ($pages | union $scenes).ByDate.Reverse | first 50 -}}

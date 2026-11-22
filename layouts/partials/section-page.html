@@ -86,9 +86,8 @@
   {{- end -}}
 
 {{- else if eq $lt "lists" -}}
-  {{- range .Site.RegularPages.ByDate.Reverse -}}
-    {{- $p := . -}}
-    {{- if eq $p.Section "lists" -}}{{- $pages = $pages | append $p -}}{{- end -}}
+  {{- range hugo.Data.lists -}}
+    {{- $yamlItems = $yamlItems | append (dict "title" .title "permalink" (.url | relURL)) -}}
   {{- end -}}
 
 {{- else if eq $lt "scenes" -}}

@@ -6,11 +6,13 @@
 {{- $by := dict -}}
 {{- $total := 0 -}}
 {{- $new := 0 -}}
+{{- $off := slice -}}
+{{- range hugo.Data.types -}}{{- if not .in_everything -}}{{- $off = $off | append .id -}}{{- end -}}{{- end -}}
 {{- range $k, $entries := partial "feed-months.html" (dict "page" . "lt" "") -}}
   {{- range $entries -}}
-    {{- $total = add $total 1 -}}
+    {{- if not (in $off .type) -}}{{- $total = add $total 1 -}}{{- end -}}
     {{- $by = merge $by (dict .type (add (index $by .type | default 0) 1)) -}}
-    {{- if ne $k "pages" -}}
+    {{- if and (ne $k "pages") (ne $k "lists") -}}
       {{- $d := time.AsTime (printf "%s-%02d" $k (int .day)) -}}
       {{- if and (not ($d.Before $newSince)) (not ($d.After $until)) -}}{{- $new = add $new 1 -}}{{- end -}}
     {{- end -}}

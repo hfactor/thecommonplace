@@ -357,50 +357,25 @@
 .lg-para.kb-active { color: var(--color-text); opacity: 1; }
 .cv-items .lg-para { flex-shrink: 0; margin-bottom: 0; }
 
-/* ── Torn-paper card (Lists) — single rough-edged sheet, centred title,
-   same tier as .fn-card (centred content on the object itself, not a
-   caption underneath it). A slight alternating tilt per --i keeps the
-   row from looking like a uniform printed grid. ── */
-.torn-card {
-  display: block;
-  width: 150px;
+/* ── List card (Lists) — a sheet of ruled paper with the list's name on the second line ── */
+.list-card {
+  width: 220px;
+  aspect-ratio: 1.5;
   flex-shrink: 0;
-  text-decoration: none;
-  color: inherit;
-  transform: rotate(-1.4deg);
-  transition: transform var(--duration-ui);
-}
-.torn-card:nth-child(3n+1) { transform: rotate(1.6deg); }
-.torn-card:nth-child(3n+2) { transform: rotate(-1.8deg); }
-.torn-card:nth-child(3n)   { transform: rotate(0.8deg); }
-.torn-card:hover,
-.torn-card.kb-active { transform: rotate(0deg) translateY(-4px); }
-.torn-card-paper {
-  position: relative;
-  aspect-ratio: 0.72;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
   padding: var(--space-4);
   background: var(--color-paper);
-  clip-path: polygon(
-    0% 4%, 9% 1%, 18% 5%, 27% 0%, 36% 3%, 45% 1%, 54% 4%, 63% 0%, 72% 3%, 81% 1%, 90% 4%, 100% 1%,
-    100% 100%, 0% 100%
-  );
+  background-image: repeating-linear-gradient(transparent 0, transparent calc(var(--space-6) - var(--line)), color-mix(in srgb, var(--color-shade) 35%, transparent) calc(var(--space-6) - var(--line)), color-mix(in srgb, var(--color-shade) 35%, transparent) var(--space-6));
+  background-origin: content-box;
+  background-repeat: repeat-y;
+  border-radius: var(--r-xxs);
   box-shadow: var(--shadow-1);
+  text-decoration: none;
   transition: box-shadow var(--duration-ui);
 }
-.torn-card:hover .torn-card-paper,
-.torn-card.kb-active .torn-card-paper { box-shadow: var(--shadow-2); }
-.torn-card-title {
-  font-size: var(--text-lg);
-  color: var(--color-text);
-  line-height: var(--lh-tight);
-  text-align: center;
-}
-.cv-items .torn-card { margin-bottom: 0; }
+.list-card:hover, .list-card.kb-active { box-shadow: var(--shadow-2); }
+.list-card-title { margin-top: var(--space-6); font-size: var(--text-base); color: var(--color-text); line-height: var(--space-6); }
 
 /* ── Floppy disk card ─────────────────────────────────────────────────────── */
 

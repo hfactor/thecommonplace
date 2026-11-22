@@ -32,3 +32,28 @@ Tick `[x]` when done. Numbers stay fixed, so say "do 3".
   - [ ] Clarify principles
   - [ ] Page
   - [ ] Markdown
+- [ ] 12. Caption for each page type
+  - [ ] Everything
+  - [ ] New entries
+  - [ ] Reading
+  - [ ] Watching
+  - [ ] Coffee Roasters
+  - [ ] Projects
+  - [ ] Notes
+  - [ ] Bookmarks
+  - [ ] Uses
+  - [ ] Scenes
+  - [ ] Life Logs
+- [ ] 13. Static pages show their title top-left, like `/Reading`
+  - [ ] About
+  - [ ] Antilibrary
+  - [ ] Colophon
+  - [ ] Now
+  - [ ] Personal Websites
+  - [ ] Post Cards
+  - [ ] UXFOSS
+- [x] 14. Remove the old Lists type
+- [x] 15. Lists: a page at `/lists` for curation
+  - [x] Static lists move here (Personal Websites, Post Cards and the like), so static pages are only pages
+  - [x] Saved filtered views as lists (like the ⌘K Popular Searches): Malayalam Fiction Recommendations, English Fiction Recommendations, Comics, Non-Fiction, Brewing Tools, Analog Tools
+- [ ] 16. Sitemap page, like https://abhinavsarkar.net/sitemap/

@@ -79,15 +79,13 @@
   ) -}}
 {{- end -}}
 
-{{- range where site.RegularPages "Section" "lists" -}}
-  {{- $itemTitles := slice -}}
-  {{- range .Params.items -}}{{- $itemTitles = $itemTitles | append .title -}}{{- end -}}
+{{- range hugo.Data.lists -}}
   {{- $items = $items | append (dict
-    "title"   .Title
+    "title"   .title
     "type"    "lists"
-    "date"    .Date
-    "extra"   (delimit $itemTitles " ")
-    "permalink" .RelPermalink
+    "date"    (time "2026-11-22")
+    "extra"   .meta
+    "permalink" .url
   ) -}}
 {{- end -}}
 

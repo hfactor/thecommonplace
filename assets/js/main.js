@@ -85,7 +85,7 @@ function labelStartsWith(label, q) {
 }
 
 function entryMatches(e) {
-  if (e.indexOnly && viewMode !== 'list') return false;   // static pages: Index only
+  if (e.indexOnly && viewMode !== 'list' && !(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type === e.type)) return false;   // static pages and lists: Index only, except on the type's own page
   if (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.newOnly && !e._new) return false;
   if (typeof window.__LISTING__ !== 'undefined') {
     const L = window.__LISTING__;
@@ -426,6 +426,11 @@ function cardHTML(e, idx) {
     return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="bm-card"><div class="bm-bar">${dots}<span class="bm-url">${e.domain || ''}</span><a class="bm-ext" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a></div><div class="bm-body"><div class="bm-title">${e.title}</div>${noteEl}</div></div></div>`;
   }
 
+  // ── list (a curated list: a page that is a list, or a saved view of a section) ──
+  if (tmpl === 'list') {
+    return `<a class="list-card" data-type="lists" data-uid="${uid}" href="${e.permalink}" ${si}><span class="list-card-title">${e.title}</span></a>`;
+  }
+
   // ── notebook (notes — collections and individual notes, merged) ──
   if (tmpl === 'notebook') {
     if (e.kind === 'note') {
@@ -444,11 +449,6 @@ function cardHTML(e, idx) {
   // ── lifelog (life log archive — plain text paragraph, no card chrome) ──
   if (tmpl === 'lifelog') {
     return `<a class="lg-para" data-type="lifelog" href="${e.permalink}" ${si}>${e.summary || ''}</a>`;
-  }
-
-  // ── lists (torn paper, centred title only) ──
-  if (tmpl === 'lists') {
-    return `<a class="torn-card" data-type="lists" data-uid="${uid}" href="${e.permalink}" ${si}><div class="torn-card-paper"><span class="torn-card-title">${e.title}</span></div></a>`;
   }
 
   // ── product (uses, projects, any gallery type) ────────
@@ -640,6 +640,7 @@ const LIST_TAG = {
   projects:   e => monthYear(e),
   scenes:     e => monthYear(e),
   notes:      e => '',
+  lists:      e => e.meta || '',
 };
 // The quiet word at the right of an index row: the type on Everything, the type's own detail on a type page
 const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type)

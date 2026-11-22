@@ -86,12 +86,11 @@
 
 - id: lists
   label: Lists
-  in_everything: true
+  in_everything: true     # in the Everything Index only (indexOnly), never in its Log
   in_dropdown: false
-  card_template: lists
+  card_template: list
   on_click: page
   group_by: none
-  index_group: none
 
 - id: scenes
   label: Scenes

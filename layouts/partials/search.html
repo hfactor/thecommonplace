@@ -17,12 +17,9 @@
       </div>
       <div id="searchPopular" hidden>
         <button type="button" class="search-result search-back" id="searchPopularBack"><span class="search-result-title"><span aria-hidden="true">&larr;</span> Popular Searches</span></button>
-        <a class="search-result" href="{{ "reading/?language=Malayalam&genre=Fiction&recommended=yes" | relURL }}"><span class="search-result-title">Malayalam Fiction Recommendations</span><span class="search-result-meta">Reading</span></a>
-        <a class="search-result" href="{{ "reading/?language=English&genre=Fiction&recommended=yes" | relURL }}"><span class="search-result-title">English Fiction Recommendations</span><span class="search-result-meta">Reading</span></a>
-        <a class="search-result" href="{{ "reading/?genre=Comics&recommended=yes" | relURL }}"><span class="search-result-title">Comic Recommendations</span><span class="search-result-meta">Reading</span></a>
-        <a class="search-result" href="{{ "reading/?genre=Non-Fiction&recommended=yes" | relURL }}"><span class="search-result-title">Non-Fiction Recommendations</span><span class="search-result-meta">Reading</span></a>
-        <a class="search-result" href="{{ "uses/?q=Brewing" | relURL }}"><span class="search-result-title">Brewing Tools</span><span class="search-result-meta">Uses</span></a>
-        <a class="search-result" href="{{ "uses/?q=Analog" | relURL }}"><span class="search-result-title">Analog Tools</span><span class="search-result-meta">Uses</span></a>
+        {{- range where hugo.Data.lists "kind" "view" }}
+        <a class="search-result" href="{{ .url | relURL }}"><span class="search-result-title">{{ .title }}</span><span class="search-result-meta">{{ .meta }}</span></a>
+        {{- end }}
       </div>
       <div id="searchResults"></div>
     </div>

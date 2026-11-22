@@ -120,6 +120,7 @@ YAML-driven, not markdown content files.
 | `data/types.yaml` | Type system config — drives Explore panel, card rendering, and list routing |
 | `data/things.yaml` | `/uses` page |
 | `data/pages.yaml` | Static pages listed in the Index view |
+| `data/lists.yaml` | The Lists type (`/lists`, a type page: cards in Log with no grouping, A to Z in Index; on Everything only in the Index, labelled Lists, never in its Log; not in the bar menu) and the Popular Searches in Cmd+K. `kind: page` is a page that is a list (Personal Websites, Post Cards, Antilibrary); `kind: view` is a saved filter of a section (the address carries the filter) |
 | `data/uxfoss.yml` | `/uxfoss` page |
 | `data/colophon.yaml` | `/colophon` page |
 
@@ -133,7 +134,7 @@ Every listing page (`/everything/`, `/new/` and each type's page: Reading, Bookm
 - **Index** (`lView`): A to Z list under big ghost letters, with a search line and a letter rail. Grouped by `index_group`. Search exists only here (⌘K focuses it).
 - Server side the section pages draw no cards. `layouts/partials/section-page.html` outputs an empty shell plus a hidden `<nav class="entry-links">` of links (crawlable, and shown without JS). Each entry's own page stays server-rendered.
 - `layouts/new/list.html` is the New entries page. "New" means dated within 25 days before the build (`NEW_SINCE` / `NEW_UNTIL`). It is the last item in the Everything dropdown, with a count.
-- Static pages (About, Antilibrary, Colophon, Now, Personal Websites, Post Cards, UXFOSS) are listed in `data/pages.yaml` and appear in the Index only, never in Log.
+- Static pages (About, Colophon, Now, UXFOSS) are listed in `data/pages.yaml` and appear in the Index only, never in Log. Pages that are themselves lists (Antilibrary, Personal Websites, Post Cards) live under `/lists` instead, from `data/lists.yaml`.
 
 ### `layouts/partials/page-data.html`
 Critical partial. Aggregates all reading + bookmark entries, groups them by month (YYYY-MM), and injects as a JS constant:
@@ -255,7 +256,7 @@ Two types like Reading. **Cinema** (`content/cinema/`, shown on the site as "Wat
 Built from data, so it has no per-page code. `layouts/partials/site-footer.html` draws it: the logo, the section menu (Everything, every type with `in_dropdown` in `data/types.yaml`, New entries), then the links and the Connect menu from `data/nav.yaml`, then the theme and view buttons. Each dropdown is drawn by `partials/bar-menu.html`. The counts come from `partials/nav-counts.html`, worked out once per build. Every dropdown on the site (`.pt-nav`) opens and closes through one script, `assets/js/menu.js`. The Contact dialog is `partials/contact-dialog.html` with `assets/js/contact.js`; any link to `#contact` opens it. To add a link or a menu entry, edit `data/nav.yaml`. On a phone (479px and narrower) the words are 12px, and Connect shows as a speech-bubble icon (`icon` in `nav.yaml`) instead of the word, which leaves room for the logo; the Connect, theme and view icons are then one size (16px in a 24px-wide button) so they read as a set.
 
 ### Pages
-Every static page (About, Antilibrary, Colophon, Now, Personal Websites, Post Cards, UXFOSS) opens with the one `partials/page-head.html`: title, an optional "Updated" line, then the intro text. The first block after it is always 32px below. Work has its own header on purpose. What follows the head is the page's own (a form, a list, a grid), built from the shared `al-*` list parts where it is a list.
+Every static page (About, Colophon, Now, UXFOSS) opens with the one `partials/page-head.html`: title, an optional "Updated" line, then the intro text. The first block after it is always 32px below. Work has its own header on purpose. What follows the head is the page's own (a form, a list, a grid), built from the shared `al-*` list parts where it is a list.
 `/design/` lists every static page and section as links (from `data/pages.yaml` and `data/types.yaml`, plus Work and 404 by hand). A new page goes in `data/pages.yaml` and then appears there and in the Index.
 
 ### How to check, and how to extend

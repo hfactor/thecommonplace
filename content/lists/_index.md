@@ -1,7 +1,6 @@
 ---
 title: Lists
-description: "Things I keep returning to, comparing, collecting, and occasionally losing track of."
+description: "Pages and saved views I keep as lists."
 layout: listing
 listingType: lists
-outputs: ["HTML", "RSS"]
 ---
