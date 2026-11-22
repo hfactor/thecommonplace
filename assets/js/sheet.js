@@ -125,6 +125,20 @@ function openSheet(uid) {
       </div>
     </div>`;
 
+  } else if (e.type === 'article') {
+    // The series paragraph, then the two links: the podcast first, the article after. The stored copy of the article is private and is not linked.
+    const body = e.content || '';
+    const listen = sheetAction(e.podcast, 'Listen');
+    const read = e.link ? `<a class="btn btn-ghost" href="${withRef(e.link)}" target="_blank" rel="noopener">${ICO.ext} Read</a>` : '';
+    html = `<div class="modal-book modal-book--plain">
+      <div class="modal-body-col">
+        ${e.image ? `<img class="modal-article-img" src="${e.image}" alt="${e.title}">` : ''}
+        <div class="modal-title">${e.title}</div>
+        ${body ? `<div class="modal-body">${body}</div>` : ''}
+        <div class="modal-foot">${listen}${read}${e.date ? `<div class="modal-date-inline">${e.date}</div>` : ''}</div>
+      </div>
+    </div>`;
+
   } else if (e.type === 'bookmarks') {
     const rUrl  = e.href;
     const body  = parseWikilinks(e.content || '');

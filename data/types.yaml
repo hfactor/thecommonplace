@@ -40,6 +40,14 @@
   on_click: sheet
   group_by: month
 
+- id: article
+  label: Article
+  in_everything: true
+  in_dropdown: true
+  card_template: article
+  on_click: sheet
+  group_by: month
+
 - id: projects
   label: Projects
   in_everything: true

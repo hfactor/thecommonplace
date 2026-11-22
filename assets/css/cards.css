@@ -322,6 +322,7 @@
 @media (max-width: 639px) {
   .cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: 130px; }
   .cv-items .card[data-type="coffee"] { width: 280px; }
+  .cv-items .card[data-type="article"] { width: 260px; }
   /* Phones: the note is cut to two smaller lines (three on wider screens). The
      card is as tall as its content instead of a fixed 170px. */
   .cv-items .card[data-type="bookmarks"] { width: 220px; height: auto; }
@@ -356,6 +357,13 @@
 .lg-para:hover,
 .lg-para.kb-active { color: var(--color-text); opacity: 1; }
 .cv-items .lg-para { flex-shrink: 0; margin-bottom: 0; }
+
+/* ── Article card (Rough Notes) — a 16:9 image, straight, with a shadow that deepens on hover ── */
+.card-article { display: block; border-radius: var(--r-xxs); overflow: hidden; box-shadow: var(--shadow-1); transition: box-shadow var(--duration-ui); cursor: pointer; }
+.card:hover .card-article { box-shadow: var(--shadow-2); }
+.card-article-img, .card-article-blank { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.card-article-blank { background: var(--color-surface); }
+.cv-items .card[data-type="article"] { width: 300px; margin-bottom: 0; flex-shrink: 0; }
 
 /* ── List card (Lists) — a sheet of ruled paper with the list's name on the second line ── */
 .list-card {

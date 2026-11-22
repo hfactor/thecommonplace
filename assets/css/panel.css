@@ -714,3 +714,6 @@ a.al-title:hover .l-ext { opacity: 1; }
 .notes-reading.sm-wide { max-width: 1560px; padding-left: var(--space-8); padding-right: var(--space-8); }
 .sm-wide .ix-cols { padding-top: var(--space-8); }
 @media (max-width: 639px) { .notes-reading.sm-wide { padding-left: var(--space-6); padding-right: var(--space-6); } }
+
+/* The stored article page: its lead image */
+.art-img { display: block; width: 100%; height: auto; border-radius: var(--r); margin: var(--space-4) 0 var(--space-6); }
