@@ -1,17 +1,35 @@
+# Hugo build output and caches
 /public/
+/resources/_gen/
 .hugo_build.lock
+
+# Operating system and editors
 .DS_Store
-.claude/
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
 
 # Obsidian capture internals
 /content/_templates/
 /content/_scripts/
 .obsidian/
 
-ARCHITECTURE.md
-CLAUDE.md
+# Secrets and logs, in case any ever appear
+.env
+.env.*
+*.log
+
+# Node, for scripts/social-cards
 node_modules/
 
-
-# Personal to-do: kept local, not shared
+# Private working files: AI assistant notes, the to-do and the old architecture doc. Kept local, never shared.
+.claude/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
 TODO.md
+ARCHITECTURE.md

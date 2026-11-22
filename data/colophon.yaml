@@ -39,7 +39,7 @@ tool_groups:
         description: Malayalam typeface, loaded from Google Fonts
 
 people_heading: "People Behind This Place"
-people_intro: "This place carries the influence of many people. Some believed in me early, some opened doors, challenged my thinking, reviewed my work, fixed bugs, and quietly shaped how this website evolved. Some are mentors. Some are collaborators. Some are friends. Some may never know how much they influenced what you see here. If your face is missing, please [open an issue](https://github.com/hfactor/commonplace/issues/new)."
+people_intro: "This place carries the influence of many people. Some believed in me early, some opened doors, challenged my thinking, reviewed my work, fixed bugs, and quietly shaped how this website evolved. Some are mentors. Some are collaborators. Some are friends. Some may never know how much they influenced what you see here. If your face is missing, please [open an issue](https://github.com/hfactor/thecommonplace/issues/new)."
 
 people:
   - name: Praveen j4v4m4n
