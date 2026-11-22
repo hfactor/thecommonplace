@@ -1,17 +1,10 @@
 {{ define "main" }}
 {{ partial "readable-open.html" (dict) }}
 
-      {{- $latest := partialCached "lifelog-latest.html" . "global" -}}
-      {{- $intro := .Content -}}{{- with $latest -}}{{- $intro = .Content -}}{{- end }}
-      {{ partial "page-head.html" (dict "title" .Title "content" $intro) }}
-
-      <div class="now-reading">
-        <a class="now-reading-link" href="{{ "lifelog" | relURL }}">Now Archive →</a>
-      </div>
+      {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
 
       <p class="sp-updated">
-        {{- if $latest }}Updated {{ $latest.Date | dateFormat "January 2006" }} · {{ end -}}
-        Inspired by <a href="https://sive.rs/">Derek Sivers</a> and <a href="https://nownownow.com/">nownownow.com</a>.
+        Updated {{ .Params.updated }} · Inspired by <a href="https://sive.rs/">Derek Sivers</a> and <a href="https://nownownow.com/">nownownow.com</a>.
       </p>
 
 {{ partial "readable-close.html" (dict "page" .) }}
