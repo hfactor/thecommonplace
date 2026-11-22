@@ -89,13 +89,6 @@ function withRef(url) {
   return url + (url.includes('?') ? '&' : '?') + param;
 }
 
-function subscribeNewsletter(e) {
-  e.preventDefault();
-  const email = e.target.querySelector('input[type="email"]').value.trim();
-  if (!email) return;
-  window.open('https://hiran.substack.com?email=' + encodeURIComponent(email) + '&utm_source=hiran.in', '_blank');
-}
-
 function copyEmail(el) {
   navigator.clipboard.writeText('hiran.v@gmail.com').then(() => {
     const tip = el.parentElement.querySelector('.home-email-tip');

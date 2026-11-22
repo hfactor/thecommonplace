@@ -26,7 +26,7 @@ Hugo static site. Hugo handles data aggregation and page generation at build tim
 
 ```
 content/          # Markdown content per type
-data/             # YAML data files (things, newsletter, views, etc.)
+data/             # YAML data files (things, views, etc.)
 layouts/          # Hugo templates
   _default/       # Fallback layouts (uses.html, now.html, antilibrary.html, etc.)
   partials/       # Reusable template pieces
@@ -119,7 +119,6 @@ YAML-driven, not markdown content files.
 |---|---|
 | `data/types.yaml` | Type system config — drives Explore panel, card rendering, and list routing |
 | `data/things.yaml` | `/uses` page |
-| `data/newsletter.yaml` | Newsletter entries in Everything view |
 | `data/pages.yaml` | Static pages listed in the Index view |
 | `data/uxfoss.yml` | `/uxfoss` page |
 | `data/colophon.yaml` | `/colophon` page |
@@ -137,7 +136,7 @@ Every listing page (`/everything/`, `/new/` and each type's page: Reading, Bookm
 - Static pages (About, Antilibrary, Colophon, Now, Personal Websites, Post Cards, UXFOSS) are listed in `data/pages.yaml` and appear in the Index only, never in Log.
 
 ### `layouts/partials/page-data.html`
-Critical partial. Aggregates all reading + bookmark + newsletter entries, groups them by month (YYYY-MM), and injects as a JS constant:
+Critical partial. Aggregates all reading + bookmark entries, groups them by month (YYYY-MM), and injects as a JS constant:
 ```js
 const DATA = { "2026-05": [ { uid, type, day, title, ... }, ... ], ... }
 ```
@@ -192,7 +191,7 @@ Hugo (page-data.html)  → DATA = { "YYYY-MM": [{uid, type, ...}] } injected int
 ### Filter logic
 ```
 entryMatches(e) =
-  activeFilter(e)          // type pill: all / reading / bookmarks / newsletter
+  activeFilter(e)          // type pill: all / reading / bookmarks
   AND (NOT recOnly OR e.recommended)
   AND (NOT searchQuery OR title/author/domain includes query)
 ```
@@ -318,7 +317,7 @@ Each entry drives rendering end-to-end. Fields:
 | `id` | slug string | URL + filter key |
 | `label` | string | Explore panel label |
 | `in_everything` | bool | Whether it appears in Explore dropdown |
-| `card_template` | `book` \| `browser` \| `newsletter` \| `product` | Which named render function in `cardHTML()` |
+| `card_template` | `book` \| `browser` \| `product` | Which named render function in `cardHTML()` |
 | `on_click` | `sheet` \| `external` \| `page` | Click behaviour for cards and list rows |
 | `group_by` | `month` \| `year` \| `category` \| `kind` \| `none` | Log view grouping |
 | `index_group` | `alpha` (default) \| `category` \| `none` | Index view grouping: A to Z letters, by category, or one flat run |
