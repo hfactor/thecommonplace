@@ -30,6 +30,23 @@ function fabToggleView() {
 }
 
 
+// Once per visit, while the Log is showing, a small "Full index" nudge points at the view button.
+let indexHintTimer = null;
+function showIndexHint(btn, wanted) {
+  const hint = btn.querySelector('.sf-hint');
+  if (!hint) return;
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('indexHint'); } catch (e) {}
+  if (!wanted) { hint.hidden = true; return; }
+  if (seen || indexHintTimer) return;
+  const done = function () {
+    hint.hidden = true;
+    try { sessionStorage.setItem('indexHint', '1'); } catch (e) {}
+  };
+  indexHintTimer = setTimeout(function () { hint.hidden = false; indexHintTimer = setTimeout(done, 6000); }, 1500);
+  btn.addEventListener('click', function () { clearTimeout(indexHintTimer); done(); }, { once: true });
+}
+
 function updateFabIcons() {
   const vm = typeof viewMode !== 'undefined' ? viewMode : 'card';
 
@@ -59,6 +76,7 @@ function updateFabIcons() {
     barView.setAttribute('aria-label', m); barView.setAttribute('title', m);
     const ico = barView.querySelector('.sf-view-ico');
     if (ico) ico.innerHTML = mode === 'list' ? ICO.grid : ICO.list;
+    showIndexHint(barView, !barView.hidden && mode === 'card');
   }
   // "New entries" is an Index thing: in the menu only while the Index is the chosen view (and always on its own page)
   const menuNew = document.querySelector('.sf-menu-new');

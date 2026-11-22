@@ -194,7 +194,22 @@
 /* Index/Log and light/dark live in the bar, on every screen size. */
 .sf-icon-btn.sf-tool { display: none; align-items: center; justify-content: center; }
 .sf-icon-btn.sf-tool:not([hidden]) { display: flex; }
-.sf-tool span { display: flex; }
+.sf-tool > span:not(.sf-hint) { display: flex; }
+/* A casual nudge above the view button, once a visit: there is a full index to flip to */
+.sf-view-btn { position: relative; }
+.sf-hint {
+  position: absolute;
+  bottom: calc(100% + var(--space-half));
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--color-text);
+  pointer-events: none;
+  animation: fade-in var(--duration-ui) var(--ease-ui);
+}
+.sf-hint svg { display: block; width: calc(var(--space-16) + var(--space-8)); height: auto; margin-right: var(--space-half); }
+.sf-hint[hidden] { display: none; }
 @media (max-width: 479px) {
   .site-footer { gap: 0; max-width: calc(100vw - 16px); }
   /* The three icons in the bar (Connect, theme, view) are one size and one footprint, so they read as a set and none is squeezed by the others */

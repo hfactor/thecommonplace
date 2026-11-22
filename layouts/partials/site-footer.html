@@ -34,7 +34,7 @@
   {{- end }}
   <span class="sf-divider" aria-hidden="true"></span>
   <button type="button" class="sf-link sf-icon-btn sf-tool sf-theme-btn" onclick="fabToggleTheme()" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="pt-theme"></span></button>
-  <button type="button" class="sf-link sf-icon-btn sf-tool sf-view-btn" onclick="fabToggleView()" aria-label="Switch to index view" title="Switch to index view" hidden><span class="sf-view-ico"></span></button>
+  <button type="button" class="sf-link sf-icon-btn sf-tool sf-view-btn" onclick="fabToggleView()" aria-label="Switch to index view" title="Switch to index view" hidden><span class="sf-view-ico"></span><span class="sf-hint" hidden aria-hidden="true">{{ with resources.Get "img/full-index-hint.svg" }}{{ .Content | safeHTML }}{{ end }}</span></button>
 </nav>
 
 {{ partial "contact-dialog.html" . }}
