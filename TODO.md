@@ -1,15 +1,34 @@
 # TODO
 
-One line per ticket. Status: `[ ]` open, `[x]` done. Add new tickets at the bottom and tick them when finished.
+Tick `[x]` when done. Numbers stay fixed, so say "do 3".
 
-- [ ] 1. More notes and collections
-- [ ] 2. Cinema (Watching) and Coffee Roasters: design is ready, add content
-- [ ] 3. New type: Article series
-- [x] 4. Remove type: Newsletter
-- [ ] 5. Remove type: Life log
-- [ ] 6. Now is a static page, not connected to Life log
-- [ ] 7. New type: Substack series as links (mix of Newsletter and Life log)
-- [ ] 8. Home page
-- [ ] 9. Page for all the designs I do (images only, page name to decide)
-- [ ] 10. Release the design system as a page plus markdown at `/design` (clarify principles, remove old ideas first)
-- [ ] 11. `/sketches` gallery: my drawings from Scenes, shown when the image is renamed `-sketches` (e.g. `madurai-6-sketches.jpg`)
+- [x] 1. Remove Newsletter
+- [x] 2. Now (static)
+- [ ] 3. Substack series (links)
+  - [ ] Design
+  - [ ] Content
+- [ ] 4. Article series
+  - [ ] Design
+  - [ ] Content
+- [ ] 5. Watching
+  - [x] Design
+  - [ ] Add films
+- [ ] 6. Coffee Roasters
+  - [x] Design
+  - [ ] Add roasters
+- [ ] 7. More notes and collections
+  - [x] Design
+  - [ ] Add notes
+- [ ] 8. Home
+  - [ ] Design
+  - [ ] Content
+- [ ] 9. Sketches (`-sketches` images from Scenes)
+  - [ ] Design
+  - [ ] Upload sketches
+- [ ] 10. My designs (images)
+  - [ ] Design
+  - [ ] Upload designs
+- [ ] 11. Release the design system at `/design`
+  - [ ] Clarify principles
+  - [ ] Page
+  - [ ] Markdown
