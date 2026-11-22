@@ -81,8 +81,8 @@ button { font-family: var(--font); }
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-display);
   text-transform: lowercase;   /* the name in the corner is written in small case, like a path */
-  color: var(--color-text);
-  opacity: var(--ghost-opacity);
+  --title-ink: var(--ghost-opacity);   /* how strong the name is; a static page sets it higher */
+  color: color-mix(in srgb, var(--color-text) calc(var(--title-ink) * 100%), transparent);   /* the strength is in the colour, so the slash can turn full strength on hover */
   white-space: nowrap;
   pointer-events: none;
   z-index: 0;
@@ -91,6 +91,17 @@ button { font-family: var(--font); }
   transform: translateX(calc(var(--scroll-x, 0) * -1px));
 }
 .cv-title[hidden] { display: none; }
+/* The slash is a link to the home page; the name after it is plain text */
+.cv-slash { color: inherit; text-decoration: none; pointer-events: auto; cursor: pointer; transition: color var(--duration-ui); }
+.cv-slash:hover { color: var(--color-accent); }
+.cv-slash:not([href]) { pointer-events: none; cursor: default; }
+
+/* On a type page the name and its line sit together in the corner: the line under the name, set small and even, tucked up under the big letters' baseline, with its left edge under the first letter after the slash */
+.cv-head { position: absolute; top: -0.2em; left: -0.08em; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); font-size: calc(var(--text-jumbo) * 1.4); pointer-events: none; z-index: 0; transform: translateX(calc(var(--scroll-x, 0) * -1px)); }
+.cv-head[hidden] { display: none; }
+.cv-head .cv-title { position: static; font-size: inherit; transform: none; }
+.cv-caption { max-width: calc(var(--space-16) * 4.5); margin: calc(var(--space-4) * -1) 0 0 var(--space-4); font-family: var(--font); font-size: var(--text-sm); font-weight: var(--weight-normal); letter-spacing: normal; text-transform: none; line-height: var(--lh-relaxed); text-wrap: balance; color: color-mix(in srgb, var(--color-text) 72%, transparent); user-select: none; }
+.cv-caption[hidden] { display: none; }
 
 .cv-items {
   display: flex;
@@ -124,6 +135,7 @@ button { font-family: var(--font); }
      centred. */
   .content--feed #cardView { height: auto; margin: 0; overflow: visible; }
   /* the top padding leaves room for the page's name in the corner above the first month */
+  .content--feed:has(.cv-caption:not([hidden])) #cvTrack { padding-top: calc(var(--text-jumbo) * 1.4 + var(--space-6) + var(--space-16)); }
   .content--feed #cvTrack { flex-direction: column; height: auto; padding: calc(var(--text-jumbo) * 1.4 + var(--space-6)) var(--space-6) var(--clear-bar); }
   .content--feed .cv-month { display: block; padding: var(--space-10) 0 var(--space-8); border-right: none; border-bottom: var(--line) solid var(--color-border); }
   .content--feed .cv-month:last-child { border-bottom: none; }

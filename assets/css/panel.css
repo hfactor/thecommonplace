@@ -235,12 +235,14 @@
 }
 .notes-reading:has(.nb-cards) { max-width: 720px; }
 /* Room under the page's name in the corner, so the text starts below it. On a static page the name is darker than on a type page */
-.notes-reading .cv-title { opacity: var(--opacity-faint); }
+.notes-reading .cv-title { --title-ink: var(--opacity-faint); }
 .notes-reading:has(.cv-title) { padding-top: max(var(--page-top), calc(var(--text-jumbo) * 1.4 + var(--space-6))); }
+.notes-reading:has(.cv-caption) { padding-top: max(var(--page-top), calc(var(--text-jumbo) * 1.4 + var(--space-6) + var(--space-8))); }
 
 @media (max-width: 639px) {
   .notes-reading { padding: var(--space-12) var(--space-6) calc(var(--space-10) + var(--ftr-h)); }
   .notes-reading:has(.cv-title) { padding-top: calc(var(--text-jumbo) * 1.4 + var(--space-6)); }
+  .notes-reading:has(.cv-caption) { padding-top: calc(var(--text-jumbo) * 1.4 + var(--space-6) + var(--space-8)); }
 }
 
 /* Colophon rows: the fixed 160px name column leaves too little room for

@@ -120,6 +120,7 @@ YAML-driven, not markdown content files.
 | `data/types.yaml` | Type system config — drives Explore panel, card rendering, and list routing |
 | `data/things.yaml` | `/uses` page |
 | `data/pages.yaml` | Static pages listed in the Index view |
+| `data/captions.yaml` | The line under a page's name in the Log (`/reading`), by type id, `everything` or `new`; short and personal, one or two lines, like a sentence from a notebook |
 | `data/lists.yaml` | The Lists type (`/lists`, a type page: cards in Log with no grouping, A to Z in Index; on Everything only in the Index, labelled Lists, never in its Log; not in the bar menu) and the Popular Searches in Cmd+K. `kind: page` is a page that is a list (Personal Websites, Post Cards, Antilibrary); `kind: view` is a saved filter of a section (the address carries the filter) |
 | `data/uxfoss.yml` | `/uxfoss` page |
 | `data/colophon.yaml` | `/colophon` page |

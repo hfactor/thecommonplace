@@ -170,18 +170,32 @@ function listingTitle() {
 function showPageTitle() {
   const feed = document.querySelector('.content--feed');
   if (!feed || document.getElementById('cardView')?.classList.contains('cv-home')) return;
-  let t = feed.querySelector('.cv-title');
-  if (!t) { t = document.createElement('div'); t.className = 'cv-title'; t.setAttribute('aria-hidden', 'true'); feed.prepend(t); }
+  let h = feed.querySelector('.cv-head');
+  if (!h) {
+    h = document.createElement('div'); h.className = 'cv-head';
+    h.innerHTML = '<div class="cv-title"><a class="cv-slash" href="/" title="Home" aria-label="Home">/</a><span aria-hidden="true"></span></div><p class="cv-caption"></p>';
+    feed.prepend(h);
+  }
   const name = listingTitle();
-  t.textContent = name ? '/' + name.replace(/ /g, '-') : '';   // a path has hyphens, not spaces
-  t.hidden = viewMode === 'list' || !name;
+  h.querySelector('.cv-title span').textContent = name ? name.replace(/ /g, '-') : '';   // a path has hyphens, not spaces; the slash before it is a link home
+  // The line under the name, from data/captions.yaml: by type, or everything, or new
+  const L = typeof window.__LISTING__ !== 'undefined' ? window.__LISTING__ : null;
+  // The slash links home, except on Everything, which is the home page for now
+  const slash = h.querySelector('.cv-slash');
+  const onHome = !!L && !L.type && !L.newOnly;
+  if (onHome) { slash.removeAttribute('href'); slash.removeAttribute('title'); slash.removeAttribute('aria-label'); }
+  else { slash.setAttribute('href', '/'); slash.setAttribute('title', 'Home'); slash.setAttribute('aria-label', 'Home'); }
+  const cap = h.querySelector('.cv-caption');
+  cap.textContent = (typeof CAPTIONS !== 'undefined' && L && CAPTIONS[L.newOnly ? 'new' : (L.type || 'everything')]) || '';
+  cap.hidden = !cap.textContent;
+  h.hidden = viewMode === 'list' || !name;
   // It is not pinned: it travels sideways with the strip, so it leaves the screen as the first months do
   const cv = document.getElementById('cardView');
   if (cv && !cv.dataset.titleScroll) {
     cv.dataset.titleScroll = '1';
-    cv.addEventListener('scroll', () => feed.querySelector('.cv-title')?.style.setProperty('--scroll-x', cv.scrollLeft), { passive: true });
+    cv.addEventListener('scroll', () => feed.querySelector('.cv-head')?.style.setProperty('--scroll-x', cv.scrollLeft), { passive: true });
   }
-  t.style.setProperty('--scroll-x', cv ? cv.scrollLeft : 0);
+  h.style.setProperty('--scroll-x', cv ? cv.scrollLeft : 0);
 }
 
 function show() {
