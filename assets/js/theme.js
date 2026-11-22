@@ -43,7 +43,7 @@ function showIndexHint(btn, wanted) {
     hint.hidden = true;
     try { sessionStorage.setItem('indexHint', '1'); } catch (e) {}
   };
-  indexHintTimer = setTimeout(function () { hint.hidden = false; indexHintTimer = setTimeout(done, 6000); }, 1500);
+  indexHintTimer = setTimeout(function () { hint.hidden = false; indexHintTimer = setTimeout(done, 3000); }, 1500);
   btn.addEventListener('click', function () { clearTimeout(indexHintTimer); done(); }, { once: true });
 }
 
