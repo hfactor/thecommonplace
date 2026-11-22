@@ -528,19 +528,19 @@
     "name": "--font",
     "note": "",
     "sample": "<span style=\"font-family:var(--font);font-size:var(--text-lg);line-height:1.3\">The quick brown fox<br>മലയാളം</span>",
-    "defined": "<code>&#x27;Public Sans&#x27;, var(--font-malayalam), -apple-system, sans-serif</code>",
+    "defined": "<code>&#x27;Work Sans&#x27;, var(--font-malayalam), -apple-system, sans-serif</code>",
     "used": "<b>6</b> <code>.home-email-tip</code>, <code>html</code>, <code>button</code>, <code>.cv-caption</code>, <code>.ix-big--local</code>, <code>.wikilink-dead::after</code> ",
     "count": 6,
-    "short": "Public Sans, then Manjari"
+    "short": "Work Sans, then Manjari"
    },
    {
     "name": "--font-display",
     "note": "",
     "sample": "<span style=\"font-family:var(--font-display);font-size:var(--text-lg);line-height:1.3\">The quick brown fox</span>",
-    "defined": "<code>&#x27;Bricolage Grotesque&#x27;, var(--font-malayalam), sans-serif</code>",
+    "defined": "<code>&#x27;Sora&#x27;, var(--font-malayalam), sans-serif</code>",
     "used": "<b>16</b> <code>.cl-name</code>, <code>.cl-val</code>, <code>.input-line</code>, <code>.title</code>, <code>.pt-nav-link</code>, <code>.home-name</code>, <code>.cv-title</code> <span class=\"none\">+9 more</span> ",
     "count": 16,
-    "short": "Bricolage Grotesque, then Manjari"
+    "short": "Sora, then Manjari"
    },
    {
     "name": "--font-mono",
@@ -618,28 +618,28 @@
     "name": "--lh-normal",
     "note": "the page default",
     "sample": "<span style=\"line-height:var(--lh-normal);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
-    "defined": "<code>1.5</code>",
+    "defined": "<code>1.45</code>",
     "used": "<b>1</b> <code>html</code> ",
     "count": 1,
-    "short": "1.5"
+    "short": "1.45"
    },
    {
     "name": "--lh-relaxed",
     "note": "",
     "sample": "<span style=\"line-height:var(--lh-relaxed);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
-    "defined": "<code>1.6</code>",
+    "defined": "<code>1.5</code>",
     "used": "<b>8</b> <code>.gc-tagline</code>, <code>textarea.input</code>, <code>.text-short</code>, <code>.text-small</code>, <code>.cv-caption</code>, <code>.sp-text pre</code>, <code>.pc-text</code> <span class=\"none\">+1 more</span> ",
     "count": 8,
-    "short": "1.6"
+    "short": "1.5"
    },
    {
     "name": "--lh-prose",
     "note": "",
     "sample": "<span style=\"line-height:var(--lh-prose);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
-    "defined": "<code>1.75</code>",
+    "defined": "<code>1.6</code>",
     "used": "<b>5</b> <code>.text</code>, <code>.sp-text li</code>, <code>.pc-text</code>, <code>.modal-body</code>, <code>.work-community-body</code> ",
     "count": 5,
-    "short": "1.75"
+    "short": "1.6"
    }
   ]
  },
@@ -732,11 +732,20 @@
     "short": "0.06em"
    },
    {
+    "name": "--tracking-text",
+    "note": "body text: Work Sans is set a touch closer",
+    "sample": "<span style=\"letter-spacing:var(--tracking-text);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
+    "defined": "<code>-0.01em</code>",
+    "used": "<b>2</b> <code>html</code>, <code>.cv-caption</code> ",
+    "count": 2,
+    "short": "-0.01em"
+   },
+   {
     "name": "--ghost-opacity",
     "note": "the watermark: month and category names in the Log, letters in the Index. Stronger in dark, where a pale word on a dark page vanishes",
     "sample": "<span style=\"opacity:var(--ghost-opacity);font-size:var(--text-jumbo);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa</span>",
     "defined": "light <code>0.06</code><br>dark <code>0.16</code>",
-    "used": "<b>4</b> <code>.cv-label</code>, <code>.cv-title</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
+    "used": "<b>4</b> <code>.cv-label</code>, <code>.cv-head</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
     "count": 4,
     "short": "0.06"
    },
@@ -1042,7 +1051,7 @@
     "note": "Hints and dimmed rows",
     "sample": "",
     "defined": "<code>0.4</code>",
-    "used": "<b>7</b> <code>.cl-key</code>, <code>.empty-state-icon</code>, <code>.about-email-jumbo:hover</code>, <code>.notes-reading .cv-title</code>, <code>0%</code>, <code>.err404-code</code>, <code>.work-quote::before</code> ",
+    "used": "<b>7</b> <code>.cl-key</code>, <code>.empty-state-icon</code>, <code>.about-email-jumbo:hover</code>, <code>.notes-reading .cv-head</code>, <code>0%</code>, <code>.err404-code</code>, <code>.work-quote::before</code> ",
     "count": 7,
     "short": "0.4"
    },
@@ -1596,7 +1605,7 @@
       "note": "layout.css, panel.css",
       "sample": "",
       "defined": "all <code>var(--ghost-opacity)</code><br>all <code>var(--opacity-faint)</code>",
-      "used": "<b>1</b> <code>.cv-title</code> "
+      "used": "<b>2</b> <code>.cv-title</code>, <code>.cv-caption</code> "
      },
      {
       "name": "--sheet-max",

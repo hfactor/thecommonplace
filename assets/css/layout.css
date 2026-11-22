@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; font-family: var(--font); font-size: var(--text-base); line-height: var(--lh-normal); background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
+html, body { height: 100%; font-family: var(--font); font-size: var(--text-base); line-height: var(--lh-normal); letter-spacing: var(--tracking-text); background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
 html:has(#cardView.cv-home),
 body:has(#cardView.cv-home) { height: auto; min-height: 100%; }
 body::after { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 120% 50% at 50% 105%, var(--color-accent-soft) 0%, transparent 65%); pointer-events: none; z-index: 0; }
@@ -81,7 +81,6 @@ button { font-family: var(--font); }
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-display);
   text-transform: lowercase;   /* the name in the corner is written in small case, like a path */
-  --title-ink: var(--ghost-opacity);   /* how strong the name is; a static page sets it higher */
   color: color-mix(in srgb, var(--color-text) calc(var(--title-ink) * 100%), transparent);   /* the strength is in the colour, so the slash can turn full strength on hover */
   white-space: nowrap;
   pointer-events: none;
@@ -97,10 +96,10 @@ button { font-family: var(--font); }
 .cv-slash:not([href]) { pointer-events: none; cursor: default; }
 
 /* On a type page the name and its line sit together in the corner: the line under the name, set small and even, tucked up under the big letters' baseline, with its left edge under the first letter after the slash */
-.cv-head { position: absolute; top: -0.2em; left: -0.08em; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); font-size: calc(var(--text-jumbo) * 1.4); pointer-events: none; z-index: 0; transform: translateX(calc(var(--scroll-x, 0) * -1px)); }
+.cv-head { --title-ink: var(--ghost-opacity); position: absolute; top: -0.2em; left: -0.08em; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); font-size: calc(var(--text-jumbo) * 1.4); pointer-events: none; z-index: 0; transform: translateX(calc(var(--scroll-x, 0) * -1px)); }
 .cv-head[hidden] { display: none; }
 .cv-head .cv-title { position: static; font-size: inherit; transform: none; }
-.cv-caption { max-width: calc(var(--space-16) * 4.5); margin: calc(var(--space-4) * -1) 0 0 var(--space-4); font-family: var(--font); font-size: var(--text-sm); font-weight: var(--weight-normal); letter-spacing: normal; text-transform: none; line-height: var(--lh-relaxed); text-wrap: balance; color: color-mix(in srgb, var(--color-text) 72%, transparent); user-select: none; }
+.cv-caption { max-width: calc(var(--space-16) * 4.5); margin: calc(var(--space-4) * -1) 0 0 var(--space-4); font-family: var(--font); font-size: var(--text-sm); font-weight: var(--weight-normal); letter-spacing: var(--tracking-text); text-transform: none; line-height: var(--lh-relaxed); text-wrap: balance; color: color-mix(in srgb, var(--color-text) min(calc(var(--title-ink) * 100% + 45%), 70%), transparent); user-select: none; }
 .cv-caption[hidden] { display: none; }
 
 .cv-items {

@@ -1,8 +1,8 @@
 :root {
   /* ── Typefaces ──────────────────────────────────── */
   --font-malayalam: 'Manjari';   /* the Malayalam typeface: both stacks below fall back to it for Malayalam */
-  --font:         'Public Sans', var(--font-malayalam), -apple-system, sans-serif;
-  --font-display: 'Bricolage Grotesque', var(--font-malayalam), sans-serif;
+  --font:         'Work Sans', var(--font-malayalam), -apple-system, sans-serif;
+  --font-display: 'Sora', var(--font-malayalam), sans-serif;
   --font-mono:    ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* code */
   --font-serif:   Georgia, 'Times New Roman', serif;                    /* the big quote mark on the Work page */
 
@@ -22,6 +22,7 @@
   --tracking-display: -0.03em;   /* the big display type */
   --tracking-tight:   -0.02em;   /* headings and titles */
   --tracking-wide:    0.06em;    /* small capitals and numbers */
+  --tracking-text:   -0.01em;    /* body text: Work Sans is set a touch closer */
 
   /* ── Opacity · two ─────────────────────────────────
      faint: hints and things that should recede. muted: secondary icons, notes and anything slightly dimmed. ── */
@@ -35,9 +36,9 @@
   /* ── Line heights ───────────────────────────────── */
   --lh-display: 1.2;
   --lh-tight:   1.35;
-  --lh-normal:  1.5;   /* the page default */
-  --lh-relaxed: 1.6;
-  --lh-prose:   1.75;
+  --lh-normal:  1.45;   /* the page default */
+  --lh-relaxed: 1.5;
+  --lh-prose:   1.6;
 
   /* ── Lines · two ───────────────────────────────────
      line: the hairline around and between things. line-strong: a rule that should be seen (a quote, an avatar ring). ── */

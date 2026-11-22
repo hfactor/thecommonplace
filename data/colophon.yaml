@@ -28,15 +28,15 @@ tool_groups:
 
   - label: Typefaces
     items:
-      - name: Public Sans
-        url: https://fonts.google.com/specimen/Public+Sans
-        description: Body typeface
-      - name: Bricolage Grotesque
-        url: https://fonts.google.com/specimen/Bricolage+Grotesque
-        description: Display typeface
+      - name: Work Sans
+        url: https://www.fontshare.com/fonts/work-sans
+        description: Body typeface, loaded from Fontshare
+      - name: Sora
+        url: https://www.fontshare.com/fonts/sora
+        description: Display typeface, loaded from Fontshare
       - name: Manjari
         url: https://fonts.google.com/specimen/Manjari
-        description: Malayalam typeface
+        description: Malayalam typeface, loaded from Google Fonts
 
 people_heading: "People Behind This Place"
 people_intro: "This place carries the influence of many people. Some believed in me early, some opened doors, challenged my thinking, reviewed my work, fixed bugs, and quietly shaped how this website evolved. Some are mentors. Some are collaborators. Some are friends. Some may never know how much they influenced what you see here. If your face is missing, please [open an issue](https://github.com/hfactor/commonplace/issues/new)."
