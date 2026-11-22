@@ -21,12 +21,12 @@ We went to the Meenakshi Amman Temple early in the morning, when the crowd was t
 ![The temple tower, lit up at night](/img/scenes/madurai-2.jpg "split")
 ![A tower framed by a gateway](/img/scenes/madurai-3.jpg "split")
 
-![A sketch of the [White Nandi](https://maps.app.goo.gl/gQYkV1fvQo4s2YER7)](/img/scenes/madurai-4.jpg)
+![A sketch of the [White Nandi](https://maps.app.goo.gl/gQYkV1fvQo4s2YER7)](/img/scenes/madurai-4-sketches.jpg)
 
 A 20-minute walk from the temple brought us to the Thirumalai Nayakkar Mahal, what remains of a much larger palace from the 1600s. There is hardly any documentation to go with it, so the courtyard does the talking, with its rows of arches and a mix of cultures stitched into one design. We meant it to be a quick visit, but the hours disappeared.
 
 ![The courtyard of the Mahal](/img/scenes/madurai-5.jpg)
-![A sketch of the Thirumalai Nayakkar Mahal](/img/scenes/madurai-6.jpg)
+![A sketch of the Thirumalai Nayakkar Mahal](/img/scenes/madurai-6-sketches.jpg)
 
 St. Mary’s Cathedral Shrine is just two minutes from the Mahal. Its architecture is more Roman than that of most churches we have seen, with bright Dravidian shades, and it is narrower in proportion.
 
@@ -38,7 +38,7 @@ We ended up watching a movie at [Thanga Regal](https://in.bookmyshow.com/cinemas
 
 We also stopped at the Madurai Bazar Post Office, an old building close to the temple. The staff couldn’t have been nicer.
 
-![A sketch of Madurai Bazar Post Office](/img/scenes/madurai-9.jpg)
+![A sketch of Madurai Bazar Post Office](/img/scenes/madurai-9-sketches.jpg)
 
 ## What we came for
 
@@ -86,6 +86,6 @@ Stay close to the temple. Phones and sandals are not allowed inside the temple, 
 
 We came to Madurai for the food, and somewhere between the chalk slate at Gopu Iyengar, the crowd at N.G and a plate of *kalaki omelette*, we fell for the city. Half the list is still waiting, so we will be back.
 
-![They say the West Tower alone has over 30,000 such figures!](/img/scenes/madurai-20.jpg)
+![They say the West Tower alone has over 30,000 such figures!](/img/scenes/madurai-20-sketches.jpg)
 
 Most of the places on this list came from [Kalesh](https://www.linkedin.com/in/kalesh-babu-56492398/), [Vignesh](https://www.linkedin.com/in/vignesh-gunasekaran-5a977318/) and [Sandya](https://www.linkedin.com/in/sandhya-sundaresh/), with favourites added by [Soorya](https://www.linkedin.com/in/sooryaparambath/) and [Anu](https://www.linkedin.com/in/anu-priya-rajkumar/). Some of the photos are by [Swathy](https://www.instagram.com/swathyravi/).

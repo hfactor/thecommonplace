@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ partial "readable-open.html" (dict "extraClass" "sk-wide") }}
+
+      {{ partial "page-head.html" (dict "title" .Title) }}
+
+      {{- /* Two ways in: a scene image whose name ends in -sketches (static/img/scenes), or any image in static/img/sketches.
+             A sketch that a scene uses links to that scene; any other opens large in a dialog. */ -}}
+      {{- $files := slice -}}
+      {{- range (os.ReadDir "static/img/scenes") }}{{ if and (not .IsDir) (findRE `-sketches\.[a-z]+$` .Name) }}{{ $files = $files | append (printf "/img/scenes/%s" .Name) }}{{ end }}{{ end -}}
+      {{- if os.FileExists "static/img/sketches" }}{{ range (os.ReadDir "static/img/sketches") }}{{ if and (not .IsDir) (findRE `\.(jpe?g|png|webp|gif)$` .Name) }}{{ $files = $files | append (printf "/img/sketches/%s" .Name) }}{{ end }}{{ end }}{{ end -}}
+      {{- $scenes := where site.RegularPages "Section" "scenes" -}}
+      <ul class="sk-grid">
+        {{- range sort $files }}
+        {{- $src := . -}}
+        {{- $scene := false -}}
+        {{- range $scenes }}{{ if in .RawContent $src }}{{ $scene = . }}{{ end }}{{ end }}
+        <li class="sk-item">
+          {{- with $scene }}<a href="{{ .RelPermalink }}" aria-label="{{ .Title }}"><img src="{{ $src | relURL }}" alt="A sketch from {{ .Title }}" loading="lazy"></a>
+          {{- else }}<button type="button" class="sk-open" data-src="{{ $src | relURL }}" aria-label="Open this sketch large"><img src="{{ $src | relURL }}" alt="A sketch" loading="lazy"></button>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
+
+{{ partial "readable-close.html" (dict "page" .) }}
+
+      <div class="work-modal-backdrop" id="skBackdrop" hidden>
+        <div class="work-modal sk-modal" role="dialog" aria-modal="true" aria-label="Sketch">
+          <button type="button" class="work-modal-close" id="skClose" aria-label="Close">
+            {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
+          </button>
+          <img id="skLarge" src="" alt="A sketch">
+        </div>
+      </div>
+
+{{ end }}

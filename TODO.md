@@ -22,9 +22,9 @@ Tick `[x]` when done. Numbers stay fixed, so say "do 3".
 - [ ] 8. Home
   - [ ] Design
   - [ ] Content
-- [ ] 9. Sketches (`-sketches` images from Scenes)
-  - [ ] Design
-  - [ ] Upload sketches
+- [x] 9. SketchBook at `/sketch` (`-sketches` images from Scenes)
+  - [x] Design
+  - [x] Upload sketches
 - [ ] 10. My designs (images)
   - [ ] Design
   - [ ] Upload designs
