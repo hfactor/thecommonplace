@@ -515,7 +515,7 @@ function buildCardView() {
     const entries = filteredKeys.flatMap(k =>
       (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
     );
-    if (!entries.length) { track.innerHTML = `<div class="cv-month">${emptyState()}</div>`; return; }
+    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
     entries.forEach(e => { S[e.uid] = e; });
     track.innerHTML = `<div class="cv-month"><div class="cv-items">${entries.map((e, i) => cardHTML(e, i)).join('')}</div></div>`;
     return;
@@ -528,7 +528,7 @@ function buildCardView() {
     const entries = filteredKeys.flatMap(k =>
       (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
     );
-    if (!entries.length) { track.innerHTML = `<div class="cv-month">${emptyState()}</div>`; return; }
+    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
     entries.forEach(e => { S[e.uid] = e; });
     const groups = {};
     entries.forEach(e => {
@@ -549,7 +549,7 @@ function buildCardView() {
     const entries = filteredKeys.flatMap(k =>
       (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => (a.title || '').localeCompare(b.title || ''))
     );
-    if (!entries.length) { track.innerHTML = `<div class="cv-month">${emptyState()}</div>`; return; }
+    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
     entries.forEach(e => { S[e.uid] = e; });
     const byCat = {};
     entries.forEach(e => {
@@ -568,7 +568,7 @@ function buildCardView() {
     const entries = filteredKeys.flatMap(k =>
       (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
     );
-    if (!entries.length) { track.innerHTML = `<div class="cv-month">${emptyState()}</div>`; return; }
+    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
     entries.forEach(e => { S[e.uid] = e; });
     const cutoff = new Date().getFullYear() - 4;
     const byYear = {};
@@ -622,7 +622,7 @@ function buildCardView() {
 
   track.innerHTML = months.length
     ? months.join('')
-    : `<div class="cv-month">${emptyState()}</div>`;
+    : `<div class="cv-empty">${emptyState()}</div>`;
 }
 
 // ── List view ─────────────────────────────────────────────

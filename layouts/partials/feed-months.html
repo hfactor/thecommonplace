@@ -23,6 +23,7 @@
       "author"      (default "" .Params.author)
       "localTitle"  (default "" .Params.localTitle)
       "language"    (default "" .Params.language)
+      "genre"       (default "" .Params.genre)
       "recommended" (or (eq .Params.recommended true) (eq (lower (printf "%v" (default "" .Params.recommended))) "yes"))
       "image"       (default "" .Params.image)
       "link"        (default "" .Params.link)
