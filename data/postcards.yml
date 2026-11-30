@@ -1,4 +1,13 @@
-# Post Cards — one entry per batch of cards posted, newest first on /post-cards/.
+# Post Cards, shown on /post-cards/.
+
+# addresses: the small line next to the "Send me one" button. Update both together.
+#   count:   how many addresses have been shared
+#   as_of:   month and year of that count, as YYYY-MM
+addresses:
+  count: 131
+  as_of: 2026-10
+
+# batches:   one entry per batch of cards posted, newest first.
 # date:         month and year it was posted, as YYYY-MM
 # code:         the post office code (PIN or postal code) of where it was posted
 # location:     the place
@@ -6,6 +15,7 @@
 # type:         optional, `greeting` for a greeting card (shown in white-grey, without the PIN boxes); leave out for a post card
 # note:         optional, a few lines about the day, shown on the left of the card
 # received:     how many cards the receiver has acknowledged (shown first, as received/sent)
+batches:
 - date: 2026-11
   code: "625001"
   location: Madurai Bazar Post Office

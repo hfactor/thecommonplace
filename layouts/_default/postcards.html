@@ -2,11 +2,16 @@
 {{ partial "readable-open.html" (dict) }}
 
       {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
-      <p class="pc-ask-wrap"><button type="button" class="btn btn-ghost" id="pcModalOpen">Share your address</button></p>
+      <p class="pc-ask-wrap">
+        <button type="button" class="btn btn-ghost" id="pcModalOpen">Send me one</button>
+        {{- with hugo.Data.postcards.addresses }}
+        <span class="pc-count">{{ .count }} so far, as of {{ time.Format "Jan '06" (time.AsTime (printf "%s-01" .as_of)) | replaceRE "'" "’" }}. No spamming.</span>
+        {{- end }}
+      </p>
 
       <div class="al-wrap pc-wrap">
         <ul class="pc-cards">
-          {{- range sort hugo.Data.postcards "date" "desc" }}
+          {{- range sort hugo.Data.postcards.batches "date" "desc" }}
           {{- if eq (.type | default "") "greeting" }}
           <li class="pc-card pc-greeting">
             <div class="pc-msg">
@@ -29,8 +34,10 @@
                 <span class="pc-seal-date">{{ time.Format "Jan 2006" (time.AsTime (printf "%s-01" .date)) | upper }}</span>
                 <span class="pc-seal-code">{{ .code }}</span>
               </span>
-              <p class="pc-line pc-place">{{ .location }}</p>
-              <p class="pc-line pc-arrived">{{ .received }} of {{ .sent }} confirmed delivered</p>
+              <p class="pc-lines">
+                <span class="pc-place">{{ .location }}</span>
+                <span class="pc-arrived">({{ .received }}&nbsp;of&nbsp;{{ .sent }} confirmed delivered)</span>
+              </p>
               <div class="pc-pin" role="img" aria-label="Post office code {{ .code }}">
                 {{- range split .code "" }}<span>{{ . }}</span>{{ end -}}
               </div>
@@ -40,7 +47,7 @@
           {{- end }}
           {{- end }}
         </ul>
-        {{- if not hugo.Data.postcards }}<p class="al-empty">Nothing here yet.</p>{{ end }}
+        {{- if not hugo.Data.postcards.batches }}<p class="al-empty">Nothing here yet.</p>{{ end }}
       </div>
       <p class="pc-note">Work in progress. Names and addresses stay private and are never shared.</p>
 

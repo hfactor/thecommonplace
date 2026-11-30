@@ -339,7 +339,7 @@
   --pc-paper: var(--color-card-stock);   /* the greeting card swaps this one */
   --seal: 92px;   /* the postmark; the room beside it is worked out from this */
   --pc-ink2: color-mix(in srgb, var(--color-card-stock-ink) 70%, var(--pc-paper));
-  position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 14 / 9;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); aspect-ratio: 14 / 9;
   background: var(--pc-paper); color: var(--pc-ink2);
   border: var(--line) solid color-mix(in srgb, var(--color-card-stock-ink) 12%, transparent); border-radius: 0; box-shadow: var(--shadow-1);
   transform: rotate(-0.4deg);
@@ -349,8 +349,9 @@
 .pc-msg { padding: var(--space-8) var(--space-6) var(--space-8) var(--space-8); }
 .pc-text { margin: 0; font-size: var(--text-sm); line-height: var(--lh-prose); color: var(--pc-ink2); }
 .pc-addr { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--space-8) 9% var(--space-6); }
-.pc-line { display: flex; align-items: flex-end; min-height: 36px; margin: 0; padding-bottom: var(--space-1); border-bottom: var(--line) solid var(--color-card-stock-line); line-height: var(--lh-tight); }
-.pc-line + .pc-line { margin-top: var(--space-half); }
+/* Ruled address lines: every row of text sits on its own rule. The place and the count take a line each, and run on as one paragraph on a phone. */
+.pc-lines { --pc-row: var(--space-8); margin: 0; line-height: var(--pc-row); text-wrap: pretty; background: linear-gradient(transparent calc(100% - 2 * var(--line)), var(--color-card-stock-line) 0 calc(100% - var(--line)), transparent 0) 0 0 / 100% var(--pc-row); }
+.pc-place, .pc-arrived { display: block; }
 .pc-place { font-size: var(--text-base); color: var(--color-card-stock-ink); }
 .pc-arrived { font-size: var(--text-sm); color: var(--pc-ink2); }
 .pc-pin { display: flex; margin-top: var(--space-6); }
@@ -365,7 +366,7 @@
 .pc-gfoot { margin: auto 0 0; padding-top: var(--space-3); font-size: var(--text-sm); color: var(--pc-ink2); }
 /* The seal: a double-ringed postmark in blue ink where the stamp goes, month on top, post office code below. */
 .pc-seal { position: absolute; top: 7%; right: 6%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); width: var(--seal); height: var(--seal); box-sizing: border-box; border: 1.5px solid color-mix(in srgb, var(--color-stamp) 75%, transparent); border-radius: var(--r-round); box-shadow: inset 0 0 0 4px var(--pc-paper), inset 0 0 0 5px color-mix(in srgb, var(--color-stamp) 45%, transparent); color: color-mix(in srgb, var(--color-stamp) 90%, transparent); transform: rotate(-8deg); }
-.pc-seal-date { font-size: var(--text-xs); letter-spacing: var(--tracking-wide); line-height: 1; }
+.pc-seal-date { font-size: var(--text-xs); line-height: 1; white-space: nowrap; }
 .pc-seal-code { font-size: var(--text-base); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-wide); }
 /* On a phone the card keeps its shape: an Indian post card, landscape, message on the left and address on the right.
    Only the type steps down (to the smallest size) and the paddings tighten. The postmark is a little smaller. */
@@ -376,13 +377,12 @@
   .pc-gplace { font-size: var(--text-sm); margin-bottom: var(--space-2); }
   .pc-gfoot { font-size: var(--text-xs); }
   .pc-text { font-size: var(--text-xs); line-height: var(--lh-relaxed); }
-  .pc-addr { padding: 0 var(--space-3) 9% var(--space-3); }
-  .pc-line { min-height: 26px; padding-bottom: var(--space-1); }
-  .pc-place, .pc-arrived { font-size: var(--text-xs); }
+  .pc-addr { padding: calc(var(--seal) + var(--space-3)) var(--space-3) var(--space-3); }   /* the room above is the postmark's, so text never runs under it */
+  .pc-lines { --pc-row: var(--space-6); font-size: var(--text-xs); }
+  .pc-place, .pc-arrived { display: inline; font-size: var(--text-xs); }
   .pc-pin { margin-top: var(--space-4); }
-  .pc-pin span { width: 22px; height: 22px; font-size: var(--text-xs); }
-  .pc-seal { top: -7%; right: 2%; gap: var(--space-half); box-shadow: inset 0 0 0 3px var(--pc-paper), inset 0 0 0 4px color-mix(in srgb, var(--color-stamp) 45%, transparent); }
-  .pc-seal-date { letter-spacing: var(--tracking-wide); }
+  .pc-pin span { flex: 0 1 22px; min-width: 0; height: 22px; font-size: var(--text-xs); }
+  .pc-seal { top: var(--space-2); right: var(--space-2); gap: var(--space-half); box-shadow: inset 0 0 0 3px var(--pc-paper), inset 0 0 0 4px color-mix(in srgb, var(--color-stamp) 45%, transparent); }
   .pc-seal-code { font-size: var(--text-xs); letter-spacing: normal; }
 }
 .pc-note { margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-text-muted); }
