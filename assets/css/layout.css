@@ -70,37 +70,22 @@ button { font-family: var(--font); }
   user-select: none;
 }
 
-/* The page's name, big and faint, in the top left corner of the screen and a little cut off by it (about 5% of the letters run off the top
-   and the left edge), written as a path (/Reading). The display face, the large ghost size, as faint as the month names below. */
+/* A static page's name, big and faint, in the top left corner of the screen and a little cut off by it (about 5% of the letters run off the top
+   and the left edge), written as a path (/about). Drawn by partials/page-head.html. */
+.cv-head { --title-ink: var(--ghost-opacity); position: absolute; top: -0.2em; left: -0.08em; font-size: calc(var(--text-jumbo) * 1.4); pointer-events: none; z-index: 0; }
 .cv-title {
-  position: absolute;
-  top: -0.2em;     /* the capitals' tops run about 5% off the top edge */
-  left: -0.08em;   /* and the slash sits right on the left edge, a little cut by it */
   font-family: var(--font-display);
-  font-size: calc(var(--text-jumbo) * 1.4);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-display);
   text-transform: lowercase;   /* the name in the corner is written in small case, like a path */
   color: color-mix(in srgb, var(--color-text) calc(var(--title-ink) * 100%), transparent);   /* the strength is in the colour, so the slash can turn full strength on hover */
   white-space: nowrap;
-  pointer-events: none;
-  z-index: 0;
   line-height: 1;
   user-select: none;
-  transform: translateX(calc(var(--scroll-x, 0) * -1px));
 }
-.cv-title[hidden] { display: none; }
 /* The slash is a link to the home page; the name after it is plain text */
 .cv-slash { color: inherit; text-decoration: none; pointer-events: auto; cursor: pointer; transition: color var(--duration-ui); }
 .cv-slash:hover { color: var(--color-accent); }
-.cv-slash:not([href]) { pointer-events: none; cursor: default; }
-
-/* On a type page the name and its line sit together in the corner: the line under the name, set small and even, tucked up under the big letters' baseline, with its left edge under the first letter after the slash */
-.cv-head { --title-ink: var(--ghost-opacity); position: absolute; top: -0.2em; left: -0.08em; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); font-size: calc(var(--text-jumbo) * 1.4); pointer-events: none; z-index: 0; transform: translateX(calc(var(--scroll-x, 0) * -1px)); }
-.cv-head[hidden] { display: none; }
-.cv-head .cv-title { position: static; font-size: inherit; transform: none; }
-.cv-caption { max-width: calc(var(--space-16) * 4.5); margin: calc(var(--space-4) * -1) 0 0 var(--space-4); font-family: var(--font); font-size: var(--text-sm); font-weight: var(--weight-normal); letter-spacing: var(--tracking-text); text-transform: none; line-height: var(--lh-relaxed); text-wrap: balance; color: color-mix(in srgb, var(--color-text) min(calc(var(--title-ink) * 100% + 45%), 70%), transparent); user-select: none; }
-.cv-caption[hidden] { display: none; }
 
 .cv-items {
   display: flex;
@@ -133,9 +118,7 @@ button { font-family: var(--font); }
      card, like the list view) and each month's cards run one per row,
      centred. */
   .content--feed #cardView { height: auto; margin: 0; overflow: visible; }
-  /* the top padding leaves room for the page's name in the corner above the first month */
-  .content--feed:has(.cv-caption:not([hidden])) #cvTrack { padding-top: calc(var(--text-jumbo) * 1.4 + var(--space-6) + var(--space-16)); }
-  .content--feed #cvTrack { flex-direction: column; height: auto; padding: calc(var(--text-jumbo) * 1.4 + var(--space-6)) var(--space-6) var(--clear-bar); }
+  .content--feed #cvTrack { flex-direction: column; height: auto; padding: var(--space-8) var(--space-6) var(--clear-bar); }
   .content--feed .cv-month { display: block; padding: var(--space-10) 0 var(--space-8); border-right: none; border-bottom: var(--line) solid var(--color-border); }
   .content--feed .cv-month:last-child { border-bottom: none; }
   .content--feed .cv-label { top: 0; bottom: auto; font-size: var(--text-jumbo); }

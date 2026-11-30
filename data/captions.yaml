@@ -1,5 +1,6 @@
-# One line under the page's name (/reading), by page: a type's id (Log), everything, new, or a static page's address (about, personal-web).
-# Written as given, with no full stop. article is for later: add its line when the first episode goes in.
+# A short line for each page, by its address (about, personal-web) or type id (reading, everything, new).
+# Kept for later: nothing shows these at the moment.
+# Written as given, with no full stop. article is for later.
 everything: "All of it in one place, newest first"
 new: "What was added recently"
 reading: "My bookshelf since 2024"

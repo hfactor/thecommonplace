@@ -1,9 +1,7 @@
-{{- /* The head every static page shares: the title (big and faint in the top left corner, as on the type pages; the h1 stays for readers and search engines), an optional "Updated" line, then the intro text.
+{{- /* The head every static page shares: the title (big and faint in the top left corner; the h1 stays for readers and search engines), an optional "Updated" line, then the intro text.
        dict: title (string), content (HTML, the intro), updated (optional string). */ -}}
-{{- $seg := path.Base (strings.TrimSuffix "/" page.RelPermalink) -}}
 <div class="cv-head">
   <div class="cv-title"><a class="cv-slash" href="{{ "/" | relURL }}" title="Home" aria-label="Home">/</a><span aria-hidden="true">{{ replace .title " " "-" }}</span></div>
-  {{- with index hugo.Data.captions $seg }}<p class="cv-caption">{{ . }}</p>{{ end }}
 </div>
 <div class="sp-header">
   <h1 class="page-title sr-only">{{ .title }}</h1>
