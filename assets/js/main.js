@@ -827,6 +827,12 @@ document.addEventListener('DOMContentLoaded', () => {
           window.DATA = data;
           Object.values(DATA).forEach(entries => entries.forEach(e => { S[e.uid] = e; }));
           rebuild();
+          // The list feed carries no text, so keep this page's own full entry
+          const self = window.__SELF_ENTRY__;
+          S[self.uid] = self;
+          // Its sheet was drawn when it was the only entry known, so [[links]] to other entries came out dead: draw the text again
+          const body = document.querySelector('#sheetInner .modal-body');
+          if (body && _sheetUid === self.uid && /\[\[/.test(self.content || '')) body.innerHTML = parseWikilinks(self.content);
         }).catch(() => {});
       });
     }
