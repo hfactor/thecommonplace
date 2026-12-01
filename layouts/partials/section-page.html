@@ -90,8 +90,8 @@
     {{- $yamlItems = $yamlItems | append (dict "title" .title "permalink" (.url | relURL)) -}}
   {{- end -}}
 
-{{- else if eq $lt "article" -}}
-  {{- range where .Site.RegularPages "Section" "article" -}}{{- $yamlItems = $yamlItems | append (dict "title" .Title) -}}{{- end -}}
+{{- else if or (eq $lt "article") (eq $lt "newsletter") -}}
+  {{- range where .Site.RegularPages "Section" $lt -}}{{- $yamlItems = $yamlItems | append (dict "title" .Title) -}}{{- end -}}
 
 {{- else if eq $lt "scenes" -}}
   {{- range .Site.RegularPages.ByDate -}}

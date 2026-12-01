@@ -399,7 +399,7 @@ function cardHTML(e, idx) {
     return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="bm-card"><div class="bm-bar">${dots}<span class="bm-url">${e.domain || ''}</span><a class="bm-ext" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a></div><div class="bm-body"><div class="bm-title">${e.title}</div>${noteEl}</div></div></div>`;
   }
 
-  // ── article (Rough Notes): a 16:9 image, straight ──
+  // ── article and newsletter: a 16:9 image, straight ──
   if (tmpl === 'article') {
     const img = e.image ? `<img class="card-article-img" src="${e.image}" alt="${e.title}" ${imgLoad()}>` : `<div class="card-article-blank"></div>`;
     return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="card-article">${img}</div></div>`;
@@ -621,6 +621,7 @@ const LIST_TAG = {
   notes:      e => '',
   lists:      e => e.meta || '',
   article:    e => e.series || '',
+  newsletter: e => e.series || '',
 };
 // The quiet word at the right of an index row: the type on Everything, the type's own detail on a type page
 const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type)

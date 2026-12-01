@@ -30,6 +30,7 @@
   {{- $pages = where site.RegularPages "Section" "!=" "" -}}
   {{- $pages = where $pages "Section" "!=" "notes" -}}
   {{- $pages = where $pages "Section" "!=" "article" -}}
+  {{- $pages = where $pages "Section" "!=" "newsletter" -}}
   {{- $pages = where $pages "Section" "!=" "scenes" -}}
   {{- $scenes := where site.RegularPages "Section" "scenes" -}}
   {{- $pages = ($pages | union $scenes).ByDate.Reverse | first 50 -}}

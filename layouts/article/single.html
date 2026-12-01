@@ -1,13 +1,5 @@
 {{ define "main" }}
-{{- /* The stored copy of an article: its full text and images, kept on the site. It is private for now: noindex (the cascade in content/article/_index.md), out of the sitemap, the feeds and the search, and linked from nowhere. */ -}}
-{{ partial "readable-open.html" (dict) }}
-
-      {{ partial "page-head.html" (dict "title" .Title) }}
-      <p class="sp-updated">{{ .Params.series }} · {{ .Date | dateFormat "January 2, 2006" }}</p>
-      {{- with .Params.image }}<img class="art-img" src="{{ . }}" alt="{{ $.Title }}">{{ end }}
-      <div class="sp-text">{{ .Content }}</div>
-
-{{ partial "readable-close.html" (dict "page" .) }}
+{{ partial "entry-page.html" . }}
 {{ end }}
 
 {{ define "sheet" }}{{ end }}

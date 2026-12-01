@@ -1,0 +1,38 @@
+{{- /* The page of one entry: a Scene, and a stored article or newsletter issue (no page is made for those two yet: render: never
+       in the cascade of their _index.md). A back link, the title, the month and link, the top image when the entry names one,
+       then the text and photos. The note about sketches and photographs is for Scenes only. */ -}}
+{{- $section := .Site.GetPage (printf "/%s" .Section) -}}
+{{- $link       := .Params.link | default "" -}}
+{{ partial "page-title.html" (dict "cur" .RelPermalink) }}
+{{ partial "readable-open.html" (dict "extraClass" "page-modal") }}
+
+      <div class="sp-header">
+        <a class="back-link" href="{{ $section.RelPermalink }}">&larr; All {{ pluralize $section.Title }}</a>
+        <h1 class="page-title">{{ .Title }}</h1>
+
+        <div class="sp-meta-row">
+          <span class="sp-meta-left">
+            <span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span>
+            {{- with $link -}}
+            {{- $parsed := urls.Parse . -}}
+            <span style="opacity:0.4">·</span> <a class="sp-proj-url" href="{{ . }}" target="_blank" rel="noopener">{{ $parsed.Host }} {{ partial "icon.html" (dict "name" "ext" "class" "icon-sm") }}</a>
+            {{- end -}}
+          </span>
+        </div>
+      </div>
+
+      {{/* Plain markdown images in the body, rendered as .sc-photo figures
+           by render-image.html. Goldmark wraps every standalone image in
+           its own <p> (images are inline content inside a paragraph
+           block) — left alone, that wrapper becomes the actual grid item
+           instead of the figure, always full-width regardless of the
+           figure's own split class. Strip <p> tags that wrap nothing but
+           a single figure; real text paragraphs are untouched and still
+           span full width via .sc-photos > p. */}}
+      {{- $content := .Content | replaceRE `(?s)<p>(\s*<figure class="sc-photo[^"]*">.*?</figure>\s*)</p>` "$1" -}}
+      <div class="sc-photos">{{ with .Params.image }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
+      {{- if eq .Section "scenes" }}
+      <p class="sc-note">All sketches and photographs in Scenes are by Hiran Venugopalan, unless stated otherwise. The sketches are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons BY-NC 4.0</a>.</p>
+      {{- end }}
+
+{{ partial "readable-close.html" (dict "page" .) }}

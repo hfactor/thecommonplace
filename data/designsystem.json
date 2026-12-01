@@ -131,7 +131,7 @@
     "does": "",
     "sample": "<svg class=\"icon icon-sm\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon-sm)</b>",
-    "used": "Index and Log views, Bar and theme, 404.html, Personal Websites, Post Cards, sketchbook.html, single.html, contact-dialog.html, notebook-render.html, search.html, section-page.html, sheet.html, Work"
+    "used": "Index and Log views, Bar and theme, 404.html, Personal Websites, Post Cards, sketchbook.html, single.html, contact-dialog.html, entry-page.html, notebook-render.html, search.html, section-page.html, sheet.html, Work"
    },
    {
     "name": ".title",
@@ -853,8 +853,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>60</b> <code>.card</code>, <code>.card-label</code>, <code>.cl-side</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.gc</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> <span class=\"none\">+53 more</span> ",
-    "count": 60,
+    "used": "<b>59</b> <code>.card</code>, <code>.card-label</code>, <code>.cl-side</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.gc</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> <span class=\"none\">+52 more</span> ",
+    "count": 59,
     "short": "16px"
    },
    {
@@ -862,8 +862,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>58</b> <code>.card-label</code>, <code>.list-card</code>, <code>.list-card-title</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.sf-link--icon</code>, <code>.home-p</code> <span class=\"none\">+51 more</span> ",
-    "count": 58,
+    "used": "<b>57</b> <code>.card-label</code>, <code>.list-card</code>, <code>.list-card-title</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.sf-link--icon</code>, <code>.home-p</code> <span class=\"none\">+50 more</span> ",
+    "count": 57,
     "short": "24px"
    },
    {
@@ -934,8 +934,8 @@
     "note": "Panels, like cards, dialogs, sheets and menus",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r)\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>14</b> <code>.bm-card</code>, <code>.gc</code>, <code>.fn-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.pt-nav-menu</code>, <code>.proj-sp-cover</code>, <code>.sp-text img</code> <span class=\"none\">+7 more</span> ",
-    "count": 14,
+    "used": "<b>13</b> <code>.bm-card</code>, <code>.gc</code>, <code>.fn-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.pt-nav-menu</code>, <code>.proj-sp-cover</code>, <code>.sp-text img</code> <span class=\"none\">+6 more</span> ",
+    "count": 13,
     "short": "12px"
    },
    {

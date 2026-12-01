@@ -1,6 +1,6 @@
 {{- $dest := .Destination -}}
 {{- $page := .Page -}}
-{{- if eq $page.Section "scenes" -}}
+{{- if in (slice "scenes" "article" "newsletter") $page.Section -}}
   {{- $tags := split .Title " " -}}
   {{- $split := in $tags "split" -}}
   <figure class="sc-photo{{ if $split }} sc-photo--split{{ end }}">

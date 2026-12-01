@@ -4,12 +4,14 @@ description: "Rough Notes, a podcast and article series."
 layout: listing
 listingType: article
 outputs: ["HTML"]
+# Each file's full text is a copy kept for later archiving: no page is made for it.
+# Only its front matter is used, for the card and its panel.
 cascade:
   - target:
       kind: page
-    params:
-      noindex: true
+    build:
+      render: never
+      list: always
     sitemap:
       disable: true
 ---
-Rough Notes is a podcast series I am doing for Mathrubhumi, and I write each episode up as an article too. Both are in Malayalam. Each card has the links to the podcast and to the article.

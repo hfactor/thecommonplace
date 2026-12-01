@@ -306,29 +306,29 @@
   {{- end -}}
 {{- end -}}
 {{- end -}}
-{{/* ── Article (Rough Notes): the stored articles. Their own pages are private, so an entry has no permalink: the card opens a
-     sheet with the series paragraph (content/article/_index.md) and the links to the podcast and the article. ──────── */}}
-{{- if or (eq $lt "") (eq $lt "article") -}}
-{{- /* The uid is the file's unique id, not its name, so the private address stays out of the page. */ -}}
-{{- $intro := "" -}}{{- with $page.Site.GetPage "/article" -}}{{- $intro = printf "%s" .Content -}}{{- end -}}
-{{- range where $page.Site.RegularPages "Section" "article" -}}
+{{/* ── Article (Rough Notes) and Newsletter (This&That): kept elsewhere, stored here. No page is made for a stored file, so an entry has
+     no permalink: the card opens a sheet with the entry's `description` and the links out. ──────── */}}
+{{- range $type := slice "article" "newsletter" -}}
+{{- if or (eq $lt "") (eq $lt $type) -}}
+{{- range where $page.Site.RegularPages "Section" $type -}}
   {{- $key := dateFormat "2006-01" .Date -}}
   {{- $entry := dict
-    "uid"       (printf "article/%s" .File.UniqueID)
-    "type"      "article"
+    "uid"       (printf "%s/%s" $type .File.UniqueID)
+    "type"      $type
     "day"       (int (dateFormat "2" .Date))
     "title"     .Title
     "date"      (dateFormat "Jan 2, 2006" .Date)
-    "series"    (default "Rough Notes" .Params.series)
-    "language"  (default "Malayalam" .Params.language)
+    "series"    (default "" .Params.series)
+    "language"  (default "" .Params.language)
     "image"     (default "" .Params.image)
     "podcast"   (default "" .Params.podcast)
     "link"      (default "" .Params.link)
-    "content"   $intro
+    "content"   (printf "%s" (.RenderString (dict "display" "block") (default "" .Params.description)))
   -}}
   {{- $existing := slice -}}
   {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
   {{- $months = merge $months (dict $key ($existing | append $entry)) -}}
+{{- end -}}
 {{- end -}}
 {{- end -}}
 

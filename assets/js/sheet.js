@@ -125,11 +125,11 @@ function openSheet(uid) {
       </div>
     </div>`;
 
-  } else if (e.type === 'article') {
-    // The series paragraph, then the two links: the podcast first, the article after. The stored copy of the article is private and is not linked.
+  } else if (e.type === 'article' || e.type === 'newsletter') {
+    // The description, then the links: the podcast first when there is one, the writing after (alone, it is the main button). The stored text is not shown.
     const body = e.content || '';
     const listen = sheetAction(e.podcast, 'Listen');
-    const read = e.link ? `<a class="btn btn-ghost" href="${withRef(e.link)}" target="_blank" rel="noopener">${ICO.ext} Read</a>` : '';
+    const read = !listen ? sheetAction(e.link, 'Read') : e.link ? `<a class="btn btn-ghost" href="${withRef(e.link)}" target="_blank" rel="noopener">${ICO.ext} Read</a>` : '';
     html = `<div class="modal-book modal-book--plain">
       <div class="modal-body-col">
         ${e.image ? `<img class="modal-article-img" src="${e.image}" alt="${e.title}">` : ''}
