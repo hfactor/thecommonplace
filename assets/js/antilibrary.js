@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
     say('');
 
     // Honeypot — a real visitor never sees or fills this field.
-    if (form.company.value) return;
+    if (form.elements.hp_check.value) return;
 
     const kind = form.kind.value;
     const isLink = !KINDS[kind];

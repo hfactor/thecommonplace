@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', e => {
     e.preventDefault();
     say('');
-    if (form.company.value) return; // honeypot
+    if (form.elements.hp_check.value) return; // honeypot
 
     let url = null;
     try { url = new URL(form.link.value.trim()); } catch (_) { /* handled below */ }
