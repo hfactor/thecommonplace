@@ -235,7 +235,7 @@
 }
 .notes-reading:has(.nb-cards) { max-width: 720px; }
 /* Room under the page's name in the corner, so the text starts below it. The name is darker than the ghost month names */
-.notes-reading .cv-head { --title-ink: var(--opacity-faint); }
+.notes-reading .cv-head, .cv-head--pick { --title-ink: var(--opacity-faint); }   /* static pages, and month and year pages */
 .notes-reading:has(.cv-title) { padding-top: max(var(--page-top), calc(var(--text-jumbo) * 1.4 + var(--space-6))); }
 
 @media (max-width: 639px) {

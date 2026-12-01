@@ -54,6 +54,9 @@ button { font-family: var(--font); }
 
 .cv-month:last-child { border-right: none; }
 
+/* On a year page each month's name is a link to the month */
+a.cv-label { pointer-events: auto; text-decoration: none; }
+
 .cv-label {
   position: absolute;
   bottom: 4px;
@@ -86,6 +89,34 @@ button { font-family: var(--font); }
 /* The slash is a link to the home page; the name after it is plain text */
 .cv-slash { color: inherit; text-decoration: none; pointer-events: auto; cursor: pointer; transition: color var(--duration-ui); }
 .cv-slash:hover { color: var(--color-accent); }
+/* On a month or year page the whole name is a button, above the cards, for the archive picker */
+.cv-head--pick { z-index: 1; }
+.cv-pick { background: none; border: 0; padding: 0; font-size: inherit; text-transform: none; pointer-events: auto; cursor: pointer; transition: color var(--duration-ui); }
+.cv-pick:hover { color: var(--color-accent); }
+/* Previous and next sit beside the name, each with the place it goes as hover text */
+.cv-head--pick { display: flex; align-items: center; gap: var(--space-4); }
+/* The name may run off the top of the screen; the arrows never do, so they sit on its lower edge */
+.cv-turns { display: flex; align-self: flex-end; gap: var(--space-1); font-size: var(--text-xs); }
+.cv-turn { position: relative; display: flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control); color: var(--color-text-muted); pointer-events: auto; transition: color var(--duration-ui); }
+.cv-turn .icon { width: var(--size-badge); height: var(--size-badge); }
+a.cv-turn:hover { color: var(--color-accent); }
+.cv-turn--none { opacity: var(--opacity-faint); pointer-events: none; }
+a.cv-turn::after { content: attr(data-tip); position: absolute; top: calc(100% + var(--space-2)); left: 50%; transform: translateX(-50%); width: max-content; padding: var(--space-1) var(--space-3); line-height: var(--lh-tight); color: var(--color-bg); background: var(--color-text); border-radius: var(--r-sm); opacity: 0; pointer-events: none; transition: opacity var(--duration-ui); }
+a.cv-turn:hover::after, a.cv-turn:focus-visible::after { opacity: 1; }
+/* The year and month picker: a small panel that drops from the name it was opened with; on a phone it rises from the foot,
+   within reach of a thumb. The page behind fades rather than darkens. */
+.work-modal-backdrop.ar-backdrop { align-items: flex-start; justify-content: flex-start; padding: calc(var(--text-jumbo) * 1.4) var(--space-8) var(--space-6); background: color-mix(in srgb, var(--color-bg) 72%, transparent); }
+.work-modal.ar-panel { max-width: 360px; max-height: 100%; overflow-y: auto; padding: var(--space-3); box-shadow: var(--shadow-3); }
+.ar-years { display: flex; gap: var(--space-1); padding: var(--space-1); overflow-x: auto; background: var(--color-surface); border-radius: var(--r-round); scrollbar-width: none; }
+.ar-tab { flex: 1 0 auto; padding: var(--space-2); font: inherit; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-text-muted); background: none; border: 0; border-radius: var(--r-round); cursor: pointer; transition: background var(--duration-ui), color var(--duration-ui); }
+.ar-tab:hover { color: var(--color-text); }
+.ar-tab[aria-pressed="true"] { color: var(--color-text); background: var(--color-bg); box-shadow: var(--shadow-1); font-weight: var(--weight-semibold); }
+.ar-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); margin: var(--space-3) 0; }
+.ar-month { display: flex; align-items: center; justify-content: center; height: var(--space-12); border-radius: var(--r-round); font-size: var(--text-sm); color: var(--color-text); text-decoration: none; transition: background var(--duration-ui), color var(--duration-ui); }
+a.ar-month:hover { background: var(--color-surface); }
+.ar-month[aria-current="page"] { background: var(--color-text); color: var(--color-bg); }
+.ar-month--none { opacity: var(--opacity-faint); }
+.ar-panel .ar-whole { display: flex; width: 100%; }
 
 .cv-items {
   display: flex;
@@ -128,6 +159,10 @@ button { font-family: var(--font); }
      and paint for months that are far off-screen; it remembers each month's
      real height once it has been seen. */
   .content--feed .cv-month { content-visibility: auto; contain-intrinsic-size: auto 1300px; }
+  .content--period #cvTrack { padding-top: var(--space-16); }   /* room for the name in the corner */
+  .cv-head--pick { gap: var(--space-3); }
+  .work-modal-backdrop.ar-backdrop { align-items: flex-end; justify-content: center; padding: var(--space-3); }
+  .work-modal.ar-panel { max-width: none; }
 }
 
 

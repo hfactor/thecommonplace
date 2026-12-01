@@ -488,6 +488,20 @@ function buildCardView() {
   if (!track) return;
   _eagerLeft = EAGER_IMAGES;
 
+  // A month or year page (/2026/11/, /2026/) shows its months, newest first. On a year page each month's name leads to the month;
+  // a month page has no name by its cards, as the big one in the corner says it.
+  const period = (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.period) || '';
+  if (period) {
+    const columns = filteredKeys.filter(k => k.startsWith(period)).map(k => {
+      const entries = (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day);
+      entries.forEach(e => { S[e.uid] = e; });
+      const label = k === period ? '' : `<a class="cv-label" href="/${k.replace('-', '/')}/">${kFull(k)}</a>`;
+      return `<div class="cv-month">${label}<div class="cv-items">${entries.map((e, i) => cardHTML(e, i)).join('')}</div></div>`;
+    });
+    track.innerHTML = columns.join('') || `<div class="cv-empty">${emptyState()}</div>`;
+    return;
+  }
+
   const groupBy = activeGroupBy();
 
   if (groupBy === 'none') {
@@ -801,7 +815,8 @@ function openEntryByUid(uid) {
 document.addEventListener('DOMContentLoaded', () => {
   const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
   // Listing pages open in whichever view you chose earlier in this visit (Log by default)
-  if (!listOnly && typeof window.__LISTING__ !== 'undefined') viewMode = storedView() || 'card';
+  // Month and year pages have cards only
+  if (!listOnly && typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.cardsOnly) viewMode = storedView() || 'card';
   if (listOnly) {
     viewMode = 'list';
     const viewAction = document.getElementById('viewAction');

@@ -19,10 +19,11 @@
       {{- range hugo.Data.types }}{{ if ne .id "pages" }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
       {{- range partialCached "notebook-list.html" . "global" }}{{ $rows = $rows | append (dict "title" .title "url" .permalink "kind" "Notes") }}{{ end -}}
       {{- range hugo.Data.lists }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "List") }}{{ end -}}
+      {{- range $key, $_ := partialCached "entry-months.html" . "global" }}{{ $y := substr $key 0 4 }}{{ if not (where $rows "title" $y) }}{{ $rows = $rows | append (dict "title" $y "url" (relURL (printf "%s/" $y)) "kind" "Year") }}{{ end }}{{ end -}}
       {{- $sorted := slice -}}
       {{- range $rows }}{{ $sorted = $sorted | append (merge . (dict "key" (lower .title))) }}{{ end -}}
 
-      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Notes" "kind" "Notes") (dict "name" "Lists" "kind" "List") (dict "name" "Feeds" "kind" "Feed") -}}
+      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Notes" "kind" "Notes") (dict "name" "Lists" "kind" "List") (dict "name" "Years" "kind" "Year") (dict "name" "Feeds" "kind" "Feed") -}}
       {{- /* Drawn like the Index view: each group a big ghost name over its rows, in columns. */ -}}
       <div class="ix">
         <div class="ix-cols">
@@ -30,7 +31,8 @@
           {{- $kind := .kind -}}
           <section class="ix-sec ix-sec--keep ix-sec--named">
             <h3 class="ix-letter"><span class="ix-big">{{ .name }}</span></h3>
-            {{- range where (sort $sorted "key") "kind" $kind }}
+            {{- $in := where (sort $sorted "key") "kind" $kind -}}{{- if eq $kind "Year" }}{{ $in = sort $in "key" "desc" }}{{ end -}}
+            {{- range $in }}
             <a class="l-row" href="{{ .url }}"><div class="l-title"><span class="l-title-text">{{ .title }}</span></div></a>
             {{- end }}
           </section>

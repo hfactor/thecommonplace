@@ -1,0 +1,35 @@
+{{- /* The picker, opened by the big name on a month or year page: the years in one row, the chosen year's months under it,
+       and the whole year below. Months without entries are faint. Takes {all (entry-months), period (the page's "2026-11"
+       or "2026")}. Its behaviour is archive.js. */ -}}
+{{- $period := .period -}}
+{{- $all := .all -}}
+{{- $years := slice -}}
+{{- range $key, $_ := $all -}}{{- $years = $years | append (substr $key 0 4) -}}{{- end -}}
+{{- $years = sort ($years | uniq) "value" "asc" -}}
+<div class="work-modal-backdrop ar-backdrop" id="archiveBackdrop" hidden>
+  <div class="work-modal ar-panel" role="dialog" aria-modal="true" aria-label="Pick a year or a month">
+    <div class="ar-years" role="group" aria-label="Year">
+      {{- range $years }}
+      <button type="button" class="ar-tab" data-year="{{ . }}" aria-pressed="{{ eq . (substr $period 0 4) }}">{{ . }}</button>
+      {{- end }}
+    </div>
+    {{- range $year := $years }}
+    <div class="ar-year" data-year="{{ $year }}"{{ if ne $year (substr $period 0 4) }} hidden{{ end }}>
+      <div class="ar-months">
+        {{- range $n := seq 12 }}
+        {{- $month := printf "%02d" $n -}}
+        {{- $key := printf "%s-%s" $year $month -}}
+        {{- $name := time.Format "Jan" (time.AsTime (printf "2000-%s-01" $month)) -}}
+        {{- if index $all $key }}
+        <a class="ar-month" href="{{ printf "%s/%s/" $year $month | relURL }}" aria-label="{{ $name }} {{ $year }}"{{ if eq $key $period }} aria-current="page"{{ end }}>{{ $name }}</a>
+        {{- else }}
+        <span class="ar-month ar-month--none" aria-hidden="true">{{ $name }}</span>
+        {{- end }}
+        {{- end }}
+      </div>
+      <a class="btn {{ if eq $year $period }}btn-primary{{ else }}btn-ghost{{ end }} ar-whole" href="{{ printf "%s/" $year | relURL }}"{{ if eq $year $period }} aria-current="page"{{ end }}>All of {{ $year }}</a>
+    </div>
+    {{- end }}
+    <button type="button" class="sr-only" id="archiveClose">Close</button>
+  </div>
+</div>

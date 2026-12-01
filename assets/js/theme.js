@@ -71,7 +71,8 @@ function updateFabIcons() {
   const barView = document.querySelector('.sf-view-btn');
   if (barView) {
     const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
-    barView.hidden = listOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
+    const cardsOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.cardsOnly;
+    barView.hidden = listOnly || cardsOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
     const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';
     barView.setAttribute('aria-label', m); barView.setAttribute('title', m);
     const ico = barView.querySelector('.sf-view-ico');

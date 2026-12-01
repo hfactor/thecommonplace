@@ -1,0 +1,79 @@
+{{- /* A month ("2026-11") or a whole year ("2026") as cards: the period's name big in the corner, then its entries. */ -}}
+{{- $period := .period -}}
+{{- $page := .page -}}
+{{- $all := partialCached "entry-months.html" $page "global" -}}
+{{- $data := dict -}}
+{{- $own := slice -}}
+{{- range $k, $entries := $all -}}{{- if hasPrefix $k $period -}}{{- $data = merge $data (dict $k $entries) -}}{{- $own = $own | append $entries -}}{{- end -}}{{- end -}}
+{{- /* The month or year before this one and after it, among those that have entries */ -}}
+{{- $periods := slice -}}
+{{- range $k, $_ := $all -}}
+  {{- $p := cond (eq (len $period) 4) (substr $k 0 4) $k -}}
+  {{- if not (in $periods $p) -}}{{- $periods = $periods | append $p -}}{{- end -}}
+{{- end -}}
+{{- $older := "" -}}{{- $newer := "" -}}
+{{- range sort $periods "value" "asc" -}}
+  {{- if lt . $period -}}{{- $older = . -}}{{- end -}}
+  {{- if and (gt . $period) (not $newer) -}}{{- $newer = . -}}{{- end -}}
+{{- end -}}
+{{- /* Plus any entry their text links to with [[Title]], older ones too, so those links work here */ -}}
+{{- $wanted := slice -}}
+{{- range $own -}}{{- range findRESubmatch `\[\[([^\]|]+)` (.content | default "") -}}{{- $wanted = $wanted | append (lower (index . 1 | htmlUnescape)) -}}{{- end -}}{{- end -}}
+{{- if $wanted -}}
+  {{- range $k, $entries := partialCached "feed-months.html" (dict "page" site.Home "lt" "") "all-entries" -}}
+    {{- if and (findRE `^\d{4}-\d{2}$` $k) (not (hasPrefix $k $period)) -}}
+      {{- $linked := slice -}}
+      {{- range $entries -}}{{- if or (in $wanted (lower .title)) (in $wanted (lower (.localTitle | default .title))) -}}{{- $linked = $linked | append . -}}{{- end -}}{{- end -}}
+      {{- with $linked -}}{{- $data = merge $data (dict $k .) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="app">
+<div class="page-nav">{{ partial "page-title.html" (dict "title" $page.Title) }}</div>
+
+<main class="content content--feed content--period">
+  {{- /* The name of the period, big in the corner. It opens the picker. */}}
+  <div class="cv-head cv-head--pick">
+    <button type="button" class="cv-title cv-pick" id="archivePick" aria-haspopup="dialog" aria-label="{{ $page.Title }}, choose another month or year">{{ if eq (len $period) 4 }}{{ $period }}{{ else }}{{ time.Format "Jan ’06" (time.AsTime (printf "%s-01" $period)) }}{{ end }}</button>
+    {{- /* Previous and next, beside the name, when params.archiveArrows is on. Hover text says where each one goes. */}}
+    {{- if site.Params.archivearrows }}
+    <nav class="cv-turns" aria-label="Previous and next">
+      {{- range slice (dict "to" $older "icon" "arrow-left" "rel" "prev") (dict "to" $newer "icon" "arrow-right" "rel" "next") }}
+      {{- if .to }}
+      {{- $name := .to -}}
+      {{- if gt (len .to) 4 }}{{ $name = time.Format "January 2006" (time.AsTime (printf "%s-01" .to)) }}{{ end }}
+      <a class="cv-turn" href="{{ printf "%s/" (replace .to "-" "/") | relURL }}" rel="{{ .rel }}" aria-label="{{ $name }}" data-tip="{{ $name }}">{{ partial "icon.html" (dict "name" .icon) }}</a>
+      {{- else }}
+      <span class="cv-turn cv-turn--none" aria-hidden="true">{{ partial "icon.html" (dict "name" .icon) }}</span>
+      {{- end }}
+      {{- end }}
+    </nav>
+    {{- end }}
+  </div>
+  <nav class="sr-only entry-links" aria-label="{{ $page.Title }}">
+    <ul>
+      {{- range $own }}
+      {{- if .permalink }}
+      <li><a href="{{ .permalink }}">{{ .title }}</a></li>
+      {{- else }}
+      <li>{{ .title }}</li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </nav>
+  <noscript><style>.entry-links.sr-only { position: static; width: auto; height: auto; margin: var(--space-8); clip: auto; overflow: visible; white-space: normal; }</style></noscript>
+
+  <div id="cardView">
+    <div id="cvTrack"></div>
+  </div>
+  <div id="lView"></div>
+</main>
+{{ partial "site-footer.html" $page }}
+</div>
+
+{{ partial "archive-picker.html" (dict "all" $all "period" $period) }}
+
+<script>
+window.__LISTING__ = { type: null, filters: {}, listOnly: false, cardsOnly: true, period: {{ $period | jsonify | safeJS }} };
+const DATA = {{ $data | jsonify | safeJS }};
+</script>
