@@ -90,7 +90,7 @@
     {{- $yamlItems = $yamlItems | append (dict "title" .title "permalink" (.url | relURL)) -}}
   {{- end -}}
 
-{{- else if or (eq $lt "article") (eq $lt "newsletter") -}}
+{{- else if or (eq $lt "articles") (eq $lt "newsletter") -}}
   {{- range where .Site.RegularPages "Section" $lt -}}{{- $yamlItems = $yamlItems | append (dict "title" .Title) -}}{{- end -}}
 
 {{- else if eq $lt "scenes" -}}

@@ -322,7 +322,7 @@
 @media (max-width: 639px) {
   .cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: 130px; }
   .cv-items .card[data-type="coffee"] { width: 280px; }
-  .cv-items .card:is([data-type="article"], [data-type="newsletter"]) { width: 260px; }
+  .cv-items .card:is([data-type="articles"], [data-type="newsletter"]) { width: 260px; }
   /* Phones: the note is cut to two smaller lines (three on wider screens). The
      card is as tall as its content instead of a fixed 170px. */
   .cv-items .card[data-type="bookmarks"] { width: 220px; height: auto; }
@@ -363,7 +363,7 @@
 .card:hover .card-article { box-shadow: var(--shadow-2); }
 .card-article-img, .card-article-blank { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-article-blank { background: var(--color-surface); }
-.cv-items .card:is([data-type="article"], [data-type="newsletter"]) { width: 300px; margin-bottom: 0; flex-shrink: 0; }
+.cv-items .card:is([data-type="articles"], [data-type="newsletter"]) { width: 300px; margin-bottom: 0; flex-shrink: 0; }
 
 /* ── List card (Lists) — a sheet of ruled paper with the list's name on the second line ── */
 .list-card {

@@ -79,15 +79,6 @@ function updateFabIcons() {
     if (ico) ico.innerHTML = mode === 'list' ? ICO.grid : ICO.list;
     showIndexHint(barView, !barView.hidden && mode === 'card');
   }
-  // "New entries" is an Index thing: in the menu only while the Index is the chosen view (and always on its own page)
-  const menuNew = document.querySelector('.sf-menu-new');
-  if (menuNew) {
-    let stored = null;
-    try { stored = sessionStorage.getItem('view'); } catch (e) {}
-    const onListing = !!(document.getElementById('lView') || document.getElementById('cardView'));
-    const inIndex = onListing ? viewMode === 'list' : stored === 'index';
-    menuNew.hidden = !inIndex && !menuNew.classList.contains('pt-nav-link--active');
-  }
   const viewBtn = document.getElementById('viewAction');
   if (viewBtn) {
     const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';

@@ -308,7 +308,7 @@
 {{- end -}}
 {{/* ── Article (Rough Notes) and Newsletter (This&That): kept elsewhere, stored here. No page is made for a stored file, so an entry has
      no permalink: the card opens a sheet with the entry's `description` and the links out. ──────── */}}
-{{- range $type := slice "article" "newsletter" -}}
+{{- range $type := slice "articles" "newsletter" -}}
 {{- if or (eq $lt "") (eq $lt $type) -}}
 {{- range where $page.Site.RegularPages "Section" $type -}}
   {{- $key := dateFormat "2006-01" .Date -}}

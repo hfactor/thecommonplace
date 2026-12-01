@@ -1,18 +1,3 @@
 {{ define "main" }}
-<div class="app">
-{{ partial "page-nav.html" (dict "page" . "ctx" "section" "activeType" "") }}
-
-<main class="content content--feed">
-  <div id="cardView">
-    <div id="cvTrack"></div>
-  </div>
-  <div id="lView"></div>
-</main>
-{{ partial "site-footer.html" . }}
-</div>
-
-<script>
-window.__LISTING__ = { type: null, filters: {}, listOnly: false };
-</script>
-{{ partialCached "page-data.html" . "global" }}
+{{ partial "everything-page.html" . }}
 {{ end }}

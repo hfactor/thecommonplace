@@ -1,4 +1,5 @@
 ---
 title: Everything
+aliases: ["/new/"]
 ---
 

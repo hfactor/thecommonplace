@@ -1,21 +1,14 @@
 {{- /* The numbers the bar shows, worked out once per build and kept (partialCached), so no page repeats the sums.
-       Every count comes from the Everything feed, the same data the pages list, so a number can never disagree with what a page shows: Reading is the books listed, not the files (the book being read now and the filter pages are not entries). "New" is the entries dated within the 25 days before this build; the static pages (key "pages") have no date and are not counted as new.
-       Returns: total, new, and by (a count for each type id). */ -}}
-{{- $newSince := time.AsTime ((now.AddDate 0 0 -25).Format "2006-01-02") -}}
-{{- $until := now.AddDate 0 0 1 -}}
+       Every count comes from the Everything feed, the same data the pages list, so a number can never disagree with what a page shows: Reading is the books listed, not the files (the book being read now and the filter pages are not entries).
+       Returns: total, and by (a count for each type id). */ -}}
 {{- $by := dict -}}
 {{- $total := 0 -}}
-{{- $new := 0 -}}
 {{- $off := slice -}}
 {{- range hugo.Data.types -}}{{- if not .in_everything -}}{{- $off = $off | append .id -}}{{- end -}}{{- end -}}
 {{- range $k, $entries := partial "feed-months.html" (dict "page" . "lt" "") -}}
   {{- range $entries -}}
     {{- if not (in $off .type) -}}{{- $total = add $total 1 -}}{{- end -}}
     {{- $by = merge $by (dict .type (add (index $by .type | default 0) 1)) -}}
-    {{- if and (ne $k "pages") (ne $k "lists") -}}
-      {{- $d := time.AsTime (printf "%s-%02d" $k (int .day)) -}}
-      {{- if and (not ($d.Before $newSince)) (not ($d.After $until)) -}}{{- $new = add $new 1 -}}{{- end -}}
-    {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return (dict "total" $total "new" $new "by" $by) -}}
+{{- return (dict "total" $total "by" $by) -}}

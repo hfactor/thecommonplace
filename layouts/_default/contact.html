@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{- /* /contact/ is the address of the Contact dialog, not a page of its own: Everything lies behind it, and closing the
+       dialog leaves you there (contact.js opens it on arrival). */ -}}
+{{ partial "everything-page.html" (site.GetPage "/everything") }}
+{{ end }}

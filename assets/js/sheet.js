@@ -125,7 +125,7 @@ function openSheet(uid) {
       </div>
     </div>`;
 
-  } else if (e.type === 'article' || e.type === 'newsletter') {
+  } else if (e.type === 'articles' || e.type === 'newsletter') {
     // The description, then the links: the podcast first when there is one, the writing after (alone, it is the main button). The stored text is not shown.
     const body = e.content || '';
     const listen = sheetAction(e.podcast, 'Listen');

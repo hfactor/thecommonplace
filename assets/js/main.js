@@ -86,7 +86,6 @@ function labelStartsWith(label, q) {
 
 function entryMatches(e) {
   if (e.indexOnly && viewMode !== 'list' && !(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type === e.type)) return false;   // static pages and lists: Index only, except on the type's own page
-  if (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.newOnly && !e._new) return false;
   if (typeof window.__LISTING__ !== 'undefined') {
     const L = window.__LISTING__;
     if (L.type && e.type !== L.type) return false;
@@ -137,8 +136,7 @@ function setViewMode(mode) {
   show();
 }
 
-// "New" = dated within the build-time window (NEW_SINCE to NEW_UNTIL, set in page-data.html), the same window the menu
-// count uses. Falls back to the last 25 days by the visitor's clock if the page carries no window.
+// "New" = dated within the build-time window (NEW_SINCE to NEW_UNTIL, set in page-data.html). Falls back to the last 25 days by the visitor's clock if the page carries no window.
 function markNew() {
   const until = typeof NEW_UNTIL !== 'undefined' ? new Date(NEW_UNTIL + 'T23:59:59') : new Date();
   const since = typeof NEW_SINCE !== 'undefined' ? new Date(NEW_SINCE + 'T00:00:00') : new Date(until.getTime() - 25 * 864e5);
@@ -634,7 +632,7 @@ const LIST_TAG = {
   scenes:     e => monthYear(e),
   notes:      e => '',
   lists:      e => e.meta || '',
-  article:    e => e.series || '',
+  articles:   e => e.series || '',
   newsletter: e => e.series || '',
 };
 // The quiet word at the right of an index row: the type on Everything, the type's own detail on a type page
@@ -664,7 +662,7 @@ function listRowHTML(e, ix) {
   }
   const ext     = external ? `<span class="l-ext">${ICO.ext}</span>` : '';
   const body = ix
-    ? `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${e._new && !(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.newOnly) ? '<span class="tag tag-pill tag-dot ix-new">New</span>' : ''}${rec}${ext}</div><span class="tag">${ixWord(e)}</span>`
+    ? `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${e._new ? '<span class="tag tag-pill tag-dot ix-new">New</span>' : ''}${rec}${ext}</div><span class="tag">${ixWord(e)}</span>`
     : `<div class="l-title"><span class="l-title-text">${title}</span>${rec}${ext}</div><div class="tag">${tag}</div>`;
 
   if (href) {
@@ -741,7 +739,7 @@ function buildIndex(entries, mode) {
   const rail = p.rail ? `<nav class="ix-rail" id="ixRail" aria-label="Jump to letter">${p.rail}</nav>` : '';
   // On a type's own page the line says what it searches, with a way back to all of it
   const L = typeof window.__LISTING__ !== 'undefined' ? window.__LISTING__ : null;
-  const scope = L && L.newOnly ? 'New entries' : (L && L.type ? typeCfg(L.type).label : '');
+  const scope = L && L.type ? typeCfg(L.type).label : '';
   const back = scope ? `<a class="btn-icon ix-back" href="/everything/" aria-label="Back to Everything">${icon('back', 'icon-sm')}</a>` : '';
   const label = scope ? `Search ${scope}` : 'Search';
   return `<div class="ix"><div class="ix-find">${back}<input type="search" class="input-line" id="ixInput" placeholder="${label}" autocomplete="off" spellcheck="false" aria-label="${label}"><span class="ix-found" id="ixFound">${entries.length}</span></div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
@@ -800,8 +798,8 @@ function buildList() {
   const allEntries = Object.keys(DATA).flatMap(k => DATA[k]).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day);
   if (!allEntries.length) { lView.innerHTML = emptyState(); return; }
 
-  // Every other list is the index. On the New entries page it is one flat run, newest first.
-  const mode = (L && L.newOnly) ? 'none' : ((L && L.type && typeCfg(L.type).index_group) || 'alpha');
+  // Grouped the way the type says; A to Z otherwise
+  const mode = (L && L.type && typeCfg(L.type).index_group) || 'alpha';
   lView.innerHTML = buildIndex(allEntries, mode);
   wireIndexSearch(allEntries, mode);
   wireIndexRail();

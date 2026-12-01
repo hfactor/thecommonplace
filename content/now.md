@@ -8,4 +8,4 @@ Sketching is the new thing. Drawing with friends is how it started, and for the 
 
 There was some travel too, and all of it helped me read more. Looking at what I read, I noticed I am not reading [English fiction](/reading/?language=English&genre=Fiction) at all, so that is the focus now. Hydroponics at home is the other thing I'm trying.
 
-This website is being rebuilt. New things are the [post cards](/post-cards/), the [antilibrary](/antilibrary/), an index view and a 404 page. After a lot of thinking and planning, [This&That](https://hiran.substack.com/p/001-on-making-things-and-changing) is now my monthly update. Planning to be in Thiruvananthapuram this year end. [Let's meet if you are around](#contact).
+This website is being rebuilt. New things are the [post cards](/post-cards/), the [antilibrary](/antilibrary/), an index view and a 404 page. After a lot of thinking and planning, [This&That](https://hiran.substack.com/p/001-on-making-things-and-changing) is now my monthly update. Planning to be in Thiruvananthapuram this year end. [Let's meet if you are around](/contact/).

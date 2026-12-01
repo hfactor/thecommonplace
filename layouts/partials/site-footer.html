@@ -2,14 +2,13 @@
 {{- $cur := .RelPermalink -}}
 {{- $n := partialCached "nav-counts.html" . "global" -}}
 
-{{- /* The section menu: Everything, each type that is in the dropdown, then New entries */ -}}
+{{- /* The section menu: Everything, then each type that is in the dropdown */ -}}
 {{- $sections := slice (dict "label" "Everything" "url" ("everything/" | relURL) "count" $n.total "active" (eq $cur "/everything/")) -}}
 {{- range hugo.Data.types -}}
   {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
     {{- $sections = $sections | append (dict "label" .label "short" .short "url" (printf "%s/" .id | relURL) "count" (index $n.by .id | default 0) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
   {{- end -}}
 {{- end -}}
-{{- $sections = $sections | append (dict "label" "New entries" "url" ("new/" | relURL) "count" $n.new "active" (strings.HasPrefix $cur "/new/") "class" "sf-menu-new") -}}
 {{- $label := "Everything" -}}
 {{- $short := "" -}}
 {{- $lit := false -}}

@@ -89,7 +89,6 @@
     {{- range hugo.Data.types }}{{ if ne .id "pages" }}
     <li><a href="{{ printf "%s/" .id | relURL }}">{{ .label }}</a><code>/{{ .id }}/</code></li>
     {{- end }}{{ end }}
-    <li><a href="{{ "new/" | relURL }}">New entries</a><code>/new/</code></li>
   </ul>
 
   <h2 id="review">Review</h2>

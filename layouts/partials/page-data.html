@@ -1,7 +1,7 @@
 {{- $lt := .Params.listingType | default "" -}}
 {{- $months := partial "feed-months.html" (dict "page" . "lt" $lt) -}}
 <script>
-// "New" = dated within the 25 days before this build; the menu count and the pages use the same window
+// The New tag in the Index marks entries dated within the 25 days before this build
 const NEW_SINCE = "{{ (now.AddDate 0 0 -25).Format "2006-01-02" }}", NEW_UNTIL = "{{ now.Format "2006-01-02" }}";
 const DATA = {{ $months | jsonify | safeJS }};
 </script>

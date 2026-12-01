@@ -1,6 +1,6 @@
 'use strict';
 
-// The Contact dialog (partials/contact-dialog.html). Any link to #contact opens it. The message goes to the same Apps Script
+// The Contact dialog (partials/contact-dialog.html). Any link to /contact/ (or #contact) opens it where you are, and /contact/ opens it over Everything. The message goes to the same Apps Script
 // as the Work inquiry; the deployment comes from the dialog's data-deployment (config.toml, params.inquiryDeployment).
 document.addEventListener('DOMContentLoaded', () => {
   const backdrop = document.getElementById('contactBackdrop');
@@ -21,15 +21,23 @@ document.addEventListener('DOMContentLoaded', () => {
     backdrop.hidden = false;
     document.getElementById('contactEmail').focus();
   }
-  function close() { backdrop.hidden = true; if (opener && opener.focus) opener.focus(); }
+  function close() {
+    backdrop.hidden = true;
+    // Arrived by the dialog's own address: closing it leaves you on Everything, the page behind
+    if (location.pathname === '/contact/') { history.replaceState(null, '', '/everything/'); document.title = document.title.replace(/^Contact/, 'Everything'); }
+    if (opener && opener.focus) opener.focus();
+  }
 
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href="#contact"]');
-    if (link) { e.preventDefault(); open(link); }
+    const link = e.target.closest('a[href="#contact"], a[href="/contact/"]');
+    // A click meant for a new tab or window is left to the browser
+    if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(link); }
   });
   document.getElementById('contactClose').addEventListener('click', close);
   backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !backdrop.hidden) close(); });
+
+  if (location.pathname === '/contact/') open();
 
   form.addEventListener('submit', e => {
     e.preventDefault();

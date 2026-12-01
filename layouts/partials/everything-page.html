@@ -1,4 +1,4 @@
-{{ define "main" }}
+{{- /* The Everything listing: the body of /everything/, and what lies behind the dialog at /contact/. Takes the Everything page. */ -}}
 <div class="app">
 {{ partial "page-nav.html" (dict "page" . "ctx" "section" "activeType" "") }}
 
@@ -12,8 +12,6 @@
 </div>
 
 <script>
-// The New entries page: every entry marked New, listed like any other page (Index or Log, whichever you use)
-window.__LISTING__ = { type: null, filters: {}, listOnly: false, newOnly: true };
+window.__LISTING__ = { type: null, filters: {}, listOnly: false };
 </script>
 {{ partialCached "page-data.html" . "global" }}
-{{ end }}

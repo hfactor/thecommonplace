@@ -2,7 +2,7 @@
        entries, so the months are read from the dates in the same files layouts/partials/feed-months.html lists.
        Life Logs are retired and make no month. */ -}}
 {{- $months := dict -}}
-{{- range slice "reading" "bookmarks" "cinema" "coffee" "article" "newsletter" "projects" "scenes" -}}
+{{- range slice "reading" "bookmarks" "cinema" "coffee" "articles" "newsletter" "projects" "scenes" -}}
   {{- $dir := printf "content/%s" . -}}
   {{- range os.ReadDir $dir -}}
     {{- if and (not .IsDir) (strings.HasSuffix .Name ".md") (ne .Name "_index.md") (ne .Name "AGENTS.md") -}}

@@ -14,4 +14,4 @@ These days, I lead Product Design and Experience at Kaleyra, part of Tata Commun
 
 Coffee is a newer interest. I brew, learn, experiment, and occasionally run workshops and tasting sessions. I also spend a fair amount of time reading, watching cinema, and getting interested in food, history and culture.
 
-I have met some of my favourite people through work, communities, and the internet. I like good conversations, people who are generous with what they know, and making things together. If something here interests you, send me an [email](mailto:hiran.v@gmail.com) or use the [form](#contact). Let’s catch up online or offline.
+I have met some of my favourite people through work, communities, and the internet. I like good conversations, people who are generous with what they know, and making things together. If something here interests you, send me an [email](mailto:hiran.v@gmail.com) or use the [form](/contact/). Let’s catch up online or offline.
