@@ -42,7 +42,6 @@ textarea.input { resize: vertical; min-height: 88px; line-height: var(--lh-relax
 
 /* Mark ─ a small sign after a name: a count (313) or the recommended star. Same size, calm by default. */
 .mark { font-size: var(--text-xs); line-height: 1; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
-.mark-rec { color: var(--color-recommend); }
 
 /* An icon inside a button */
 /* Icon ─ every icon on the site, drawn from data/icons.json on a 16 by 16 grid. One style: a 1.5px line (kept at 1.5px at any size), round ends, no fill, the colour of the text around it. Two sizes: 16 and small (12). */

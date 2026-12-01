@@ -67,8 +67,6 @@ a.ix-jump.is-on { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--col
    (Uses by category) carries its category name as the ghost label, set a little smaller than a letter so a long
    name fits. */
 /* A flat run has no letter headings. The gap above it sits on the columns, not on the section, so every column starts on the same line. */
-.ix-sec--flat { padding-top: 0; min-height: 0; }
-.ix-cols:has(.ix-sec--flat) { padding-top: var(--space-3); }
 .ix-sec--named .ix-big { font-size: var(--text-jumbo); }
 
 /* Index hover: the pointed-at line becomes a full dark cell with paper-coloured type. The other lines are left as
@@ -82,9 +80,3 @@ a.ix-jump.is-on { color: var(--color-text); box-shadow: inset 0 -2px 0 var(--col
 
 /* Uses and Bookmarks: a row opens the sheet; the right side of it (at least 30%, up to 55% for a long address) is its own link straight to the page.
    The zone runs the full height of the row. On the dark hover cell it gets a slightly lighter wash. */
-.ix .l-row:has(.ix-link) { align-items: stretch; padding-block: 0; padding-right: 0; }
-.ix .l-row:has(.ix-link) > .l-title { padding-block: var(--space-2); }
-.ix .l-row:has(.ix-link) > .tag { flex: 0 1 auto; display: flex; min-width: 30%; max-width: 55%; }
-.ix-link { flex: 1; display: block; min-width: 0; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); text-align: right; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: clip; color: inherit; transition: background var(--duration-ui); }
-.ix-link svg { vertical-align: middle; }
-.ix-link:hover { background: color-mix(in srgb, var(--color-bg) 16%, transparent); }

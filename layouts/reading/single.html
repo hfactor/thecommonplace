@@ -8,7 +8,7 @@
 {{ partial "site-footer.html" . }}
 </div>
 <script>
-window.__LISTING__ = { type: "reading", filters: {}, listOnly: false };
+window.__LISTING__ = { type: "reading", filters: {}, cardsOnly: true };
 window.__SELF_ENTRY__ = {{ dict
   "uid"         (printf "reading/%s" .File.ContentBaseName)
   "type"        "reading"

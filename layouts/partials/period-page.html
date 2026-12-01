@@ -74,6 +74,6 @@
 {{ partial "archive-picker.html" (dict "all" $all "period" $period) }}
 
 <script>
-window.__LISTING__ = { type: null, filters: {}, listOnly: false, cardsOnly: true, period: {{ $period | jsonify | safeJS }} };
+window.__LISTING__ = { type: null, filters: {}, cardsOnly: true, period: {{ $period | jsonify | safeJS }} };
 const DATA = {{ $data | jsonify | safeJS }};
 </script>

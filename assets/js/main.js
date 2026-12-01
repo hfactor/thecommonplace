@@ -130,7 +130,7 @@ function storedView() {
 }
 function setViewMode(mode) {
   viewMode = mode;
-  try { if (typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.listOnly) sessionStorage.setItem(VIEW_KEY, mode === 'list' ? 'index' : 'log'); } catch (e) {}
+  try { if (typeof window.__LISTING__ !== 'undefined') sessionStorage.setItem(VIEW_KEY, mode === 'list' ? 'index' : 'log'); } catch (e) {}
   kbClear();
   updateFabState();
   show();
@@ -618,39 +618,12 @@ function buildCardView() {
 
 // ── List view ─────────────────────────────────────────────
 
-// Month and year of an entry, like "Nov 2026"
-const monthYear = e => e._ym ? new Date(e._ym + '-01T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
-// The quiet word at the right of an index row, by type: Reading its sub category, Projects and Scenes their month and year,
-// Bookmarks their address, Uses a link icon when the product has a link. Everything and New show the type itself.
-const LIST_TAG = {
-  reading:    e => e.genre || '',
-  cinema:     e => e.year || '',
-  coffee:     e => e.city || '',
-  bookmarks:  e => e.domain && e.href ? `<a class="ix-link" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e.domain}</a>` : (e.domain || ''),
-  uses:       e => (e.href || e.url) ? `<a class="ix-link" href="${withRef(e.href || e.url)}" target="_blank" rel="noopener" aria-label="Open product link" onclick="event.stopPropagation()">${ICO.ext}</a>` : '',
-  projects:   e => monthYear(e),
-  scenes:     e => monthYear(e),
-  notes:      e => '',
-  lists:      e => e.meta || '',
-  articles:   e => e.series || '',
-  newsletter: e => e.series || '',
-};
-// The quiet word at the right of an index row: the type on Everything, the type's own detail on a type page
-const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type)
-  ? (LIST_TAG[e.type] || (() => ''))(e)
-  : (typeCfg(e.type).label || '');
+// A row of the Index. The quiet word at its right is the type on Everything; the Notes index needs none.
+const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type) ? '' : (typeCfg(e.type).label || '');
 
-function listRowHTML(e, ix) {
+function listRowHTML(e) {
   S[e.uid] = e;
-  const title  = e.localTitle || e.title || '';
-  // Everything (cross-type) shows the type itself (category); a single
-  // type's own page shows that type's finer-grained detail (subCategory)
-  // instead, since the type is already implied there.
-  const isEverything = typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.type;
-  const tag = isEverything ? (typeCfg(e.type).label || '') : (LIST_TAG[e.type] || (() => ''))(e);
-  const rec    = isRec(e) && !ix ? '<span class="mark mark-rec">✦</span>' : '';
-  const dataUid = `data-uid="${e.uid}"`;
-
+  const title = e.localTitle || e.title || '';
   const onClick = typeCfg(e.type).on_click || 'sheet';
   let href = null, external = false;
   if (onClick === 'external') {
@@ -660,10 +633,10 @@ function listRowHTML(e, ix) {
     href = e.permalink || (e.href ? withRef(e.href) : null);
     external = !e.permalink && !!e.href;
   }
-  const ext     = external ? `<span class="l-ext">${ICO.ext}</span>` : '';
-  const body = ix
-    ? `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${e._new ? '<span class="tag tag-pill tag-dot ix-new">New</span>' : ''}${rec}${ext}</div><span class="tag">${ixWord(e)}</span>`
-    : `<div class="l-title"><span class="l-title-text">${title}</span>${rec}${ext}</div><div class="tag">${tag}</div>`;
+  const ext   = external ? `<span class="l-ext">${ICO.ext}</span>` : '';
+  const fresh = e._new ? '<span class="tag tag-pill tag-dot ix-new">New</span>' : '';
+  const body  = `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${fresh}${ext}</div><span class="tag">${ixWord(e)}</span>`;
+  const dataUid = `data-uid="${e.uid}"`;
 
   if (href) {
     const attrs = external ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`;
@@ -692,22 +665,14 @@ const indexOrder = (a, b) => {
   const rb = b === '#' ? 0 : /^[A-Z]$/.test(b) ? 1 : 2 + indexScript(b);
   return ra - rb || (a < b ? -1 : a > b ? 1 : 0);
 };
-// How the index is grouped comes from the type (index_group in types.yaml):
-//   alpha (default)  A to Z under a letter, with the letter line
-//   category         under each category's name (Uses)
-//   none             one flat run, newest first (Projects, Scenes)
+// Grouped A to Z under a letter (Everything), or under each category's name (index_group: category in types.yaml, used by Notes)
 function indexParts(entries, mode) {
   mode = mode || 'alpha';
   const coll = new Intl.Collator('en', { numeric: true });
   const byTitle = (a, b) => coll.compare(indexKey(indexTitle(a)), indexKey(indexTitle(b)));
-  const rowsOf = list => list.map(e => listRowHTML(e, true)).join('');
+  const rowsOf = list => list.map(listRowHTML).join('');
   const section = (list, head, id, tab, extra) =>
     `<section class="ix-sec${list.length <= 14 ? ' ix-sec--keep' : ''}${extra || ''}"><h3 class="ix-letter" id="${id}" data-tab="${tab}"><span class="ix-big${extra && extra.includes('named') ? '' : (/^[A-Z#]$/.test(head) ? '' : ' ix-big--local')}">${head}</span></h3>${rowsOf(list)}</section>`;
-
-  if (mode === 'none') {
-    const list = entries.slice().sort((a, b) => (b._ym || '').localeCompare(a._ym || '') || (b.day - a.day));
-    return { rail: '', cols: list.length ? `<section class="ix-sec ix-sec--flat">${rowsOf(list)}</section>` : '' };
-  }
 
   if (mode === 'category') {
     const groups = {};
@@ -811,16 +776,8 @@ function openEntryByUid(uid) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
-  // Listing pages open in whichever view you chose earlier in this visit (Log by default)
-  // Month and year pages have cards only
-  if (!listOnly && typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.cardsOnly) viewMode = storedView() || 'card';
-  if (listOnly) {
-    viewMode = 'list';
-    const viewAction = document.getElementById('viewAction');
-    if (viewAction) { viewAction.dataset.listOnly = '1'; viewAction.hidden = true; }
-    document.getElementById('cardView')?.style.setProperty('display', 'none');
-  }
+  // Everything and Notes open in whichever view you chose earlier in this visit (Log by default); other pages have cards only
+  if (typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.cardsOnly) viewMode = storedView() || 'card';
   if (typeof updateFabState !== 'undefined') updateFabState();
 
   if (typeof window.__SELF_ENTRY__ !== 'undefined') {

@@ -91,15 +91,7 @@
     "does": "A small sign after a name, like a count.",
     "sample": "<span class=\"mark\">313</span>",
     "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Index and Log views, Personal Websites, bar-menu.html <span class=\"none\">(styled in header.css, list.css)</span>"
-   },
-   {
-    "name": ".mark-rec",
-    "note": "",
-    "does": "The same mark in the recommended yellow. The star.",
-    "sample": "<span class=\"mark mark-rec\">✦</span>",
-    "defined": "color: <b>var(--color-recommend)</b>",
-    "used": "Index and Log views"
+    "used": "Personal Websites, bar-menu.html <span class=\"none\">(styled in header.css, list.css)</span>"
    },
    {
     "name": ".icon",
@@ -853,8 +845,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>65</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-row--head</code>, <code>.cl-side</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.gc-body</code> <span class=\"none\">+58 more</span> ",
-    "count": 65,
+    "used": "<b>63</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-row--head</code>, <code>.cl-side</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.gc-body</code> <span class=\"none\">+56 more</span> ",
+    "count": 63,
     "short": "8px"
    },
    {
@@ -862,8 +854,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>62</b> <code>.bm-bar</code>, <code>.gc-body</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.pt-nav-link</code> <span class=\"none\">+55 more</span> ",
-    "count": 62,
+    "used": "<b>60</b> <code>.bm-bar</code>, <code>.gc-body</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.pt-nav-link</code> <span class=\"none\">+53 more</span> ",
+    "count": 60,
     "short": "12px"
    },
    {
@@ -871,8 +863,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>60</b> <code>.card</code>, <code>.card-label</code>, <code>.cl-side</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.gc</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> <span class=\"none\">+53 more</span> ",
-    "count": 60,
+    "used": "<b>59</b> <code>.card</code>, <code>.card-label</code>, <code>.cl-side</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.gc</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> <span class=\"none\">+52 more</span> ",
+    "count": 59,
     "short": "16px"
    },
    {
@@ -1024,8 +1016,8 @@
     "note": "Every change in the interface, like a hover or a menu opening",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>0.2s</code>",
-    "used": "<b>86</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-poster .card-ext</code>, <code>.card-label</code>, <code>.bm-card</code> <span class=\"none\">+79 more</span> ",
-    "count": 86,
+    "used": "<b>85</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-poster .card-ext</code>, <code>.card-label</code>, <code>.bm-card</code> <span class=\"none\">+78 more</span> ",
+    "count": 85,
     "short": "0.2s"
    },
    {
@@ -1231,8 +1223,8 @@
     "note": "recommended: one yellow in both themes",
     "sample": "<i class=\"sw\" style=\"background:var(--color-recommend)\"></i>",
     "defined": "<code>#f0b429</code>",
-    "used": "<b>4</b> <code>.card-rec</code>, <code>.mark-rec</code>, <code>.tag-rec</code>, <code>a.tag-rec:hover</code> ",
-    "count": 4,
+    "used": "<b>3</b> <code>.card-rec</code>, <code>.tag-rec</code>, <code>a.tag-rec:hover</code> ",
+    "count": 3,
     "short": ""
    },
    {
@@ -1240,8 +1232,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-bg)\"></i>",
     "defined": "light <code>#ffffff</code><br>dark <code>#0f0f0f</code>",
-    "used": "<b>32</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.gc-ext-link</code>, <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.input</code> <span class=\"none\">+24 more</span> <span class=\"none\">in icons.json</span>",
-    "count": 32,
+    "used": "<b>31</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.gc-ext-link</code>, <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.input</code> <span class=\"none\">+23 more</span> <span class=\"none\">in icons.json</span>",
+    "count": 31,
     "short": ""
    },
    {

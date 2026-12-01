@@ -3,7 +3,7 @@
 
       {{ partial "page-head.html" (dict "title" .Title) }}
 
-      {{- /* Everything built, in groups, A to Z inside each, from the data that builds it: the pages (pages.yaml, Work, the resume, Contact), every section (types.yaml), the notes collections, the lists (lists.yaml) and the feed.  A new page, type or list shows up here by itself. */ -}}
+      {{- /* Everything built, in groups, A to Z inside each, from the data that builds it: the pages (pages.yaml, Work, the resume, Contact), every section (types.yaml, without the retired Life Logs), their category pages, the notes collections, the lists (lists.yaml), the years and the feeds.  A new page, type or list shows up here by itself. */ -}}
       {{- $rows := slice
         (dict "title" "Work" "url" (relURL "work/") "kind" "Page")
         (dict "title" "Resume" "url" (relURL "resume/Hiran-Venugopalan-Resume.pdf") "kind" "Page")
@@ -14,14 +14,20 @@
         (dict "title" "Scenes feed" "url" (relURL "scenes/index.xml") "kind" "Feed")
       -}}
       {{- range hugo.Data.pages }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "Page") }}{{ end -}}
-      {{- range hugo.Data.types }}{{ if ne .id "pages" }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
+      {{- range hugo.Data.types }}{{ if not (in (slice "pages" "lifelog") .id) }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" (cond (eq .id "lists") "List" "Section")) }}{{ end }}{{ end -}}
+      {{- /* Category pages: the filtered pages under a section, named "Section · Category" */ -}}
+      {{- range where (where site.Pages "Kind" "section") "Params.filters" "!=" nil -}}
+        {{- $page := . -}}
+        {{- $section := "" -}}{{- range hugo.Data.types }}{{ if eq .id $page.Params.listingType }}{{ $section = .label }}{{ end }}{{ end -}}
+        {{- range $page.Params.filters }}{{ $rows = $rows | append (dict "title" (printf "%s · %v" $section .) "url" $page.RelPermalink "kind" "Category") }}{{ end -}}
+      {{- end -}}
       {{- range partialCached "notebook-list.html" . "global" }}{{ $rows = $rows | append (dict "title" .title "url" .permalink "kind" "Notes") }}{{ end -}}
       {{- range hugo.Data.lists }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "List") }}{{ end -}}
       {{- range $key, $_ := partialCached "entry-months.html" . "global" }}{{ $y := substr $key 0 4 }}{{ if not (where $rows "title" $y) }}{{ $rows = $rows | append (dict "title" $y "url" (relURL (printf "%s/" $y)) "kind" "Year") }}{{ end }}{{ end -}}
       {{- $sorted := slice -}}
       {{- range $rows }}{{ $sorted = $sorted | append (merge . (dict "key" (lower .title))) }}{{ end -}}
 
-      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Notes" "kind" "Notes") (dict "name" "Lists" "kind" "List") (dict "name" "Years" "kind" "Year") (dict "name" "Feeds" "kind" "Feed") -}}
+      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Categories" "kind" "Category") (dict "name" "Notes" "kind" "Notes") (dict "name" "Lists" "kind" "List") (dict "name" "Years" "kind" "Year") (dict "name" "Feeds" "kind" "Feed") -}}
       {{- /* Drawn like the Index view: each group a big ghost name over its rows, in columns. */ -}}
       <div class="ix">
         <div class="ix-cols">

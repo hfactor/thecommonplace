@@ -8,8 +8,8 @@
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
 # group_by:      Log grouping — month | year | category | kind | none
-# index_group:   Index grouping — alpha (the default, A to Z under a letter) | category | none (one flat run, newest
-#                first). Everything and any type that omits it use alpha.
+# index_group:   category = the Index groups by category (Notes). Left out, it is A to Z under a letter (Everything).
+#                The Index is only on Everything and Notes; every other page shows cards.
 #
 # Order here also drives the Everything type-dropdown order (after "Everything"
 # itself, which is hardcoded first in page-title.html): Reading, Projects, Notes,
@@ -63,7 +63,6 @@
   card_template: product
   on_click: page
   group_by: none
-  index_group: none
 
 - id: notes
   label: Notes
@@ -89,16 +88,14 @@
   card_template: product
   on_click: sheet
   group_by: category
-  index_group: category
 
 - id: lifelog
   label: Life Logs
-  in_everything: true
+  in_everything: false   # retired: its pages remain, listed nowhere else
   in_dropdown: false
   card_template: lifelog
   on_click: page
   group_by: month
-  index_group: none
 
 - id: lists
   label: Lists
@@ -115,7 +112,6 @@
   card_template: scenes
   on_click: page
   group_by: month
-  index_group: none
 
 - id: pages
   label: Pages
@@ -124,4 +120,3 @@
   card_template: product
   on_click: page
   group_by: none
-  index_group: alpha

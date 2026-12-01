@@ -147,11 +147,11 @@
 {{- end -}}
 {{- end -}}
 
-{{/* ── Life Logs (in the Everything feed, and its own /lifelog archive —
+{{/* ── Life Logs (retired: only their own /lifelog archive —
      but not the type-filter dropdown, in_dropdown is false for that).
      The newest entry lives exclusively at /now — excluded here in both
      Everything and the archive, not just the archive. */}}
-{{- if or (eq $lt "") (eq $lt "lifelog") -}}
+{{- if eq $lt "lifelog" -}}
 {{- $latest := partialCached "lifelog-latest.html" $page "global" -}}
 {{- range (where $page.Site.RegularPages "Section" "lifelog").ByDate.Reverse -}}
   {{- if ne .RelPermalink $latest.RelPermalink -}}

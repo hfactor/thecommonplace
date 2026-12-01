@@ -31,6 +31,7 @@
   {{- $pages = where $pages "Section" "!=" "notes" -}}
   {{- $pages = where $pages "Section" "!=" "articles" -}}
   {{- $pages = where $pages "Section" "!=" "newsletter" -}}
+  {{- $pages = where $pages "Section" "!=" "lifelog" -}}
   {{- $pages = where $pages "Section" "!=" "scenes" -}}
   {{- $scenes := where site.RegularPages "Section" "scenes" -}}
   {{- $pages = ($pages | union $scenes).ByDate.Reverse | first 50 -}}
@@ -68,8 +69,6 @@
       {{- if $href }}{{ $head = printf `<p><a href="%s">%s →</a></p>` $href $dom }}{{ end -}}
     {{- else if eq .Section "projects" -}}
       {{- if $href }}{{ $foot = printf `<p><a href="%s">View project →</a></p>` $href }}{{ end -}}
-    {{- else if eq .Section "lifelog" -}}
-      {{- $itemTitle = printf "Life Log: %s" .Title -}}
     {{- else if eq .Section "scenes" -}}
       {{- $itemTitle = printf "Scene: %s" .Title -}}
     {{- end -}}

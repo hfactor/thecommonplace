@@ -43,7 +43,8 @@ function openSearch() {
   setMonthShortcuts();
   // List/Card only makes sense on pages that actually have a feed.
   const viewAction = document.getElementById('viewAction');
-  if (viewAction && !viewAction.dataset.listOnly) viewAction.hidden = !(document.getElementById('lView') || document.getElementById('cardView'));
+  const cardsOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.cardsOnly;
+  if (viewAction) viewAction.hidden = cardsOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
   if (typeof updateFabIcons === 'function') updateFabIcons();
   const hint = document.getElementById('searchHintKey');
   if (hint) hint.textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '\u2318K' : 'Ctrl K';

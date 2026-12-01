@@ -70,9 +70,8 @@ function updateFabIcons() {
   }
   const barView = document.querySelector('.sf-view-btn');
   if (barView) {
-    const listOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.listOnly;
     const cardsOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.cardsOnly;
-    barView.hidden = listOnly || cardsOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
+    barView.hidden = cardsOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
     const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';
     barView.setAttribute('aria-label', m); barView.setAttribute('title', m);
     const ico = barView.querySelector('.sf-view-ico');
@@ -81,6 +80,7 @@ function updateFabIcons() {
   }
   const viewBtn = document.getElementById('viewAction');
   if (viewBtn) {
+    if (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.cardsOnly) viewBtn.hidden = true;
     const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';
     viewBtn.setAttribute('aria-label', m); viewBtn.setAttribute('title', m);
   }

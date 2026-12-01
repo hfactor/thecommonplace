@@ -10,7 +10,7 @@
 <script>
 {{- $href   := .Params.href | default "" -}}
 {{- $domain := .Params.domain | default (replaceRE "^https?://([^/?#]+).*" "$1" $href) -}}
-window.__LISTING__ = { type: "bookmarks", filters: {}, listOnly: false };
+window.__LISTING__ = { type: "bookmarks", filters: {}, cardsOnly: true };
 window.__SELF_ENTRY__ = {{ dict
   "uid"      (printf "bookmarks/%s" .File.ContentBaseName)
   "type"     "bookmarks"
