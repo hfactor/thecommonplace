@@ -1,7 +1,8 @@
 ---
 title: "Now"
-layout: "now"
+description: "What I am up to these days. Mostly sketching."
 updated: "November 2026"
+blocks: ["now"]
 ---
 
 Sketching is the new thing. Drawing with friends is how it started, and for the last two months I have kept drawing. Some of it is in [Jaipur](/scenes/solo-trip-to-jaipur-and-ajmer/) and [Madurai](/scenes/eating-through-madurai/). Being around designers and people who draw never helped, and it's a hobby I've picked up and abandoned at least a dozen times. More on this change, and what I'm learning, in a longer post soon.

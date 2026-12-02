@@ -6,13 +6,19 @@
 
       <div class="work-header">
         <h1 class="work-title">
-          <span class="work-title-eyebrow">Design, Product &amp; Technology</span>
           <span class="work-title-name">Hiran Venugopalan</span>
         </h1>
-        <a class="btn btn-ghost" href="{{ "resume/Hiran-Venugopalan-Resume.pdf" | relURL }}" download>
-          {{ partial "icon.html" (dict "name" "download") }}
-          Resume
-        </a>
+        <div class="pt-nav work-resume">
+          <button type="button" class="btn btn-ghost pt-nav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="resumeMenu">
+            {{ partial "icon.html" (dict "name" "download") }}
+            Resume
+            {{ partial "icon.html" (dict "name" "down" "class" "icon-sm pt-nav-caret") }}
+          </button>
+          <div class="pt-nav-menu" id="resumeMenu" aria-hidden="true">
+            <a class="pt-nav-link" href="{{ "resume/Hiran-Venugopalan-Resume.pdf" | relURL }}" download>PDF</a>
+            <a class="pt-nav-link" href="{{ "work/resume.md" | relURL }}" download="Hiran-Venugopalan-Resume.md">Markdown</a>
+          </div>
+        </div>
       </div>
       <div class="sp-text work-intro">{{ .Content }}</div>
 
@@ -84,7 +90,7 @@
       <div class="work-contact">
         <div class="work-section-label">Get in touch</div>
         <p class="work-contact-copy">Interested in where design, product and technology meet. Always open to conversations about ambitious products, interesting problems and teams doing things differently, especially at established, remote-first startups where design helps shape what gets built.</p>
-        <a class="work-contact-link" href="mailto:hiran.v@gmail.com">hiran.v@gmail.com</a>
+        <a class="about-email-jumbo" href="mailto:hiran.v@gmail.com">hiran.v@gmail.com</a>
       </div>
 
       <div class="work-modal-backdrop" id="workModalBackdrop" hidden>
@@ -94,8 +100,8 @@
           </button>
 
           <div class="wm-body" id="workModalGate">
-            <h2 class="wm-title" id="workModalLabel" data-wm-intro>Inquire about this work</h2>
-            <p class="wm-copy" data-wm-intro>Most of my work has been on long-term product platforms and isn't documented publicly. Enter the password if you have it, or share your interest and I'll get back to you.</p>
+            <h2 class="wm-title" id="workModalLabel" data-wm-intro>Ask about this work</h2>
+            <p class="wm-copy" data-wm-intro>Most of my work isn't public. Share your email and I'll write back, or use the password if you have one.</p>
 
             <form class="wm-form" id="workInterestForm">
               <label class="wm-field">
@@ -104,15 +110,15 @@
               </label>
               <label class="wm-field">
                 <span class="wm-label">Message <span class="wm-optional">(optional)</span></span>
-                <textarea class="input" id="workInterestMessage" rows="3" placeholder="What are you building, or what would you like to see?"></textarea>
+                <textarea class="input" id="workInterestMessage" rows="3" placeholder="What would you like to know?"></textarea>
               </label>
               <input type="text" name="hp_check" id="workInterestCompany" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
               <button type="submit" class="btn btn-primary" id="workInterestSubmit">Send message</button>
               <p class="wm-hint" id="workInterestHint" hidden></p>
             </form>
             <div id="workInterestDone" role="status" hidden>
-              <h3 class="wm-title">Thanks, got it.</h3>
-              <p class="wm-copy">I'll get back to you on the email you shared.</p>
+              <h3 class="wm-title">Got it.</h3>
+              <p class="wm-copy">I'll write back soon.</p>
             </div>
 
             <div class="work-gate" data-wm-intro>
@@ -121,7 +127,7 @@
                 <input type="password" class="input" id="workGatePassword" placeholder="Password" autocomplete="off" aria-label="Password">
                 <button type="submit" class="btn btn-ghost work-gate-submit">View</button>
               </form>
-              <p class="wm-hint" id="workGateError" role="alert" hidden>That password isn't right.</p>
+              <p class="wm-hint" id="workGateError" role="alert" hidden>Wrong password.</p>
             </div>
           </div>
         </div>
@@ -212,7 +218,7 @@
     var email = document.getElementById('workInterestEmail').value.trim();
     var message = document.getElementById('workInterestMessage').value.trim();
     if (document.getElementById('workInterestCompany').value) return; // honeypot
-    if (!live) { hint.hidden = false; hint.textContent = 'Submissions aren\'t switched on yet.'; return; }
+    if (!live) { hint.hidden = false; hint.textContent = 'Not switched on yet.'; return; }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
@@ -228,7 +234,7 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send message';
         hint.hidden = false;
-        hint.textContent = 'That didn\'t go through. Please try again.';
+        hint.textContent = 'Didn\'t send. Try again.';
       });
   });
 })();

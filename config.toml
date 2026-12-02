@@ -1,7 +1,7 @@
 baseURL = "https://hiran.in"
 locale = "en-us"
 title = "Hiran Venugopalan"
-enableRobotsTXT = true
+enableRobotsTXT = false
 disableKinds = ["taxonomy", "term"]
 
 ignoreFiles = [

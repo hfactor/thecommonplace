@@ -1,5 +1,6 @@
 ---
-title: "Design, Product & Technology – Hiran Venugopalan"
+title: "Work"
+outputs: ["HTML", "PlainResume"]
 description: "Product design leader with 16 years of experience building design teams and shaping products."
 tags:
   - "Product Design"
@@ -33,14 +34,14 @@ community:
 experience:
   - role: "DGM, Product Design"
     org: "Tata Communications"
-    dates: "October 2023 – Present"
+    dates: "Oct 2023 – Present"
     private: true
     paras:
       - "Leading Product Design across an enterprise communications portfolio spanning workflow automation, reporting, data visualisation, provisioning and integrations. Partnering with Product and Engineering to define annual and quarterly roadmaps, shape product direction and translate complex technical capabilities, high-volume data and operational requirements into coherent product experiences across global markets."
       - "The work ranges from defining new product capabilities to designing complex interaction models and turning manual, operationally intensive processes into usable products. A key part of the role is making sophisticated systems and large volumes of data understandable and actionable through thoughtful product design."
   - role: "Director, Design"
     org: "Kaleyra"
-    dates: "April 2020 – October 2023"
+    dates: "Apr 2020 – Oct 2023"
     private: true
     quote:
       text: "Passionate about learning and creating value throughout the entire product lifecycle."
@@ -53,7 +54,7 @@ experience:
       - "As the company expanded through acquisitions and across geographies, the challenge shifted towards bringing disparate products and services into a more coherent experience. Worked across product definition, information architecture, interaction design and design systems to establish a shared product experience while accommodating regional, regulatory and operational requirements."
   - role: "Director, Design"
     org: "Quintype"
-    dates: "February 2016 – March 2020"
+    dates: "Feb 2016 – Mar 2020"
     private: true
     quote:
       text: "Hiran set a clear and ambitious vision for Quintype’s products and consistently pushed them toward world-class standards."
@@ -66,7 +67,7 @@ experience:
       - "Transformed a largely manual customer onboarding process into a self-service visual website builder, reducing onboarding time and enabling customers to get started independently. Led design across the expanding product suite, establishing the information architecture, interaction patterns and design systems needed to support its growth."
   - role: "Lead UX & Visual Designer"
     org: "Bang the Table"
-    dates: "January 2015 – January 2016"
+    dates: "Jan 2015 – Jan 2016"
     private: true
     quote:
       text: "His ability to understand a product, its users and the market deeply, and provide specific actionable insights…"
@@ -78,7 +79,7 @@ experience:
       - "Designed civic engagement software including a complex public budget suggestion tool and a flexible theming system that enabled civic bodies to customise their digital experiences."
   - role: "Co-founder, Design + Technology"
     org: "saltmangotree"
-    dates: "December 2010 – December 2014"
+    dates: "Dec 2010 – Dec 2014"
     private: true
     paras:
       - "Co-founded and helped grow a digital and social media agency to nearly 90 people, leading design, branding and technology across the business."

@@ -14,13 +14,6 @@
   margin-bottom: var(--space-3);
 }
 .work-title { margin-bottom: 0; }
-.work-title-eyebrow {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-normal);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-1);
-}
 .work-title-name {
   display: block;
   font-size: var(--text-lg);
@@ -78,6 +71,7 @@
   white-space: nowrap;
 }
 .work-role-body + .work-role-body { margin-top: var(--space-3); }
+.work-role-body + .btn { margin-top: var(--space-4); }
 
 /* Inquire: quiet button at the end of a role */
 
@@ -122,15 +116,6 @@
 
 /* Contact */
 .work-contact-copy { margin-bottom: var(--space-4); }
-.work-contact-link {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: color var(--duration-ui);
-}
-.work-contact-link:hover { color: var(--color-accent); }
 
 /* Case study modal — triggered per-role, offers password or a direct contact */
 .work-modal-backdrop {
@@ -182,8 +167,7 @@
   font-family: var(--font-serif);
   font-size: calc(var(--text-jumbo) * 1.6);
   line-height: 1;
-  color: var(--color-accent);
-  opacity: var(--opacity-faint);
+  color: color-mix(in srgb, var(--color-accent) 20%, transparent);
   pointer-events: none;
 }
 .work-quote-text,

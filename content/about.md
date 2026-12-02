@@ -1,6 +1,8 @@
 ---
 title: "About"
+description: "I enjoy making things and learning how things work, often where design, technology and culture meet."
 footer: "See what this site is built with in the [colophon](/colophon/)."
+blocks: ["about"]
 ---
 ![Hiran Venugopalan, 2020](../assets/img/hiran-2020-asif.png)
 

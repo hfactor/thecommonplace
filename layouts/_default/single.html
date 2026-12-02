@@ -1,13 +1,22 @@
 {{ define "main" }}
-{{ partial "readable-open.html" (dict) }}
+{{- /* The one template for a text page (About, Now, Colophon, UXFOSS, SketchBook, Sitemap): the page's name in the corner and its text,
+       then the parts its front matter asks for. `blocks: [colophon]` draws partials/blocks/colophon.html under the text and, if there is
+       one, blocks/colophon-after.html after the page closes (a dialog, a script). `class` widens the page (sk-wide, sm-wide). */ -}}
+{{ partial "readable-open.html" (dict "extraClass" .Params.class) }}
 
-      {{ partial "page-head.html" (dict "title" .Title "content" .Content "updated" .Params.updated) }}
+      {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
 
-      {{ if eq .RelPermalink "/about/" }}
-      <a class="about-email-jumbo" href="mailto:hiran.v@gmail.com">hiran.v@gmail.com</a>
-      {{ end }}
+      {{- range .Params.blocks }}
+      {{ partial (printf "blocks/%s.html" .) $ }}
+      {{- end }}
 
       {{ if .Params.footer }}<p class="sp-footer">{{ .Params.footer | markdownify }}</p>{{ end }}
 
 {{ partial "readable-close.html" (dict "page" .) }}
+{{- range .Params.blocks }}
+{{- $after := printf "blocks/%s-after.html" . }}
+{{- if templates.Exists (printf "partials/%s" $after) }}
+{{ partial $after $ }}
+{{- end }}
+{{- end }}
 {{ end }}

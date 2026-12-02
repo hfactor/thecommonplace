@@ -45,7 +45,7 @@
 /* A note brought into an essay reads as the essay's own text: paragraphs one after another, a line between sections */
 .embed > p { margin: 0 0 var(--space-3); }
 .embed { margin-bottom: var(--space-6); }
-.sc-photo img { width: 100%; height: auto; display: block; border-radius: var(--r-sm); }
+.sc-photos .sc-photo img { width: 100%; height: auto; display: block; border-radius: var(--r-sm); margin: 0; }
 .sc-note { margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-text-muted); }
 .sc-photo figcaption {
   margin-top: var(--space-2);
@@ -88,7 +88,7 @@
 }
 .sp-proj-url:hover { color: var(--color-accent); }
 .sp-proj-url .icon { vertical-align: middle; }
-.sp-updated { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-2) 0 var(--space-8); }
+.sp-updated { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-8) 0 var(--space-8); }
 /* On /now this line sits at the very end of the page (after Currently
    Reading), not right under the title — needs the same generous top
    clearance the old standalone .sp-footer line had. */

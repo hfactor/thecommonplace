@@ -1,8 +1,3 @@
-{{ define "main" }}
-{{ partial "readable-open.html" (dict) }}
-
-      {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
-
       {{ range hugo.Data.colophon.tool_groups }}
       <div class="colo-group">
         <div class="colo-group-label">{{ .label }}</div>
@@ -22,18 +17,3 @@
           {{ partial "people-badge.html" (dict "person" . "linkable" true) }}
         {{ end }}
       </div>
-
-{{ partial "readable-close.html" (dict "page" .) }}
-<script>
-(function () {
-  var el = document.getElementById('peopleBadges');
-  if (!el) return;
-  var items = Array.from(el.children);
-  for (var i = items.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    el.appendChild(items[j]);
-    items.splice(j, 1);
-  }
-}());
-</script>
-{{ end }}

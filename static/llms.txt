@@ -1,0 +1,27 @@
+# Hiran Venugopalan
+
+> Personal website of Hiran Venugopalan, a product design leader in Bengaluru. Books read, bookmarks, sketches, essays, notes, projects and the things I use.
+
+## About me
+- [About](https://hiran.in/about/): who I am
+- [Work](https://hiran.in/work/): experience and skills
+- [Resume (PDF)](https://hiran.in/resume/Hiran-Venugopalan-Resume.pdf)
+- [Resume (Markdown)](https://hiran.in/work/resume.md)
+- [Now](https://hiran.in/now/): what I am up to these days
+- [Colophon](https://hiran.in/colophon/): how this site is made
+
+## Writing and logs
+- [Essays](https://hiran.in/essays/)
+- [Scenes](https://hiran.in/scenes/): sketches and photographs
+- [Reading](https://hiran.in/reading/): books I have read
+- [Notes](https://hiran.in/notes/)
+
+## Lists
+- [Bookmarks](https://hiran.in/bookmarks/)
+- [Projects](https://hiran.in/projects/)
+- [Uses](https://hiran.in/uses/)
+- [Everything](https://hiran.in/everything/): an A to Z index of the whole site
+- [Sitemap](https://hiran.in/sitemap.xml)
+
+## Optional
+- [UXFOSS](https://hiran.in/uxfoss/): product designers contributing to open source

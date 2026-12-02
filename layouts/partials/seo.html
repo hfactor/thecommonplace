@@ -32,11 +32,11 @@
 <meta name="description" content="{{ $desc }}">
 {{ with $keywords }}<meta name="keywords" content="{{ . }}">{{ end }}
 <meta name="author" content="Hiran Venugopalan">
-<meta name="robots" content="{{ if or (eq .Section "work") .Params.noindex }}noindex, nofollow{{ else }}index, follow{{ end }}">
+<meta name="robots" content="{{ if or .Params.noindex (eq .Kind "404") }}noindex, nofollow{{ else }}index, follow{{ end }}">
 <link rel="canonical" href="{{ $canonicalURL }}">
 
 <!-- Open Graph -->
-<meta property="og:type"        content="{{ if $isHome }}website{{ else }}article{{ end }}">
+<meta property="og:type"        content="{{ if and .IsPage .Section (ne .Section "work") }}article{{ else }}website{{ end }}">
 <meta property="og:url"         content="{{ $canonicalURL }}">
 <meta property="og:title"       content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
@@ -101,6 +101,21 @@
     }
     {{ end }}
   ]
+}
+</script>
+{{ else if eq .RelPermalink "/about/" }}
+<!-- JSON-LD: Person (About) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Hiran Venugopalan",
+    "url": "https://hiran.in",
+    "description": {{ $desc | jsonify }},
+    "sameAs": ["https://twitter.com/hfactor", "https://hiran.substack.com"]
+  }
 }
 </script>
 {{ else if eq .Section "notes" }}

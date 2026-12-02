@@ -1,8 +1,3 @@
-{{ define "main" }}
-{{ partial "readable-open.html" (dict) }}
-
-      {{ partial "page-head.html" (dict "title" .Title "content" .Content) }}
-
       <div class="colo-grid">
         {{ range $index, $project := hugo.Data.uxfoss.projects }}
         <a class="colo-card" href="{{ $project.url }}" target="_blank" rel="noopener">
@@ -21,6 +16,3 @@
         </a>
         {{ end }}
       </div>
-
-{{ partial "readable-close.html" (dict "page" .) }}
-{{ end }}

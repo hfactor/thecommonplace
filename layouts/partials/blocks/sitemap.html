@@ -1,8 +1,3 @@
-{{ define "main" }}
-{{ partial "readable-open.html" (dict "extraClass" "sm-wide") }}
-
-      {{ partial "page-head.html" (dict "title" .Title) }}
-
       {{- /* Everything built, in groups, A to Z inside each, from the data that builds it: the pages (pages.yaml, Work, the resume, Contact), every section (types.yaml, without the retired Life Logs), their category pages, the notes collections, the lists (lists.yaml), the years and the feeds.  A new page, type or list shows up here by itself. */ -}}
       {{- $rows := slice
         (dict "title" "Work" "url" (relURL "work/") "kind" "Page")
@@ -44,6 +39,3 @@
           {{- end }}
         </div>
       </div>
-
-{{ partial "readable-close.html" (dict "page" .) }}
-{{ end }}

@@ -1,6 +1,7 @@
 ---
 title: "UXFOSS"
-layout: uxfoss
+description: "Product designers working closely with open source maintainers on real product decisions."
+blocks: ["uxfoss"]
 ---
 
 UXFOSS began with a simple question. What happens when product designers contribute to FOSS not from the outside with recommendations, but by working closely with maintainers on real product decisions and work that actually ships. What started as a conversation has quietly turned into four projects with four maintainers and two designers.

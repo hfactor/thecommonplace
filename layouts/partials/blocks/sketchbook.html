@@ -1,8 +1,3 @@
-{{ define "main" }}
-{{ partial "readable-open.html" (dict "extraClass" "sk-wide") }}
-
-      {{ partial "page-head.html" (dict "title" .Title) }}
-
       {{- /* Two ways in: a scene image whose name ends in -sketches (static/img/scenes), or any image in static/img/sketches.
              A sketch that a scene uses links to that scene; any other opens large in a dialog. */ -}}
       {{- $files := slice -}}
@@ -20,16 +15,3 @@
         </li>
         {{- end }}
       </ul>
-
-{{ partial "readable-close.html" (dict "page" .) }}
-
-      <div class="work-modal-backdrop" id="skBackdrop" hidden>
-        <div class="work-modal sk-modal" role="dialog" aria-modal="true" aria-label="Sketch">
-          <button type="button" class="work-modal-close" id="skClose" aria-label="Close">
-            {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
-          </button>
-          <img id="skLarge" src="" alt="A sketch">
-        </div>
-      </div>
-
-{{ end }}
