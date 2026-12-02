@@ -11,7 +11,7 @@
     "does": "The frame all three buttons share: shape, border, font and the press. It is never used on its own.",
     "sample": "<span class=\"none\">the frame, no sample</span>",
     "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>border: <b>var(--line) solid transparent</b><br>border-radius: <b>var(--r-sm)</b>",
-    "used": "404.html, Antilibrary, Personal Websites, Post Cards, Sheets, Work, archive-picker.html, contact-dialog.html, single.html <span class=\"none\">(styled in panel.css)</span>"
+    "used": "404.html, Antilibrary, Index and Log views, Personal Websites, Post Cards, Sheets, Work, archive-picker.html, contact-dialog.html, single.html <span class=\"none\">(styled in panel.css, sheet.css)</span>"
    },
    {
     "name": ".btn-primary",
@@ -30,12 +30,28 @@
     "used": "Also styles <code>.pt-nav--open &gt; .btn-ghost</code>"
    },
    {
+    "name": ".anchor",
+    "note": "",
+    "does": "A link to a heading itself. It shows when the heading is pointed at, and faintly on a touch screen.",
+    "sample": "<h3>A heading<a class=\"anchor\" href=\"#\" aria-label=\"Link to this section\"></a></h3>",
+    "defined": "font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b>",
+    "used": "render-heading.html, note-embed.html"
+   },
+   {
+    "name": ".embed-link",
+    "note": "",
+    "does": "A very quiet link beside an embedded note&#x27;s title, to the note itself.",
+    "sample": "<h3>A note<a class=\"embed-link\" href=\"#\" aria-label=\"Open the note\">↗</a></h3>",
+    "defined": "color: <b>var(--color-text-muted)</b>",
+    "used": "Also styles <code>h2:hover &gt; .embed-link</code>"
+   },
+   {
     "name": ".btn-link",
     "note": "",
     "does": "Plain small text that acts as a button, like Have a password? Muted, and darker when pointed at.",
     "sample": "<button type=\"button\" class=\"btn btn-link\">Button</button>",
     "defined": "padding: <b>0</b><br>font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>none</b>",
-    "used": "Work"
+    "used": "archive-picker.html, Work"
    },
    {
     "name": ".input",
@@ -67,7 +83,7 @@
     "does": "A short plain label beside a title, like the type of a row.",
     "sample": "<span class=\"tag\">Reading</span>",
     "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Index and Log views, Sheets, Personal Websites, single.html, yearlist.html <span class=\"none\">(styled in list.css)</span>"
+    "used": "Index and Log views, Sheets, Personal Websites, single.html, yearlist.html <span class=\"none\">(styled in layout.css, list.css)</span>"
    },
    {
     "name": ".tag-pill",
@@ -91,7 +107,7 @@
     "does": "A small sign after a name, like a count.",
     "sample": "<span class=\"mark\">313</span>",
     "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Personal Websites, bar-menu.html <span class=\"none\">(styled in header.css, list.css)</span>"
+    "used": "Index and Log views, Personal Websites, bar-menu.html <span class=\"none\">(styled in header.css, list.css)</span>"
    },
    {
     "name": ".icon",
@@ -99,7 +115,7 @@
     "does": "",
     "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon)</b>",
-    "used": "Bar and theme, bar-menu.html, icon.html <span class=\"none\">(styled in layout.css, panel.css)</span>"
+    "used": "Bar and theme, bar-menu.html, icon.html <span class=\"none\">(styled in layout.css, panel.css, sheet.css)</span>"
    },
    {
     "name": ".icon-toggle",
@@ -123,7 +139,7 @@
     "does": "",
     "sample": "<svg class=\"icon icon-sm\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon-sm)</b>",
-    "used": "Index and Log views, Bar and theme, 404.html, Personal Websites, Post Cards, sketchbook.html, single.html, contact-dialog.html, entry-page.html, notebook-render.html, search.html, section-page.html, sheet.html, Work"
+    "used": "Index and Log views, Bar and theme, 404.html, Personal Websites, Post Cards, sketchbook.html, single.html, bar-menu.html, contact-dialog.html, entry-page.html, note-embed.html, search.html, section-page.html, sheet.html, Work"
    },
    {
     "name": ".title",
@@ -131,7 +147,7 @@
     "does": "The one heading recipe: the display face, semibold, tight letter spacing. Size and colour stay with the place.",
     "sample": "<h3 class=\"title\" style=\"margin:0;font-size:var(--text-lg)\">Heading</h3>",
     "defined": "font-weight: <b>var(--weight-semibold)</b>",
-    "used": "Also styles <code>.page-title</code>, <code>.sp-text h1</code>, <code>.sp-text h2</code>, <code>.sp-text h3</code>, <code>.sp-text h4</code>, <code>.sp-text h5</code>, <code>.sp-text h6</code>, <code>.nb-card-anchor</code>, <code>.err404-title</code>, <code>.work-title-name</code>, <code>.work-section-label</code>, <code>.wm-title</code> <span class=\"none\">+4 more</span>"
+    "used": "Also styles <code>.page-title</code>, <code>.sp-text h1</code>, <code>.sp-text h2</code>, <code>.sp-text h3</code>, <code>.sp-text h4</code>, <code>.sp-text h5</code>, <code>.sp-text h6</code>, <code>.err404-title</code>, <code>.work-title-name</code>, <code>.work-section-label</code>, <code>.wm-title</code>, <code>.al-form-title</code> <span class=\"none\">+2 more</span>"
    },
    {
     "name": ".text",
@@ -187,7 +203,7 @@
     "does": "A bare icon in a 32px circle: the bar icons and the search actions share it.",
     "sample": "<button type=\"button\" class=\"btn-icon-round btn-icon\" aria-label=\"Theme\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><circle cx=\"7\" cy=\"7\" r=\"6\"/><path d=\"M7,1 A6,6 0 0,1 7,13 Z\" fill=\"currentColor\" stroke=\"none\"/></svg></button>",
     "defined": "height: <b>var(--size-control)</b><br>border-radius: <b>var(--r-round)</b>",
-    "used": "Also styles <code>.sf-icon-btn</code>, <code>.search-act</code>, <code>.nb-card-permalink</code>"
+    "used": "Also styles <code>.sf-icon-btn</code>, <code>.search-act</code>"
    }
   ]
  },
@@ -584,8 +600,8 @@
     "note": "",
     "sample": "<span style=\"font-weight:var(--weight-normal)\">The quick brown fox</span>",
     "defined": "<code>400</code>",
-    "used": "<b>15</b> <code>.cl-key</code>, <code>.gc-title</code>, <code>.btn-link</code>, <code>.input-line</code>, <code>.tag-quiet</code>, <code>.home-email-tip</code>, <code>.tip-check</code> <span class=\"none\">+8 more</span> ",
-    "count": 15,
+    "used": "<b>16</b> <code>.cl-key</code>, <code>.gc-title</code>, <code>.anchor</code>, <code>.btn-link</code>, <code>.input-line</code>, <code>.tag-quiet</code>, <code>.home-email-tip</code> <span class=\"none\">+9 more</span> ",
+    "count": 16,
     "short": "400"
    },
    {
@@ -611,8 +627,8 @@
     "note": "",
     "sample": "<span style=\"line-height:var(--lh-display);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
     "defined": "<code>1.2</code>",
-    "used": "<b>21</b> <code>.cl-name</code>, <code>.cl-key</code>, <code>.bm-note</code>, <code>.lg-para</code>, <code>.floppy-tagline</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code>, <code>.btn</code> <span class=\"none\">+14 more</span> ",
-    "count": 21,
+    "used": "<b>20</b> <code>.cl-name</code>, <code>.cl-key</code>, <code>.bm-note</code>, <code>.lg-para</code>, <code>.floppy-tagline</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code>, <code>.btn</code> <span class=\"none\">+13 more</span> ",
+    "count": 20,
     "short": "1.2"
    },
    {
@@ -620,8 +636,8 @@
     "note": "",
     "sample": "<span style=\"line-height:var(--lh-tight);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
     "defined": "<code>1.35</code>",
-    "used": "<b>17</b> <code>.cl-val</code>, <code>.bm-title</code>, <code>.gc-title</code>, <code>.fn-card-title</code>, <code>.note-card-title</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.floppy-name</code> <span class=\"none\">+10 more</span> ",
-    "count": 17,
+    "used": "<b>18</b> <code>.cl-val</code>, <code>.bm-title</code>, <code>.gc-title</code>, <code>.fn-card-title</code>, <code>.note-card-title</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.floppy-name</code> <span class=\"none\">+11 more</span> ",
+    "count": 18,
     "short": "1.35"
    },
    {
@@ -692,8 +708,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-base);line-height:1.1\">Aa</span>",
     "defined": "<code>16px</code>",
-    "used": "<b>26</b> <code>.cl-name</code>, <code>.bm-title</code>, <code>.note-card-title</code>, <code>.lg-para</code>, <code>.list-card-title</code>, <code>.input</code>, <code>.text</code> <span class=\"none\">+19 more</span> ",
-    "count": 26,
+    "used": "<b>24</b> <code>.cl-name</code>, <code>.bm-title</code>, <code>.note-card-title</code>, <code>.lg-para</code>, <code>.input</code>, <code>.text</code>, <code>.text-short</code> <span class=\"none\">+17 more</span> ",
+    "count": 24,
     "short": "16px"
    },
    {
@@ -701,8 +717,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-lg);line-height:1.1\">Aa</span>",
     "defined": "<code>20px</code>",
-    "used": "<b>21</b> <code>.fn-card-title</code>, <code>.input-line</code>, <code>.empty-state-icon</code>, <code>.page-title</code>, <code>.page-modal .page-title</code>, <code>.page-modal .page-title.nb-card-title .nb-card-anchor</code>, <code>.sp-text h2</code> <span class=\"none\">+14 more</span> ",
-    "count": 21,
+    "used": "<b>19</b> <code>.fn-card-title</code>, <code>.input-line</code>, <code>.empty-state-icon</code>, <code>.page-title</code>, <code>.page-modal .page-title</code>, <code>.sp-text h2</code>, <code>.sp-text h3</code> <span class=\"none\">+12 more</span> ",
+    "count": 19,
     "short": "20px"
    },
    {
@@ -827,8 +843,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-half);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>2px</code>",
-    "used": "<b>17</b> <code>.cl-side</code>, <code>.bm-url</code>, <code>.gc-body</code>, <code>.floppy-label-body</code>, <code>.site-footer</code>, <code>.sf-divider</code>, <code>.sf-hint</code> <span class=\"none\">+10 more</span> ",
-    "count": 17,
+    "used": "<b>14</b> <code>.cl-side</code>, <code>.bm-url</code>, <code>.gc-body</code>, <code>.floppy-label-body</code>, <code>.site-footer</code>, <code>.sf-divider</code>, <code>.sp-text a[href^=&quot;http&quot;]::after</code> <span class=\"none\">+7 more</span> ",
+    "count": 14,
     "short": "2px"
    },
    {
@@ -836,8 +852,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-1);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>4px</code>",
-    "used": "<b>42</b> <code>[data-tooltip]::after</code>, <code>.crease--soft</code>, <code>.cl-row</code>, <code>.bm-bar</code>, <code>.bm-dots</code>, <code>.bm-note a</code>, <code>.gc-title-row</code> <span class=\"none\">+35 more</span> ",
-    "count": 42,
+    "used": "<b>44</b> <code>[data-tooltip]::after</code>, <code>.crease--soft</code>, <code>.cl-row</code>, <code>.bm-bar</code>, <code>.bm-dots</code>, <code>.bm-note a</code>, <code>.gc-title-row</code> <span class=\"none\">+37 more</span> ",
+    "count": 44,
     "short": "4px"
    },
    {
@@ -845,8 +861,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>63</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-row--head</code>, <code>.cl-side</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.gc-body</code> <span class=\"none\">+56 more</span> ",
-    "count": 63,
+    "used": "<b>65</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-row--head</code>, <code>.cl-side</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.gc-body</code> <span class=\"none\">+58 more</span> ",
+    "count": 65,
     "short": "8px"
    },
    {
@@ -854,8 +870,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>60</b> <code>.bm-bar</code>, <code>.gc-body</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.pt-nav-link</code> <span class=\"none\">+53 more</span> ",
-    "count": 60,
+    "used": "<b>64</b> <code>.bm-bar</code>, <code>.gc-body</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.pt-nav-link</code> <span class=\"none\">+57 more</span> ",
+    "count": 64,
     "short": "12px"
    },
    {
@@ -863,8 +879,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>59</b> <code>.card</code>, <code>.card-label</code>, <code>.cl-side</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.gc</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> <span class=\"none\">+52 more</span> ",
-    "count": 59,
+    "used": "<b>55</b> <code>.card</code>, <code>.card-label</code>, <code>.cl-side</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.gc</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> <span class=\"none\">+48 more</span> ",
+    "count": 55,
     "short": "16px"
    },
    {
@@ -872,8 +888,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>58</b> <code>.card-label</code>, <code>.list-card</code>, <code>.list-card-title</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.sf-link--icon</code>, <code>.home-p</code> <span class=\"none\">+51 more</span> ",
-    "count": 58,
+    "used": "<b>57</b> <code>.card-label</code>, <code>.page-nav</code>, <code>.site-footer</code>, <code>.sf-link--icon</code>, <code>.home-p</code>, <code>.work-modal-backdrop.ar-backdrop</code>, <code>.empty-state</code> <span class=\"none\">+50 more</span> ",
+    "count": 57,
     "short": "24px"
    },
    {
@@ -881,8 +897,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-8);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>32px</code>",
-    "used": "<b>44</b> <code>.cl-row</code>, <code>.sf-hint svg</code>, <code>.notes-reading.home-reading</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>.work-modal-backdrop.ar-backdrop</code>, <code>#lView</code> <span class=\"none\">+35 more</span> <span class=\"none\">in period-page.html, section-page.html</span>",
-    "count": 44,
+    "used": "<b>45</b> <code>.cl-row</code>, <code>:is(h1</code>, <code>.notes-reading.home-reading</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>.cv-groups</code>, <code>.cv-more</code> <span class=\"none\">+36 more</span> <span class=\"none\">in period-page.html, section-page.html</span>",
+    "count": 45,
     "short": "32px"
    },
    {
@@ -890,8 +906,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-10);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>40px</code>",
-    "used": "<b>12</b> <code>.cv-items</code>, <code>.content--feed .cv-month</code>, <code>.ix-cols</code>, <code>.ix</code>, <code>.sp-text h2</code>, <code>.sp-text h1</code>, <code>.sp-footer</code> <span class=\"none\">+5 more</span> ",
-    "count": 12,
+    "used": "<b>14</b> <code>.cv-more</code>, <code>.cv-more .icon</code>, <code>.cv-items</code>, <code>.content--feed .cv-month</code>, <code>.ix-cols</code>, <code>.ix</code>, <code>.sp-text h2</code> <span class=\"none\">+7 more</span> ",
+    "count": 14,
     "short": "40px"
    },
    {
@@ -899,8 +915,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-12);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>48px</code>",
-    "used": "<b>4</b> <code>.ar-month</code>, <code>.empty-state</code>, <code>.notes-reading</code>, <code>.notes-reading:has(.work-header)</code> ",
-    "count": 4,
+    "used": "<b>5</b> <code>.ar-month</code>, <code>.empty-state</code>, <code>.content--feed .cv-month</code>, <code>.notes-reading</code>, <code>.notes-reading:has(.work-header)</code> ",
+    "count": 5,
     "short": "48px"
    },
    {
@@ -908,8 +924,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-16);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>64px</code>",
-    "used": "<b>5</b> <code>.sf-hint svg</code>, <code>.content--period #cvTrack</code>, <code>.pc-greeting .pc-msg</code>, <code>.work-intro</code>, <code>.work-timeline</code> ",
-    "count": 5,
+    "used": "<b>6</b> <code>.cv-more</code>, <code>.content--feed:has(.cv-groups) #cvTrack</code>, <code>.content--period #cvTrack</code>, <code>.pc-greeting .pc-msg</code>, <code>.work-intro</code>, <code>.work-timeline</code> ",
+    "count": 6,
     "short": "64px"
    }
   ]
@@ -926,8 +942,8 @@
     "note": "The edge of paper things: books, photos and notebooks",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-xxs)\"></i>",
     "defined": "<code>2px</code>",
-    "used": "<b>26</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-label</code>, <code>.fn-card</code>, <code>.note-card</code> <span class=\"none\">+19 more</span> ",
-    "count": 26,
+    "used": "<b>25</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-label</code>, <code>.fn-card</code>, <code>.note-card</code> <span class=\"none\">+18 more</span> ",
+    "count": 25,
     "short": "2px"
    },
    {
@@ -971,8 +987,8 @@
     "note": "Notebooks, notes, cards, photos and bookmarks at rest",
     "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-1);border-color:transparent\"></i>",
     "defined": "all <code>-3px 4px 10px rgba(0,0,0,.12)</code><br>dark <code>-3px 4px 10px rgba(0,0,0,.35)</code>",
-    "used": "<b>10</b> <code>.sc-pile-img</code>, <code>.fn-card</code>, <code>.note-card</code>, <code>.card-article</code>, <code>.list-card</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-card</code> <span class=\"none\">+3 more</span> ",
-    "count": 10,
+    "used": "<b>9</b> <code>.sc-pile-img</code>, <code>.fn-card</code>, <code>.note-card</code>, <code>.card-article</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-card</code>, <code>.ar-tab[aria-pressed=&quot;true&quot;]</code> <span class=\"none\">+2 more</span> ",
+    "count": 9,
     "short": "at rest"
    },
    {
@@ -980,8 +996,8 @@
     "note": "The same objects when you point at them",
     "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-2);border-color:transparent\"></i>",
     "defined": "all <code>-5px 8px 16px rgba(0,0,0,.20)</code><br>dark <code>-5px 8px 16px rgba(0,0,0,.5)</code>",
-    "used": "<b>9</b> <code>.card:hover .bm-card</code>, <code>.card:active .bm-card</code>, <code>.fn-card:hover</code>, <code>.note-card:hover</code>, <code>.card:hover .card-article</code>, <code>.list-card:hover</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]:hover .sc-pile-img</code> <span class=\"none\">+2 more</span> ",
-    "count": 9,
+    "used": "<b>8</b> <code>.card:hover .bm-card</code>, <code>.card:active .bm-card</code>, <code>.fn-card:hover</code>, <code>.note-card:hover</code>, <code>.card:hover .card-article</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]:hover .sc-pile-img</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;]:hover .bm-card</code> <span class=\"none\">+1 more</span> ",
+    "count": 8,
     "short": "raised"
    },
    {
@@ -1034,8 +1050,8 @@
     "note": "The usual curve",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>cubic-bezier(0.4, 0, 0.2, 1)</code>",
-    "used": "<b>26</b> <code>.app &gt; :not(.site-footer)</code>, <code>.gc-img</code>, <code>.fn-card</code>, <code>.floppy-card .floppy-tab</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.btn</code> <span class=\"none\">+19 more</span> ",
-    "count": 26,
+    "used": "<b>25</b> <code>.app &gt; :not(.site-footer)</code>, <code>.gc-img</code>, <code>.fn-card</code>, <code>.floppy-card .floppy-tab</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.btn</code> <span class=\"none\">+18 more</span> ",
+    "count": 25,
     "short": "the usual curve"
    },
    {
@@ -1061,8 +1077,8 @@
     "note": "Hints and dimmed rows",
     "sample": "",
     "defined": "<code>0.4</code>",
-    "used": "<b>9</b> <code>.cl-key</code>, <code>.cv-turn--none</code>, <code>.ar-month--none</code>, <code>.empty-state-icon</code>, <code>.about-email-jumbo:hover</code>, <code>.notes-reading .cv-head</code>, <code>0%</code> <span class=\"none\">+2 more</span> ",
-    "count": 9,
+    "used": "<b>11</b> <code>.cl-key</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.cv-turn--none</code>, <code>.ar-month--none</code>, <code>.empty-state-icon</code>, <code>.about-email-jumbo:hover</code> <span class=\"none\">+4 more</span> ",
+    "count": 11,
     "short": "0.4"
    },
    {
@@ -1133,7 +1149,7 @@
     "note": "A round badge or icon button",
     "sample": "",
     "defined": "<code>20px</code>",
-    "used": "<b>8</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.gc-ext-link</code>, <code>.cv-turn .icon</code>, <code>.people-avatar--sm</code>, <code>.nb-card-permalink</code>, <code>.wl-preview-open</code> <span class=\"none\">+1 more</span> ",
+    "used": "<b>8</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.gc-ext-link</code>, <code>.cv-turn .icon</code>, <code>.people-avatar--sm</code>, <code>.wl-preview-open</code>, <code>.sheet-close .icon</code> <span class=\"none\">+1 more</span> ",
     "count": 8,
     "short": "20px"
    },
@@ -1151,8 +1167,8 @@
     "note": "The width of the reading column",
     "sample": "",
     "defined": "<code>560px</code>",
-    "used": "<b>6</b> <code>.page-nav</code>, <code>#cvTrack</code>, <code>#lView</code>, <code>.notes-reading</code>, <code>.notes-reading.sk-wide</code>, <code>.work-modal.sk-modal</code> ",
-    "count": 6,
+    "used": "<b>7</b> <code>.page-nav</code>, <code>#cvTrack</code>, <code>.cv-groups</code>, <code>#lView</code>, <code>.notes-reading</code>, <code>.notes-reading.sk-wide</code>, <code>.work-modal.sk-modal</code> ",
+    "count": 7,
     "short": "560px"
    },
    {
@@ -1160,8 +1176,8 @@
     "note": "Anything raised inside a page: a sticky rail, a sticker, a tooltip",
     "sample": "",
     "defined": "<code>20</code>",
-    "used": "<b>6</b> <code>.site-footer</code>, <code>.ix-rail</code>, <code>.people-tip</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code>, <code>.sh--inline::after</code> ",
-    "count": 6,
+    "used": "<b>7</b> <code>.site-footer</code>, <code>.cv-groups</code>, <code>.ix-rail</code>, <code>.people-tip</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code>, <code>.sh--inline::after</code> ",
+    "count": 7,
     "short": "20"
    },
    {
@@ -1205,8 +1221,8 @@
     "note": "a dark overlay for edges, spines and drop shadows. A softer one is mixed from it",
     "sample": "<i class=\"sw\" style=\"background:var(--color-shade)\"></i>",
     "defined": "<code>rgba(0,0,0,0.36)</code>",
-    "used": "<b>18</b> <code>.card-rec</code>, <code>.card-cover</code>, <code>[data-theme=&quot;ink&quot;] .card-cover</code>, <code>.card-cover::before</code>, <code>.card-spine</code>, <code>.card-label</code>, <code>.card:hover .card-label</code> <span class=\"none\">+11 more</span> ",
-    "count": 18,
+    "used": "<b>17</b> <code>.card-rec</code>, <code>.card-cover</code>, <code>[data-theme=&quot;ink&quot;] .card-cover</code>, <code>.card-cover::before</code>, <code>.card-spine</code>, <code>.card-label</code>, <code>.card:hover .card-label</code> <span class=\"none\">+10 more</span> ",
+    "count": 17,
     "short": ""
    },
    {
@@ -1232,8 +1248,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-bg)\"></i>",
     "defined": "light <code>#ffffff</code><br>dark <code>#0f0f0f</code>",
-    "used": "<b>31</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.gc-ext-link</code>, <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.input</code> <span class=\"none\">+23 more</span> <span class=\"none\">in icons.json</span>",
-    "count": 31,
+    "used": "<b>32</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.gc-ext-link</code>, <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.input</code> <span class=\"none\">+24 more</span> <span class=\"none\">in icons.json</span>",
+    "count": 32,
     "short": ""
    },
    {
@@ -1241,8 +1257,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-surface)\"></i>",
     "defined": "light <code>#f5f5f5</code><br>dark <code>#1f1f1f</code>",
-    "used": "<b>39</b> <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-poster-blank</code>, <code>.bm-card</code>, <code>.bm-bar</code>, <code>.bm-url</code>, <code>.gc</code> <span class=\"none\">+32 more</span> ",
-    "count": 39,
+    "used": "<b>37</b> <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-poster-blank</code>, <code>.bm-card</code>, <code>.bm-bar</code>, <code>.bm-url</code>, <code>.gc</code> <span class=\"none\">+30 more</span> ",
+    "count": 37,
     "short": ""
    },
    {
@@ -1268,8 +1284,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
     "defined": "light <code>#e8e8e8</code><br>dark <code>#282828</code>",
-    "used": "<b>40</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.sf-divider</code> <span class=\"none\">+33 more</span> ",
-    "count": 40,
+    "used": "<b>37</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.sf-divider</code> <span class=\"none\">+30 more</span> ",
+    "count": 37,
     "short": ""
    },
    {
@@ -1277,8 +1293,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-accent)\"></i>",
     "defined": "light <code>#113e9f</code><br>dark <code>#5b8fff</code>",
-    "used": "<b>29</b> <code>.bm-note a:hover</code>, <code>.cv-items .gc:hover .gc-title</code>, <code>.input:focus</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>:focus-visible</code>, <code>.link-scribble-path</code> <span class=\"none\">+22 more</span> ",
-    "count": 29,
+    "used": "<b>28</b> <code>.bm-note a:hover</code>, <code>.cv-items .gc:hover .gc-title</code>, <code>.input:focus</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>:focus-visible</code>, <code>.link-scribble-path</code> <span class=\"none\">+21 more</span> ",
+    "count": 28,
     "short": ""
    },
    {
@@ -1286,8 +1302,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-accent-soft)\"></i>",
     "defined": "light <code>rgba(91, 143, 255, 0.15)</code><br>dark <code>rgba(91, 143, 255, 0.30)</code>",
-    "used": "<b>4</b> <code>.bm-note a</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>body::after</code> ",
-    "count": 4,
+    "used": "<b>5</b> <code>.bm-note a</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>body::after</code>, <code>.cv-groups .tag[aria-current=&quot;true&quot;]</code> ",
+    "count": 5,
     "short": ""
    }
   ]
@@ -1323,7 +1339,7 @@
       "note": "cream paper: torn card, note, the edge of a book",
       "sample": "<i class=\"sw\" style=\"background:var(--color-paper)\"></i>",
       "defined": "light <code>#f1ebdc</code><br>dark <code>#2d2b25</code>",
-      "used": "<b>7</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.note-card</code>, <code>.list-card</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover::before</code>, <code>.err404-board::before</code>, <code>.modal-book-pages</code> "
+      "used": "<b>6</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.note-card</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover::before</code>, <code>.err404-board::before</code>, <code>.modal-book-pages</code> "
      }
     ]
    },

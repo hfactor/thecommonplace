@@ -1,4 +1,9 @@
-{{- /* The Everything listing: the body of /everything/, and what lies behind the dialog at /contact/. Takes the Everything page. */ -}}
+{{- /* Everything, in its two forms: cards at / (also behind the dialog at /contact/) and the Index at /everything/.
+       The Index is "Everything" in the Explore menu; the logo goes home.
+       The cards at home start with the latest 12 entries; its arrow adds 12 more each time
+       (partials/home-data.html). Takes {page, view ("cards" or "index")}. */ -}}
+{{- $index := eq .view "index" -}}
+{{- with .page -}}
 <div class="app">
 {{ partial "page-nav.html" (dict "page" . "ctx" "section" "activeType" "") }}
 
@@ -11,7 +16,15 @@
 {{ partial "site-footer.html" . }}
 </div>
 
+{{- /* Every month that has a page ("2026-11"), newest first, for the Archive choice in the Index filter */ -}}
+{{- $months := slice -}}
+{{- if $index }}{{ range $key, $_ := partialCached "entry-months.html" . "global" }}{{ $months = $months | append $key }}{{ end }}{{ end -}}
 <script>
-window.__LISTING__ = { type: null, filters: {} };
+{{- if $index }}
+window.__LISTING__ = { type: null, filters: {}, indexOnly: true, months: {{ sort $months "value" "desc" | jsonify | safeJS }}, earlier: {{ partialCached "earlier-page.html" . "global" | jsonify | safeJS }} };
+{{- else }}
+window.__LISTING__ = { type: null, filters: {}, cardsOnly: true, step: 12 };
+{{- end }}
 </script>
-{{ partialCached "page-data.html" . "global" }}
+{{ if $index }}{{ partialCached "page-data.html" . "global" }}{{ else }}{{ partialCached "home-data.html" . "global" }}{{ end }}
+{{- end -}}

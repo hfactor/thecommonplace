@@ -1,9 +1,8 @@
-{{- /* Every entry by month, for the year and month pages: the same feed as Everything, without the static pages and the
-       lists, from the year in params.archiveFrom. Returns { "YYYY-MM": [entry, ...] }. */ -}}
+{{- /* Every dated entry by month, for the year and month pages and the Archive, from the year in params.archiveFrom on:
+       the Everything feed without the static pages and the lists. Returns { "YYYY-MM": [entry, ...] }. */ -}}
+{{- $from := string site.Params.archivefrom -}}
 {{- $months := dict -}}
-{{- range $key, $entries := partialCached "feed-months.html" (dict "page" site.Home "lt" "") "all-entries" -}}
-  {{- if and (findRE `^\d{4}-\d{2}$` $key) (ge (substr $key 0 4) (string site.Params.archivefrom)) -}}
-    {{- $months = merge $months (dict $key $entries) -}}
-  {{- end -}}
+{{- range $key, $entries := partialCached "dated-months.html" . "global" -}}
+  {{- if ge (substr $key 0 4) $from -}}{{- $months = merge $months (dict $key $entries) -}}{{- end -}}
 {{- end -}}
 {{- return $months -}}

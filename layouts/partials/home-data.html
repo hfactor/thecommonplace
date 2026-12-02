@@ -1,0 +1,39 @@
+{{- /* What the home page carries: the latest 12 log entries, plus any entry their text links to with [[Title]] so those links
+       work. Everything else is a file of its own, fetched when the arrow asks for more. */ -}}
+{{- $feed := partialCached "feed-months.html" (dict "page" site.Home "lt" "") "all-entries" -}}
+{{- $logs := partialCached "log-types.html" . "global" -}}
+{{- $all := dict -}}
+{{- $keys := slice -}}
+{{- $total := 0 -}}
+{{- range $key, $entries := $feed -}}
+  {{- if findRE `^\d{4}-\d{2}$` $key -}}
+    {{- with where $entries "type" "in" $logs -}}
+      {{- $all = merge $all (dict $key .) -}}
+      {{- $keys = $keys | append $key -}}
+      {{- $total = add $total (len .) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $first := dict -}}
+{{- $own := slice -}}
+{{- range sort $keys "value" "desc" -}}
+  {{- $room := sub 12 (len $own) -}}
+  {{- if gt $room 0 -}}
+    {{- $some := first $room (sort (index $all .) "day" "desc") -}}
+    {{- $first = merge $first (dict . $some) -}}
+    {{- $own = $own | append $some -}}
+  {{- end -}}
+{{- end -}}
+{{- $wanted := slice -}}
+{{- range $own -}}{{- range findRESubmatch `\[\[([^\]|]+)` (.content | default "") -}}{{- $wanted = $wanted | append (lower (index . 1 | htmlUnescape)) -}}{{- end -}}{{- end -}}
+{{- $linked := slice -}}
+{{- if $wanted -}}
+  {{- range $all -}}{{- range . -}}{{- if or (in $wanted (lower .title)) (in $wanted (lower (.localTitle | default .title))) -}}{{- $linked = $linked | append . -}}{{- end -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $file := $all | jsonify | resources.FromString "feed/everything.json" | fingerprint -}}
+<script>
+const NEW_SINCE = "{{ (now.AddDate 0 0 -25).Format "2006-01-02" }}", NEW_UNTIL = "{{ now.Format "2006-01-02" }}";
+const DATA = {{ $first | jsonify | safeJS }};
+const LINKED = {{ $linked | jsonify | safeJS }};
+const MORE = { url: {{ $file.RelPermalink | jsonify | safeJS }}, total: {{ $total }} };
+</script>

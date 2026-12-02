@@ -1,0 +1,10 @@
+{{- /* One note brought into an essay as plain text: its title (with a link to the heading and a very quiet link to the note
+       itself), then its text with its [[links]] working. Takes the note page. */ -}}
+{{- $note := . -}}
+{{- $id := $note.File.ContentBaseName | urlize -}}
+{{- $canon := partialCached "notes-canon.html" site.Home "global" -}}
+{{- $notes := where site.RegularPages "Section" "notes" -}}
+<section class="embed sp-text">
+  <h2 id="{{ $id }}">{{ $note.Title }}<a class="anchor" href="#{{ $id }}" aria-label="Link to this section"></a><a class="embed-link" href="{{ $note.RelPermalink }}" aria-label="Open the note" title="Open the note">{{ partial "icon.html" (dict "name" "ext" "class" "icon-sm") }}</a></h2>
+  {{ partial "wikilinks-resolve.html" (dict "content" $note.Content "canon" $canon "notes" $notes) }}
+</section>

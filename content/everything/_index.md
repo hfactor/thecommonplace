@@ -1,5 +1,5 @@
 ---
 title: Everything
-aliases: ["/new/"]
+aliases: ["/new/", "/lists/"]
 ---
 

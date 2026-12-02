@@ -1,4 +1,4 @@
-{{- /* The page of one entry: a Scene, and a stored article or newsletter issue (no page is made for those two yet: render: never
+{{- /* The page of one entry: a Scene, an Essay, a Note, and a stored article or newsletter issue (no page is made for those two yet: render: never
        in the cascade of their _index.md). A back link, the title, the month and link, the top image when the entry names one,
        then the text and photos. The note about sketches and photographs is for Scenes only. */ -}}
 {{- $section := .Site.GetPage (printf "/%s" .Section) -}}
@@ -29,8 +29,11 @@
            figure's own split class. Strip <p> tags that wrap nothing but
            a single figure; real text paragraphs are untouched and still
            span full width via .sc-photos > p. */}}
-      {{- $content := .Content | replaceRE `(?s)<p>(\s*<figure class="sc-photo[^"]*">.*?</figure>\s*)</p>` "$1" -}}
-      <div class="sc-photos">{{ with .Params.image }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
+      {{- $text := .Content -}}
+      {{- if eq .Section "essays" }}{{ $text = partial "essay-body.html" . }}{{ end -}}
+      {{- if eq .Section "notes" }}{{ $text = partial "wikilinks-resolve.html" (dict "content" .Content "canon" (partialCached "notes-canon.html" site.Home "global") "notes" (where site.RegularPages "Section" "notes")) }}{{ end -}}
+      {{- $content := $text | replaceRE `(?s)<p>(\s*<figure class="sc-photo[^"]*">.*?</figure>\s*)</p>` "$1" -}}
+      <div class="sc-photos{{ if in (slice "notes" "essays") .Section }} sp-text{{ end }}">{{ with .Params.image }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
       {{- if eq .Section "scenes" }}
       <p class="sc-note">All sketches and photographs in Scenes are by Hiran Venugopalan, unless stated otherwise. The sketches are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons BY-NC 4.0</a>.</p>
       {{- end }}

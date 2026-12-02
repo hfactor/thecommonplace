@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- /* Each essay sits at the root (/analog-journaling/), so its name must not be one a section, a page or a redirect already has. */ -}}
+{{- range where site.RegularPages "Section" "essays" -}}
+  {{- $slug := .File.ContentBaseName | urlize -}}
+  {{- with site.GetPage (printf "/%s" $slug) -}}
+    {{- if ne .Section "essays" -}}{{- errorf "The essay %q would take the address of %s" $slug .RelPermalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{ partial "section-page.html" . }}
+<script>
+window.__LISTING__ = { type: "essays", filters: {}, cardsOnly: true };
+</script>
+{{ end }}

@@ -66,6 +66,9 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .sheet-inner { padding: var(--space-6) var(--space-6) var(--space-8); }
+  /* A close button a thumb can find, on its own disc so it reads over a cover or scrolling text */
+  .sheet-close { display: flex; align-items: center; justify-content: center; width: var(--space-10); height: var(--space-10); color: var(--color-text); background: var(--color-surface); border-radius: var(--r-round); }
+  .sheet-close .icon { width: var(--size-badge); height: var(--size-badge); }
 }
 
 /* ── Book modal: two-column layout ──────────────── */
@@ -174,6 +177,11 @@
   }
   .modal-cover-img { max-height: 180px; width: auto; max-width: 100%; }
   .modal-body-col { padding: var(--space-6) var(--space-6) var(--space-6); }
+  /* Cover, the button in the middle, the words, then the date: a long note never pushes the button out of sight */
+  .modal-book:not(.modal-book--plain) .modal-body-col { display: flex; flex-direction: column; padding-top: var(--space-3); }
+  .modal-book:not(.modal-book--plain) .modal-foot { display: contents; }
+  .modal-book:not(.modal-book--plain) .modal-foot .btn { order: -1; align-self: center; margin-bottom: var(--space-6); }
+  .modal-book:not(.modal-book--plain) .modal-foot .modal-date-inline { align-self: flex-start; margin: var(--space-4) 0 0; }
 
 }
 

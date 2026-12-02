@@ -103,6 +103,16 @@ a.cv-turn:hover { color: var(--color-accent); }
 .cv-turn--none { opacity: var(--opacity-faint); pointer-events: none; }
 a.cv-turn::after { content: attr(data-tip); position: absolute; top: calc(100% + var(--space-2)); left: 50%; transform: translateX(-50%); width: max-content; padding: var(--space-1) var(--space-3); line-height: var(--lh-tight); color: var(--color-bg); background: var(--color-text); border-radius: var(--r-sm); opacity: 0; pointer-events: none; transition: opacity var(--duration-ui); }
 a.cv-turn:hover::after, a.cv-turn:focus-visible::after { opacity: 1; }
+/* A list's groups as buttons along the top, so a group far along is one tap away */
+.cv-groups { position: absolute; top: var(--space-8); left: max(var(--space-8), calc((100% - var(--content-w)) / 2)); right: var(--space-8); z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cv-groups .tag { border: 0; cursor: pointer; }
+.cv-groups .tag[aria-current="true"] { color: var(--color-text); background: var(--color-accent-soft); }
+/* The home page's next button: a big arrow after the last card, which adds more */
+.cv-more { background: none; border: 0; padding: 0; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; align-self: center; flex-shrink: 0; width: var(--space-16); height: var(--space-16); margin: 0 var(--space-8) 0 var(--space-10); color: var(--color-text); transition: color var(--duration-ui); }
+.cv-more .icon { width: var(--space-10); height: var(--space-10); }
+.cv-more:hover { color: var(--color-accent); }
+.cv-more::after { content: attr(data-tip); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: max-content; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); line-height: var(--lh-tight); color: var(--color-bg); background: var(--color-text); border-radius: var(--r-sm); opacity: 0; pointer-events: none; transition: opacity var(--duration-ui); }
+.cv-more:hover::after, .cv-more:focus-visible::after { opacity: 1; }
 /* The year and month picker: a small panel that drops from the name it was opened with; on a phone it rises from the foot,
    within reach of a thumb. The page behind fades rather than darkens. */
 .work-modal-backdrop.ar-backdrop { align-items: flex-start; justify-content: flex-start; padding: calc(var(--text-jumbo) * 1.4) var(--space-8) var(--space-6); background: color-mix(in srgb, var(--color-bg) 72%, transparent); }
@@ -117,6 +127,7 @@ a.ar-month:hover { background: var(--color-surface); }
 .ar-month[aria-current="page"] { background: var(--color-text); color: var(--color-bg); }
 .ar-month--none { opacity: var(--opacity-faint); }
 .ar-panel .ar-whole { display: flex; width: 100%; }
+.ar-panel .ar-earlier { display: flex; width: 100%; margin-top: var(--space-3); }
 
 .cv-items {
   display: flex;
@@ -159,6 +170,13 @@ a.ar-month:hover { background: var(--color-surface); }
      and paint for months that are far off-screen; it remembers each month's
      real height once it has been seen. */
   .content--feed .cv-month { content-visibility: auto; contain-intrinsic-size: auto 1300px; }
+  /* On a phone the groups stay pinned along the top while the cards run down the page */
+  .cv-groups { position: fixed; top: 0; left: 0; right: 0; flex-wrap: nowrap; overflow-x: auto; padding: var(--space-3) var(--space-6); background: var(--color-bg); scrollbar-width: none; z-index: var(--z-page); }
+  .cv-groups .tag { flex: 0 0 auto; }
+  .content--feed:has(.cv-groups) #cvTrack { padding-top: var(--space-16); }
+  .content--feed .cv-month { scroll-margin-top: var(--space-12); }
+  .cv-more { margin: var(--space-8) 0 0; transform: rotate(90deg); }   /* the cards run down the page, so it points down */
+  .cv-more::after { content: none; }
   .content--period #cvTrack { padding-top: var(--space-16); }   /* room for the name in the corner */
   .cv-head--pick { gap: var(--space-3); }
   .work-modal-backdrop.ar-backdrop { align-items: flex-end; justify-content: center; padding: var(--space-3); }

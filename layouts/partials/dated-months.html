@@ -1,0 +1,7 @@
+{{- /* Every dated entry of the Everything feed by month, from every year: { "YYYY-MM": [entry, ...] }. The year and month pages
+       use the part from params.archiveFrom on (entry-months.html); Before 2022 uses the part before it. */ -}}
+{{- $months := dict -}}
+{{- range $key, $entries := partialCached "feed-months.html" (dict "page" site.Home "lt" "") "all-entries" -}}
+  {{- if findRE `^\d{4}-\d{2}$` $key -}}{{- $months = merge $months (dict $key $entries) -}}{{- end -}}
+{{- end -}}
+{{- return $months -}}

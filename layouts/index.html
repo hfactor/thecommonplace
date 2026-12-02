@@ -1,4 +1,3 @@
 {{ define "main" }}
-<link rel="canonical" href="{{ "everything/" | absURL }}">
-<script>window.location.replace('{{ "everything/" | relURL }}');</script>
+{{ partial "everything-page.html" (dict "page" . "view" "cards") }}
 {{ end }}

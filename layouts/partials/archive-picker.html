@@ -30,6 +30,9 @@
       <a class="btn {{ if eq $year $period }}btn-primary{{ else }}btn-ghost{{ end }} ar-whole" href="{{ printf "%s/" $year | relURL }}"{{ if eq $year $period }} aria-current="page"{{ end }}>All of {{ $year }}</a>
     </div>
     {{- end }}
+    {{- with partialCached "earlier-page.html" . "global" }}
+    <a class="btn btn-link ar-earlier" href="{{ .url }}"{{ if eq $period "before" }} aria-current="page"{{ end }}>{{ .name }}</a>
+    {{- end }}
     <button type="button" class="sr-only" id="archiveClose">Close</button>
   </div>
 </div>

@@ -1,10 +1,16 @@
-{{- /* A month ("2026-11") or a whole year ("2026") as cards: the period's name big in the corner, then its entries. */ -}}
+{{- /* A month ("2026-11"), a whole year ("2026") or everything before params.archiveFrom ("before") as cards: the period's name big in the corner, then its entries. */ -}}
 {{- $period := .period -}}
 {{- $page := .page -}}
+{{- $from := string site.Params.archivefrom -}}
+{{- $before := eq $period "before" -}}
 {{- $all := partialCached "entry-months.html" $page "global" -}}
 {{- $data := dict -}}
 {{- $own := slice -}}
-{{- range $k, $entries := $all -}}{{- if hasPrefix $k $period -}}{{- $data = merge $data (dict $k $entries) -}}{{- $own = $own | append $entries -}}{{- end -}}{{- end -}}
+{{- if $before -}}
+  {{- range $k, $entries := partialCached "dated-months.html" $page "global" -}}{{- if lt (substr $k 0 4) $from -}}{{- $data = merge $data (dict $k $entries) -}}{{- $own = $own | append $entries -}}{{- end -}}{{- end -}}
+{{- else -}}
+  {{- range $k, $entries := $all -}}{{- if hasPrefix $k $period -}}{{- $data = merge $data (dict $k $entries) -}}{{- $own = $own | append $entries -}}{{- end -}}{{- end -}}
+{{- end -}}
 {{- /* The month or year before this one and after it, among those that have entries */ -}}
 {{- $periods := slice -}}
 {{- range $k, $_ := $all -}}
@@ -21,7 +27,7 @@
 {{- range $own -}}{{- range findRESubmatch `\[\[([^\]|]+)` (.content | default "") -}}{{- $wanted = $wanted | append (lower (index . 1 | htmlUnescape)) -}}{{- end -}}{{- end -}}
 {{- if $wanted -}}
   {{- range $k, $entries := partialCached "feed-months.html" (dict "page" site.Home "lt" "") "all-entries" -}}
-    {{- if and (findRE `^\d{4}-\d{2}$` $k) (not (hasPrefix $k $period)) -}}
+    {{- if and (findRE `^\d{4}-\d{2}$` $k) (not (isset $data $k)) -}}
       {{- $linked := slice -}}
       {{- range $entries -}}{{- if or (in $wanted (lower .title)) (in $wanted (lower (.localTitle | default .title))) -}}{{- $linked = $linked | append . -}}{{- end -}}{{- end -}}
       {{- with $linked -}}{{- $data = merge $data (dict $k .) -}}{{- end -}}
@@ -34,9 +40,9 @@
 <main class="content content--feed content--period">
   {{- /* The name of the period, big in the corner. It opens the picker. */}}
   <div class="cv-head cv-head--pick">
-    <button type="button" class="cv-title cv-pick" id="archivePick" aria-haspopup="dialog" aria-label="{{ $page.Title }}, choose another month or year">{{ if eq (len $period) 4 }}{{ $period }}{{ else }}{{ time.Format "Jan ’06" (time.AsTime (printf "%s-01" $period)) }}{{ end }}</button>
+    <button type="button" class="cv-title cv-pick" id="archivePick" aria-haspopup="dialog" aria-label="{{ $page.Title }}, choose another month or year">{{ if $before }}Before {{ $from }}{{ else if eq (len $period) 4 }}{{ $period }}{{ else }}{{ time.Format "Jan ’06" (time.AsTime (printf "%s-01" $period)) }}{{ end }}</button>
     {{- /* Previous and next, beside the name, when params.archiveArrows is on. Hover text says where each one goes. */}}
-    {{- if site.Params.archivearrows }}
+    {{- if and site.Params.archivearrows (not $before) }}
     <nav class="cv-turns" aria-label="Previous and next">
       {{- range slice (dict "to" $older "icon" "arrow-left" "rel" "prev") (dict "to" $newer "icon" "arrow-right" "rel" "next") }}
       {{- if .to }}
@@ -74,6 +80,6 @@
 {{ partial "archive-picker.html" (dict "all" $all "period" $period) }}
 
 <script>
-window.__LISTING__ = { type: null, filters: {}, cardsOnly: true, period: {{ $period | jsonify | safeJS }} };
+window.__LISTING__ = { type: null, filters: {}, cardsOnly: true, period: {{ $period | jsonify | safeJS }}, from: {{ $from | jsonify | safeJS }} };
 const DATA = {{ $data | jsonify | safeJS }};
 </script>

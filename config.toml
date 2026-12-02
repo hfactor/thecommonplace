@@ -2,7 +2,7 @@ baseURL = "https://hiran.in"
 locale = "en-us"
 title = "Hiran Venugopalan"
 enableRobotsTXT = true
-disableKinds = ["taxonomy"]
+disableKinds = ["taxonomy", "term"]
 
 ignoreFiles = [
   "/content/notes/.obsidian/.*",
@@ -12,16 +12,13 @@ ignoreFiles = [
   "/content/notes/AGENTS\\.md"
 ]
 
-# Notebooks are not their own content — a notebook is just a distinct value
-# of a note's `categories` field. Hugo's taxonomy system auto-generates one
-# page per category, appearing/disappearing as notes are added, renamed, or
-# removed — no separate file to hand-maintain in sync.
+# A note's `categories` and `order` are only labels now: the notebooks became Essays, built from notes by the `note` shortcode.
 [taxonomies]
   category = "categories"
 
 [permalinks]
   notes     = "/note/:slug"
-  categories = "/note/:slug"
+  essays    = "/:contentbasename"   # an essay sits at the root, named after its file
   reading   = "/reading/:slug"
   cinema    = "/cinema/:slug"
   coffee    = "/coffee/:slug"
@@ -41,6 +38,8 @@ ignoreFiles = [
   archiveArrows = false
 
   [params.sections.notes]
+    render = true
+  [params.sections.essays]
     render = true
   [params.sections.projects]
     render = true

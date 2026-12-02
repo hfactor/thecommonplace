@@ -365,26 +365,6 @@
 .card-article-blank { background: var(--color-surface); }
 .cv-items .card:is([data-type="articles"], [data-type="newsletter"]) { width: 300px; margin-bottom: 0; flex-shrink: 0; }
 
-/* ── List card (Lists) — a sheet of ruled paper with the list's name on the second line ── */
-.list-card {
-  width: 220px;
-  aspect-ratio: 1.5;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-4);
-  background: var(--color-paper);
-  background-image: repeating-linear-gradient(transparent 0, transparent calc(var(--space-6) - var(--line)), color-mix(in srgb, var(--color-shade) 35%, transparent) calc(var(--space-6) - var(--line)), color-mix(in srgb, var(--color-shade) 35%, transparent) var(--space-6));
-  background-origin: content-box;
-  background-repeat: repeat-y;
-  border-radius: var(--r-xxs);
-  box-shadow: var(--shadow-1);
-  text-decoration: none;
-  transition: box-shadow var(--duration-ui);
-}
-.list-card:hover, .list-card.kb-active { box-shadow: var(--shadow-2); }
-.list-card-title { margin-top: var(--space-6); font-size: var(--text-base); color: var(--color-text); line-height: var(--space-6); }
-
 /* ── Floppy disk card ─────────────────────────────────────────────────────── */
 
 .floppy-card {

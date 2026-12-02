@@ -86,7 +86,7 @@
   <h3>Sections</h3>
   <ul class="ds-pages">
     <li><a href="{{ "everything/" | relURL }}">Everything</a><code>/everything/</code></li>
-    {{- range hugo.Data.types }}{{ if ne .id "pages" }}
+    {{- range hugo.Data.types }}{{ if not (in (slice "pages" "lists") .id) }}
     <li><a href="{{ printf "%s/" .id | relURL }}">{{ .label }}</a><code>/{{ .id }}/</code></li>
     {{- end }}{{ end }}
   </ul>

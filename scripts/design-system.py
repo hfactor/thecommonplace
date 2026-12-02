@@ -317,7 +317,8 @@ DOES = {
     'tag-pill': 'A tag in a soft tint of the accent.',
     'tag-dot': 'A pill with a small dot before it. Used for New.',
     'mark': 'A small sign after a name, like a count.',
-    'mark-rec': 'The same mark in the recommended yellow. The star.',
+    'anchor': 'A link to a heading itself. It shows when the heading is pointed at, and faintly on a touch screen.',
+    'embed-link': 'A very quiet link beside an embedded note\'s title, to the note itself.',
     'form-stack': "Stacks a form's fields in a column with an even gap.",
     'work-modal-backdrop': 'The dimmed layer behind a dialog. Clicking it closes the dialog.',
     'work-modal': 'The dialog card itself.',
@@ -365,7 +366,9 @@ SAMPLES = {
     'btn-icon-round': ('raw', '<button type="button" class="btn-icon-round btn-icon" aria-label="Theme"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="6"/><path d="M7,1 A6,6 0 0,1 7,13 Z" fill="currentColor" stroke="none"/></svg></button>', ''),
     'btn-icon': ('raw', '<button type="button" class="btn-icon" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>', ''),
     'tag': ('span', 'Reading', 'tag'), 'tag-pill': ('span', 'Portfolio', 'tag tag-pill'), 'tag-dot': ('span', 'New', 'tag tag-pill tag-dot'),
-    'mark': ('span', '313', 'mark'), 'mark-rec': ('span', '✦', 'mark mark-rec'),
+    'mark': ('span', '313', 'mark'),
+    'anchor': ('raw', '<h3>A heading<a class="anchor" href="#" aria-label="Link to this section"></a></h3>', ''),
+    'embed-link': ('raw', '<h3>A note<a class="embed-link" href="#" aria-label="Open the note">↗</a></h3>', ''),
 }
 
 

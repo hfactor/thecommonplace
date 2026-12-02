@@ -403,11 +403,6 @@ function cardHTML(e, idx) {
     return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="card-article">${img}</div></div>`;
   }
 
-  // ── list (a curated list: a page that is a list, or a saved view of a section) ──
-  if (tmpl === 'list') {
-    return `<a class="list-card" data-type="lists" data-uid="${uid}" href="${e.permalink}" ${si}><span class="list-card-title">${e.title}</span></a>`;
-  }
-
   // ── notebook (notes — collections and individual notes, merged) ──
   if (tmpl === 'notebook') {
     if (e.kind === 'note') {
@@ -421,6 +416,11 @@ function cardHTML(e, idx) {
     const imgs = (e.images || []).slice(0, 4)
       .map((src, k) => `<img class="sc-pile-img" src="${src}" alt="" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('sc-pile-img--tall')" ${k === 0 ? imgLoad() : 'loading="lazy" decoding="async"'}>`).join('');
     return `<a class="card" data-type="scenes" href="${e.permalink}" aria-label="${e.title}" ${si}><div class="sc-pile">${imgs}</div></a>`;
+  }
+
+  // ── essay: the notebook cover, which opens as a page ──
+  if (tmpl === 'essay') {
+    return `<a class="fn-card" data-type="essays" data-uid="${uid}" href="${e.permalink}" ${si}><span class="fn-card-title">${e.title}</span></a>`;
   }
 
   // ── lifelog (life log archive — plain text paragraph, no card chrome) ──
@@ -473,7 +473,83 @@ function cardHTML(e, idx) {
   return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="bm-card"><div class="bm-title">${e.title}</div></div></div>`;
 }
 
+// ── Home: the latest entries, a step at a time ───────────
+let shown = 0, fetching = null;
+const placed = new Set();   // what is already on the page, so entries of one day never repeat or go missing
+const isStepped = () => !!(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.step) && !_urlQ && !_hasUrlF;
+const latestEntries = () => filteredKeys.filter(k => /^\d{4}-\d{2}$/.test(k))
+  .flatMap(k => (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day));
+
+// Puts cards at the end of the page, each into its month's column, then the arrow while there is more to show
+function placeCards(track, list) {
+  track.querySelector('.cv-more')?.remove();
+  list.forEach((e, i) => {
+    S[e.uid] = e;
+    placed.add(e.uid);
+    let col = track.querySelector(`.cv-month[data-month="${e._ym}"]`);
+    if (!col) {
+      track.insertAdjacentHTML('beforeend', `<div class="cv-month" data-month="${e._ym}"><div class="cv-label">${kFull(e._ym)}</div><div class="cv-items"></div></div>`);
+      col = track.lastElementChild;
+    }
+    col.querySelector('.cv-items').insertAdjacentHTML('beforeend', cardHTML(e, i));
+  });
+  if (typeof MORE !== 'undefined' && placed.size < MORE.total) {
+    track.insertAdjacentHTML('beforeend', `<button type="button" class="cv-more" aria-label="Show more" data-tip="Show more">${icon('arrow-right')}</button>`);
+    track.lastElementChild.addEventListener('click', addMore);
+  }
+}
+
+// All the entries, fetched once, the first time they are needed
+function fetchAll() {
+  fetching = fetching || fetch(MORE.url).then(r => r.json()).then(all => {
+    Object.assign(DATA, all);
+    Object.values(DATA).forEach(entries => entries.forEach(e => { S[e.uid] = e; }));
+    markNew();
+    filteredKeys = Object.keys(DATA).sort().reverse().filter(k => (DATA[k] || []).some(e => entryMatches(e)));
+  }).catch(err => { fetching = null; throw err; });
+  return fetching;
+}
+
+function addMore() {
+  const button = document.querySelector('.cv-more');
+  if (button) button.disabled = true;
+  fetchAll().then(() => {
+    const next = latestEntries().filter(e => !placed.has(e.uid)).slice(0, window.__LISTING__.step);
+    shown += next.length;
+    placeCards(document.getElementById('cvTrack'), next);
+  }).catch(() => { if (button) button.disabled = false; });
+}
+
 // ── Card view (horizontal month groups) ──────────────────
+
+// A list's groups, one button each, at the top of the page. A group far along would otherwise take many scrolls, so a
+// button takes you straight to it, and the one in view is marked.
+function renderGroupBar(groups) {
+  const content = document.querySelector('.content');
+  if (!content) return;
+  let bar = document.getElementById('cvGroups');
+  if (!groups || groups.length < 2) { bar?.remove(); return; }
+  if (!bar) { bar = document.createElement('nav'); bar.id = 'cvGroups'; bar.className = 'cv-groups'; bar.setAttribute('aria-label', 'Groups'); content.prepend(bar); }
+  bar.innerHTML = groups.map(([name, n]) => `<button type="button" class="tag tag-pill tag-quiet" data-go="${name}">${name} <span class="mark">${n}</span></button>`).join('');
+  bar.onclick = e => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    const col = [...document.querySelectorAll('#cvTrack .cv-month')].find(c => c.dataset.group === b.dataset.go);
+    col?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'start' });
+  };
+  const mark = () => {
+    const cols = [...document.querySelectorAll('#cvTrack .cv-month')];
+    const vertical = isVerticalFeed();
+    let here = cols[0];
+    cols.forEach(c => { const r = c.getBoundingClientRect(); if ((vertical ? r.top : r.left) <= (vertical ? 120 : 200)) here = c; });
+    bar.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === here?.dataset.group)));
+  };
+  const scroller = isVerticalFeed() ? window : document.getElementById('cardView');
+  if (bar._scroller) bar._scroller.removeEventListener('scroll', bar._mark);
+  bar._scroller = scroller; bar._mark = mark;
+  scroller.addEventListener('scroll', mark, { passive: true });
+  mark();
+}
 
 function activeGroupBy() {
   // The Log (card) view's grouping comes from the type's group_by in types.yaml; a mixed list (Everything) is by month.
@@ -483,24 +559,37 @@ function activeGroupBy() {
 
 function buildCardView() {
   const track = document.getElementById('cvTrack');
-  if (!track) return;
+  if (!track || (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.indexOnly)) return;
   _eagerLeft = EAGER_IMAGES;
 
   // A month or year page (/2026/11/, /2026/) shows its months, newest first. On a year page each month's name leads to the month;
   // a month page has no name by its cards, as the big one in the corner says it.
   const period = (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.period) || '';
   if (period) {
-    const columns = filteredKeys.filter(k => k.startsWith(period)).map(k => {
+    const before = period === 'before';   // everything older than the archive's first year, on one page
+    const columns = filteredKeys.filter(k => before ? k < window.__LISTING__.from : k.startsWith(period)).map(k => {
       const entries = (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day);
       entries.forEach(e => { S[e.uid] = e; });
-      const label = k === period ? '' : `<a class="cv-label" href="/${k.replace('-', '/')}/">${kFull(k)}</a>`;
+      const label = k === period ? '' : before ? `<div class="cv-label">${kFull(k)}</div>` : `<a class="cv-label" href="/${k.replace('-', '/')}/">${kFull(k)}</a>`;
       return `<div class="cv-month">${label}<div class="cv-items">${entries.map((e, i) => cardHTML(e, i)).join('')}</div></div>`;
     });
     track.innerHTML = columns.join('') || `<div class="cv-empty">${emptyState()}</div>`;
     return;
   }
 
+  // The home page shows the latest entries, a step at a time, under their month names; an arrow after the last adds the
+  // next step (addMore). A filtered address (?q=...) shows all that matches.
+  if (isStepped()) {
+    track.innerHTML = '';
+    placed.clear();
+    const list = latestEntries().slice(0, shown);
+    if (!list.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
+    placeCards(track, list);
+    return;
+  }
+
   const groupBy = activeGroupBy();
+  if (groupBy !== 'category') document.getElementById('cvGroups')?.remove();
 
   if (groupBy === 'none') {
     const entries = filteredKeys.flatMap(k =>
@@ -537,10 +626,11 @@ function buildCardView() {
   }
 
   if (groupBy === 'category') {
+    // A list: grouped by context. Inside a group newest first, or A to Z where the type says so (sort in types.yaml).
     const entries = filteredKeys.flatMap(k =>
-      (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => (a.title || '').localeCompare(b.title || ''))
+      (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
     );
-    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
+    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; renderGroupBar([]); return; }
     entries.forEach(e => { S[e.uid] = e; });
     const byCat = {};
     entries.forEach(e => {
@@ -548,10 +638,13 @@ function buildCardView() {
       if (!byCat[cat]) byCat[cat] = [];
       byCat[cat].push(e);
     });
-    track.innerHTML = Object.keys(byCat).sort().map(cat => {
-      const cards = byCat[cat].map((e, i) => cardHTML(e, i)).join('');
-      return `<div class="cv-month"><div class="cv-label">${cat}</div><div class="cv-items">${cards}</div></div>`;
+    const names = Object.keys(byCat).sort((a, b) => a === 'Other' ? 1 : b === 'Other' ? -1 : a.localeCompare(b));
+    track.innerHTML = names.map(cat => {
+      const list = typeCfg(byCat[cat][0].type).sort === 'title' ? byCat[cat].sort((a, b) => (a.title || '').localeCompare(b.title || '')) : byCat[cat];
+      const cards = list.map((e, i) => cardHTML(e, i)).join('');
+      return `<div class="cv-month" data-group="${cat}"><div class="cv-label">${cat}</div><div class="cv-items">${cards}</div></div>`;
     }).join('');
+    renderGroupBar(names.map(n => [n, byCat[n].length]));
     return;
   }
 
@@ -707,24 +800,71 @@ function buildIndex(entries, mode) {
   const scope = L && L.type ? typeCfg(L.type).label : '';
   const back = scope ? `<a class="btn-icon ix-back" href="/everything/" aria-label="Back to Everything">${icon('back', 'icon-sm')}</a>` : '';
   const label = scope ? `Search ${scope}` : 'Search';
-  return `<div class="ix"><div class="ix-find">${back}<input type="search" class="input-line" id="ixInput" placeholder="${label}" autocomplete="off" spellcheck="false" aria-label="${label}"><span class="ix-found" id="ixFound">${entries.length}</span></div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
+  const filter = scope ? '' : indexFilter(entries);
+  return `<div class="ix"><div class="ix-find">${back}<input type="search" class="input-line" id="ixInput" placeholder="${label}" autocomplete="off" spellcheck="false" aria-label="${label}">${filter || `<span class="ix-found" id="ixFound">${entries.length}</span>`}</div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
 }
 
-// Live search along the top line: re-files only the entries that match
+// The filter beside the count (Everything only): the types in the list, in the site's own dropdown (.pt-nav, opened and
+// closed by menu.js). It narrows this page; it does not go anywhere.
+function indexFilter(entries) {
+  const count = {};
+  entries.forEach(e => { count[e.type] = (count[e.type] || 0) + 1; });
+  const item = (type, name, n) => `<a class="pt-nav-link${type ? '' : ' pt-nav-link--active'}" href="#" role="menuitem" data-type="${type}" data-label="${name}">${name} <span class="mark">${n}</span></a>`;
+  const types = (typeof TYPES_CFG !== 'undefined' ? TYPES_CFG : []).filter(t => count[t.id]);
+  // Archive is a choice of its own: the year and month pages, which are not entries and so are never part of All
+  const rows = archiveRows();
+  const archive = rows.length ? item('archive', 'Archive', rows.length) : '';
+  return `<div class="pt-nav ix-filter"><button type="button" class="pt-nav-toggle btn btn-ghost" aria-haspopup="true" aria-expanded="false" aria-controls="ixFilterMenu" aria-label="Filter by type"><span id="ixFilterLabel">All</span>${icon('down', 'icon-sm ix-caret')}</button><div class="pt-nav-menu" id="ixFilterMenu" role="menu" aria-hidden="true">${item('', 'All', entries.length)}${types.map(t => item(t.id, t.label, count[t.id])).join('')}${archive}</div></div>`;
+}
+
+// The Archive choice: for each year, newest first, the whole year and then its months, each leading to its page
+function archiveRows() {
+  const months = (window.__LISTING__ || {}).months || [];
+  const earlier = (window.__LISTING__ || {}).earlier;   // one page for everything older
+  const rows = [...new Set(months.map(k => k.slice(0, 4)))].flatMap(year => [
+    { year, name: `All of ${year}`, find: year, url: `/${year}/` },
+    ...months.filter(k => k.startsWith(year)).map(k => {
+      const name = `${MONTHS[+k.slice(5) - 1]} ${year}`;
+      return { year, name, find: name, url: `/${year}/${k.slice(5)}/` };
+    }),
+  ]);
+  return earlier && earlier.url ? [...rows, { year: 'Earlier', name: earlier.name, find: earlier.name, url: earlier.url }] : rows;
+}
+function archiveParts(rows) {
+  const years = [...new Set(rows.map(r => r.year))];
+  const row = r => `<a class="l-row" href="${r.url}"><div class="l-title"><span class="l-title-text">${r.name}</span></div></a>`;
+  return { rail: '', cols: years.map(y => `<section class="ix-sec ix-sec--keep ix-sec--named"><h3 class="ix-letter"><span class="ix-big">${y}</span></h3>${rows.filter(r => r.year === y).map(row).join('')}</section>`).join('') };
+}
+
+// Live search along the top line, with the filter: re-files only the entries that match both
 function wireIndexSearch(entries, mode) {
   const input = document.getElementById('ixInput');
   if (!input) return;
   const match = (e, q) => [e.title, e.localTitle, e.author, e.director, e.year, e.city, e.domain].filter(Boolean).join(' ').toLowerCase().includes(q);
-  input.addEventListener('input', () => {
+  let type = '';
+  const refile = () => {
     const q = input.value.trim().toLowerCase();
-    const list = q ? entries.filter(e => match(e, q)) : entries;
-    const p = indexParts(list, mode);
+    const archive = type === 'archive';
+    const list = archive
+      ? archiveRows().filter(r => r.find.toLowerCase().includes(q))
+      : entries.filter(e => (!type || e.type === type) && (!q || match(e, q)));
+    const p = archive ? archiveParts(list) : indexParts(list, mode);
     const rail = document.getElementById('ixRail');
     if (rail) rail.innerHTML = p.rail;
     document.getElementById('ixCols').innerHTML = p.cols || '<div class="ix-none">Nothing matches.</div>';
-    document.getElementById('ixFound').textContent = list.length;
+    const found = document.getElementById('ixFound');   // Notes only: on Everything the counts are in the filter
+    if (found) found.textContent = list.length;
     updateIndexRail();
-  });
+  };
+  input.addEventListener('input', refile);
+  const menu = document.getElementById('ixFilterMenu');
+  menu?.querySelectorAll('.pt-nav-link').forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    type = link.dataset.type;
+    menu.querySelectorAll('.pt-nav-link').forEach(l => l.classList.toggle('pt-nav-link--active', l === link));
+    document.getElementById('ixFilterLabel').textContent = link.dataset.label;
+    refile();
+  }));
 }
 
 // Marks the rail tabs whose letter headings are currently on screen
@@ -776,8 +916,10 @@ function openEntryByUid(uid) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Everything and Notes open in whichever view you chose earlier in this visit (Log by default); other pages have cards only
-  if (typeof window.__LISTING__ !== 'undefined' && !window.__LISTING__.cardsOnly) viewMode = storedView() || 'card';
+  // /everything/ is the Index and nothing else; Notes opens in whichever view you chose earlier in this visit (Log by
+  // default); every other page has cards only
+  const L = window.__LISTING__;
+  if (L) viewMode = L.indexOnly ? 'list' : L.cardsOnly ? 'card' : storedView() || 'card';
   if (typeof updateFabState !== 'undefined') updateFabState();
 
   if (typeof window.__SELF_ENTRY__ !== 'undefined') {
@@ -808,8 +950,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   } else if (typeof DATA !== 'undefined') {
+    if (typeof LINKED !== 'undefined') LINKED.forEach(e => { S[e.uid] = e; });
     Object.values(DATA).forEach(entries => entries.forEach(e => { S[e.uid] = e; }));
+    shown = (L && L.step) || 0;
     rebuild();
+    // A filtered address needs every entry to search through
+    if (typeof MORE !== 'undefined' && (_urlQ || _hasUrlF)) fetchAll().then(rebuild).catch(() => {});
   } else {
     return;
   }

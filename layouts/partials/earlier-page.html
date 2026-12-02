@@ -1,0 +1,5 @@
+{{- /* The page for everything older than params.archiveFrom, if there is anything: {name, url}, or nothing. */ -}}
+{{- $from := string site.Params.archivefrom -}}
+{{- $result := dict -}}
+{{- with site.GetPage (printf "/before-%s" $from) -}}{{- $result = dict "name" .Title "url" .RelPermalink -}}{{- end -}}
+{{- return $result -}}

@@ -1,6 +1,6 @@
 'use strict';
 
-// The Contact dialog (partials/contact-dialog.html). Any link to /contact/ (or #contact) opens it where you are, and /contact/ opens it over Everything. The message goes to the same Apps Script
+// The Contact dialog (partials/contact-dialog.html). Any link to /contact/ (or #contact) opens it where you are, and /contact/ opens it over the home page. The message goes to the same Apps Script
 // as the Work inquiry; the deployment comes from the dialog's data-deployment (config.toml, params.inquiryDeployment).
 document.addEventListener('DOMContentLoaded', () => {
   const backdrop = document.getElementById('contactBackdrop');
@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function close() {
     backdrop.hidden = true;
-    // Arrived by the dialog's own address: closing it leaves you on Everything, the page behind
-    if (location.pathname === '/contact/') { history.replaceState(null, '', '/everything/'); document.title = document.title.replace(/^Contact/, 'Everything'); }
+    // Arrived by the dialog's own address: closing it leaves you on the home page behind
+    if (location.pathname === '/contact/') { history.replaceState(null, '', '/'); document.title = backdrop.dataset.home; }
     if (opener && opener.focus) opener.focus();
   }
 

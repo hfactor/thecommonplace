@@ -85,13 +85,11 @@
     {{- if $match -}}{{- $yamlItems = $yamlItems | append $item -}}{{- end -}}
   {{- end -}}
 
-{{- else if eq $lt "lists" -}}
-  {{- range hugo.Data.lists -}}
-    {{- $yamlItems = $yamlItems | append (dict "title" .title "permalink" (.url | relURL)) -}}
-  {{- end -}}
-
 {{- else if or (eq $lt "articles") (eq $lt "newsletter") -}}
   {{- range where .Site.RegularPages "Section" $lt -}}{{- $yamlItems = $yamlItems | append (dict "title" .Title) -}}{{- end -}}
+
+{{- else if eq $lt "essays" -}}
+  {{- range where .Site.RegularPages "Section" "essays" -}}{{- $pages = $pages | append . -}}{{- end -}}
 
 {{- else if eq $lt "scenes" -}}
   {{- range .Site.RegularPages.ByDate -}}
@@ -100,14 +98,6 @@
   {{- end -}}
 
 {{- else if eq $lt "notes" -}}
-  {{/* A flat, merged, latest-first garden: every note (real standalone page)
-       plus every collection (a distinct `categories` value on a note — Hugo's
-       taxonomy auto-generates one term page per category, so this is always
-       exactly in sync with what's been written, no separate file to keep in
-       step). "kind" distinguishes the two for card rendering below. */}}
-  {{- range partialCached "notebook-list.html" . "global" -}}
-    {{- $yamlItems = $yamlItems | append (dict "kind" "collection" "title" .title "permalink" .permalink "count" .count "date" .recent) -}}
-  {{- end -}}
   {{- range where site.RegularPages "Section" "notes" -}}
     {{- $yamlItems = $yamlItems | append (dict "kind" "note" "title" .Title "permalink" .RelPermalink "date" .Date) -}}
   {{- end -}}

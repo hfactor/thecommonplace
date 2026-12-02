@@ -142,7 +142,7 @@
 .sf-short { display: none; }
 @media (max-width: 479px) {
   /* On a phone the bar's words are the smallest size and sit closer, so everything fits: the logo, the four links and the two buttons */
-  .sf-link { padding: 0 var(--space-2); font-size: var(--text-xs); }
+  .sf-link { padding: 0 clamp(var(--space-1), calc((100vw - 300px) / 8), var(--space-2)); font-size: var(--text-xs); }   /* closes up on the narrowest screens */
   .sf-full { display: none; }
   .sf-short { display: inline; }
 }
@@ -194,22 +194,10 @@
 /* Index/Log and light/dark live in the bar, on every screen size. */
 .sf-icon-btn.sf-tool { display: none; align-items: center; justify-content: center; }
 .sf-icon-btn.sf-tool:not([hidden]) { display: flex; }
-.sf-tool > span:not(.sf-hint) { display: flex; }
-/* A casual nudge above the view button, once a visit: there is a full index to flip to */
-.sf-view-btn { position: relative; }
-.sf-hint {
-  position: absolute;
-  bottom: calc(100% + var(--space-half));
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  color: var(--color-text);
-  pointer-events: none;
-  animation: fade-in var(--duration-ui) var(--ease-ui);
-}
-.sf-hint svg { display: block; width: calc(var(--space-16) + var(--space-8)); height: auto; margin-right: var(--space-half); }
-.sf-hint[hidden] { display: none; }
+.sf-tool > span { display: flex; }
+/* The arrow on the Explore button points up, where its menu opens, and turns over while it is open */
+.sf-arrow { transform: rotate(180deg); transition: transform var(--duration-ui); }
+.pt-nav--open .sf-arrow { transform: none; }
 @media (max-width: 479px) {
   .site-footer { gap: 0; max-width: calc(100vw - 16px); }
   /* The three icons in the bar (Connect, theme, view) are one size and one footprint, so they read as a set and none is squeezed by the others */

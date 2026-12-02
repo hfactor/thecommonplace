@@ -1,5 +1,8 @@
 # Content types — drives the Explore panel navigation and JS rendering.
 # id:            URL slug and filter key
+# kind:          log (dated: Home shows only these) | list (evergreen, in its own section) | static (the static pages in
+#                the Index). Everything, the year and month pages and the Archive hold both logs and lists. Life Logs are
+#                a retired log.
 # in_everything: whether this type's entries appear in the Everything feed
 # in_dropdown:   whether this type appears in the Explore/section dropdown
 #                (independent of in_everything — Life Logs is in the feed
@@ -7,15 +10,15 @@
 # card_template: named rendering template — book | browser | product | notebook
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
-# group_by:      Log grouping — month | year | category | kind | none
+# group_by:      Grouping — month (the logs) | category (the lists: by context) | year | kind | none
+# sort:          title = inside a group, A to Z. Left out, newest first.
 # index_group:   category = the Index groups by category (Notes). Left out, it is A to Z under a letter (Everything).
 #                The Index is only on Everything and Notes; every other page shows cards.
 #
-# Order here also drives the Everything type-dropdown order (after "Everything"
-# itself, which is hardcoded first in page-title.html): Reading, Projects, Notes,
-# Bookmarks, Uses.
+# Order here is the order of the bar's Explore menu (those with in_dropdown) and of the Index filter on Everything.
 
 - id: reading
+  kind: log
   label: Reading
   in_everything: true
   in_dropdown: true
@@ -24,23 +27,63 @@
   group_by: month
 
 - id: cinema
+  kind: list
   label: Watching
   in_everything: true
   in_dropdown: true
   card_template: poster
   on_click: sheet
-  group_by: month
+  group_by: category
 
 - id: coffee
+  kind: list
   label: Coffee Roasters
   short: Coffee   # the bar's button on a phone
   in_everything: true
   in_dropdown: true
   card_template: label
   on_click: sheet
+  group_by: category
+
+- id: bookmarks
+  kind: list
+  label: Bookmarks
+  in_everything: true
+  in_dropdown: true
+  card_template: browser
+  on_click: sheet
+  group_by: category
+
+- id: projects
+  kind: list
+  label: Projects
+  in_everything: true
+  in_dropdown: true
+  card_template: product
+  on_click: page
+  group_by: none
+
+- id: scenes
+  kind: log
+  label: Scenes
+  in_everything: true
+  in_dropdown: true
+  card_template: scenes
+  on_click: page
   group_by: month
 
+- id: uses
+  kind: list
+  label: Uses
+  in_everything: true
+  in_dropdown: true
+  card_template: product
+  on_click: sheet
+  group_by: category
+  sort: title
+
 - id: articles
+  kind: log
   label: Articles
   in_everything: true
   in_dropdown: true
@@ -49,6 +92,7 @@
   group_by: month
 
 - id: newsletter
+  kind: log
   label: Newsletter
   in_everything: true
   in_dropdown: true
@@ -56,15 +100,17 @@
   on_click: sheet
   group_by: month
 
-- id: projects
-  label: Projects
+- id: essays
+  kind: log
+  label: Essays
   in_everything: true
   in_dropdown: true
-  card_template: product
+  card_template: essay
   on_click: page
-  group_by: none
+  group_by: month
 
 - id: notes
+  kind: list
   label: Notes
   in_everything: true
   in_dropdown: false
@@ -73,23 +119,8 @@
   group_by: kind
   index_group: category
 
-- id: bookmarks
-  label: Bookmarks
-  in_everything: true
-  in_dropdown: true
-  card_template: browser
-  on_click: sheet
-  group_by: month
-
-- id: uses
-  label: Uses
-  in_everything: true
-  in_dropdown: true
-  card_template: product
-  on_click: sheet
-  group_by: category
-
 - id: lifelog
+  kind: log
   label: Life Logs
   in_everything: false   # retired: its pages remain, listed nowhere else
   in_dropdown: false
@@ -98,22 +129,16 @@
   group_by: month
 
 - id: lists
+  kind: list
   label: Lists
   in_everything: true     # in the Everything Index only (indexOnly), never in its Log
   in_dropdown: false
-  card_template: list
+  card_template: product
   on_click: page
   group_by: none
 
-- id: scenes
-  label: Scenes
-  in_everything: true
-  in_dropdown: true
-  card_template: scenes
-  on_click: page
-  group_by: month
-
 - id: pages
+  kind: static
   label: Pages
   in_everything: true
   in_dropdown: false

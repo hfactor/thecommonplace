@@ -1,0 +1,5 @@
+{{- /* The ids of the types that are logs (kind: log in data/types.yaml): dated entries that Home, the year and month pages
+       and the Archive show. Life Logs are retired and are not in the feed. */ -}}
+{{- $ids := slice -}}
+{{- range hugo.Data.types -}}{{- if and (eq .kind "log") (ne .id "lifelog") -}}{{- $ids = $ids | append .id -}}{{- end -}}{{- end -}}
+{{- return $ids -}}

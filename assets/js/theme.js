@@ -20,31 +20,13 @@ function fabToggleTheme() {
   setTheme(current === 'ink' ? 'chalk' : 'ink');
 }
 
+// The view button is for Notes, the one page with both cards and an Index
+const hasViews = () => !!window.__LISTING__ && !window.__LISTING__.cardsOnly && !window.__LISTING__.indexOnly;
 function fabToggleView() {
   const btn = document.getElementById('latestModeBtn');
-  if (btn?.classList.contains('disabled')) return;
-  if (typeof setViewMode === 'undefined') return;
-  const next = viewMode === 'list' ? 'card' : 'list';
-  setViewMode(next);
+  if (btn?.classList.contains('disabled') || !hasViews()) return;
+  setViewMode(viewMode === 'list' ? 'card' : 'list');
   updateFabIcons();
-}
-
-
-// Once per visit, while the Log is showing, a small "Full index" nudge points at the view button.
-let indexHintTimer = null;
-function showIndexHint(btn, wanted) {
-  const hint = btn.querySelector('.sf-hint');
-  if (!hint) return;
-  let seen = false;
-  try { seen = !!sessionStorage.getItem('indexHint'); } catch (e) {}
-  if (!wanted) { hint.hidden = true; return; }
-  if (seen || indexHintTimer) return;
-  const done = function () {
-    hint.hidden = true;
-    try { sessionStorage.setItem('indexHint', '1'); } catch (e) {}
-  };
-  indexHintTimer = setTimeout(function () { hint.hidden = false; indexHintTimer = setTimeout(done, 3000); }, 1500);
-  btn.addEventListener('click', function () { clearTimeout(indexHintTimer); done(); }, { once: true });
 }
 
 function updateFabIcons() {
@@ -53,9 +35,10 @@ function updateFabIcons() {
   document.querySelectorAll('.pt-theme').forEach(function (el) { el.innerHTML = ICO.circle; });
 
   // Mode button shows the icon for the mode you'd switch TO, not the current one
-  const mode = vm === 'list' ? 'list' : 'card';
+  const toCards = vm === 'list';
+  const tip = toCards ? 'Switch to log view' : 'Switch to index view';
   const modeBtn = document.getElementById('latestModeBtn');
-  if (modeBtn) modeBtn.innerHTML = mode === 'list' ? ICO.grid : ICO.list;
+  if (modeBtn) modeBtn.innerHTML = toCards ? ICO.grid : ICO.list;
   const dark = document.documentElement.getAttribute('data-theme') === 'ink';
   const themeBtn = document.getElementById('themeAction');
   if (themeBtn) {
@@ -70,19 +53,15 @@ function updateFabIcons() {
   }
   const barView = document.querySelector('.sf-view-btn');
   if (barView) {
-    const cardsOnly = typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.cardsOnly;
-    barView.hidden = cardsOnly || !(document.getElementById('lView') || document.getElementById('cardView'));
-    const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';
-    barView.setAttribute('aria-label', m); barView.setAttribute('title', m);
+    barView.hidden = !hasViews();
+    barView.setAttribute('aria-label', tip); barView.setAttribute('title', tip);
     const ico = barView.querySelector('.sf-view-ico');
-    if (ico) ico.innerHTML = mode === 'list' ? ICO.grid : ICO.list;
-    showIndexHint(barView, !barView.hidden && mode === 'card');
+    if (ico) ico.innerHTML = toCards ? ICO.grid : ICO.list;
   }
   const viewBtn = document.getElementById('viewAction');
   if (viewBtn) {
-    if (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.cardsOnly) viewBtn.hidden = true;
-    const m = mode === 'list' ? 'Switch to log view' : 'Switch to index view';
-    viewBtn.setAttribute('aria-label', m); viewBtn.setAttribute('title', m);
+    viewBtn.hidden = !hasViews();
+    viewBtn.setAttribute('aria-label', tip); viewBtn.setAttribute('title', tip);
   }
 }
 

@@ -39,9 +39,12 @@
 .sc-photo { margin: 0; grid-column: 1 / -1; }
 .sc-photo--split { grid-column: auto; }
 .sc-photos > p { grid-column: 1 / -1; margin: 0; }
-/* Anything that isn't a photo takes the full row. Without this, a heading or a
-   list falls into one cell of the two-column grid and sits beside its neighbour. */
-.sc-photos > h2, .sc-photos > h3, .sc-photos > h4, .sc-photos > ul, .sc-photos > ol, .sc-photos > blockquote { grid-column: 1 / -1; }
+/* Anything that isn't a photo takes the full row. Without this, a heading, a list or a
+   table falls into one cell of the two-column grid and sits beside its neighbour. */
+.sc-photos > :not(.sc-photo) { grid-column: 1 / -1; }
+/* A note brought into an essay reads as the essay's own text: paragraphs one after another, a line between sections */
+.embed > p { margin: 0 0 var(--space-3); }
+.embed { margin-bottom: var(--space-6); }
 .sc-photo img { width: 100%; height: auto; display: block; border-radius: var(--r-sm); }
 .sc-note { margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-text-muted); }
 .sc-photo figcaption {
@@ -67,18 +70,12 @@
    Now, About, Colophon, Antilibrary...). Not every page has all three
    pieces; whichever are present sit tight against each other as one
    group, with only the group's own margin-bottom creating the break
-   before content. Standalone Notes is the one exception — it reuses
-   the nb-card title look instead. */
+   before content. */
 .sp-header { margin-bottom: var(--space-6); }
 .sp-header .back-link { margin-bottom: var(--space-2); }
 .sp-header .page-title { margin-bottom: var(--space-1); }
 .sp-header .sp-meta-row,
 .sp-header .sp-updated { margin-top: var(--space-1); margin-bottom: 0; }
-/* A standalone note reuses .nb-card-title/.nb-card-anchor (the same
-   card look a note gets inside a real collection) as its actual h1 —
-   .nb-card-anchor's own font-size otherwise wins over .page-title's,
-   since it's set directly on the text-bearing span. */
-.page-modal .page-title.nb-card-title .nb-card-anchor { font-size: var(--text-lg); }
 .back-link:hover { color: var(--color-text); }
 .sp-proj-url {
   display: inline-flex;
@@ -233,7 +230,6 @@
      keep text pages sitting slightly below centre-top, not hugging the edge. */
   padding: var(--page-top) 0 calc(var(--space-12) + var(--ftr-h));
 }
-.notes-reading:has(.nb-cards) { max-width: 720px; }
 /* Room under the page's name in the corner, so the text starts below it. The name is darker than the ghost month names */
 .notes-reading .cv-head, .cv-head--pick { --title-ink: var(--opacity-faint); }   /* static pages, and month and year pages */
 .notes-reading:has(.cv-title) { padding-top: max(var(--page-top), calc(var(--text-jumbo) * 1.4 + var(--space-6))); }
@@ -453,123 +449,6 @@ a.al-title:hover .l-ext { opacity: 1; }
   .al-line--sub { flex-direction: column; align-items: flex-start; gap: var(--space-half); }
   .al-line--sub .al-dot { display: none; }
 }
-
-/* ─── Notebook page — /note/:topic ───────────────────
-   The underlying source is many small files (an authoring/storage
-   convenience — split and grow freely in Obsidian). Each one renders as a
-   card: a physical index-card stack, not a generic web card grid. Collapsed,
-   the stack shows just a tab per card (the title); expanded, every card's
-   full content shows in place, one after another. ── */
-/* Notebook title reads small next to a full page of note headings below it —
-   extra bottom margin gives it real breathing room so it doesn't get lost. */
-.nb-title { margin-bottom: var(--space-10); }
-
-/* One box holding a stack of index cards — a single bordered container, not
-   many separate floating cards with gaps (that's the generic web-card-grid
-   look). Cards inside are divided by a single hairline each, like the edges
-   of physical cards stacked in a drawer. Collapsed shows just the stack of
-   title tabs; expanded reveals each card's full content in place, still
-   inside the same box, one after another. */
-.nb-cards {
-  display: flex;
-  flex-direction: column;
-  border: var(--line) solid var(--color-border);
-  border-radius: var(--r-sm);
-}
-.nb-card {
-  position: relative;
-  scroll-margin-top: var(--space-4);
-  padding: var(--space-6);
-  border-bottom: var(--line) solid var(--color-border);
-}
-.nb-card:last-child { border-bottom: none; }
-
-.nb-cards.is-collapsed .nb-card-body,
-.nb-cards.is-collapsed .nb-card-permalink { display: none; }
-.nb-cards.is-collapsed .nb-card { padding: var(--space-4) var(--space-6); cursor: pointer; transition: background var(--duration-ui); }
-.nb-cards.is-collapsed .nb-card:hover { background: var(--color-surface); }
-.nb-cards.is-collapsed .nb-card-title { margin: 0; }
-
-.nb-card-tab {
-  position: absolute;
-  top: 0;
-  right: var(--space-4);
-  transform: translateY(-100%);
-  cursor: pointer;
-  text-decoration: none;
-}
-.nb-card-tab:hover .nb-card-tab-bg path { fill: var(--color-surface); }
-/* A standalone note can belong to more than one collection — each gets
-   its own tab instead of cramming multiple names into one. The wrapper
-   takes over the absolute positioning; individual tabs go back to
-   sitting in normal flow, side by side. */
-.nb-card-tabs { position: absolute; top: 0; right: var(--space-4); transform: translateY(-100%); display: flex; gap: var(--space-2); }
-.nb-card-tabs .nb-card-tab { position: static; transform: none; }
-.nb-card-tabs .nb-card-tab-text { text-decoration: none; color: var(--color-text-muted); }
-.nb-card-tabs .nb-card-tab:hover .nb-card-tab-text { color: var(--color-text); }
-.nb-card-tab-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.nb-card-tab-bg path {
-  fill: var(--color-bg);
-  stroke: var(--color-border);
-  stroke-width: 1;
-  stroke-linejoin: round;
-  transition: fill var(--duration-ui);
-}
-.nb-card-tab-text {
-  position: relative;
-  display: block;
-  padding: var(--space-half) var(--space-8);
-  min-height: 14px;
-  line-height: 14px;
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  opacity: var(--opacity-muted);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: normal;
-  text-align: center;
-}
-.nb-card-title { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-2); }
-.nb-card-anchor {
-  font-size: var(--text-lg);
-  color: var(--color-text);
-  line-height: var(--lh-display);
-  text-decoration: none;
-  transition: color var(--duration-ui);
-}
-.nb-card-anchor:hover { color: var(--color-accent); }
-@media (max-width: 639px) {
-  .nb-title,
-  .nb-card-anchor { font-size: var(--text-base); }
-}
-
-/* Permalink — copies the full URL, not just the in-page #anchor (which only
-   works if you're already on this notebook). Icon-only, shown on heading hover. */
-.nb-card-permalink {
-  width: var(--size-badge);
-  height: var(--size-badge);
-  flex-shrink: 0;
-  border: none;
-  background: none;
-  border-radius: var(--r-round);
-  padding: 0;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity var(--duration-ui), color var(--duration-ui), background var(--duration-ui);
-}
-.nb-card-title:hover .nb-card-permalink,
-.nb-card-permalink:focus-visible { opacity: var(--opacity-muted); }
-.nb-card-permalink:hover { opacity: 1 !important; color: var(--color-accent); background: var(--color-surface); }
-.nb-card-permalink svg { display: block; }
-
-/* Part-of collections indicator — bottom of an individual note's own page */
-
 
 /* Wikilink hover-preview popover — same glass-card treatment as .pt-nav-menu,
    for one consistent floating-panel look sitewide. */

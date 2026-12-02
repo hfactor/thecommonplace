@@ -1,0 +1,15 @@
+{{- /* The text of an essay. A line ![[Note name]] (the file name, as in Obsidian) brings that note in as plain text, so the essay
+       follows the note. Takes the essay page; returns HTML. */ -}}
+{{- $names := slice -}}
+{{- $raw := .RawContent -}}
+{{- range findRESubmatch `!\[\[([^\]]+)\]\]` $raw -}}{{- $names = $names | append (index . 1) -}}{{- end -}}
+{{- range $i, $name := $names -}}
+  {{- $raw = strings.Replace $raw (printf "![[%s]]" $name) (printf "\n\nEMBEDNOTE%dEND\n\n" $i) 1 -}}
+{{- end -}}
+{{- $html := .RenderString (dict "display" "block") $raw -}}
+{{- range $i, $name := $names -}}
+  {{- $note := site.GetPage (printf "/notes/%s" $name) -}}
+  {{- if not $note -}}{{- errorf "The note %q in %s is not found" $name $.File.Path -}}{{- end -}}
+  {{- $html = strings.Replace $html (printf "<p>EMBEDNOTE%dEND</p>" $i) (partial "note-embed.html" $note) 1 -}}
+{{- end -}}
+{{- return (safeHTML $html) -}}

@@ -2,24 +2,26 @@
 {{- $cur := .RelPermalink -}}
 {{- $n := partialCached "nav-counts.html" . "global" -}}
 
-{{- /* The section menu: Everything, then each type that is in the dropdown */ -}}
-{{- $sections := slice (dict "label" "Everything" "url" ("everything/" | relURL) "count" $n.total "active" (eq $cur "/everything/")) -}}
+{{- /* The Explore menu: each type that is in the dropdown and has entries (in types.yaml's order), then Everything (the Index). Inside
+       one of them the button takes its name and lights up. */ -}}
+{{- $sections := slice -}}
 {{- range hugo.Data.types -}}
   {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
     {{- $sections = $sections | append (dict "label" .label "short" .short "url" (printf "%s/" .id | relURL) "count" (index $n.by .id | default 0) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
   {{- end -}}
 {{- end -}}
-{{- $label := "Everything" -}}
+{{- $sections = $sections | append (dict "label" "Everything" "url" ("everything/" | relURL) "count" $n.total "active" (eq $cur "/everything/")) -}}
+{{- $label := "Explore" -}}
 {{- $short := "" -}}
 {{- $lit := false -}}
 {{- range $sections -}}{{- if .active -}}{{- $label = .label -}}{{- $short = .short | default "" -}}{{- $lit = true -}}{{- end -}}{{- end -}}
 
 <nav class="site-footer" aria-label="Site">
   {{- with resources.Get "img/hiran-head.svg" }}
-  <a class="sf-avatar" href="{{ "everything/" | relURL }}" aria-label="Home">{{ .Content | safeHTML }}</a>
+  <a class="sf-avatar" href="{{ "" | relURL }}" aria-label="Home">{{ .Content | safeHTML }}</a>
   <span class="sf-divider" aria-hidden="true"></span>
   {{- end }}
-  {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "short" $short "aria" "Switch section" "items" $sections "active" $lit "toggle" true) }}
+  {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "short" $short "aria" "Switch section" "items" $sections "active" $lit "arrow" true) }}
   {{- range hugo.Data.nav }}
   {{- if .menu }}
   {{- $items := slice -}}
@@ -33,7 +35,7 @@
   {{- end }}
   <span class="sf-divider" aria-hidden="true"></span>
   <button type="button" class="sf-link sf-icon-btn sf-tool sf-theme-btn" onclick="fabToggleTheme()" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="pt-theme"></span></button>
-  <button type="button" class="sf-link sf-icon-btn sf-tool sf-view-btn" onclick="fabToggleView()" aria-label="Switch to index view" title="Switch to index view" hidden><span class="sf-view-ico"></span><span class="sf-hint" hidden aria-hidden="true">{{ with resources.Get "img/full-index-hint.svg" }}{{ .Content | safeHTML }}{{ end }}</span></button>
+  <button type="button" class="sf-link sf-icon-btn sf-tool sf-view-btn" onclick="fabToggleView()" aria-label="Switch to index view" title="Switch to index view" hidden><span class="sf-view-ico"></span></button>
 </nav>
 
 {{ partial "contact-dialog.html" . }}

@@ -72,7 +72,9 @@
     {{- else if eq .Section "scenes" -}}
       {{- $itemTitle = printf "Scene: %s" .Title -}}
     {{- end -}}
-    {{- $content := printf "%s%s%s" $head .Content $foot -}}
+    {{- $text := .Content -}}
+    {{- if eq .Section "essays" }}{{ $text = partial "essay-body.html" . }}{{ end -}}
+    {{- $content := printf "%s%s%s" $head $text $foot -}}
     {{- if $new -}}
       {{- $content = $content | replaceRE `(src|href)="/([^/])` (printf `${1}="%s/${2}` $base) -}}
     {{- else if eq .Section "scenes" -}}

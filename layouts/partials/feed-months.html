@@ -52,6 +52,7 @@
       "director"    (default "" .Params.director)
       "year"        (printf "%v" (default "" .Params.year))
       "language"    (default "" .Params.language)
+      "category"    (default "" .Params.language)
       "recommended" (or (eq .Params.recommended true) (eq (lower (printf "%v" (default "" .Params.recommended))) "yes"))
       "image"       (default "" .Params.image)
       "link"        (default "" .Params.link)
@@ -79,6 +80,7 @@
       "date"        (dateFormat "Jan 2, 2006" .Date)
       "city"        (default "" .Params.city)
       "country"      (printf "%v" (default "" .Params.country))
+      "category"    (printf "%v" (default "" .Params.country))
       "image"       (default "" .Params.image)
       "recommended" (or (eq .Params.recommended true) (eq (lower (printf "%v" (default "" .Params.recommended))) "yes"))
       "link"        (default "" .Params.link)
@@ -229,35 +231,18 @@
 {{- end -}}
 {{- end -}}
 
-{{/* ── Notes (the /notes page's own listing) — every collection (notebook)
-     plus every individual note. "category" drives the Collections-first,
-     Notes-after grouping (group_by: category in types.yaml, same mechanism
-     Uses/Bookmarks use); "kind" tells cardHTML() which template to use. */}}
-{{- if eq $lt "notes" -}}
-{{- $key := "notebooks" -}}
-{{- range partialCached "notebook-list.html" $page "global" -}}
-  {{- $entry := dict
-    "uid"       (printf "notes/%s" (path.Base .permalink))
-    "type"      "notes"
-    "kind"      "collection"
-    "category"  "Collections"
-    "day"       (int (dateFormat "20060102" .recent))
-    "title"     .title
-    "count"     .count
-    "permalink" .permalink
-  -}}
-  {{- $existing := slice -}}
-  {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
-  {{- $months = merge $months (dict $key ($existing | append $entry)) -}}
-{{- end -}}
-{{- range where site.RegularPages "Section" "notes" -}}
+{{/* ── Notes: each its own entry in the month it was written (the notebooks are Essays now) ─────── */}}
+{{- if or (eq $lt "") (eq $lt "notes") -}}
+{{- range where $page.Site.RegularPages "Section" "notes" -}}
+  {{- $key := dateFormat "2006-01" .Date -}}
   {{- $entry := dict
     "uid"       (printf "notes/%s" .File.ContentBaseName)
     "type"      "notes"
     "kind"      "note"
     "category"  "Notes"
-    "day"       (int (.Date.Format "20060102"))
+    "day"       (int (dateFormat "2" .Date))
     "title"     .Title
+    "date"      (dateFormat "Jan 2, 2006" .Date)
     "permalink" .RelPermalink
   -}}
   {{- $existing := slice -}}
@@ -266,46 +251,6 @@
 {{- end -}}
 {{- end -}}
 
-{{/* ── Notes in the combined Everything feed ───────────
-     One card per notebook, not per note — avoids a busy writing week flooding
-     the feed with individual entries. Each notebook is auto-bumped to the
-     month of its most recently dated note, but only counting notes whose
-     PRIMARY category is that notebook — a note filed under two notebooks
-     (e.g. Craft + Focus) can only ever bump the one it primarily belongs to,
-     never both at once. No manual curation needed. */}}
-{{- if eq $lt "" -}}
-{{- $primaryCatNotes := dict -}}
-{{- range where $page.Site.RegularPages "Section" "notes" -}}
-  {{- $p    := . -}}
-  {{- $cats := $p.Params.categories -}}
-  {{- with $cats -}}
-    {{- $primary := index . 0 -}}
-    {{- $existing := slice -}}
-    {{- with index $primaryCatNotes $primary -}}{{- $existing = . -}}{{- end -}}
-    {{- $primaryCatNotes = merge $primaryCatNotes (dict $primary ($existing | append $p)) -}}
-  {{- end -}}
-{{- end -}}
-{{- range where $page.Site.Pages "Kind" "term" -}}
-  {{- $t := . -}}
-  {{- $primaryMembers := index $primaryCatNotes $t.Title -}}
-  {{- if $primaryMembers -}}
-    {{- $latest := index (sort $primaryMembers "Date" "desc") 0 -}}
-    {{- $key := dateFormat "2006-01" $latest.Date -}}
-    {{- $entry := dict
-      "uid"       (printf "notes/%s" (path.Base $t.RelPermalink))
-      "type"      "notes"
-      "day"       (int (dateFormat "2" $latest.Date))
-      "title"     $t.Title
-      "date"      (dateFormat "Jan 2, 2006" $latest.Date)
-      "count"     (len $t.Pages)
-      "permalink" $t.RelPermalink
-    -}}
-    {{- $existing := slice -}}
-    {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
-    {{- $months = merge $months (dict $key ($existing | append $entry)) -}}
-  {{- end -}}
-{{- end -}}
-{{- end -}}
 {{/* ── Article (Rough Notes) and Newsletter (This&That): kept elsewhere, stored here. No page is made for a stored file, so an entry has
      no permalink: the card opens a sheet with the entry's `description` and the links out. ──────── */}}
 {{- range $type := slice "articles" "newsletter" -}}
@@ -329,6 +274,25 @@
   {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
   {{- $months = merge $months (dict $key ($existing | append $entry)) -}}
 {{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/* ── Essays: each its own page, with the opening line for its card ──────────── */}}
+{{- if or (eq $lt "") (eq $lt "essays") -}}
+{{- range where $page.Site.RegularPages "Section" "essays" -}}
+  {{- $key := dateFormat "2006-01" .Date -}}
+  {{- $entry := dict
+    "uid"       (printf "essays/%s" .File.ContentBaseName)
+    "type"      "essays"
+    "day"       (int (dateFormat "2" .Date))
+    "title"     .Title
+    "date"      (dateFormat "Jan 2, 2006" .Date)
+    "summary"   (default (.Summary | plainify | truncate 140) .Params.description)
+    "permalink" .RelPermalink
+  -}}
+  {{- $existing := slice -}}
+  {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
+  {{- $months = merge $months (dict $key ($existing | append $entry)) -}}
 {{- end -}}
 {{- end -}}
 

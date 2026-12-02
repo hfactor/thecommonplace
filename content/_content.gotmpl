@@ -2,7 +2,11 @@
        entries, so the months are read from the dates in the same files layouts/partials/feed-months.html lists.
        Life Logs are retired and make no month. */ -}}
 {{- $months := dict -}}
-{{- range slice "reading" "bookmarks" "cinema" "coffee" "articles" "newsletter" "projects" "scenes" -}}
+{{- /* Every type that makes dated entries from a folder of files: the logs and the lists, except the ones read below
+       (Uses from its data file), the Lists page and the retired Life Logs */ -}}
+{{- $sections := slice -}}
+{{- range hugo.Data.types }}{{ if and (in (slice "log" "list") .kind) (not (in (slice "lifelog" "lists" "uses") .id)) }}{{ $sections = $sections | append .id }}{{ end }}{{ end -}}
+{{- range $sections -}}
   {{- $dir := printf "content/%s" . -}}
   {{- range os.ReadDir $dir -}}
     {{- if and (not .IsDir) (strings.HasSuffix .Name ".md") (ne .Name "_index.md") (ne .Name "AGENTS.md") -}}
@@ -15,28 +19,15 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- /* Notes show as one card for each notebook (a note's first category), in the month of its latest note */ -}}
-{{- $latest := dict -}}
-{{- range os.ReadDir "content/notes" -}}
-  {{- if and (not .IsDir) (strings.HasSuffix .Name ".md") (ne .Name "_index.md") (ne .Name "AGENTS.md") -}}
-    {{- $text := os.ReadFile (printf "content/notes/%s" .Name) -}}
-    {{- $book := "" -}}
-    {{- range findRESubmatch `(?m)^categories\s*:\s*(?:\[\s*|\r?\n\s*-\s*)["']?([^"'\],\r\n]+)` $text 1 -}}{{- $book = index . 1 -}}{{- end -}}
-    {{- range findRESubmatch `(?m)^date\s*[:=]\s*["']?(\d{4}-\d{2}(?:-\d{2})?)` $text 1 -}}
-      {{- $date := index . 1 -}}
-      {{- if and $book (gt $date (index $latest $book | default "")) -}}{{- $latest = merge $latest (dict $book $date) -}}{{- end -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- range $latest -}}{{- $months = merge $months (dict (substr . 0 7) true) -}}{{- end -}}
 {{- range hugo.Data.things -}}
   {{- with .date -}}{{- $months = merge $months (dict (time.Format "2006-01" (time.AsTime .)) true) -}}{{- end -}}
 {{- end -}}
 
 {{- $years := dict -}}
 {{- $from := string .Site.Params.archivefrom -}}
+{{- $earlier := false -}}
 {{- range $key, $_ := $months -}}
-  {{- if lt (substr $key 0 4) $from -}}{{- continue -}}{{- end -}}
+  {{- if lt (substr $key 0 4) $from -}}{{- $earlier = true -}}{{- continue -}}{{- end -}}
   {{- $year := substr $key 0 4 -}}
   {{- $month := substr $key 5 2 -}}
   {{- $years = merge $years (dict $year true) -}}
@@ -67,5 +58,17 @@
     "title" (printf "Months of %s" $year)
     "build" (dict "list" "never" "render" "always")
     "params" (dict "year" $year "noindex" true)
+  ) -}}
+{{- end -}}
+
+{{- /* Everything older than the first year has one page between it */ -}}
+{{- if $earlier -}}
+  {{- $.AddPage (dict
+    "path"  (printf "before-%s" $from)
+    "kind"  "page"
+    "type"  "months"
+    "title" (printf "Before %s" $from)
+    "build" (dict "list" "never" "render" "always")
+    "params" (dict "month" "before")
   ) -}}
 {{- end -}}
