@@ -1,9 +1,6 @@
 ---
 title: "Recommendations"
 date: 2026-03-05
-categories: ["Analog Journaling"]
-order:
-  Analog Journaling: 10
 ---
 ### Paper Tools
 

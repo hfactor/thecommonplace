@@ -1,10 +1,6 @@
 ---
 title: Few Random Things
 date: 2026-02-20
-categories:
-  - Manual Brewing
-order:
-  Manual Brewing: 17
 ---
 
 
