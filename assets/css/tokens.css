@@ -70,6 +70,19 @@
                           list view, card track, and the header row all
                           center on this same value */
 
+  /* ── Card widths · how wide each kind of card is in a Log or List view (phone values below) ── */
+  --card-w-book:         180px;   /* a book cover or film poster */
+  --card-w-label:        320px;   /* a coffee label, lying on its side */
+  --card-w-image:        300px;   /* a 16:9 image card (Articles, Newsletter) */
+  --card-w-photos:       210px;   /* a stack of photos (Scenes) */
+  --card-w-cover:        150px;   /* a notebook cover or a note, upright */
+  --card-w-bookmark:     260px;   /* a bookmark's browser window */
+  --card-h-bookmark:     190px;   /* the same for every bookmark */
+  --card-w-floppy:       220px;   /* a project's floppy disk */
+  --card-w-product:      200px;   /* a gallery card */
+  --card-w-product-wide: 240px;   /* a product on the page (Uses) */
+  --card-w-text:         260px;   /* a paragraph of an old life log */
+
   /* ── Spacing · a 4px grid with one half step ────────
      padding, margin and gap use only these. Anything else is a width, a height or a position, not spacing. ── */
   --space-half: 2px;
@@ -114,6 +127,22 @@
   --color-recommend: #f0b429;   /* recommended: one yellow in both themes */
 
 
+}
+
+/* The card widths on a phone */
+@media (max-width: 639px) {
+  :root {
+    --card-w-book: 130px;
+    --card-w-label: 280px;
+    --card-w-image: 260px;
+    --card-w-cover: 120px;
+    --card-w-bookmark: 220px;
+    --card-h-bookmark: 176px;
+    --card-w-floppy: 140px;
+    --card-w-product: 160px;
+    --card-w-product-wide: 190px;
+    --card-w-text: 220px;
+  }
 }
 
 /* ── Chalk — light ──────────────────────────────────── */

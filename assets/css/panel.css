@@ -60,13 +60,12 @@
 .page-title { font-size: var(--text-lg); color: var(--color-text); line-height: var(--lh-display); margin-top: 0; margin-bottom: var(--space-4); }
 .back-link { display: inline-block; font-size: var(--text-sm); color: var(--color-text-muted); text-decoration: none; margin-bottom: var(--space-3); transition: color var(--duration-ui); }
 
-/* Page-as-modal content pages (Notes, Projects, Scenes, notebook
-   collections) — bigger h1, tighter to what follows it, for clearer
+/* Page-as-modal content pages (Notes, Projects, Scenes, Essays) — bigger h1, tighter to what follows it, for clearer
    hierarchy now that there's no header/back-link above it either. */
 .page-modal .page-title { font-size: var(--text-lg); margin-bottom: var(--space-3); }
 
 /* Back-link + title + meta as one visual cluster — used on every
-   page-modal and static page (Projects, Scenes, notebook collections,
+   page-modal and static page (Projects, Scenes, Essays, Notes,
    Now, About, Colophon, Antilibrary...). Not every page has all three
    pieces; whichever are present sit tight against each other as one
    group, with only the group's own margin-bottom creating the break

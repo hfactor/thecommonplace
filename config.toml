@@ -34,8 +34,6 @@ ignoreFiles = [
   twitterHandle = "hfactor"
   # Year and month pages (/2026/, /2026/11/) start at this year
   archiveFrom = 2022
-  # Previous and next arrows beside the title on those pages. Off for now.
-  archiveArrows = false
 
   [params.sections.notes]
     render = true

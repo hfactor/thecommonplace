@@ -1,15 +1,5 @@
 [
  {
-  "title": "Change: delete or confirm",
-  "items": [
-   {
-    "finding": "1 CSS classes have no match in any template, script or content",
-    "evidence": "<code>torn-card</code> <span class=\"none\">Some may be built from strings at runtime, for example <code>al-state--*</code>.</span>",
-    "action": "Change: check each one and delete the dead ones, so nothing that has to be deleted is left in the system."
-   }
-  ]
- },
- {
   "title": "Passing (should stay at zero)",
   "items": [
    {

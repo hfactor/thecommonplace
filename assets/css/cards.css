@@ -204,27 +204,27 @@
 
 /* Card sizes within cv-items */
 /* Books */
-.cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: 180px; margin-bottom: 0; flex-shrink: 0; }
+.cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: var(--card-w-book); margin-bottom: 0; flex-shrink: 0; }
 /* A label lies on its side, like the roasters' own: it is wider than a cover, and no text on it is under 12px */
-.cv-items .card[data-type="coffee"] { width: 320px; margin-bottom: 0; flex-shrink: 0; }
+.cv-items .card[data-type="coffee"] { width: var(--card-w-label); margin-bottom: 0; flex-shrink: 0; }
 
 /* Bookmarks — fixed size, body centred vertically */
-.cv-items .card[data-type="bookmarks"] { width: 260px; height: 190px; margin-bottom: 0; flex-shrink: 0; }
+.cv-items .card[data-type="bookmarks"] { width: var(--card-w-bookmark); height: var(--card-h-bookmark); margin-bottom: 0; flex-shrink: 0; }
 .cv-items .card[data-type="bookmarks"] .bm-card { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .cv-items .card[data-type="bookmarks"] .bm-body  { flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .cv-items .card[data-type="bookmarks"] .bm-note  { -webkit-line-clamp: 3; }
 
 /* Floppy (projects) */
-.cv-items .floppy-card { width: 220px; flex-shrink: 0; }
+.cv-items .floppy-card { width: var(--card-w-floppy); flex-shrink: 0; }
 
 /* Uses — the product on the page */
 .gc--uses { margin-bottom: 0; flex-shrink: 0; }
-.cv-items .gc.gc--uses { width: 240px; }
+.cv-items .gc.gc--uses { width: var(--card-w-product-wide); }
 .gc--uses[data-type="uses"] .gc-img-wrap { aspect-ratio: 1; padding: 4%; }
 .gc--uses:hover { opacity: 1; }
 
 /* Other gallery cards (non-uses) */
-.cv-items .gc            { width: 200px; margin-bottom: 0; flex-shrink: 0; }
+.cv-items .gc            { width: var(--card-w-product); margin-bottom: 0; flex-shrink: 0; }
 .cv-items .gc:hover .gc-title { color: var(--color-accent); }
 
 /* ── Scenes (photo pile) — a loose stack of 3-4 photos from an album,
@@ -234,7 +234,7 @@
    aspect-ratio, so percentage max-width/max-height on each photo
    resolve correctly with no JS measuring needed. Margin on the card
    keeps piles from crowding their neighbours. ─────────────────────── */
-.cv-items .card[data-type="scenes"] { position: relative; width: 210px; margin: 0 var(--space-4) 0; flex-shrink: 0; display: block; text-decoration: none; color: inherit; }
+.cv-items .card[data-type="scenes"] { position: relative; width: var(--card-w-photos); margin: 0 var(--space-4) 0; flex-shrink: 0; display: block; text-decoration: none; color: inherit; }
 .sc-pile { position: relative; width: 100%; aspect-ratio: 4 / 5; }
 .sc-pile-img {
   position: absolute;
@@ -257,48 +257,41 @@
 .sc-pile-img:nth-child(4) { z-index: 1; opacity: var(--opacity-muted); transform: translate(-50%, -50%) rotate(-4deg); }
 .card[data-type="scenes"]:hover .sc-pile-img { opacity: 1; }
 
-/* ── Field-note card (notebooks) — dark cover, thread-bound spine, centred title ── */
-.fn-card {
-  width: 150px;
+/* ── Essay card: a dark notebook cover, thread-bound along the spine, with the title centred ── */
+.essay-card {
+  position: relative;
+  width: 100%;
   aspect-ratio: 0.64;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
   border-radius: var(--r-xxs) var(--r) var(--r) var(--r-xxs);
   background: var(--color-cover);
-  position: relative;
-  text-decoration: none;
   overflow: hidden;
   box-shadow: var(--shadow-1);
-  transition: transform var(--duration-ui) var(--ease-ui), box-shadow var(--duration-ui) var(--ease-ui);
+  transition: box-shadow var(--duration-ui) var(--ease-ui);
 }
 /* subtle thread-bind stitching along the spine edge */
-.fn-card::before {
+.essay-card::before {
   content: '';
   position: absolute;
   left: 5px; top: 12px; bottom: 12px;
   width: 1px;
   background-image: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--color-paper-white) 30%, transparent) 0 4px, transparent 4px 10px);
 }
-.fn-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
-.fn-card-title {
+.essay-card-title {
   font-size: var(--text-lg);
   color: var(--color-paper-white);
   line-height: var(--lh-tight);
   text-align: center;
 }
-.cv-items .fn-card { width: 150px; margin-bottom: 0; flex-shrink: 0; }
 
-/* ── Note card (individual notes, mixed into /notes alongside .fn-card
-   collections) — same footprint as .fn-card (a page from the same book),
-   just paper-coloured instead of the dark cover. ── */
+/* ── Note card: the same footprint as an essay cover (a page from the same book), paper-coloured ── */
 .note-card {
   position: relative;
-  width: 150px;
+  width: 100%;
   aspect-ratio: 0.64;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -306,11 +299,7 @@
   background: var(--color-paper);
   border-radius: var(--r-xxs);
   box-shadow: var(--shadow-1);
-  text-decoration: none;
   transition: box-shadow var(--duration-ui);
-}
-.note-card:hover {
-  box-shadow: var(--shadow-2);
 }
 .note-card-title {
   font-size: var(--text-base);
@@ -318,23 +307,13 @@
   line-height: var(--lh-tight);
   text-align: center;
 }
+.cv-items .card:is([data-type="essays"], [data-type="notes"]) { width: var(--card-w-cover); margin-bottom: 0; flex-shrink: 0; text-decoration: none; }
+.card:hover .essay-card, .card:hover .note-card { box-shadow: var(--shadow-2); }
 
 @media (max-width: 639px) {
-  .cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: 130px; }
-  .cv-items .card[data-type="coffee"] { width: 280px; }
-  .cv-items .card:is([data-type="articles"], [data-type="newsletter"]) { width: 260px; }
   /* Phones: the note is cut to two smaller lines (three on wider screens). The
      card is as tall as its content instead of a fixed 170px. */
-  .cv-items .card[data-type="bookmarks"] { width: 220px; height: auto; }
-  .cv-items .card[data-type="bookmarks"] .bm-card { height: auto; }
   .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 2; font-size: var(--text-xs); line-height: var(--lh-tight); }
-  .cv-items .floppy-card                 { width: 140px; }
-  .cv-items .gc                          { width: 160px; }
-  .cv-items .gc.gc--uses                 { width: 190px; }
-  .cv-items .fn-card                     { width: 120px; }
-  .cv-items .note-card                   { width: 120px; }
-  .cv-items .lg-para                     { width: 220px; }
-  .cv-items .torn-card                   { width: 120px; }
 }
 
 /* ── Life Log paragraph (archive — plain text, no card chrome) ──── */
@@ -343,7 +322,7 @@
   -webkit-line-clamp: 6;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  width: 260px;
+  width: var(--card-w-text);
   padding-left: var(--space-2);
   font-size: var(--text-base);
   color: var(--color-text-muted);
@@ -363,7 +342,7 @@
 .card:hover .card-article { box-shadow: var(--shadow-2); }
 .card-article-img, .card-article-blank { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-article-blank { background: var(--color-surface); }
-.cv-items .card:is([data-type="articles"], [data-type="newsletter"]) { width: 300px; margin-bottom: 0; flex-shrink: 0; }
+.cv-items .card:is([data-type="articles"], [data-type="newsletter"]) { width: var(--card-w-image); margin-bottom: 0; flex-shrink: 0; }
 
 /* ── Floppy disk card ─────────────────────────────────────────────────────── */
 
@@ -571,7 +550,6 @@
 .cv-items .card[data-type="bookmarks"] .bm-title { flex: 0 0 auto; line-height: var(--lh-display); margin-bottom: var(--space-1); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .cv-items .card[data-type="bookmarks"] .bm-note { flex: 0 0 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
 @media (max-width: 639px) {
-  .cv-items .card[data-type="bookmarks"] { width: 220px; height: 176px; }
   .cv-items .card[data-type="bookmarks"] .bm-card { height: 100%; }
   .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 3; font-size: var(--text-xs); line-height: var(--lh-tight); }
 }

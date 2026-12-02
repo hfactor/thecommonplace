@@ -7,7 +7,7 @@
 # in_dropdown:   whether this type appears in the Explore/section dropdown
 #                (independent of in_everything — Life Logs is in the feed
 #                but not offered as a filter option)
-# card_template: named rendering template — book | browser | product | notebook
+# card_template: named rendering template — book | browser | product | note | essay
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
 # group_by:      Grouping — month (the logs) | category (the lists: by context) | year | kind | none
@@ -114,7 +114,7 @@
   label: Notes
   in_everything: true
   in_dropdown: false
-  card_template: notebook
+  card_template: note
   on_click: page
   group_by: kind
   index_group: category

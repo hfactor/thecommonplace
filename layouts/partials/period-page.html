@@ -11,17 +11,6 @@
 {{- else -}}
   {{- range $k, $entries := $all -}}{{- if hasPrefix $k $period -}}{{- $data = merge $data (dict $k $entries) -}}{{- $own = $own | append $entries -}}{{- end -}}{{- end -}}
 {{- end -}}
-{{- /* The month or year before this one and after it, among those that have entries */ -}}
-{{- $periods := slice -}}
-{{- range $k, $_ := $all -}}
-  {{- $p := cond (eq (len $period) 4) (substr $k 0 4) $k -}}
-  {{- if not (in $periods $p) -}}{{- $periods = $periods | append $p -}}{{- end -}}
-{{- end -}}
-{{- $older := "" -}}{{- $newer := "" -}}
-{{- range sort $periods "value" "asc" -}}
-  {{- if lt . $period -}}{{- $older = . -}}{{- end -}}
-  {{- if and (gt . $period) (not $newer) -}}{{- $newer = . -}}{{- end -}}
-{{- end -}}
 {{- /* Plus any entry their text links to with [[Title]], older ones too, so those links work here */ -}}
 {{- $wanted := slice -}}
 {{- range $own -}}{{- range findRESubmatch `\[\[([^\]|]+)` (.content | default "") -}}{{- $wanted = $wanted | append (lower (index . 1 | htmlUnescape)) -}}{{- end -}}{{- end -}}
@@ -41,20 +30,6 @@
   {{- /* The name of the period, big in the corner. It opens the picker. */}}
   <div class="cv-head cv-head--pick">
     <button type="button" class="cv-title cv-pick" id="archivePick" aria-haspopup="dialog" aria-label="{{ $page.Title }}, choose another month or year">{{ if $before }}Before {{ $from }}{{ else if eq (len $period) 4 }}{{ $period }}{{ else }}{{ time.Format "Jan ’06" (time.AsTime (printf "%s-01" $period)) }}{{ end }}</button>
-    {{- /* Previous and next, beside the name, when params.archiveArrows is on. Hover text says where each one goes. */}}
-    {{- if and site.Params.archivearrows (not $before) }}
-    <nav class="cv-turns" aria-label="Previous and next">
-      {{- range slice (dict "to" $older "icon" "arrow-left" "rel" "prev") (dict "to" $newer "icon" "arrow-right" "rel" "next") }}
-      {{- if .to }}
-      {{- $name := .to -}}
-      {{- if gt (len .to) 4 }}{{ $name = time.Format "January 2006" (time.AsTime (printf "%s-01" .to)) }}{{ end }}
-      <a class="cv-turn" href="{{ printf "%s/" (replace .to "-" "/") | relURL }}" rel="{{ .rel }}" aria-label="{{ $name }}" data-tip="{{ $name }}">{{ partial "icon.html" (dict "name" .icon) }}</a>
-      {{- else }}
-      <span class="cv-turn cv-turn--none" aria-hidden="true">{{ partial "icon.html" (dict "name" .icon) }}</span>
-      {{- end }}
-      {{- end }}
-    </nav>
-    {{- end }}
   </div>
   <nav class="sr-only entry-links" aria-label="{{ $page.Title }}">
     <ul>

@@ -403,12 +403,9 @@ function cardHTML(e, idx) {
     return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="card-article">${img}</div></div>`;
   }
 
-  // ── notebook (notes — collections and individual notes, merged) ──
-  if (tmpl === 'notebook') {
-    if (e.kind === 'note') {
-      return `<a class="note-card" data-type="notes" data-uid="${uid}" href="${e.permalink}" ${si}><span class="note-card-title">${e.title}</span></a>`;
-    }
-    return `<a class="fn-card" data-type="notes" data-uid="${uid}" href="${e.permalink}" ${si}><span class="fn-card-title">${e.title}</span></a>`;
+  // ── note: a paper page that opens as a page ──
+  if (tmpl === 'note') {
+    return `<a class="card" data-type="notes" data-uid="${uid}" href="${e.permalink}" ${si}><div class="note-card"><span class="note-card-title">${e.title}</span></div></a>`;
   }
 
   // ── scenes (photo-pile card, up to 4 images stacked, title on hover) ──
@@ -418,9 +415,9 @@ function cardHTML(e, idx) {
     return `<a class="card" data-type="scenes" href="${e.permalink}" aria-label="${e.title}" ${si}><div class="sc-pile">${imgs}</div></a>`;
   }
 
-  // ── essay: the notebook cover, which opens as a page ──
+  // ── essay: a notebook cover, which opens as a page ──
   if (tmpl === 'essay') {
-    return `<a class="fn-card" data-type="essays" data-uid="${uid}" href="${e.permalink}" ${si}><span class="fn-card-title">${e.title}</span></a>`;
+    return `<a class="card" data-type="essays" data-uid="${uid}" href="${e.permalink}" ${si}><div class="essay-card"><span class="essay-card-title">${e.title}</span></div></a>`;
   }
 
   // ── lifelog (life log archive — plain text paragraph, no card chrome) ──
@@ -522,33 +519,97 @@ function addMore() {
 
 // ── Card view (horizontal month groups) ──────────────────
 
-// A list's groups, one button each, at the top of the page. A group far along would otherwise take many scrolls, so a
-// button takes you straight to it, and the one in view is marked.
-function renderGroupBar(groups) {
-  const content = document.querySelector('.content');
-  if (!content) return;
-  let bar = document.getElementById('cvGroups');
-  if (!groups || groups.length < 2) { bar?.remove(); return; }
-  if (!bar) { bar = document.createElement('nav'); bar.id = 'cvGroups'; bar.className = 'cv-groups'; bar.setAttribute('aria-label', 'Groups'); content.prepend(bar); }
-  bar.innerHTML = groups.map(([name, n]) => `<button type="button" class="tag tag-pill tag-quiet" data-go="${name}">${name} <span class="mark">${n}</span></button>`).join('');
-  bar.onclick = e => {
-    const b = e.target.closest('[data-go]');
-    if (!b) return;
-    const col = [...document.querySelectorAll('#cvTrack .cv-month')].find(c => c.dataset.group === b.dataset.go);
-    col?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'start' });
+// The jump. Press a group's big name (Nov '26, Analog) and a small panel opens from it. A log's groups are months, so the panel
+// is two wheels, one for the year and one for the month, and the page follows them as they turn; a list's groups are shown as a table of contents.
+// It is the same panel for every log and list. groups: [key, label, count].
+function renderJump(groups) {
+  const track = document.getElementById('cvTrack');
+  document.getElementById('cvJump')?.remove();
+  if (!track) return;
+  track.removeEventListener('click', track._jumpClick || (() => {}));
+  const byMonth = groups.length > 0 && groups.every(([k]) => /^\d{4}-\d{2}$/.test(k) || k === 'earlier');
+  if (groups.length < (byMonth ? 3 : 2)) { track.classList.remove('cv-jumpable'); return; }
+  track.classList.add('cv-jumpable');
+  track.querySelectorAll('.cv-month[data-group] .cv-label').forEach(l => { l.setAttribute('role', 'button'); l.tabIndex = 0; });
+
+  const have = new Set(groups.map(g => g[0]));
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pop = document.createElement('div');
+  pop.id = 'cvJump'; pop.className = 'cv-jump'; pop.hidden = true;
+  pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Go to');
+  if (byMonth) {
+    const years = [...new Set(groups.filter(g => g[0] !== 'earlier').map(g => g[0].slice(0, 4)))].sort().reverse();
+    if (have.has('earlier')) years.push('earlier');
+    pop.innerHTML = `<div class="cv-wheels"><span class="cv-wheel-band"></span>`
+      + `<div class="cv-wheel" data-wheel="year" role="listbox" aria-label="Year">${years.map(y => `<button type="button" role="option" data-v="${y}">${y === 'earlier' ? 'Earlier' : y}</button>`).join('')}</div>`
+      + `<div class="cv-wheel" data-wheel="month" role="listbox" aria-label="Month">${MONTHS.map((n, i) => `<button type="button" role="option" data-v="${String(i + 1).padStart(2, '0')}">${n}</button>`).join('')}</div></div>`
+      ;
+  } else {
+    pop.innerHTML = groups.map(([k, label]) => `<a class="pt-nav-link" href="#" data-go="${k}">${label}</a>`).join('');
+  }
+  document.body.appendChild(pop);
+
+  const sel = { year: '', month: '01' };
+  const key = () => sel.year === 'earlier' ? 'earlier' : `${sel.year}-${sel.month}`;
+  const wheel = n => pop.querySelector(`[data-wheel="${n}"]`);
+  const item = w => w.querySelector('button').offsetHeight;
+  const setWheel = (n, v, smooth) => {
+    const w = wheel(n), btns = [...w.children];
+    w.scrollTo({ top: Math.max(0, btns.findIndex(b => b.dataset.v === v)) * item(w), behavior: smooth ? 'smooth' : 'auto' });
   };
-  const mark = () => {
-    const cols = [...document.querySelectorAll('#cvTrack .cv-month')];
-    const vertical = isVerticalFeed();
-    let here = cols[0];
-    cols.forEach(c => { const r = c.getBoundingClientRect(); if ((vertical ? r.top : r.left) <= (vertical ? 120 : 200)) here = c; });
-    bar.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === here?.dataset.group)));
+  const refresh = () => {
+    pop.querySelectorAll('.cv-wheel button').forEach(b => {
+      const w = b.parentElement.dataset.wheel;
+      b.setAttribute('aria-selected', String(b.dataset.v === sel[w]));
+      if (w === 'month') b.toggleAttribute('data-none', sel.year === 'earlier' || !have.has(`${sel.year}-${b.dataset.v}`));
+    });
   };
+  const close = () => { pop.hidden = true; };
+  let moving = 0;   // the page moving because of the wheels is not the visitor scrolling, so it must not close the panel
+  const to = (k, smooth) => {
+    moving = Date.now();
+    [...track.querySelectorAll('.cv-month')].find(c => c.dataset.group === k)?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', inline: 'start', block: 'start' });
+  };
+  const go = k => { close(); to(k, true); };
+  const place = label => {
+    const r = label.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth;
+    const top = isVerticalFeed() ? r.bottom + 8 : r.top - h - 8;
+    pop.style.left = Math.min(Math.max(r.left, 8), innerWidth - w - 8) + 'px';
+    pop.style.top = Math.min(Math.max(top, 8), innerHeight - h - 8) + 'px';
+  };
+  const open = label => {
+    const group = label.closest('.cv-month').dataset.group;
+    pop.hidden = false;
+    if (byMonth) {
+      sel.year = group === 'earlier' ? 'earlier' : group.slice(0, 4);
+      sel.month = group === 'earlier' ? sel.month : group.slice(5);
+      setWheel('year', sel.year); setWheel('month', sel.month); refresh();
+    } else {
+      pop.querySelectorAll('[data-go]').forEach(a => a.setAttribute('aria-current', String(a.dataset.go === group)));
+    }
+    place(label);
+  };
+
+  if (byMonth) {
+    ['year', 'month'].forEach(n => {
+      const w = wheel(n); let t;
+      w.addEventListener('scroll', () => {
+        clearTimeout(t);
+        t = setTimeout(() => { const b = w.children[Math.min(w.children.length - 1, Math.round(w.scrollTop / item(w)))]; if (b) { sel[n] = b.dataset.v; refresh(); if (have.has(key())) to(key(), false); } }, 80);
+      });
+      w.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sel[n] = b.dataset.v; setWheel(n, b.dataset.v, true); refresh(); } });
+    });
+  } else {
+    pop.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); } });
+  }
+
+  track._jumpClick = e => { const l = e.target.closest('.cv-label'); if (l && l.parentElement.dataset.group) open(l); };
+  track.addEventListener('click', track._jumpClick);
+  track.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.cv-label[role="button"]')) open(e.target); });
+  document.addEventListener('mousedown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.cv-label')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   const scroller = isVerticalFeed() ? window : document.getElementById('cardView');
-  if (bar._scroller) bar._scroller.removeEventListener('scroll', bar._mark);
-  bar._scroller = scroller; bar._mark = mark;
-  scroller.addEventListener('scroll', mark, { passive: true });
-  mark();
+  scroller.addEventListener('scroll', () => { if (Date.now() - moving > 600) close(); }, { passive: true });
 }
 
 function activeGroupBy() {
@@ -589,7 +650,7 @@ function buildCardView() {
   }
 
   const groupBy = activeGroupBy();
-  if (groupBy !== 'category') document.getElementById('cvGroups')?.remove();
+  if (groupBy !== 'category' && groupBy !== 'month') document.getElementById('cvJump')?.remove();
 
   if (groupBy === 'none') {
     const entries = filteredKeys.flatMap(k =>
@@ -630,7 +691,7 @@ function buildCardView() {
     const entries = filteredKeys.flatMap(k =>
       (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
     );
-    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; renderGroupBar([]); return; }
+    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; renderJump([]); return; }
     entries.forEach(e => { S[e.uid] = e; });
     const byCat = {};
     entries.forEach(e => {
@@ -642,9 +703,9 @@ function buildCardView() {
     track.innerHTML = names.map(cat => {
       const list = typeCfg(byCat[cat][0].type).sort === 'title' ? byCat[cat].sort((a, b) => (a.title || '').localeCompare(b.title || '')) : byCat[cat];
       const cards = list.map((e, i) => cardHTML(e, i)).join('');
-      return `<div class="cv-month" data-group="${cat}"><div class="cv-label">${cat}</div><div class="cv-items">${cards}</div></div>`;
+      return `<div class="cv-month" data-group="${cat}" data-label="${cat}"><div class="cv-label">${cat}</div><div class="cv-items">${cards}</div></div>`;
     }).join('');
-    renderGroupBar(names.map(n => [n, byCat[n].length]));
+    renderJump(names.map(n => [n, n, byCat[n].length]));
     return;
   }
 
@@ -678,6 +739,7 @@ function buildCardView() {
   const oldKeys    = filteredKeys.filter(k => parseInt(k.split('-')[0], 10) <= CUTOFF);
 
   let itemCount = 0;
+  const jump = [];
   const months = recentKeys.map(key => {
     if (homeLimit && isHome && itemCount >= homeLimit) return '';
     let entries = (DATA[key] || [])
@@ -690,7 +752,8 @@ function buildCardView() {
     itemCount += entries.length;
     entries.forEach(e => { S[e.uid] = e; });
     const cards = entries.map((e, i) => cardHTML(e, i)).join('');
-    return `<div class="cv-month"><div class="cv-label">${kFull(key)}</div><div class="cv-items">${cards}</div></div>`;
+    jump.push([key, kFull(key), entries.length]);
+    return `<div class="cv-month" data-group="${key}" data-label="${kFull(key)}"><div class="cv-label">${kFull(key)}</div><div class="cv-items">${cards}</div></div>`;
   }).filter(Boolean);
 
   if (!isHome || !homeLimit) {
@@ -700,13 +763,15 @@ function buildCardView() {
     if (oldEntries.length) {
       oldEntries.forEach(e => { S[e.uid] = e; });
       const cards = oldEntries.map((e, i) => cardHTML(e, i)).join('');
-      months.push(`<div class="cv-month"><div class="cv-label">2022 & Earlier</div><div class="cv-items">${cards}</div></div>`);
+      jump.push(['earlier', '2022 & Earlier', oldEntries.length]);
+      months.push(`<div class="cv-month" data-group="earlier" data-label="2022 & Earlier"><div class="cv-label">2022 & Earlier</div><div class="cv-items">${cards}</div></div>`);
     }
   }
 
   track.innerHTML = months.length
     ? months.join('')
     : `<div class="cv-empty">${emptyState()}</div>`;
+  renderJump(isHome ? [] : jump);
 }
 
 // ── List view ─────────────────────────────────────────────
