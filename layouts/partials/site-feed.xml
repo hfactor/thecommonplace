@@ -1,90 +1,110 @@
-{{- /* dict: selfURL (string) — the feed's own absolute URL, for the atom:link
-       self-reference. Shared body for the site-wide feed, rendered at both
-       /index.xml and /feed.xml.
+{{- /* One feed body, for the site feed (/feed.xml and /index.xml) and the section feeds (/reading/index.xml etc.).
+       dict: selfURL (the feed's own address); a section feed also passes pages, title, link and description.
 
-       Notes are evergreen — edited in place, no fixed "published"
-       moment — so they're excluded here. A feed reader would otherwise
-       re-surface the same note every time a typo gets fixed. Reading,
-       Bookmarks and Projects are each a one-time dated entry,
-       so they're the right shape for a feed.
+       The site feed holds every log and list (data/types.yaml) except Notes, which are evergreen and edited in place,
+       and Coffee, left out for now. Static pages and Views are not entries. Uses comes from its data file.
 
-       Section feeds (/reading/index.xml etc.) pass their own pages, title and
-       link, and reuse the same item markup.
-
-       Each type adds its own front-matter bits: Reading gets its meta (author,
-       genre, recommended, cover, link) after the review, Bookmarks lead with the
-       bookmarked link, Projects end with a link to the project. Titles are
-       prefixed with the type (not for Projects). Root-relative links and images
-       in the content are made absolute for feed readers. */ -}}
+       Every item reads the same way: the title is "Type: Title" (the type's name as the site shows it), the content
+       is the entry's text, its image if it has one, then its links out. A [[wikilink]] reads as its plain words, and links and images inside are
+       made absolute for feed readers. */ -}}
 {{- $selfURL := .selfURL -}}
 {{- $title := site.Title -}}
 {{- $link := site.BaseURL -}}
 {{- $desc := site.Params.description -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+
+{{- $labels := dict -}}
+{{- $ids := slice -}}
+{{- range hugo.Data.types -}}
+  {{- $labels = merge $labels (dict .id .label) -}}
+  {{- if and (in (slice "log" "list") .kind) (not (in (slice "notes" "coffee") .id)) -}}{{- $ids = $ids | append .id -}}{{- end -}}
+{{- end -}}
+
 {{- $pages := slice -}}
-{{- if isset . "pages" -}}
-  {{- $pages = .pages.ByDate.Reverse | first 50 -}}
+{{- $section := isset . "pages" -}}
+{{- if $section -}}
+  {{- $pages = .pages -}}
   {{- $title = .title -}}
   {{- $link = .link -}}
   {{- $desc = .description -}}
 {{- else -}}
-  {{- $pages = where site.RegularPages "Section" "!=" "" -}}
-  {{- $pages = where $pages "Section" "!=" "notes" -}}
-  {{- $pages = where $pages "Section" "!=" "articles" -}}
-  {{- $pages = where $pages "Section" "!=" "newsletter" -}}
-  {{- $pages = where $pages "Section" "!=" "scenes" -}}
-  {{- $scenes := where site.RegularPages "Section" "scenes" -}}
-  {{- $pages = ($pages | union $scenes).ByDate.Reverse | first 50 -}}
+  {{- $pages = where site.RegularPages "Section" "in" $ids -}}
 {{- end -}}
-{{- /* Items dated before this keep the original feed format, so readers that
-       already have them see no change. */ -}}
-{{- $cutoff := time.AsTime "2026-10-30" -}}
-{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- if not .Date.IsZero -}}
+  {{- $p := . -}}
+  {{- $type := .Section -}}
+  {{- $text := .Content -}}
+  {{- $image := "" -}}
+  {{- $links := slice -}}
+  {{- if eq $type "reading" -}}
+    {{- with .Params.image }}{{ $image = printf `<p><img src="%s" alt="Cover of %s" width="160"></p>` . $p.Title }}{{ end -}}
+    {{- with .Params.link }}{{ $links = $links | append (dict "label" "View book" "url" .) }}{{ end -}}
+  {{- else if eq $type "cinema" -}}
+    {{- with .Params.image }}{{ $image = printf `<p><img src="%s" alt="Poster of %s" width="160"></p>` . $p.Title }}{{ end -}}
+    {{- with .Params.link }}{{ $links = $links | append (dict "label" "View film" "url" .) }}{{ end -}}
+  {{- else if eq $type "bookmarks" -}}
+    {{- with .Params.href }}{{ $links = $links | append (dict "label" "Visit page" "url" .) }}{{ end -}}
+  {{- else if eq $type "projects" -}}
+    {{- with .Params.href }}{{ $links = $links | append (dict "label" "View project" "url" .) }}{{ end -}}
+  {{- else if in (slice "articles" "newsletter") $type -}}
+    {{- /* No page is made for these: the item is the description, and it links to the article itself */ -}}
+    {{- $text = .RenderString (dict "display" "block") (default "" .Params.description) -}}
+    {{- range .Params.links }}{{ if .url }}{{ $links = $links | append (dict "label" (.label | default "Open") "url" .url) }}{{ end }}{{ end -}}
+  {{- else if eq $type "essays" -}}
+    {{- $text = partial "essay-body.html" . -}}
+  {{- end -}}
+  {{- $foot := "" -}}
+  {{- range $links }}{{ $foot = printf `%s<p><a href="%s">%s →</a></p>` $foot (partial "ref-url.html" .url) .label }}{{ end -}}
+  {{- $href := .Permalink -}}
+  {{- if and (not .RelPermalink) $links }}{{ $href = (index $links 0).url }}{{ end -}}
+  {{- $items = $items | append (dict
+      "date"    .Date.Unix
+      "pub"     (.Date.Format "Mon, 02 Jan 2006 15:04:05 -0700")
+      "title"   (printf "%s: %s" (index $labels $type | default (title $type)) .Title)
+      "link"    $href
+      "guid"    $href
+      "content" (printf "%s%s%s" $text $image $foot)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Uses: one item per thing in data/things.yaml, linking to the Uses page */ -}}
+{{- if and (not $section) (in $ids "uses") -}}
+  {{- range hugo.Data.things -}}
+    {{- if .date -}}
+    {{- $d := time.AsTime .date -}}
+    {{- $content := "" -}}
+    {{- with .note }}{{ $content = printf "<p>%s</p>" . }}{{ end -}}
+    {{- with .image }}{{ $content = printf `%s<p><img src="%s" alt="" width="160"></p>` $content . }}{{ end -}}
+    {{- with .href }}{{ $content = printf `%s<p><a href="%s">View product →</a></p>` $content (partial "ref-url.html" .) }}{{ end -}}
+    {{- $href := absURL "uses/" -}}
+    {{- $items = $items | append (dict
+        "date"    $d.Unix
+        "pub"     ($d.Format "Mon, 02 Jan 2006 15:04:05 -0700")
+        "title"   (printf "%s: %s" (index $labels "uses") .title)
+        "link"    $href
+        "guid"    (printf "%s#%s" $href (urlize .title))
+        "content" $content) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $items = sort $items "date" "desc" | first 50 -}}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ $title }}</title>
     <link>{{ $link }}</link>
     <description>{{ $desc }}</description>
     <atom:link href="{{ $selfURL | absURL }}" rel="self" type="application/rss+xml" />
-    {{ range $pages }}
-    {{- $page := . -}}
-    {{- $itemTitle := .Title -}}
-    {{- $head := "" -}}
-    {{- $foot := "" -}}
-    {{- $href := .Params.href | default "" -}}
-    {{- $new := ge .Date.Unix $cutoff.Unix -}}
-    {{- $dom := .Params.domain | default (replaceRE `^https?://([^/?#]+).*` "$1" $href) -}}
-    {{- if not $new -}}
-    {{- else if eq .Section "reading" -}}
-      {{- $itemTitle = printf "Reading: %s" .Title -}}
-      {{- $by := slice -}}
-      {{- with .Params.author }}{{ $by = $by | append (printf "by %s" .) }}{{ end -}}
-      {{- with .Params.genre }}{{ $by = $by | append . }}{{ end -}}
-      {{- if or (eq (printf "%v" .Params.recommended) "true") (eq (printf "%v" .Params.recommended) "yes") }}{{ $by = $by | append "✦ Recommended" }}{{ end -}}
-      {{- with .Params.image }}{{ $foot = printf `<p><img src="%s" alt="Cover of %s" width="160"></p>` (. | absURL) $page.Title }}{{ end -}}
-      {{- with $by }}{{ $foot = printf "%s<p>%s</p>" $foot (delimit . " · ") }}{{ end -}}
-      {{- with .Params.link }}{{ $foot = printf `%s<p><a href="%s">View book →</a></p>` $foot . }}{{ end -}}
-    {{- else if eq .Section "bookmarks" -}}
-      {{- $itemTitle = printf "Bookmark: %s" .Title -}}
-      {{- if $href }}{{ $head = printf `<p><a href="%s">%s →</a></p>` $href $dom }}{{ end -}}
-    {{- else if eq .Section "projects" -}}
-      {{- if $href }}{{ $foot = printf `<p><a href="%s">View project →</a></p>` $href }}{{ end -}}
-    {{- else if eq .Section "scenes" -}}
-      {{- $itemTitle = printf "Scene: %s" .Title -}}
-    {{- end -}}
-    {{- $text := .Content -}}
-    {{- if eq .Section "essays" }}{{ $text = partial "essay-body.html" . }}{{ end -}}
-    {{- $content := printf "%s%s%s" $head $text $foot -}}
-    {{- if $new -}}
-      {{- $content = $content | replaceRE `(src|href)="/([^/])` (printf `${1}="%s/${2}` $base) -}}
-    {{- else if eq .Section "scenes" -}}
-      {{- $content = $content | replaceRE `(src|href)="/` (printf `${1}="%s/` $base) -}}
-    {{- end }}
+    {{ range $items }}
     <item>
-      <title>{{ $itemTitle }}</title>
-      <link>{{ .Permalink }}</link>
-      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
-      <guid>{{ .Permalink }}</guid>
-      <description>{{ $content | html }}</description>
+      <title>{{ .title }}</title>
+      <link>{{ .link }}</link>
+      <pubDate>{{ .pub }}</pubDate>
+      <guid>{{ .guid }}</guid>
+      <description>{{ .content | replaceRE `\[\[(?:[^\]|]+\|)?([^\]]+)\]\]` "$1" | replaceRE `(src|href)="/([^/])` (printf `${1}="%s/${2}` $base) | html }}</description>
     </item>
     {{ end }}
   </channel>
