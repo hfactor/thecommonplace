@@ -10,7 +10,7 @@
 # card_template: named rendering template — book | browser | product | note | essay
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
-# group_by:      Grouping — month (the logs) | category (the lists: by context) | year | kind | none
+# group_by:      Grouping — month (the logs) | category (a list, by context) | none
 # sort:          title = inside a group, A to Z. Left out, newest first.
 # index_group:   category = the Index groups by category (Notes). Left out, it is A to Z under a letter (Everything).
 #                The Index is only on Everything and Notes; every other page shows cards.
@@ -36,14 +36,13 @@
   group_by: category
 
 - id: coffee
-  kind: list
-  label: Coffee Roasters
-  short: Coffee   # the bar's button on a phone
+  kind: log
+  label: Coffee
   in_everything: true
   in_dropdown: true
   card_template: label
-  on_click: sheet
-  group_by: category
+  on_click: external   # no modal: the label opens the coffee's page, or its roaster's site
+  group_by: month
 
 - id: bookmarks
   kind: list
@@ -55,13 +54,13 @@
   group_by: category
 
 - id: projects
-  kind: list
+  kind: log
   label: Projects
   in_everything: true
   in_dropdown: true
   card_template: product
   on_click: page
-  group_by: none
+  group_by: month
 
 - id: scenes
   kind: log
@@ -116,8 +115,7 @@
   in_dropdown: false
   card_template: note
   on_click: page
-  group_by: kind
-  index_group: category
+  group_by: none
 
 - id: lifelog
   kind: log
@@ -128,9 +126,9 @@
   on_click: page
   group_by: month
 
-- id: lists
+- id: views
   kind: list
-  label: Lists
+  label: Views
   in_everything: true     # in the Everything Index only (indexOnly), never in its Log
   in_dropdown: false
   card_template: product

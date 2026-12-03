@@ -1,36 +1,38 @@
 'use strict';
 
-// The year and month picker on month and year pages (partials/archive-picker.html), opened by the big name in the corner.
+// The picker on year and month pages: the big name in the corner opens the same two wheels as a log's jump, a year and a
+// month (the first, All, is the whole year; Earlier is everything before the first year). A plain link under the wheels
+// goes to the page they show. The months that have entries come from partials/archive-picker.html.
 document.addEventListener('DOMContentLoaded', () => {
-  const backdrop = document.getElementById('archiveBackdrop');
-  const opener = document.getElementById('archivePick');
-  if (!backdrop || !opener) return;
-
-  const tabs  = [...backdrop.querySelectorAll('.ar-tab')];
-  const years = [...backdrop.querySelectorAll('.ar-year')];
-  const own = (tabs.find(t => t.getAttribute('aria-pressed') === 'true') || tabs[tabs.length - 1]).dataset.year;   // the year of the page you are on
-  const show = year => {
-    tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.year === year));
-    years.forEach(y => { y.hidden = y.dataset.year !== year; });
-  };
-
-  const open = () => {
-    show(own);
-    backdrop.hidden = false;
-    const tab = tabs.find(t => t.dataset.year === own);
-    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });   // the row of years scrolls once there are many
-    (backdrop.querySelector('.ar-month[aria-current="page"]') || tab).focus();
-  };
-  const close = () => { backdrop.hidden = true; opener.focus(); };
-
-  opener.addEventListener('click', open);
-  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.year)));
-  document.getElementById('archiveClose').addEventListener('click', close);
-  backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
-  // Keys belong to the picker while it is open, so the cards behind do not move
-  document.addEventListener('keydown', e => {
-    if (backdrop.hidden) return;
-    if (e.key === 'Escape') close();
-    e.stopPropagation();
-  }, true);
+  const A = window.__ARCHIVE__;
+  const name = document.getElementById('archivePick');
+  if (!A || !name) return;
+  const have = new Set(A.months);
+  const years = [...new Set(A.months.map(k => k.slice(0, 4)))].sort().reverse().map(y => [y, y]);
+  if (A.earlier) years.push(['earlier', 'Earlier']);
+  const MON = Object.fromEntries(WHEEL_MONTHS);
+  const page = sel => sel.year === 'earlier' ? (A.earlier ? { url: A.earlier.url, text: A.earlier.name } : null)
+    : sel.month === 'all' ? (A.months.some(k => k.startsWith(sel.year)) ? { url: `/${sel.year}/`, text: `All of ${sel.year}` } : null)
+    : have.has(`${sel.year}-${sel.month}`) ? { url: `/${sel.year}/${sel.month}/`, text: `${MON[sel.month]} ${sel.year}` } : null;
+  const panel = wheelPanel({
+    id: 'archiveWheels',
+    years,
+    months: [['all', 'All'], ...WHEEL_MONTHS],
+    has: sel => !!page(sel),
+    onSettle: sel => show(sel),
+    foot: '<a class="btn btn-link cv-jump-go" href="#"></a>',
+  });
+  const go = panel.pop.querySelector('.cv-jump-go');
+  function show(sel) {
+    const p = page(sel);
+    go.hidden = !p;
+    if (p) { go.href = p.url; go.textContent = `Open ${p.text} →`; }
+  }
+  name.addEventListener('click', () => {
+    const p = A.period;
+    const start = p === 'before' ? { year: 'earlier', month: 'all' } : p.length === 4 ? { year: p, month: 'all' } : { year: p.slice(0, 4), month: p.slice(5) };
+    panel.open(name, start, true);
+    show(start);
+    go.focus();
+  });
 });

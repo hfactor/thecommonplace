@@ -1,6 +1,6 @@
 ---
 title: "Antilibrary"
-layout: "antilibrary"
+blocks: ["antilibrary"]
 aliases: ["/guestbook/"]
 description: "A collection of things I haven't got around to yet, but would love to. Books, films, essays, podcasts, music, or anything else you think I'd enjoy."
 ---

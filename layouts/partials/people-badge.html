@@ -7,7 +7,7 @@
   {{- end -}}
 {{- end -}}
 {{- if $linkable -}}
-<a class="people-badge{{ if not $href }} people-badge-plain{{ end }}"{{ if $href }} href="{{ $href }}" target="_blank" rel="noopener"{{ end }}>
+<a class="people-badge{{ if not $href }} people-badge-plain{{ end }}"{{ if $href }} href="{{ partial "ref-url.html" $href }}" target="_blank" rel="noopener"{{ end }}>
   {{ if $p.image }}
   <img class="people-avatar" src="{{ $p.image }}" alt="{{ $p.name }}">
   {{ else if $p.github }}

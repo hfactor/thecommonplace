@@ -1,18 +1,5 @@
-# Lists: curation, shown on /lists and (the views) in the Popular Searches of Cmd+K.
-# kind: page = a page that is itself a list (the small word reads List); view = a saved filter of a section (the address carries the filter).
-# One line each: title, url, kind, and meta (the small line under the title).
-- title: Personal Web
-  url: /personal-web/
-  kind: page
-  meta: List
-- title: Post Cards
-  url: /post-cards/
-  kind: page
-  meta: List
-- title: Antilibrary
-  url: /antilibrary/
-  kind: page
-  meta: List
+# Views, in the Everything Index only: the saved filters of a section (the address carries the filter). They are also the Popular Searches of Cmd+K.
+# One line each: title, url, kind (always view), and meta (the small line under the title: the section it filters).
 - title: Malayalam Fiction Recommendations
   url: /reading/?language=Malayalam&genre=Fiction&recommended=yes
   kind: view

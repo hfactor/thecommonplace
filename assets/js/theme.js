@@ -78,14 +78,6 @@ function withRef(url) {
   return url + (url.includes('?') ? '&' : '?') + param;
 }
 
-function copyEmail(el) {
-  navigator.clipboard.writeText('hiran.v@gmail.com').then(() => {
-    const tip = el.parentElement.querySelector('.home-email-tip');
-    tip.classList.add('show');
-    setTimeout(() => tip.classList.remove('show'), 1800);
-  });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   // Migrate old theme values
   const saved = localStorage.getItem('theme');

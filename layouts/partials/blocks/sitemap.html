@@ -9,7 +9,7 @@
         (dict "title" "Scenes feed" "url" (relURL "scenes/index.xml") "kind" "Feed")
       -}}
       {{- range hugo.Data.pages }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "Page") }}{{ end -}}
-      {{- range hugo.Data.types }}{{ if not (in (slice "pages" "lifelog" "lists") .id) }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
+      {{- range hugo.Data.types }}{{ if not (in (slice "pages" "lifelog" "views") .id) }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
       {{- /* Category pages: the filtered pages under a section, named "Section · Category" */ -}}
       {{- range where (where site.Pages "Kind" "section") "Params.filters" "!=" nil -}}
         {{- $page := . -}}
@@ -17,7 +17,7 @@
         {{- range $page.Params.filters }}{{ $rows = $rows | append (dict "title" (printf "%s · %v" $section .) "url" $page.RelPermalink "kind" "Category") }}{{ end -}}
       {{- end -}}
       {{- range where site.RegularPages "Section" "essays" }}{{ $rows = $rows | append (dict "title" .Title "url" .RelPermalink "kind" "Essay") }}{{ end -}}
-      {{- range hugo.Data.lists }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "List") }}{{ end -}}
+      {{- range hugo.Data.views }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "List") }}{{ end -}}
       {{- range $key, $_ := partialCached "entry-months.html" . "global" }}{{ $y := substr $key 0 4 }}{{ if not (where $rows "title" $y) }}{{ $rows = $rows | append (dict "title" $y "url" (relURL (printf "%s/" $y)) "kind" "Year") }}{{ end }}{{ end -}}
       {{- with partialCached "earlier-page.html" . "global" }}{{ $rows = $rows | append (dict "title" .name "url" .url "kind" "Year") }}{{ end -}}
       {{- $sorted := slice -}}

@@ -36,7 +36,7 @@
             {{- range .paras }}
             <p class="work-role-body">{{ . }}</p>
             {{- end }}
-            {{- if .private }}<button type="button" class="btn btn-ghost" data-work-modal-open data-role="{{ .role }}" data-org="{{ .org }}" aria-label="Inquire about this role">{{ partial "icon.html" (dict "name" "lock" "class" "icon-sm") }}Inquire</button>{{ end }}
+            {{- if .private }}<button type="button" class="btn btn-ghost" data-dialog-open="workDialog" data-about="{{ .role }} at {{ .org }}" aria-label="Inquire about this role">{{ partial "icon.html" (dict "name" "lock" "class" "icon-sm") }}Inquire</button>{{ end }}
             {{- with .quote }}
             {{- $parts := split .name " " }}
             {{- $initials := upper (printf "%s%s" (substr (index $parts 0) 0 1) (substr (index $parts (sub (len $parts) 1)) 0 1)) }}
@@ -45,7 +45,7 @@
               <figcaption class="work-quote-by">
                 {{ with .image }}<img class="work-quote-avatar" src="{{ . | relURL }}" alt="" width="40" height="40" loading="lazy">{{ else }}<span class="work-quote-avatar" aria-hidden="true">{{ $initials }}</span>{{ end }}
                 <span class="work-quote-who">
-                  {{ if .href }}<a class="work-quote-name" href="{{ .href }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<span class="work-quote-name">{{ .name }}</span>{{ end }}
+                  {{ if .href }}<a class="work-quote-name" href="{{ partial "ref-url.html" .href }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<span class="work-quote-name">{{ .name }}</span>{{ end }}
                   <span class="work-quote-role">{{ .role }}</span>
                 </span>
               </figcaption>
@@ -93,149 +93,31 @@
         <a class="about-email-jumbo" href="mailto:hiran.v@gmail.com">hiran.v@gmail.com</a>
       </div>
 
-      <div class="work-modal-backdrop" id="workModalBackdrop" hidden>
-        <div class="work-modal" role="dialog" aria-modal="true" aria-labelledby="workModalLabel">
-          <button type="button" class="work-modal-close" id="workModalClose" aria-label="Close">
-            {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
-          </button>
-
-          <div class="wm-body" id="workModalGate">
-            <h2 class="wm-title" id="workModalLabel" data-wm-intro>Ask about this work</h2>
-            <p class="wm-copy" data-wm-intro>Most of my work isn't public. Share your email and I'll write back, or use the password if you have one.</p>
-
-            <form class="wm-form" id="workInterestForm">
-              <label class="wm-field">
-                <span class="wm-label">Work email</span>
-                <input type="email" class="input" id="workInterestEmail" autocomplete="email" placeholder="you@company.com" required>
-              </label>
-              <label class="wm-field">
-                <span class="wm-label">Message <span class="wm-optional">(optional)</span></span>
-                <textarea class="input" id="workInterestMessage" rows="3" placeholder="What would you like to know?"></textarea>
-              </label>
-              <input type="text" name="hp_check" id="workInterestCompany" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
-              <button type="submit" class="btn btn-primary" id="workInterestSubmit">Send message</button>
-              <p class="wm-hint" id="workInterestHint" hidden></p>
-            </form>
-            <div id="workInterestDone" role="status" hidden>
-              <h3 class="wm-title">Got it.</h3>
-              <p class="wm-copy">I'll write back soon.</p>
-            </div>
-
-            <div class="work-gate" data-wm-intro>
-              <button type="button" class="btn btn-link" id="workGateToggle" aria-expanded="false">Have a password?</button>
-              <form class="work-gate-row" id="workGateForm" hidden>
-                <input type="password" class="input" id="workGatePassword" placeholder="Password" autocomplete="off" aria-label="Password">
-                <button type="submit" class="btn btn-ghost work-gate-submit">View</button>
-              </form>
-              <p class="wm-hint" id="workGateError" role="alert" hidden>Wrong password.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      {{ partial "work-dialog.html" . }}
 
 {{ partial "readable-close.html" (dict "page" .) }}
 <script>
+// The password gate inside the Work dialog: it shows a field, and any password is wrong for now. The dialog itself is dialog.js.
 (function () {
-  // Apps Script web app that emails inquiries (see scripts/work-inquiry-apps-script.gs.js).
-  // Paste the /exec URL or just the deployment ID. Until it's set, submitting says it isn't switched on yet.
-  var WORK_INQUIRY_DEPLOYMENT = '{{ site.Params.inquiryDeployment }}';
-  var live = WORK_INQUIRY_DEPLOYMENT !== 'REPLACE_WITH_YOUR_APPS_SCRIPT_URL';
-  var endpoint = WORK_INQUIRY_DEPLOYMENT.indexOf('http') === 0
-    ? WORK_INQUIRY_DEPLOYMENT
-    : 'https://script.google.com/macros/s/' + WORK_INQUIRY_DEPLOYMENT + '/exec';
-
-  var backdrop   = document.getElementById('workModalBackdrop');
-  var closeBtn   = document.getElementById('workModalClose');
-  var gateForm   = document.getElementById('workGateForm');
-  var gateError  = document.getElementById('workGateError');
-  var gateToggle = document.getElementById('workGateToggle');
-  var interest   = document.getElementById('workInterestForm');
-  var submitBtn  = document.getElementById('workInterestSubmit');
-  var hint       = document.getElementById('workInterestHint');
-  var done       = document.getElementById('workInterestDone');
-  var triggers   = document.querySelectorAll('[data-work-modal-open]');
-  var about = '';
-
-  function setIntro(show) {
-    document.querySelectorAll('[data-wm-intro]').forEach(function (el) { el.hidden = !show; });
-  }
-
-  function openModal(e) {
-    var role = e.currentTarget.dataset.role, org = e.currentTarget.dataset.org;
-    about = role && org ? role + ' at ' + org : '';
-    gateForm.reset();
-    interest.reset();
-    setIntro(true);
-    interest.hidden = false;
-    done.hidden = true;
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Send message';
-    hint.hidden = true;
-    gateError.hidden = true;
-    gateForm.hidden = true;
-    gateToggle.setAttribute('aria-expanded', 'false');
-    gateForm.querySelector('.work-gate-submit').disabled = false;
-    backdrop.hidden = false;
-    document.getElementById('workInterestEmail').focus();
-  }
-
-  function closeModal() {
-    backdrop.hidden = true;
-  }
-
-  triggers.forEach(function (btn) {
-    btn.addEventListener('click', openModal);
+  var toggle = document.getElementById('workGateToggle');
+  var form = document.getElementById('workGateForm');
+  var error = document.getElementById('workGateError');
+  if (!toggle) return;
+  document.getElementById('workDialog').addEventListener('dialog:open', function () {
+    form.reset(); form.hidden = true; error.hidden = true; toggle.setAttribute('aria-expanded', 'false');
   });
-
-  closeBtn.addEventListener('click', closeModal);
-  backdrop.addEventListener('click', function (e) {
-    if (e.target === backdrop) closeModal();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !backdrop.hidden) closeModal();
-  });
-
-  gateToggle.addEventListener('click', function () {
-    var open = gateForm.hidden;
-    gateForm.hidden = !open;
-    gateToggle.setAttribute('aria-expanded', String(open));
-    gateError.hidden = true;
+  toggle.addEventListener('click', function () {
+    var open = form.hidden;
+    form.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    error.hidden = true;
     if (open) document.getElementById('workGatePassword').focus();
   });
-
-  gateForm.addEventListener('submit', function (e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var btn = gateForm.querySelector('.work-gate-submit');
+    var btn = form.querySelector('.work-gate-submit');
     btn.disabled = true;
-    setTimeout(function () {
-      gateError.hidden = false;
-      btn.disabled = false;
-    }, 450);
-  });
-
-  interest.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = document.getElementById('workInterestEmail').value.trim();
-    var message = document.getElementById('workInterestMessage').value.trim();
-    if (document.getElementById('workInterestCompany').value) return; // honeypot
-    if (!live) { hint.hidden = false; hint.textContent = 'Not switched on yet.'; return; }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-    fetch(endpoint, { method: 'POST', body: JSON.stringify({ email: email, message: message, about: about }) })
-      .then(function (res) { return res.text(); })
-      .then(function (text) {
-        if (text !== 'ok' && text !== 'duplicate') throw new Error(text);
-        setIntro(false);
-        interest.hidden = true;
-        done.hidden = false;
-      })
-      .catch(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send message';
-        hint.hidden = false;
-        hint.textContent = 'Didn\'t send. Try again.';
-      });
+    setTimeout(function () { error.hidden = false; btn.disabled = false; }, 450);
   });
 })();
 </script>

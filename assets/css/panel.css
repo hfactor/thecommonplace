@@ -18,13 +18,6 @@
   top: calc(100% + 6px);
 }
 
-.proj-sp-cover {
-  width: 100%;
-  margin: var(--space-6) 0;
-  overflow: hidden;
-  border-radius: var(--r);
-}
-.proj-sp-cover img { width: 100%; height: auto; display: block; }
 
 /* ─── Scenes — photo blog grid: every photo is full-width by default.
    Two photos only share a row when BOTH are explicitly marked to
@@ -137,9 +130,6 @@
 .about-email-jumbo:hover { opacity: var(--opacity-faint); }
 
 .sp-footer { margin-top: var(--space-10); }
-.now-meta { margin-top: var(--space-6); opacity: var(--opacity-muted); }
-.now-meta a { color: var(--color-text-muted); text-decoration: none; transition: color var(--duration-ui); }
-.now-meta a:hover { color: var(--color-text); }
 
 
 /* uxfoss project cards */
@@ -317,15 +307,6 @@
 .al-skeleton:nth-child(3) .al-sk { animation-delay: 0.3s; }
 @keyframes al-pulse { 0%, 100% { opacity: var(--opacity-faint); } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .al-sk { animation: none; } }
-.pw-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-6); }
-.pw-form[hidden] { display: none; }
-.pw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-.pw-grid .pw-wide { grid-column: 1 / -1; }
-.pw-nav { margin-left: auto; align-self: center; }
-.pw-item[hidden] { display: none; }
-.pw-ico { flex: 0 0 var(--size-icon); width: var(--size-icon); height: var(--size-icon); border-radius: var(--r-xxs); display: block; }
-.pw-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); flex: 0 1 auto; }
-@media (max-width: 639px) { .pw-grid { grid-template-columns: 1fr; } }
 /* Post Cards: each entry is the back of an Indian post card, 14:9. Your note fills the
    left; after the divider, on the right: the postmark where the stamp goes, two address
    lines (the post office name, then how many arrived) and the six PIN boxes. */
@@ -582,8 +563,8 @@ a.al-title:hover .l-ext { opacity: 1; }
 .sk-grid { list-style: none; margin: var(--space-8) 0 0; padding: 0; column-count: 3; column-gap: var(--space-4); }
 .sk-item { break-inside: avoid; margin-bottom: var(--space-4); }
 .sk-item a, .sk-open { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; }
-.work-modal.sk-modal { width: auto; max-width: min(100%, calc(var(--content-w) * 1.6)); padding: var(--space-3); }
-.work-modal.sk-modal img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: var(--r-xxs); }
+.dialog.sk-modal { width: auto; max-width: min(100%, calc(var(--content-w) * 1.6)); padding: var(--space-3); }
+.dialog.sk-modal img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: var(--r-xxs); }
 .sk-item img { display: block; width: 100%; height: auto; border-radius: var(--r-xxs); box-shadow: var(--shadow-1); transition: box-shadow var(--duration-ui); }
 .sk-item a:hover img, .sk-open:hover img { box-shadow: var(--shadow-2); }
 @media (max-width: 639px) { .sk-grid { column-count: 2; column-gap: var(--space-3); } .sk-item { margin-bottom: var(--space-3); } }
@@ -593,3 +574,5 @@ a.al-title:hover .l-ext { opacity: 1; }
 .sm-wide .ix-cols { padding-top: var(--space-8); }
 @media (max-width: 639px) { .notes-reading.sm-wide { padding-left: var(--space-6); padding-right: var(--space-6); } }
 
+
+.sp-sep { opacity: var(--opacity-faint); }

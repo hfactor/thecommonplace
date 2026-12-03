@@ -18,9 +18,8 @@ OTHER = {f: open(f).read() for f in sorted(
     if not f.endswith('design.html')}
 
 PAGES = {
-    'layouts/_default/antilibrary.html': 'Antilibrary', 'assets/js/antilibrary.js': 'Antilibrary',
-    'layouts/_default/personalweb.html': 'Personal Websites', 'assets/js/personalweb.js': 'Personal Websites',
-    'layouts/_default/postcards.html': 'Post Cards', 'layouts/work/list.html': 'Work',
+    'layouts/partials/blocks/antilibrary.html': 'Antilibrary', 'assets/js/antilibrary.js': 'Antilibrary',
+    'layouts/partials/blocks/postcards.html': 'Post Cards', 'layouts/work/list.html': 'Work',
     'layouts/partials/site-footer.html': 'Contact dialog and menus (every page)', 'data/icons.json': 'The icon set',
     'assets/js/main.js': 'Index and Log views', 'assets/js/sheet.js': 'Sheets', 'assets/js/search.js': 'Search',
     'assets/js/theme.js': 'Bar and theme', 'assets/js/notes.js': 'Notes',
@@ -201,12 +200,11 @@ LABELS = {
     '--card-w-bookmark': 'A bookmark window',
     '--card-h-bookmark': 'The height of every bookmark',
     '--card-w-floppy': 'A project floppy disk',
-    '--card-w-product': 'A gallery card',
     '--card-w-product-wide': 'A product on the page (Uses)',
     '--card-w-text': 'A paragraph of an old life log',
     '--z-page': 'Anything raised inside a page: a sticky rail, a sticker, a tooltip',
     '--z-dialog': 'Menus and dialogs',
-    '--z-sheet': 'The side sheet and pinned stickers, above everything',
+    '--z-sheet': 'The side sheet, above everything',
     '--r-xxs': 'The edge of paper things: books, photos and notebooks',
     '--r-sm': 'Controls and small surfaces, like buttons, fields and chips',
     '--r': 'Panels, like cards, dialogs, sheets and menus',
@@ -331,34 +329,35 @@ DOES = {
     'anchor': 'A link to a heading itself. It shows when the heading is pointed at, and faintly on a touch screen.',
     'embed-link': 'A very quiet link beside an embedded note\'s title, to the note itself.',
     'form-stack': "Stacks a form's fields in a column with an even gap.",
-    'work-modal-backdrop': 'The dimmed layer behind a dialog. Clicking it closes the dialog.',
-    'work-modal': 'The dialog card itself.',
-    'work-modal-close': 'The small cross at the top right of a dialog.',
-    'wm-title': "The dialog's heading, and the thank you heading after sending.",
-    'wm-copy': 'The paragraph under the heading.',
-    'wm-form': 'The stack of fields and the button.',
-    'wm-field': 'One field with its label above it.',
-    'wm-label': "A field's label.",
-    'wm-optional': 'Marks a field as optional, in lighter text.',
-    'wm-hint': "A small quiet line for a message, like 'That did not go through' or 'That password isn't right'.",
+    'dialog-backdrop': 'The dimmed layer behind a dialog. Clicking it closes the dialog.',
+    'dialog': 'The dialog card itself.',
+    'dialog-close': 'The small cross at the top right of a dialog.',
+    'dialog-title': "The dialog's heading, and the thank you heading after sending.",
+    'dialog-copy': 'The paragraph under the heading.',
+    'dialog-form': 'The stack of fields and the button.',
+    'dialog-field': 'One field with its label above it.',
+    'dialog-label': "A field's label.",
+    'dialog-optional': 'Marks a field as optional, in lighter text.',
+    'dialog-hint': "A small quiet line for a message, like 'That did not go through' or 'That password isn't right'.",
 }
 X = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>'
-FIELD = '<label class="wm-field"><span class="wm-label">Email</span><input class="input" placeholder="you@example.com"></label>'
+FIELD = '<label class="dialog-field"><span class="dialog-label">Email</span><input class="input" placeholder="you@example.com"></label>'
 DIALOG_SAMPLES = {
     'form-stack': '<div class="form-stack"><input class="input" placeholder="Field"><input class="input" placeholder="Field"></div>',
-    'work-modal-backdrop': '<i class="sq" style="background:var(--color-overlay);width:96px"></i>',
-    'work-modal': '<div class="work-modal" style="position:static;max-width:200px;padding:var(--space-4)">A dialog</div>',
-    'work-modal-close': f'<button type="button" class="work-modal-close" style="position:static" aria-label="Close">{X}</button>',
-    'wm-title': '<h3 class="wm-title" style="margin:0">Contact</h3>',
-    'wm-copy': '<p class="wm-copy" style="margin:0">Say hello, ask something or share an idea.</p>',
-    'wm-form': f'<div class="wm-form">{FIELD}<button type="button" class="btn btn-primary">Button</button></div>',
-    'wm-field': FIELD,
-    'wm-label': '<span class="wm-label">Email</span>',
-    'wm-optional': '<span class="wm-label">Message <span class="wm-optional">(optional)</span></span>',
-    'wm-hint': "<p class=\"wm-hint\" style=\"margin:0\">That didn't go through.</p>",
+    'dialog-backdrop': '<i class="sq" style="background:var(--color-overlay);width:96px"></i>',
+    'dialog': '<div class="dialog" style="position:static;max-width:200px;padding:var(--space-4)">A dialog</div>',
+    'dialog-close': f'<button type="button" class="dialog-close" style="position:static" aria-label="Close">{X}</button>',
+    'dialog-title': '<h3 class="dialog-title" style="margin:0">Contact</h3>',
+    'dialog-copy': '<p class="dialog-copy" style="margin:0">Say hello, ask something or share an idea.</p>',
+    'dialog-form': f'<div class="dialog-form">{FIELD}<button type="button" class="btn btn-primary">Button</button></div>',
+    'dialog-field': FIELD,
+    'dialog-label': '<span class="dialog-label">Email</span>',
+    'dialog-optional': '<span class="dialog-label">Message <span class="dialog-optional">(optional)</span></span>',
+    'dialog-hint': "<p class=\"dialog-hint\" style=\"margin:0\">That didn't go through.</p>",
 }
 
 SAMPLES = {
+    **{k: ('raw', v, '') for k, v in DIALOG_SAMPLES.items() if k.startswith('dialog')},
     'btn': ('none', '', ''), 'btn-primary': ('button', 'Button', 'btn btn-primary'),
     'btn-secondary': ('button', 'Button', 'btn btn-secondary'), 'btn-ghost': ('button', 'Button', 'btn btn-ghost'),
     'btn-link': ('button', 'Button', 'btn btn-link'),
@@ -469,7 +468,7 @@ def component_section():
 def dialog_section():
     names = []
     for f, sel, body in RULES:
-        for m in re.finditer(r'\.((?:work-modal|wm-)[\w-]*|form-stack)(?![\w-])', sel):
+        for m in re.finditer(r'\.((?:dialog|wm-)[\w-]*|form-stack)(?![\w-])', sel):
             if m.group(1) not in names: names.append(m.group(1))
     rows, unused = [], []
     for c in names:
@@ -486,9 +485,9 @@ def dialog_section():
         if not pages: unused.append('.' + c)
         rows.append({'name': '.' + c, 'note': '', 'does': ESC(DOES.get(c, '')), 'sample': DIALOG_SAMPLES.get(c, ''), 'defined': '<br>'.join(f'{ESC(k)}: <b>{ESC(v)}</b>' for k, v in d.items()), 'used': used})
     order = [
-        ('dialog-frame', 'Frame', 'The dimmed layer, the card and the cross that closes it.', ['work-modal-backdrop', 'work-modal', 'work-modal-close']),
-        ('dialog-words', 'Words', 'The heading (also used for the thank you), the paragraph under it, and a quiet message line (also used for a wrong password).', ['wm-title', 'wm-copy', 'wm-hint']),
-        ('dialog-fields', 'Fields', 'A form: its stack, a field, its label and the optional mark.', ['form-stack', 'wm-form', 'wm-field', 'wm-label', 'wm-optional']),
+        ('dialog-frame', 'Frame', 'The dimmed layer, the card and the cross that closes it.', ['dialog-backdrop', 'dialog', 'dialog-close']),
+        ('dialog-words', 'Words', 'The heading (also used for the thank you), the paragraph under it, and a quiet message line (also used for a wrong password).', ['dialog-title', 'dialog-copy', 'dialog-hint']),
+        ('dialog-fields', 'Fields', 'A form: its stack, a field, its label and the optional mark.', ['form-stack', 'dialog-form', 'dialog-field', 'dialog-label', 'dialog-optional']),
     ]
     byname = {r['name'].lstrip('.'): r for r in rows}
     subs, used_names = [], set()

@@ -36,9 +36,7 @@
   (resources.Get "css/panel.css")
   (resources.Get "css/list.css")
   (resources.Get "css/animations.css")
-  (resources.Get "css/home.css")
   (resources.Get "css/work.css")
-  (resources.Get "css/stickers.css")
   | resources.Concat "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/feed.xml">
@@ -55,14 +53,13 @@
 {{ $js := slice
   (resources.Get "js/theme.js")
   (resources.Get "js/menu.js")
-  (resources.Get "js/contact.js")
+  (resources.Get "js/dialog.js")
   (resources.Get "js/archive.js")
   (resources.Get "js/sketches.js")
   (resources.Get "js/main.js")
   (resources.Get "js/sheet.js")
   (resources.Get "js/notes.js")
   (resources.Get "js/antilibrary.js")
-  (resources.Get "js/personalweb.js")
   (resources.Get "js/search.js")
   | resources.Concat "js/bundle.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}"></script>

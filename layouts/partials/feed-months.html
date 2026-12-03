@@ -72,20 +72,25 @@
   {{- if ne .Params.layout "listing" -}}
     {{- $key := dateFormat "2006-01" .Date -}}
     {{- $uid := printf "coffee/%s" .File.ContentBaseName -}}
+    {{- /* The roaster is named once in data/roasters.yaml; the coffee takes its name, city, country and site from there */ -}}
+    {{- $r := index (hugo.Data.roasters | default dict) (printf "%v" (default "" .Params.roaster)) | default dict -}}
     {{- $entry := dict
       "uid"         $uid
       "type"        "coffee"
       "day"         (int (dateFormat "2" .Date))
       "title"       .Title
       "date"        (dateFormat "Jan 2, 2006" .Date)
-      "city"        (default "" .Params.city)
-      "country"      (printf "%v" (default "" .Params.country))
-      "category"    (printf "%v" (default "" .Params.country))
-      "image"       (default "" .Params.image)
-      "recommended" (or (eq .Params.recommended true) (eq (lower (printf "%v" (default "" .Params.recommended))) "yes"))
-      "link"        (default "" .Params.link)
+      "roaster"     (default (printf "%v" (default "" .Params.roaster)) $r.name)
+      "city"        (default "" $r.city)
+      "country"     (default "" $r.country)
+      "origin"      (default "" .Params.origin)
+      "process"     (default "" .Params.process)
+      "roast"       (default "" .Params.roast)
+      "tried"       (default (slice) .Params.tried)
+      "best"        (default (slice) .Params.best)
+      "recommended" (gt (len (default (slice) .Params.best)) 0)
+      "link"        (default (default "" $r.link) .Params.link)
       "content"     (printf "%s" .Content)
-      "permalink"   .RelPermalink
     -}}
     {{- $existing := slice -}}
     {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
@@ -252,7 +257,7 @@
 {{- end -}}
 
 {{/* ── Article (Rough Notes) and Newsletter (This&That): kept elsewhere, stored here. No page is made for a stored file, so an entry has
-     no permalink: the card opens a sheet with the entry's `description` and the links out. ──────── */}}
+     no permalink: the card opens a sheet with the entry's `description` and its links out (`links`: one or more, each a label and a url; the first is the main button). ──────── */}}
 {{- range $type := slice "articles" "newsletter" -}}
 {{- if or (eq $lt "") (eq $lt $type) -}}
 {{- range where $page.Site.RegularPages "Section" $type -}}
@@ -266,8 +271,7 @@
     "series"    (default "" .Params.series)
     "language"  (default "" .Params.language)
     "image"     (default "" .Params.image)
-    "podcast"   (default "" .Params.podcast)
-    "link"      (default "" .Params.link)
+    "links"     (default (slice) .Params.links)
     "content"   (printf "%s" (.RenderString (dict "display" "block") (default "" .Params.description)))
   -}}
   {{- $existing := slice -}}
@@ -296,13 +300,12 @@
 {{- end -}}
 {{- end -}}
 
-{{/* ── Lists (data/lists.yaml) — curation. No date, so they sit under their own "lists" key, like the static pages.
-     On Everything they are in the Index only (indexOnly), where the quiet word is "Lists"; on /lists they show in both views. */}}
-{{- if or (eq $lt "") (eq $lt "lists") -}}
-{{- range hugo.Data.lists -}}
+{{/* ── Views (data/views.yaml): the saved filters of a section, the Popular Searches. No date, so they sit under their own "views" key, like the static pages. They are in the Index only (indexOnly). ── */}}
+{{- if or (eq $lt "") (eq $lt "views") -}}
+{{- range hugo.Data.views -}}
   {{- $entry := dict
-    "uid"       (printf "lists/%s" (urlize .title))
-    "type"      "lists"
+    "uid"       (printf "views/%s" (urlize .title))
+    "type"      "views"
     "day"       0
     "title"     .title
     "meta"      .meta
@@ -310,8 +313,8 @@
     "permalink" .url
   -}}
   {{- $existing := slice -}}
-  {{- with index $months "lists" -}}{{- $existing = . -}}{{- end -}}
-  {{- $months = merge $months (dict "lists" ($existing | append $entry)) -}}
+  {{- with index $months "views" -}}{{- $existing = . -}}{{- end -}}
+  {{- $months = merge $months (dict "views" ($existing | append $entry)) -}}
 {{- end -}}
 {{- end -}}
 {{/* ── Pages (data/pages.yaml) — static pages listed in the Index only. They have no date, so they sit under their

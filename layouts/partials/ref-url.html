@@ -1,0 +1,10 @@
+{{- /* Every link out of the site says where it came from: ?ref=hiran.in, or utm_source=hiran.in for Substack, which keeps
+       ref for itself. The same rule as withRef() in theme.js, so a link reads the same from a template and from a script.
+       Takes a URL; an address on this site, or anything not http(s), comes back unchanged. */ -}}
+{{- $u := . | default "" -}}
+{{- if hasPrefix $u "http" -}}
+  {{- $param := "ref=hiran.in" -}}{{- if strings.Contains $u "substack.com" -}}{{- $param = "utm_source=hiran.in" -}}{{- end -}}
+  {{- $sep := "?" -}}{{- if strings.Contains $u "?" -}}{{- $sep = "&" -}}{{- end -}}
+  {{- $u = printf "%s%s%s" $u $sep $param -}}
+{{- end -}}
+{{- return $u -}}

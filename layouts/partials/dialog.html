@@ -1,0 +1,34 @@
+{{- /* A dialog with a short form: Contact, Post Cards and Work use it. Its behaviour is dialog.js.
+       dict: id, title, copy, fields (each: name, label, type text|email|textarea, rows, placeholder, autocomplete, required,
+       optional), submit (the button's words), done (the thanks: title, copy), endpoint (the Apps Script deployment), about (what
+       the message is about, sent with it), links and path (addresses that open it, see dialog.js), home (the title to restore),
+       after (extra parts under the form, HTML). */ -}}
+<div class="dialog-backdrop" id="{{ .id }}" hidden{{ with .endpoint }} data-endpoint="{{ . }}"{{ end }}{{ with .about }} data-about="{{ . }}"{{ end }}{{ with .links }} data-links="{{ . }}"{{ end }}{{ with .path }} data-path="{{ . }}"{{ end }}{{ with .home }} data-home="{{ . }}"{{ end }}>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="{{ .id }}Label">
+    <button type="button" class="dialog-close" aria-label="Close">{{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}</button>
+    <div class="dialog-body">
+      <h2 class="dialog-title" id="{{ .id }}Label" data-dialog-intro>{{ .title }}</h2>
+      {{- with .copy }}<p class="dialog-copy" data-dialog-intro>{{ . }}</p>{{ end }}
+      <form class="dialog-form" data-dialog-form>
+        {{- range .fields }}
+        <label class="dialog-field">
+          <span class="dialog-label">{{ .label }}{{ if .optional }} <span class="dialog-optional">(optional)</span>{{ end }}</span>
+          {{- if eq .type "textarea" }}
+          <textarea class="input" name="{{ .name }}" rows="{{ .rows | default 3 }}"{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ with .autocomplete }} autocomplete="{{ . }}"{{ end }}{{ if .required }} required{{ end }}></textarea>
+          {{- else }}
+          <input type="{{ .type | default "text" }}" class="input" name="{{ .name }}"{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ with .autocomplete }} autocomplete="{{ . }}"{{ end }}{{ if .required }} required{{ end }}>
+          {{- end }}
+        </label>
+        {{- end }}
+        <input type="text" name="hp_check" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
+        <button type="submit" class="btn btn-primary">{{ .submit }}</button>
+        <p class="dialog-hint" role="status" hidden></p>
+      </form>
+      <div data-dialog-done hidden>
+        <h3 class="dialog-title">{{ .done.title }}</h3>
+        <p class="dialog-copy">{{ .done.copy }}</p>
+      </div>
+      {{- with .after }}{{ . | safeHTML }}{{ end }}
+    </div>
+  </div>
+</div>

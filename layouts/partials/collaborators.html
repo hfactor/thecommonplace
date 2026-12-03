@@ -1,0 +1,15 @@
+{{- /* The people a project was made with, as small avatars after "with". Takes the page. */ -}}
+{{- with .Params.collaborators -}}
+            with
+            {{- range . -}}
+              {{- $src := "" -}}
+              {{- if .image -}}{{- $src = .image -}}{{- else if .github -}}{{- $src = printf "https://github.com/%s.png?size=64" .github -}}{{- end -}}
+              {{- if $src -}}
+                {{- if .github -}}
+                <a class="people-badge" href="{{ partial "ref-url.html" (printf "https://github.com/%s" .github) }}" target="_blank" rel="noopener"><img class="people-avatar people-avatar--sm" src="{{ $src }}" alt="{{ .name }}" loading="lazy"><span class="people-tip">{{ .name }}</span></a>
+                {{- else -}}
+                <span class="people-badge people-badge-plain"><img class="people-avatar people-avatar--sm" src="{{ $src }}" alt="{{ .name }}" loading="lazy"><span class="people-tip">{{ .name }}</span></span>
+                {{- end -}}
+              {{- end -}}
+            {{- end -}}
+{{- end -}}

@@ -1,0 +1,8 @@
+{{- /* The record of this entry, as the cards have it (feed-months.html). Empty for an entry that is not in its section's list,
+       such as a book being read now. */ -}}
+{{- $uid := printf "%s/%s" .Section .File.ContentBaseName -}}
+{{- $self := dict -}}
+{{- range $k, $list := partialCached "feed-months.html" (dict "page" site.Home "lt" .Section) .Section -}}
+  {{- range $list }}{{ if eq .uid $uid }}{{ $self = . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $self -}}

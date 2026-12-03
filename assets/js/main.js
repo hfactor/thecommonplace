@@ -1,28 +1,5 @@
 // DATA is injected by Hugo via listing templates
 
-// Hand-drawn underline squiggle appended to a link. `stretch: true` scales one
-// stroke to fill the element (short labels); default tiles it every 80px (long text).
-function addScribble(el, opts) {
-  opts = opts || {};
-  if (opts.stretch) {
-    el.insertAdjacentHTML('beforeend',
-      '<svg class="link-scribble" width="100%" height="9" aria-hidden="true" viewBox="0 0 80 9" preserveAspectRatio="none">' +
-        '<path class="link-scribble-path" d="M0 4 C8 0.5 16 8 26 4.5 C34 1.5 42 8 52 4 C60 1 68 7.5 75 4.5 C77 3.5 79 3.8 80 4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '</svg>'
-    );
-    return;
-  }
-  const uid = 'sc' + Math.random().toString(36).slice(2, 7);
-  el.insertAdjacentHTML('beforeend',
-    '<svg class="link-scribble" width="100%" height="9" aria-hidden="true">' +
-      '<defs><pattern id="' + uid + '" x="0" y="0" width="80" height="9" patternUnits="userSpaceOnUse">' +
-        '<path class="link-scribble-path" d="M0 4 C8 0.5 16 8 26 4.5 C34 1.5 42 8 52 4 C60 1 68 7.5 75 4.5 C77 3.5 79 3.8 80 4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '</pattern></defs>' +
-      '<rect x="0" y="0" width="100%" height="9" fill="url(#' + uid + ')"/>' +
-    '</svg>'
-  );
-}
-window.addScribble = addScribble;
 
 const S = {};
 
@@ -111,7 +88,7 @@ function entryMatches(e) {
       // language, category) match from the start of a word only, with a
       // hyphen counting as part of the word, so "fiction" doesn't also pull
       // in "non-fiction".
-      const text = [e.title, e.localTitle, e.author, e.director, e.year, e.city, e.domain]
+      const text = [e.title, e.localTitle, e.author, e.director, e.year, e.city, e.domain, e.roaster, e.origin, e.process]
         .filter(Boolean).join(' ').toLowerCase();
       const labelHit = [e.language, e.genre, e.subCategory].filter(Boolean)
         .some(v => labelStartsWith(v.toLowerCase(), q));
@@ -337,22 +314,32 @@ function pasteMarks(seed) {
 
 // The site's Recommended ribbon, kept inside the label so it moves with it
 const RIBBON = `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="currentColor"/></svg>`;
-// A roaster's label, set like the roasters' own: a ruled table in condensed capitals. Row one is the name and the region, row two the date,
-// row three the website. Used by the Log card and the sheet. One of three colours, the same one every time for the same roaster.
+// The brewing methods, always all six and in this order, so labels can be read across
+const BREWS = [['cold-brew', 'Cold brew'], ['aeropress', 'AeroPress'], ['pour-over', 'Pour over'], ['switch', 'Switch'], ['indian-filter', 'Indian filter'], ['moka', 'Moka pot']];
+
+// A coffee's label, set like the one on its bag: the roaster small at the top, the coffee's name large, then where it was
+// grown, how it was processed and how it was roasted on one line. At the foot, the six brewing methods: the ones tried in
+// ink, the rest faint, and a small filled star on the recommended ones. The colour is the roaster's, so its coffees look
+// alike (one of three, from the roaster's place in the alphabet).
 function labelHTML(e) {
-  // The colour is the roaster's place in the alphabet among all the roasters, round the three, so neighbours differ and it never changes by view
-  const rank = Object.values(S).filter(x => x.type === 'coffee').sort((a, b) => String(a.title).localeCompare(String(b.title))).findIndex(x => x.uid === e.uid);
+  const roasters = [...new Set(Object.values(S).filter(x => x.type === 'coffee').map(x => String(x.roaster)))].sort((a, b) => a.localeCompare(b));
+  const rank = roasters.indexOf(String(e.roaster));
   const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const host = e.link ? e.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') : '';
-  const dm = String(e.date || '').match(/^(\w{3}) (\d{1,2}), (\d{4})$/);
-  const day = dm ? `${dm[2].padStart(2, '0')} ${dm[1]} ${dm[3]}` : '';
-  const size = Math.max(12, Math.min(16, 440 / String(e.title).length));   // a long name is set smaller so it stays in two lines and every label is the same size
+  const size = Math.max(12, Math.min(18, 300 / String(e.title).length));   // a long name is set smaller so every label is the same size
+  const facts = [e.origin, e.process, e.roast ? `${e.roast} roast` : ''].filter(Boolean).map(esc).join(' · ');
+  const tried = new Set(e.tried || []), best = new Set(e.best || []);
+  const brews = (tried.size || best.size)
+    ? `<div class="cl-brews" aria-label="Brewed with: ${BREWS.filter(([k]) => tried.has(k) || best.has(k)).map(([k, n]) => n + (best.has(k) ? ' (recommended)' : '')).join(', ')}">` +
+      `<span class="cl-brew-set" aria-hidden="true">${BREWS.map(([k, n]) => `<span class="cl-brew${tried.has(k) || best.has(k) ? ' is-tried' : ''}${best.has(k) ? ' is-best' : ''}" title="${n}${best.has(k) ? ', recommended' : tried.has(k) ? ', tried' : ', not tried'}">${icon('brew-' + k)}${best.has(k) ? icon('star', 'icon-sm cl-star') : ''}</span>`).join('')}</span>` +
+    `</div>`
+    : '';
   return `<div class="card-label" style="--label-color:var(--color-label-${(Math.max(rank, 0) % 3) + 1});--cl-name-size:${size.toFixed(1)}px">` +
-    `<div class="cl-row cl-row--head"><div class="cl-name">${esc(e.title)}</div>` +
-    (e.city ? `<div class="cl-side"><span class="cl-key">Region</span><span class="cl-val">${esc(e.city)}</span></div>` : '') + `</div>` +
-    `<div class="cl-row"><span class="cl-key">Date</span><span class="cl-val cl-val--small">${day}</span></div>` +
-    `<div class="cl-row"><span class="cl-key">Web</span><span class="cl-val cl-val--small">${esc(host)}</span></div>` +
+    (e.roaster ? `<div class="cl-brand">${esc(e.roaster)}</div>` : '') +
+    `<div class="cl-name">${esc(e.title)}</div>` +
+    (facts ? `<div class="cl-facts">${facts}</div>` : '') +
+    brews +
     (e.recommended ? RIBBON : '') +
+    `<span class="cl-go" aria-hidden="true"><span class="cl-go-mark">${ICO.ext}</span></span>` +
   `</div>`;
 }
 
@@ -376,7 +363,8 @@ function cardHTML(e, idx) {
 
   // ── label ────────────────────────────────────────────
   if (tmpl === 'label') {
-    return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)">${labelHTML(e)}</div>`;
+    // A coffee has no modal: the label is a link to the coffee's page, or to its roaster's site
+    return `<a class="card" data-uid="${uid}" data-type="${e.type}" href="${withRef(e.link || '')}" target="_blank" rel="noopener" ${si}>${labelHTML(e)}</a>`;
   }
 
   // ── poster ───────────────────────────────────────────
@@ -425,45 +413,20 @@ function cardHTML(e, idx) {
     return `<a class="lg-para" data-type="lifelog" href="${e.permalink}" ${si}>${e.summary || ''}</a>`;
   }
 
-  // ── product (uses, projects, any gallery type) ────────
+  // ── product: a Uses product, standing on the page and opening a sheet, or a Project, a floppy disk opening its page ──
   if (tmpl === 'product') {
-    const src     = e.image || e.cover || '';
-    const img     = src ? `<img class="gc-img" src="${src}" alt="${e.title}" ${imgLoad()}>` : `<div class="gc-img-blank"></div>`;
-    const rec     = isRec(e) ? `<span class="gc-rec">✦</span>` : '';
-    const meta    = e.subCategory || e.year || '';
-    const tagline = e.tagline ? `<span class="gc-tagline">${e.tagline}</span>` : '';
-    const onClick = cfg.on_click || 'sheet';
-    const extHref = e.href || e.url || '';
-    let tag, attrs, extLink = '';
-    if (onClick === 'external') {
-      tag   = 'a';
-      attrs = `href="${withRef(extHref)}" target="_blank" rel="noopener"`;
-    } else if (onClick === 'page') {
-      tag   = 'a';
-      attrs = `href="${e.permalink || extHref}"`;
-    } else {
-      tag     = 'div';
-      attrs   = `data-uid="${uid}" onclick="openSheet(this.dataset.uid)"`;
-      extLink = extHref
-        ? `<a class="gc-ext-link" href="${withRef(extHref)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a>`
-        : '';
-    }
-    const subcat = e.subCategory || e.category || e.genre || '';
-
     if (e.type === 'uses') {
       const src = e.image || '';
       const img = src ? `<img class="gc-img" src="${src}" alt="${e.title}" onload="var r=this.naturalHeight/this.naturalWidth;if(r>1.2||r<.83)this.classList.add('gc-img--off')" ${imgLoad()}>` : `<div class="gc-img-blank"></div>`;
-      return `<div class="gc gc--uses" data-type="uses" data-uid="${uid}" ${si} onclick="openSheet(this.dataset.uid)"><div class="gc-img-wrap">${img}</div></div>`;
+      return `<div class="card" data-type="uses" data-uid="${uid}" ${si} onclick="openSheet(this.dataset.uid)"><div class="gc gc--uses"><div class="gc-img-wrap">${img}</div></div></div>`;
     }
 
     if (e.type === 'projects') {
       const lc      = floppyLabelColor(e.title);
       const desc    = e.tagline ? `<span class="floppy-tagline">${e.tagline}</span>` : '';
       const sticker = floppySticker(e);
-      return `<${tag} class="floppy-card" data-type="projects" data-subcat="${subcat}" ${attrs} ${si}><div class="floppy"><div class="floppy-top"><div class="floppy-tab"></div><div class="floppy-shutter-zone"><div class="floppy-shutter"><div class="floppy-rw"></div></div></div><div class="floppy-tab"></div></div><div class="floppy-divider"></div><div class="floppy-label" style="--lc:${lc}"><div class="floppy-label-stripe"></div><div class="floppy-label-body">${sticker}<div class="floppy-name">${e.title}</div>${desc}</div></div><div class="floppy-wp-l"></div><div class="floppy-wp-r"></div></div></${tag}>`;
+      return `<a class="card" data-type="projects" href="${e.permalink || e.href || ''}" ${si}><div class="floppy-card"><div class="floppy"><div class="floppy-top"><div class="floppy-tab"></div><div class="floppy-shutter-zone"><div class="floppy-shutter"><div class="floppy-rw"></div></div></div><div class="floppy-tab"></div></div><div class="floppy-divider"></div><div class="floppy-label" style="--lc:${lc}"><div class="floppy-label-stripe"></div><div class="floppy-label-body">${sticker}<div class="floppy-name">${e.title}</div>${desc}</div></div><div class="floppy-wp-l"></div><div class="floppy-wp-r"></div></div></div></a>`;
     }
-
-    return `<${tag} class="gc" data-type="${e.type}" data-subcat="${subcat}" ${attrs} ${si}>${extLink}<div class="gc-img-wrap">${img}</div><div class="gc-body"><div class="gc-title-row"><span class="gc-title">${e.title}</span>${rec}</div><span class="gc-meta">${meta}</span>${tagline}</div></${tag}>`;
   }
 
   // ── fallback ──────────────────────────────────────────
@@ -519,97 +482,144 @@ function addMore() {
 
 // ── Card view (horizontal month groups) ──────────────────
 
-// The jump. Press a group's big name (Nov '26, Analog) and a small panel opens from it. A log's groups are months, so the panel
-// is two wheels, one for the year and one for the month, and the page follows them as they turn; a list's groups are shown as a table of contents.
-// It is the same panel for every log and list. groups: [key, label, count].
+// The jump, so a group far along is one step away. A log (more than 25 entries) gets two wheels, year and month, that open
+// from a month's big name; the page follows them as they turn. A list (more than two groups) gets an open row instead: all
+// its group names side by side where the first name sits, the one you are in darker, each one a way to go there.
+// groups: [key, label, count].
+// Scroll to a group. On a phone the months far off are not laid out yet (content-visibility), so the first jump can land short;
+// a second one, once the browser has laid out where it landed, puts the group exactly at the top.
+function goTo(col) {
+  if (!col) return;
+  const at = { inline: 'start', block: 'start' };
+  col.scrollIntoView(at);
+  requestAnimationFrame(() => requestAnimationFrame(() => col.scrollIntoView(at)));
+}
+
+function groupRow(track, groups) {
+  track.classList.add('cv-rowed');
+  const row = document.createElement('nav');
+  row.id = 'cvGroupRow'; row.className = 'cv-grouprow'; row.setAttribute('aria-label', 'Groups');
+  row.innerHTML = groups.map(([k, label]) => `<button type="button" class="cv-grouprow-name" data-go="${k}">${label}</button>`).join('');
+  document.querySelector('.content').appendChild(row);
+  const cols = () => [...track.querySelectorAll('.cv-month[data-group]')];
+  const place = () => {   // on a wide screen the row sits where the first group's name is; on a phone it is pinned along the top (CSS)
+    if (isVerticalFeed()) { row.style.left = row.style.top = row.style.maxWidth = ''; return; }
+    const r = cols()[0]?.querySelector('.cv-label')?.getBoundingClientRect();
+    if (r) { row.style.left = r.left + 'px'; row.style.top = r.top + 'px'; row.style.maxWidth = (innerWidth - r.left) + 'px'; }
+  };
+  const mark = () => {
+    const vertical = isVerticalFeed();
+    let now = cols()[0];
+    cols().forEach(c => { const r = c.getBoundingClientRect(); if ((vertical ? r.top : r.left) <= (vertical ? 160 : 200)) now = c; });
+    row.querySelectorAll('[data-go]').forEach(b => {
+      const on = b.dataset.go === now?.dataset.group;
+      b.setAttribute('aria-current', String(on));
+      if (on) row.scrollTo({ left: b.offsetLeft - row.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+    });
+  };
+  row.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (b) goTo(cols().find(c => c.dataset.group === b.dataset.go));
+  });
+  const scroller = isVerticalFeed() ? window : document.getElementById('cardView');
+  scroller.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', place);
+  place(); mark();
+}
+
+// Two wheels, a year and a month, in a small panel that opens from a name. Logs use it to move through their months (the
+// page follows the wheels as they settle); year and month pages use it to choose another page (a link under the wheels).
+// years and months: [value, label]; has(sel) says whether the choice exists (a choice that does not is faint);
+// onSettle(sel) runs each time the wheels come to rest; foot is optional HTML under the wheels.
+const WHEEL_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((n, i) => [String(i + 1).padStart(2, '0'), n]);
+function wheelPanel({ id, years, months, has, onSettle, foot }) {
+  document.getElementById(id)?.remove();
+  const pop = document.createElement('div');
+  pop.id = id; pop.className = 'cv-jump'; pop.hidden = true;
+  pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Go to');
+  const list = (name, items) => `<div class="cv-wheel" data-wheel="${name}" role="listbox" aria-label="${name === 'year' ? 'Year' : 'Month'}">${items.map(([v, l]) => `<button type="button" role="option" data-v="${v}">${l}</button>`).join('')}</div>`;
+  pop.innerHTML = `<div class="cv-wheels"><span class="cv-wheel-band"></span>${list('year', years)}${list('month', months)}</div>${foot || ''}`;
+  document.body.appendChild(pop);
+
+  const sel = { year: years[0] ? years[0][0] : '', month: months[0][0] };
+  const wheel = n => pop.querySelector(`[data-wheel="${n}"]`);
+  const item = w => w.querySelector('button').offsetHeight;
+  const setWheel = (n, v, smooth) => {
+    const w = wheel(n);
+    w.scrollTo({ top: Math.max(0, [...w.children].findIndex(b => b.dataset.v === v)) * item(w), behavior: smooth ? 'smooth' : 'auto' });
+  };
+  const refresh = () => {
+    pop.querySelectorAll('.cv-wheel button').forEach(b => {
+      const n = b.parentElement.dataset.wheel;
+      b.setAttribute('aria-selected', String(b.dataset.v === sel[n]));
+      if (n === 'month') b.toggleAttribute('data-none', !has({ year: sel.year, month: b.dataset.v }));
+    });
+  };
+  ['year', 'month'].forEach(n => {
+    const w = wheel(n); let t;
+    w.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = setTimeout(() => { const b = w.children[Math.min(w.children.length - 1, Math.round(w.scrollTop / item(w)))]; if (b) { sel[n] = b.dataset.v; refresh(); onSettle({ ...sel }); } }, 80);
+    });
+    w.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sel[n] = b.dataset.v; setWheel(n, b.dataset.v, true); refresh(); } });
+  });
+
+  const close = () => { pop.hidden = true; };
+  const open = (anchor, start, below) => {
+    pop.hidden = false;
+    Object.assign(sel, start);
+    setWheel('year', sel.year); setWheel('month', sel.month); refresh();
+    const r = anchor.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth;
+    const top = below ? r.bottom + 8 : r.top - h - 8;
+    pop.style.left = Math.min(Math.max(r.left, 8), innerWidth - w - 8) + 'px';
+    pop.style.top = Math.min(Math.max(top, 8), innerHeight - h - 8) + 'px';
+  };
+  // Close on a click elsewhere, on Escape, or when the visitor scrolls the page by hand. The page moving under the wheels (and
+  // settling as far months are laid out) is not that, so this listens for the hand, not for the scroll.
+  const away = e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.cv-label, .cv-pick')) close(); };
+  document.addEventListener('mousedown', away);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  const byHand = e => { if (!pop.hidden && !pop.contains(e.target)) close(); };
+  window.addEventListener('wheel', byHand, { passive: true });
+  window.addEventListener('touchmove', byHand, { passive: true });
+  return { pop, open, close, sel };
+}
+
 function renderJump(groups) {
   const track = document.getElementById('cvTrack');
   document.getElementById('cvJump')?.remove();
+  document.getElementById('cvGroupRow')?.remove();
   if (!track) return;
+  track.classList.remove('cv-rowed');
   track.removeEventListener('click', track._jumpClick || (() => {}));
   const byMonth = groups.length > 0 && groups.every(([k]) => /^\d{4}-\d{2}$/.test(k) || k === 'earlier');
-  if (groups.length < (byMonth ? 3 : 2)) { track.classList.remove('cv-jumpable'); return; }
+  // A log gets the jump when it holds more than 25 entries; a list when it has more than two groups.
+  const total = groups.reduce((n, g) => n + (g[2] || 0), 0);
+  if (byMonth ? total <= 25 || groups.length < 2 : groups.length <= 2) { track.classList.remove('cv-jumpable'); return; }
+  if (!byMonth) { groupRow(track, groups); return; }
   track.classList.add('cv-jumpable');
   track.querySelectorAll('.cv-month[data-group] .cv-label').forEach(l => { l.setAttribute('role', 'button'); l.tabIndex = 0; });
 
   const have = new Set(groups.map(g => g[0]));
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const pop = document.createElement('div');
-  pop.id = 'cvJump'; pop.className = 'cv-jump'; pop.hidden = true;
-  pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Go to');
-  if (byMonth) {
-    const years = [...new Set(groups.filter(g => g[0] !== 'earlier').map(g => g[0].slice(0, 4)))].sort().reverse();
-    if (have.has('earlier')) years.push('earlier');
-    pop.innerHTML = `<div class="cv-wheels"><span class="cv-wheel-band"></span>`
-      + `<div class="cv-wheel" data-wheel="year" role="listbox" aria-label="Year">${years.map(y => `<button type="button" role="option" data-v="${y}">${y === 'earlier' ? 'Earlier' : y}</button>`).join('')}</div>`
-      + `<div class="cv-wheel" data-wheel="month" role="listbox" aria-label="Month">${MONTHS.map((n, i) => `<button type="button" role="option" data-v="${String(i + 1).padStart(2, '0')}">${n}</button>`).join('')}</div></div>`
-      ;
-  } else {
-    pop.innerHTML = groups.map(([k, label]) => `<a class="pt-nav-link" href="#" data-go="${k}">${label}</a>`).join('');
-  }
-  document.body.appendChild(pop);
-
-  const sel = { year: '', month: '01' };
-  const key = () => sel.year === 'earlier' ? 'earlier' : `${sel.year}-${sel.month}`;
-  const wheel = n => pop.querySelector(`[data-wheel="${n}"]`);
-  const item = w => w.querySelector('button').offsetHeight;
-  const setWheel = (n, v, smooth) => {
-    const w = wheel(n), btns = [...w.children];
-    w.scrollTo({ top: Math.max(0, btns.findIndex(b => b.dataset.v === v)) * item(w), behavior: smooth ? 'smooth' : 'auto' });
-  };
-  const refresh = () => {
-    pop.querySelectorAll('.cv-wheel button').forEach(b => {
-      const w = b.parentElement.dataset.wheel;
-      b.setAttribute('aria-selected', String(b.dataset.v === sel[w]));
-      if (w === 'month') b.toggleAttribute('data-none', sel.year === 'earlier' || !have.has(`${sel.year}-${b.dataset.v}`));
-    });
-  };
-  const close = () => { pop.hidden = true; };
-  let moving = 0;   // the page moving because of the wheels is not the visitor scrolling, so it must not close the panel
-  const to = (k, smooth) => {
-    moving = Date.now();
-    [...track.querySelectorAll('.cv-month')].find(c => c.dataset.group === k)?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', inline: 'start', block: 'start' });
-  };
-  const go = k => { close(); to(k, true); };
-  const place = label => {
-    const r = label.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth;
-    const top = isVerticalFeed() ? r.bottom + 8 : r.top - h - 8;
-    pop.style.left = Math.min(Math.max(r.left, 8), innerWidth - w - 8) + 'px';
-    pop.style.top = Math.min(Math.max(top, 8), innerHeight - h - 8) + 'px';
-  };
+  const years = [...new Set(groups.filter(g => g[0] !== 'earlier').map(g => g[0].slice(0, 4)))].sort().reverse();
+  if (have.has('earlier')) years.push('earlier');
+  const key = sel => sel.year === 'earlier' ? 'earlier' : `${sel.year}-${sel.month}`;
+  const panel = wheelPanel({
+    id: 'cvJump',
+    years: years.map(y => [y, y === 'earlier' ? 'Earlier' : y]),
+    months: WHEEL_MONTHS,
+    has: sel => have.has(key(sel)),
+    onSettle: sel => { if (have.has(key(sel))) goTo([...track.querySelectorAll('.cv-month')].find(c => c.dataset.group === key(sel))); },
+  });
   const open = label => {
     const group = label.closest('.cv-month').dataset.group;
-    pop.hidden = false;
-    if (byMonth) {
-      sel.year = group === 'earlier' ? 'earlier' : group.slice(0, 4);
-      sel.month = group === 'earlier' ? sel.month : group.slice(5);
-      setWheel('year', sel.year); setWheel('month', sel.month); refresh();
-    } else {
-      pop.querySelectorAll('[data-go]').forEach(a => a.setAttribute('aria-current', String(a.dataset.go === group)));
-    }
-    place(label);
+    panel.open(label, { year: group === 'earlier' ? 'earlier' : group.slice(0, 4), month: group === 'earlier' ? '01' : group.slice(5) }, isVerticalFeed());
   };
-
-  if (byMonth) {
-    ['year', 'month'].forEach(n => {
-      const w = wheel(n); let t;
-      w.addEventListener('scroll', () => {
-        clearTimeout(t);
-        t = setTimeout(() => { const b = w.children[Math.min(w.children.length - 1, Math.round(w.scrollTop / item(w)))]; if (b) { sel[n] = b.dataset.v; refresh(); if (have.has(key())) to(key(), false); } }, 80);
-      });
-      w.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sel[n] = b.dataset.v; setWheel(n, b.dataset.v, true); refresh(); } });
-    });
-  } else {
-    pop.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); } });
-  }
+  const close = panel.close;
 
   track._jumpClick = e => { const l = e.target.closest('.cv-label'); if (l && l.parentElement.dataset.group) open(l); };
   track.addEventListener('click', track._jumpClick);
   track.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.cv-label[role="button"]')) open(e.target); });
-  document.addEventListener('mousedown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.cv-label')) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  const scroller = isVerticalFeed() ? window : document.getElementById('cardView');
-  scroller.addEventListener('scroll', () => { if (Date.now() - moving > 600) close(); }, { passive: true });
 }
 
 function activeGroupBy() {
@@ -662,30 +672,6 @@ function buildCardView() {
     return;
   }
 
-  if (groupBy === 'kind') {
-    // Fixed group order (Collections, then Notes) with latest-first inside
-    // each group — distinct from 'category' below, which alpha-sorts both
-    // the groups and their contents (right for Uses/Bookmarks, wrong here).
-    const entries = filteredKeys.flatMap(k =>
-      (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
-    );
-    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
-    entries.forEach(e => { S[e.uid] = e; });
-    const groups = {};
-    entries.forEach(e => {
-      const g = e.category || 'Other';
-      if (!groups[g]) groups[g] = [];
-      groups[g].push(e);
-    });
-    const order = ['Collections', 'Notes'];
-    const keys = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    track.innerHTML = keys.map(g => {
-      const cards = groups[g].map((e, i) => cardHTML(e, i)).join('');
-      return `<div class="cv-month"><div class="cv-label">${g}</div><div class="cv-items">${cards}</div></div>`;
-    }).join('');
-    return;
-  }
-
   if (groupBy === 'category') {
     // A list: grouped by context. Inside a group newest first, or A to Z where the type says so (sort in types.yaml).
     const entries = filteredKeys.flatMap(k =>
@@ -706,28 +692,6 @@ function buildCardView() {
       return `<div class="cv-month" data-group="${cat}" data-label="${cat}"><div class="cv-label">${cat}</div><div class="cv-items">${cards}</div></div>`;
     }).join('');
     renderJump(names.map(n => [n, n, byCat[n].length]));
-    return;
-  }
-
-  if (groupBy === 'year') {
-    const entries = filteredKeys.flatMap(k =>
-      (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
-    );
-    if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
-    entries.forEach(e => { S[e.uid] = e; });
-    const cutoff = new Date().getFullYear() - 4;
-    const byYear = {};
-    entries.forEach(e => {
-      const y = parseInt(((e.date || '').match(/\d{4}/) || ['0'])[0], 10);
-      const key = y <= cutoff ? `${cutoff} & Earlier` : String(y);
-      if (!byYear[key]) byYear[key] = [];
-      byYear[key].push(e);
-    });
-    const sortKey = k => k.match(/^\d{4}$/) ? parseInt(k, 10) : 0;
-    track.innerHTML = Object.keys(byYear).sort((a, b) => sortKey(b) - sortKey(a)).map(y => {
-      const cards = byYear[y].map((e, i) => cardHTML(e, i)).join('');
-      return `<div class="cv-month"><div class="cv-label">${y}</div><div class="cv-items">${cards}</div></div>`;
-    }).join('');
     return;
   }
 
@@ -777,7 +741,7 @@ function buildCardView() {
 // ── List view ─────────────────────────────────────────────
 
 // A row of the Index. The quiet word at its right is the type on Everything; the Notes index needs none.
-const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type) ? '' : (typeCfg(e.type).label || '');
+const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type) ? '' : (e.meta || typeCfg(e.type).label || '');
 
 function listRowHTML(e) {
   S[e.uid] = e;
@@ -785,7 +749,7 @@ function listRowHTML(e) {
   const onClick = typeCfg(e.type).on_click || 'sheet';
   let href = null, external = false;
   if (onClick === 'external') {
-    href = withRef(e.href || e.url || '');
+    href = withRef(e.href || e.url || e.link || '');
     external = true;
   } else if (onClick === 'page') {
     href = e.permalink || (e.href ? withRef(e.href) : null);
@@ -905,7 +869,7 @@ function archiveParts(rows) {
 function wireIndexSearch(entries, mode) {
   const input = document.getElementById('ixInput');
   if (!input) return;
-  const match = (e, q) => [e.title, e.localTitle, e.author, e.director, e.year, e.city, e.domain].filter(Boolean).join(' ').toLowerCase().includes(q);
+  const match = (e, q) => [e.title, e.localTitle, e.author, e.director, e.year, e.city, e.domain, e.roaster, e.origin, e.process].filter(Boolean).join(' ').toLowerCase().includes(q);
   let type = '';
   const refile = () => {
     const q = input.value.trim().toLowerCase();

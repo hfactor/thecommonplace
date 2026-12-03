@@ -68,18 +68,18 @@ textarea.input { resize: vertical; min-height: 88px; line-height: var(--lh-relax
 /* Heading ─ the one recipe for every heading: the display face, semibold, tight letter spacing. Size, colour and margins stay
    with the place the heading sits, because a heading in a dialog and a heading on a page are cousins, not twins. */
 .title, .page-title, .sp-text h1, .sp-text h2, .sp-text h3, .sp-text h4, .sp-text h5, .sp-text h6, .err404-title, .work-title-name, .work-section-label,
-.wm-title, .al-form-title, .essay-card-title, .note-card-title { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); }
+.dialog-title, .al-form-title, .essay-card-title, .note-card-title { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); }
 
 /* Text ─ the three paragraph recipes (size, colour, leading). Long is for reading, short is a line or two, small is a note.
    Margins and widths stay with the place the text sits. */
-.text, .sp-text, .home-p, .work-role-body, .work-community-intro, .work-contact-copy { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--lh-prose); }
-.text-short, .empty-state, .err404-copy, .wm-copy { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--lh-relaxed); }
-.text-small, .sp-footer, .now-meta, .wl-preview-text, .work-tags { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--lh-relaxed); }
+.text, .sp-text, .work-role-body, .work-community-intro, .work-contact-copy { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--lh-prose); }
+.text-short, .empty-state, .err404-copy, .dialog-copy { font-size: var(--text-base); color: var(--color-text-muted); line-height: var(--lh-relaxed); }
+.text-small, .sp-footer, .wl-preview-text, .work-tags { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--lh-relaxed); }
 
 /* Icon button ─ a bare icon or cross that acts as a button: no box, muted, darker when pointed at. Where it sits (and its size)
    stays with the place, so the sheet's cross and a dialog's cross are cousins. */
-.btn-icon, .sheet-close, .search-close, .work-modal-close { appearance: none; -webkit-appearance: none; padding: var(--space-1); color: var(--color-text-muted); background: none; border: none; cursor: pointer; text-decoration: none; transition: color var(--duration-ui) var(--ease-ui); }
-.btn-icon:hover, .sheet-close:hover, .search-close:hover, .work-modal-close:hover { color: var(--color-text); }
+.btn-icon, .sheet-close, .search-close, .dialog-close { appearance: none; -webkit-appearance: none; padding: var(--space-1); color: var(--color-text-muted); background: none; border: none; cursor: pointer; text-decoration: none; transition: color var(--duration-ui) var(--ease-ui); }
+.btn-icon:hover, .sheet-close:hover, .search-close:hover, .dialog-close:hover { color: var(--color-text); }
 
 /* Tag variants ─ quiet is a grey pill (a link to a search, like Uses or Analog). rec is the recommended yellow pill. */
 .tag-quiet, .tag-rec { font-weight: var(--weight-normal); }
@@ -93,3 +93,21 @@ a.tag-rec:hover { background: color-mix(in srgb, var(--color-recommend) 20%, tra
 
 /* Focus ─ one ring for anything a keyboard can land on. It shows for keyboard users only, never after a mouse click. */
 :focus-visible { outline: var(--line-strong) solid var(--color-accent); outline-offset: 2px; }
+
+/* Dialog: Contact, Post Cards, Work and the SketchBook viewer. A backdrop, a panel with a close button in its
+   corner, then a title, a line or two, an optional short form and its thanks. Behaviour is dialog.js; a form one is
+   partials/dialog.html. A place that needs a different panel gives it a second class (.sk-modal). */
+.dialog-backdrop { position: fixed; inset: 0; z-index: var(--z-dialog); display: flex; align-items: center; justify-content: center; padding: var(--space-6); background: var(--color-overlay); }
+.dialog-backdrop[hidden] { display: none; }
+.dialog { position: relative; width: 100%; max-width: 440px; padding: var(--space-6); background: var(--color-bg); border: var(--line) solid var(--color-border); border-radius: var(--r); box-shadow: var(--shadow-4); }
+.dialog-close { position: absolute; top: var(--space-3); right: var(--space-3); }
+.dialog-title { font-size: var(--text-lg); color: var(--color-text); margin: 0 var(--space-8) var(--space-2) 0; }
+.dialog-copy { margin-bottom: var(--space-4); }
+.dialog-copy:last-child { margin-bottom: 0; }
+.dialog-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.dialog-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.dialog-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
+.dialog-optional { font-weight: var(--weight-normal); color: var(--color-text-muted); }
+.dialog-hint { margin: calc(-1 * var(--space-1)) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); text-align: center; }
+.dialog-hint a { color: var(--color-text); }
+.dialog-form[hidden], .dialog-hint[hidden], .dialog-title[hidden], .dialog-copy[hidden], [data-dialog-done][hidden] { display: none; }

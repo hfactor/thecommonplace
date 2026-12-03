@@ -5,7 +5,7 @@
 {{- /* Every type that makes dated entries from a folder of files: the logs and the lists, except the ones read below
        (Uses from its data file), the Lists page and the retired Life Logs */ -}}
 {{- $sections := slice -}}
-{{- range hugo.Data.types }}{{ if and (in (slice "log" "list") .kind) (not (in (slice "lifelog" "lists" "uses") .id)) }}{{ $sections = $sections | append .id }}{{ end }}{{ end -}}
+{{- range hugo.Data.types }}{{ if and (in (slice "log" "list") .kind) (not (in (slice "lifelog" "views" "uses") .id)) }}{{ $sections = $sections | append .id }}{{ end }}{{ end -}}
 {{- range $sections -}}
   {{- $dir := printf "content/%s" . -}}
   {{- range os.ReadDir $dir -}}

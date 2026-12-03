@@ -1,42 +1,5 @@
 {{ define "main" }}
-{{- $projectsPage := .Site.GetPage "/projects" -}}
-{{ partial "page-title.html" (dict "cur" .RelPermalink) }}
-{{ partial "readable-open.html" (dict "extraClass" "page-modal") }}
-
-      <div class="sp-header">
-        <a class="back-link" href="{{ $projectsPage.RelPermalink }}">&larr; All Projects</a>
-        <h1 class="page-title">{{ .Title }}</h1>
-
-        <div class="sp-meta-row">
-          <span class="sp-meta-left">
-            <span class="sp-meta-date">{{ .Date | dateFormat "2006" }}</span>
-            {{- with .Params.collaborators -}}
-            with
-            {{- range . -}}
-              {{- $src := "" -}}
-              {{- if .image -}}{{- $src = .image -}}{{- else if .github -}}{{- $src = printf "https://github.com/%s.png?size=64" .github -}}{{- end -}}
-              {{- if $src -}}
-                {{- if .github -}}
-                <a class="people-badge" href="https://github.com/{{ .github }}" target="_blank" rel="noopener"><img class="people-avatar people-avatar--sm" src="{{ $src }}" alt="{{ .name }}" loading="lazy"><span class="people-tip">{{ .name }}</span></a>
-                {{- else -}}
-                <span class="people-badge people-badge-plain"><img class="people-avatar people-avatar--sm" src="{{ $src }}" alt="{{ .name }}" loading="lazy"><span class="people-tip">{{ .name }}</span></span>
-                {{- end -}}
-              {{- end -}}
-            {{- end -}}
-            {{- end -}}
-            {{- if .Params.href -}}
-            {{- $parsed := urls.Parse .Params.href -}}
-            <span style="opacity:0.4">·</span> <a class="sp-proj-url" href="{{ .Params.href }}" target="_blank" rel="noopener">{{ $parsed.Host }} {{ partial "icon.html" (dict "name" "ext" "class" "icon-sm") }}</a>
-            {{- end -}}
-          </span>
-        </div>
-      </div>
-
-      {{- with .Params.cover -}}
-      <div class="proj-sp-cover"><img src="{{ . }}" alt="{{ $.Title }}"></div>
-      {{- end -}}
-
-      <div class="sp-text">{{ .Content }}</div>
-
-{{ partial "readable-close.html" (dict "page" .) }}
+{{ partial "entry-page.html" . }}
 {{ end }}
+
+{{ define "sheet" }}{{ end }}

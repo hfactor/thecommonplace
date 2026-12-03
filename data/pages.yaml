@@ -2,12 +2,16 @@
 # One line per page: a title and the page's address. Add or remove lines to change what the Index shows.
 - title: About
   url: /about/
+- title: Antilibrary
+  url: /antilibrary/
 - title: Colophon
   url: /colophon/
 - title: Contact
   url: /contact/
 - title: Now
   url: /now/
+- title: Post Cards
+  url: /post-cards/
 - title: Sitemap
   url: /sitemap/
 - title: SketchBook

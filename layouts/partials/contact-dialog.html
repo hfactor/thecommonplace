@@ -1,29 +1,17 @@
-{{- /* The Contact dialog, opened by any link to /contact/ (the Connect menu, the About page) and over the home page at that address. Its behaviour is contact.js; the message goes to the same Apps Script as the Work inquiry (config.toml, params.inquiryDeployment). */ -}}
-<div class="work-modal-backdrop" id="contactBackdrop" data-deployment="{{ site.Params.inquiryDeployment }}" data-home="{{ site.Title }} - {{ site.Params.tagline }}" hidden>
-  <div class="work-modal" role="dialog" aria-modal="true" aria-labelledby="contactLabel">
-    <button type="button" class="work-modal-close" id="contactClose" aria-label="Close">
-      {{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}
-    </button>
-    <div class="wm-body">
-      <h2 class="wm-title" id="contactLabel" data-contact-intro>Contact</h2>
-      <p class="wm-copy" data-contact-intro>Say hello, ask something or share an idea. I'll reply to the email you leave.</p>
-      <form class="wm-form" id="contactForm">
-        <label class="wm-field">
-          <span class="wm-label">Email</span>
-          <input type="email" class="input" id="contactEmail" autocomplete="email" placeholder="you@example.com" required>
-        </label>
-        <label class="wm-field">
-          <span class="wm-label">Message</span>
-          <textarea class="input" id="contactMessage" rows="4" placeholder="Your message" required></textarea>
-        </label>
-        <input type="text" name="hp_check" id="contactCompany" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
-        <button type="submit" class="btn btn-primary" id="contactSubmit">Send message</button>
-        <p class="wm-hint" id="contactHint" hidden></p>
-      </form>
-      <div id="contactDone" role="status" hidden>
-        <h3 class="wm-title">Thanks, got it.</h3>
-        <p class="wm-copy">I'll reply to the email you shared.</p>
-      </div>
-    </div>
-  </div>
-</div>
+{{- /* The Contact dialog, opened by any link to /contact/ (the Connect menu, the About page) and over the home page at that
+       address. The message goes to the same Apps Script as the Work inquiry (config.toml, params.inquiryDeployment). */ -}}
+{{ partial "dialog.html" (dict
+  "id" "contactDialog"
+  "title" "Contact"
+  "copy" "Say hello, ask something or share an idea. I'll reply to the email you leave."
+  "fields" (slice
+    (dict "name" "email" "label" "Email" "type" "email" "placeholder" "you@example.com" "autocomplete" "email" "required" true)
+    (dict "name" "message" "label" "Message" "type" "textarea" "rows" 4 "placeholder" "Your message" "required" true))
+  "submit" "Send message"
+  "done" (dict "title" "Thanks, got it." "copy" "I'll reply to the email you shared.")
+  "endpoint" site.Params.inquiryDeployment
+  "about" "Contact"
+  "links" "/contact/ #contact"
+  "path" "/contact/"
+  "home" (printf "%s - %s" site.Title site.Params.tagline)
+) }}

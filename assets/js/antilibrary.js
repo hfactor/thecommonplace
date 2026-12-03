@@ -59,11 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const title = log
       ? `<a class="al-title" href="${escapeHTML(log)}">${label}${extIcon()}</a>`
       : isLink && own
-        ? `<a class="al-title" href="${escapeHTML(own)}" target="_blank" rel="noopener nofollow">${label}${extIcon()}</a>`
+        ? `<a class="al-title" href="${escapeHTML(withRef(own))}" target="_blank" rel="noopener nofollow">${label}${extIcon()}</a>`
         : `<span class="al-title">${label}</span>`;
     const name = escapeHTML(e.recommendedBy || '');
     const nameHTML = own && !isLink
-      ? `<a href="${escapeHTML(own)}" target="_blank" rel="noopener nofollow">${name}</a>`
+      ? `<a href="${escapeHTML(withRef(own))}" target="_blank" rel="noopener nofollow">${name}</a>`
       : name;
     const by = e.detail ? `<span class="al-by">${escapeHTML(e.detail)}</span>` : '';
     // found ("yes" in the sheet) switches the wording for things I came across myself.

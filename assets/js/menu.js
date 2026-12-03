@@ -1,6 +1,6 @@
 'use strict';
 
-// Every dropdown on the site (.pt-nav: the bottom bar's menus, the Personal Websites filter) opens and closes the same way.
+// Every dropdown on the site (.pt-nav: the bottom bar's menus) opens and closes the same way.
 // One set of listeners for all of them: a click on a button toggles its menu, a click anywhere else or Escape closes any that is open,
 // and choosing an item inside a menu closes it.
 (function () {

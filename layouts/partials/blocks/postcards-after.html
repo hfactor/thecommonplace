@@ -1,0 +1,13 @@
+{{- /* The Send me one dialog. Addresses go to their own Apps Script (scripts/postcard-address-apps-script.gs.js). */ -}}
+{{ partial "dialog.html" (dict
+  "id" "pcDialog"
+  "title" "Want a postcard?"
+  "copy" "Share your postal address and I'll send one from the next post office I find. Only I see it, and it's never shared."
+  "fields" (slice
+    (dict "name" "name" "label" "Name" "autocomplete" "name" "required" true)
+    (dict "name" "address" "label" "Postal address" "type" "textarea" "rows" 4 "autocomplete" "street-address" "placeholder" "House, street, city, PIN or postal code, country" "required" true)
+    (dict "name" "email" "label" "Email" "type" "email" "autocomplete" "email" "optional" true))
+  "submit" "Send address"
+  "done" (dict "title" "Thanks, got it." "copy" "A postcard is on its way, eventually. Let me know when it arrives.")
+  "endpoint" "AKfycbw8w0ZbBQEg2oRyGD007mFmguKGacIR4KUU5uOFQYlXdyoQ-8S9B-wTzXqQmS68-IrWdg"
+) }}

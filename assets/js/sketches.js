@@ -1,19 +1,15 @@
 'use strict';
 
-// The SketchBook page: a sketch that belongs to no scene opens large in a dialog (the same dialog parts as Contact).
+// The SketchBook page: a sketch that belongs to no scene opens large in a dialog. Opening and closing are dialog.js.
 document.addEventListener('DOMContentLoaded', () => {
   const backdrop = document.getElementById('skBackdrop');
   if (!backdrop) return;
   const large = document.getElementById('skLarge');
-  let opener = null;
-  const close = () => { backdrop.hidden = true; large.removeAttribute('src'); if (opener && opener.focus) opener.focus(); };
   document.addEventListener('click', e => {
     const b = e.target.closest('.sk-open');
     if (!b) return;
-    opener = b; large.src = b.dataset.src; backdrop.hidden = false;
-    document.getElementById('skClose').focus();
+    large.src = b.dataset.src;
+    Dialog.open('skBackdrop', b);
   });
-  document.getElementById('skClose').addEventListener('click', close);
-  backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !backdrop.hidden) close(); });
+  backdrop.addEventListener('dialog:close', () => large.removeAttribute('src'));
 });

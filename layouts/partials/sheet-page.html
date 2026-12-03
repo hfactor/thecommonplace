@@ -1,0 +1,20 @@
+{{- /* The address of one entry that opens as a sheet (Reading, Bookmarks, Watching): its section's cards behind and the
+       sheet open on top. The entry is the same record the cards are drawn from (feed-months.html), so its fields are written
+       once. Use it as the "main" of the type's single.html, and sheet-entry.html as its "sheet". */ -}}
+{{- $type := .Section -}}
+{{- $self := partial "sheet-self.html" . -}}
+<div class="app">
+{{ partial "page-nav.html" (dict "page" . "ctx" $type) }}
+<main class="content content--feed">
+  <div id="cardView"><div id="cvTrack"></div></div>
+  <div id="lView"></div>
+</main>
+{{ partial "site-footer.html" . }}
+</div>
+<script>
+window.__LISTING__ = { type: {{ $type }}, filters: {}, cardsOnly: true };
+{{- with $self }}
+window.__SELF_ENTRY__ = {{ . | jsonify | safeJS }};
+{{- end }}
+window.__DATA_URL__ = "{{ printf "%s/data.json" $type | relURL }}";
+</script>

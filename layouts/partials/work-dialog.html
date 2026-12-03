@@ -1,0 +1,21 @@
+{{- /* The Work dialog: ask about a role that is not public, or use the password. Opened by each role's Inquire button
+       (data-about says which role). The password gate's script is in work/list.html. */ -}}
+{{ partial "dialog.html" (dict
+  "id" "workDialog"
+  "title" "Ask about this work"
+  "copy" "Most of my work isn't public. Share your email and I'll write back, or use the password if you have one."
+  "fields" (slice
+    (dict "name" "email" "label" "Work email" "type" "email" "placeholder" "you@company.com" "autocomplete" "email" "required" true)
+    (dict "name" "message" "label" "Message" "type" "textarea" "rows" 3 "placeholder" "What would you like to know?" "optional" true))
+  "submit" "Send message"
+  "done" (dict "title" "Got it." "copy" "I'll write back soon.")
+  "endpoint" site.Params.inquiryDeployment
+  "after" `<div class="work-gate" data-dialog-intro>
+        <button type="button" class="btn btn-link" id="workGateToggle" aria-expanded="false">Have a password?</button>
+        <form class="work-gate-row" id="workGateForm" hidden>
+          <input type="password" class="input" id="workGatePassword" placeholder="Password" autocomplete="off" aria-label="Password">
+          <button type="submit" class="btn btn-ghost work-gate-submit">View</button>
+        </form>
+        <p class="dialog-hint" id="workGateError" role="alert" hidden>Wrong password.</p>
+      </div>`
+) }}

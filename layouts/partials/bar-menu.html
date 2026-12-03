@@ -9,7 +9,7 @@
   </button>
   <div class="pt-nav-menu sf-nav-menu" id="{{ .id }}" aria-hidden="true">
     {{- range .items }}
-    <a class="pt-nav-link{{ if .active }} pt-nav-link--active{{ end }}{{ with .class }} {{ . }}{{ end }}" href="{{ .url }}">{{ .label }}{{ if isset . "count" }} <span class="mark">{{ .count }}</span>{{ end }}</a>
+    <a class="pt-nav-link{{ if .active }} pt-nav-link--active{{ end }}{{ with .class }} {{ . }}{{ end }}" href="{{ partial "ref-url.html" .url }}">{{ .label }}{{ if isset . "count" }} <span class="mark">{{ .count }}</span>{{ end }}</a>
     {{- end }}
   </div>
 </div>

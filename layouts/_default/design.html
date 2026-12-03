@@ -77,16 +77,13 @@
     {{- range hugo.Data.pages }}
     <li><a href="{{ .url | relURL }}">{{ .title }}</a><code>{{ .url }}</code></li>
     {{- end }}
-    {{- range where hugo.Data.lists "kind" "page" }}
-    <li><a href="{{ .url | relURL }}">{{ .title }}</a><code>{{ .url }}</code></li>
-    {{- end }}
     <li><a href="{{ "work/" | relURL }}">Work</a><code>/work/</code></li>
     <li><a href="{{ "404.html" | relURL }}">404</a><code>/404.html</code></li>
   </ul>
   <h3>Sections</h3>
   <ul class="ds-pages">
     <li><a href="{{ "everything/" | relURL }}">Everything</a><code>/everything/</code></li>
-    {{- range hugo.Data.types }}{{ if not (in (slice "pages" "lists") .id) }}
+    {{- range hugo.Data.types }}{{ if not (in (slice "pages" "views") .id) }}
     <li><a href="{{ printf "%s/" .id | relURL }}">{{ .label }}</a><code>/{{ .id }}/</code></li>
     {{- end }}{{ end }}
   </ul>

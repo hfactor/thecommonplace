@@ -118,28 +118,33 @@
 .card-poster .card-rec { z-index: 3; }
 
 /* ── Coffee label (Coffee) ───────────────────────
-   A roaster is a bag label, set the way roasters set them: a long landscape label, a ruled table, flat colour, dark ink, and a
-   generous margin all round so it reads as print, not as a box. Every label is the same size, so a long name is set smaller instead
-   of growing the label. Row one is the name (condensed capitals) and the region, row two the date, row three the website; the keys
-   (REGION, DATE, WEB) are small and quiet and the values line up. The top right of row one is kept clear for the site's Recommended
-   ribbon, which is inside the label and moves with it. It floats above the page: its shadow falls to the lower right, this object's own
-   (the rest of the site's fall to the lower left). Three colours (objects.css), one per roaster. */
-.card-label { position: relative; display: grid; grid-template-rows: 1.5fr 1fr 1fr; width: 100%; aspect-ratio: 7 / 3; padding: var(--space-4) var(--space-6); color: var(--color-label-ink); background: var(--label-color, var(--color-label-1)); border-radius: var(--r-xxs); box-shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 30%, transparent), 8px 12px 22px color-mix(in srgb, var(--color-shade) 40%, transparent); transition: transform var(--duration-ui), box-shadow var(--duration-ui); }
-.card:hover .card-label, .card.kb-active .card-label { transform: scale(1.03); box-shadow: 3px 5px 4px color-mix(in srgb, var(--color-shade) 28%, transparent), 12px 18px 30px color-mix(in srgb, var(--color-shade) 40%, transparent); }
-.cl-row { display: grid; grid-template-columns: var(--space-8) 1fr; column-gap: var(--space-1); align-items: center; min-width: 0; }
-.cl-row { position: relative; }
-/* The rules are printed ink, not drawn lines: lighter than the type, and broken here and there where the ink did not take */
+   A coffee is a bag label, set the way roasters set them: a landscape label (2 to 1), flat colour, dark ink, and a generous margin
+   all round so it reads as print, not as a box. Every label is the same size, so a long name is set smaller instead of growing
+   the label. From the top: the roaster, small; the coffee's name, large; where it was grown, its process and roast on one line;
+   then a printed rule and the brewing methods. The top right is kept clear for the site's Recommended ribbon, inside the label.
+   It floats above the page: its shadow falls to the lower right, this object's own. Three colours (objects.css), one per roaster. */
+.card-label { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; align-content: start; row-gap: var(--space-1); width: 100%; aspect-ratio: 2 / 1; padding: var(--space-4) var(--space-6); color: var(--color-label-ink); background: var(--label-color, var(--color-label-1)); border-radius: var(--r-xxs); box-shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 30%, transparent), 8px 12px 22px color-mix(in srgb, var(--color-shade) 40%, transparent); transition: scale var(--duration-ui), box-shadow var(--duration-ui); }
+.card:hover .card-label, .card.kb-active .card-label { scale: 1.03; box-shadow: 3px 5px 4px color-mix(in srgb, var(--color-shade) 28%, transparent), 12px 18px 30px color-mix(in srgb, var(--color-shade) 40%, transparent); }
+/* The rule is printed ink, not a drawn line: lighter than the type, and broken here and there where the ink did not take */
 .card-label { --label-rule: color-mix(in srgb, var(--color-label-ink) 55%, transparent); }
-.cl-row + .cl-row::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--line); background: linear-gradient(90deg, var(--label-rule) 0 21%, transparent 21% 22.2%, var(--label-rule) 22.2% 58%, transparent 58% 58.8%, var(--label-rule) 58.8% 100%); }
-.cl-row + .cl-row + .cl-row::before { background: linear-gradient(90deg, var(--label-rule) 0 36%, transparent 36% 37.4%, var(--label-rule) 37.4% 81%, transparent 81% 82%, var(--label-rule) 82% 100%); }
-.cl-row--head { grid-template-columns: 3fr 2fr; column-gap: var(--space-2); }
-.cl-name { min-width: 0; font-family: var(--font-display); font-stretch: 75%; font-size: var(--cl-name-size, var(--text-base)); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-display); text-transform: uppercase; }
-.cl-side { position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--space-half); align-self: stretch; padding-left: var(--space-2); padding-right: var(--space-4); }
-.cl-side::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--line); background: linear-gradient(180deg, var(--label-rule) 0 64%, transparent 64% 68%, var(--label-rule) 68% 100%); }
-.cl-key { font-size: var(--text-micro); font-weight: var(--weight-normal); letter-spacing: var(--tracking-wide); line-height: var(--lh-display); text-transform: uppercase; opacity: var(--opacity-faint); }
-.cl-val { font-family: var(--font-display); font-stretch: 75%; font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-tight); text-transform: uppercase; }
-.cl-val--small { font-variant-numeric: tabular-nums; }
+.cl-brand { padding-right: var(--space-10); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); line-height: var(--lh-tight); text-transform: uppercase; opacity: var(--opacity-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-name { align-self: center; min-width: 0; padding-right: var(--space-6); font-family: var(--font-display); font-size: var(--cl-name-size, var(--text-lg)); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-display); text-transform: uppercase; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cl-facts { font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-tight); text-transform: uppercase; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* up to two lines, so the origin is read in full */
 .card-label .card-rec { top: 0; left: auto; right: var(--space-4); }
+/* The brewing methods: the five, always in the same order, drawn thin at 20px. Tried in ink, not tried faint, and a small
+   filled star on the upper right of a recommended one (the site's mark for recommended). */
+.cl-brews { position: relative; display: flex; align-items: center; gap: var(--space-2); padding-top: var(--space-2); }
+.cl-brews::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--line); background: linear-gradient(90deg, var(--label-rule) 0 36%, transparent 36% 37.4%, var(--label-rule) 37.4% 81%, transparent 81% 82%, var(--label-rule) 82% 100%); }
+.cl-brew-set { display: flex; gap: var(--space-2); }
+.cl-brew { position: relative; display: flex; align-items: center; justify-content: center; width: calc(var(--space-6) + var(--space-1)); height: calc(var(--space-6) + var(--space-1)); opacity: var(--opacity-faint); }
+.cl-brew .icon { width: var(--size-badge); height: var(--size-badge); stroke-width: var(--line); }
+.cl-brew.is-tried { opacity: 1; }
+.cl-brew .cl-star { position: absolute; top: 0; right: 0; width: var(--size-icon-sm); height: var(--size-icon-sm); fill: currentColor; stroke: none; }
+/* The label is a link out (the coffee's page or its roaster's site): on hover it darkens and an arrow sits in its middle */
+.cl-go { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: color-mix(in srgb, var(--color-shade) 45%, transparent); opacity: 0; transition: opacity var(--duration-ui); }
+.cl-go-mark { display: flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control); border-radius: var(--r-round); color: var(--color-text); background: var(--color-bg); box-shadow: var(--shadow-2); }
+.card:hover .cl-go, .card:focus-visible .cl-go { opacity: 1; }
+.card[data-type="coffee"] { color: inherit; text-decoration: none; }
 
 /* ── Bookmark card ───────────────────────────────── */
 .card[data-type="bookmarks"] { width: 210px; }
@@ -176,31 +181,13 @@
 
 /* ── Gallery/product cards + cv-items size overrides (merged from pages.css) ── */
 
-/* ── Gallery card (uses + projects — cal columns and gallery grid) ────────── */
-.gc {
-  display: flex; flex-direction: column;
-  text-decoration: none; color: inherit; cursor: pointer;
-  background: var(--color-surface); border-radius: var(--r);
-  overflow: hidden; position: relative;
-  margin-bottom: var(--space-4);
-}
-
+/* ── Uses: a product standing on the page ────────────────────────────────── */
+.gc { position: relative; display: flex; flex-direction: column; color: inherit; cursor: pointer; }
 .gc-img-wrap { overflow: hidden; flex-shrink: 0; }
-.gc[data-type="uses"] .gc-img-wrap { aspect-ratio: 1; padding: 10%; }
-
-.gc-img { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; transition: transform var(--duration-ui) var(--ease-ui); }
+.gc-img { width: 100%; height: 100%; display: block; object-fit: contain; mix-blend-mode: multiply; transition: transform var(--duration-ui) var(--ease-ui); }
 [data-theme="ink"] .gc-img { mix-blend-mode: screen; }
-.gc[data-type="uses"] .gc-img { object-fit: contain; }
 .gc:hover .gc-img { transform: scale(1.05); }
 .gc-img-blank { width: 100%; height: 100%; background: var(--color-surface); border-radius: var(--r-sm); }
-
-.gc-body { padding: var(--space-2) var(--space-3) var(--space-3); display: flex; flex-direction: column; gap: var(--space-half); font-size: var(--text-sm); }
-.gc-title { font-weight: var(--weight-normal); color: var(--color-text); line-height: var(--lh-tight); transition: color var(--duration-ui); }
-.gc-meta  { color: var(--color-text-muted); }
-.gc-tagline { color: var(--color-text-muted); line-height: var(--lh-relaxed); }
-.gc-title-row { display: flex; align-items: baseline; gap: var(--space-1); }
-.gc-rec { color: var(--color-text-muted); flex-shrink: 0; line-height: 1; }
-
 
 /* Card sizes within cv-items */
 /* Books */
@@ -214,18 +201,12 @@
 .cv-items .card[data-type="bookmarks"] .bm-body  { flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .cv-items .card[data-type="bookmarks"] .bm-note  { -webkit-line-clamp: 3; }
 
-/* Floppy (projects) */
-.cv-items .floppy-card { width: var(--card-w-floppy); flex-shrink: 0; }
+/* Floppy (projects): no hover, it is only a link to the page */
+.cv-items .card[data-type="projects"] { display: block; width: var(--card-w-floppy); margin-bottom: 0; flex-shrink: 0; text-decoration: none; }
 
-/* Uses — the product on the page */
-.gc--uses { margin-bottom: 0; flex-shrink: 0; }
-.cv-items .gc.gc--uses { width: var(--card-w-product-wide); }
-.gc--uses[data-type="uses"] .gc-img-wrap { aspect-ratio: 1; padding: 4%; }
-.gc--uses:hover { opacity: 1; }
-
-/* Other gallery cards (non-uses) */
-.cv-items .gc            { width: var(--card-w-product); margin-bottom: 0; flex-shrink: 0; }
-.cv-items .gc:hover .gc-title { color: var(--color-accent); }
+/* Uses: the product on the page */
+.cv-items .card[data-type="uses"] { width: var(--card-w-product-wide); margin-bottom: 0; flex-shrink: 0; }
+.gc--uses .gc-img-wrap { aspect-ratio: 1; padding: 4%; }
 
 /* ── Scenes (photo pile) — a loose stack of 3-4 photos from an album,
    each keeping its own real aspect ratio (width/height: auto, capped
@@ -299,7 +280,6 @@
   background: var(--color-paper);
   border-radius: var(--r-xxs);
   box-shadow: var(--shadow-1);
-  transition: box-shadow var(--duration-ui);
 }
 .note-card-title {
   font-size: var(--text-base);
@@ -308,7 +288,7 @@
   text-align: center;
 }
 .cv-items .card:is([data-type="essays"], [data-type="notes"]) { width: var(--card-w-cover); margin-bottom: 0; flex-shrink: 0; text-decoration: none; }
-.card:hover .essay-card, .card:hover .note-card { box-shadow: var(--shadow-2); }
+.card:hover .essay-card { box-shadow: var(--shadow-2); }
 
 @media (max-width: 639px) {
   /* Phones: the note is cut to two smaller lines (three on wider screens). The
@@ -352,11 +332,6 @@
   cursor: pointer;
   padding-bottom: var(--space-3);
 }
-.floppy-card .floppy-tab {
-  transition: width var(--duration-ui) var(--ease-ui);
-}
-.floppy-card:hover .floppy-tab:first-child { width: 8%; }
-.floppy-card:hover .floppy-tab:last-child  { width: 38%; }
 
 /* Outer case */
 .floppy {
@@ -400,7 +375,6 @@
   border-radius: var(--r-sm);
   transition: background var(--duration-ui) var(--ease-ui);
 }
-.floppy-card:hover .floppy-rw { background: var(--color-floppy-shell-dark); }
 /* Divider strip between top and label */
 .floppy-divider {
   position: absolute;
@@ -486,24 +460,6 @@
   border-radius: var(--r-xxs);
   box-shadow: inset 0 1px 2px var(--color-floppy-shell-dark);
 }
-
-/* External link icon — top-right corner, appears on gc hover */
-.gc-ext-link {
-  position: absolute;
-  top: 6px; right: 6px;
-  width: var(--size-badge); height: var(--size-badge);
-  background: var(--color-overlay);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border-radius: var(--r-round);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--color-bg);
-  text-decoration: none;
-  opacity: var(--opacity-muted);
-  transition: opacity var(--duration-ui);
-  z-index: 1;
-}
-.gc:hover .gc-ext-link { opacity: 1; }
 
 /* ── Log view: how each type is drawn as an object ───────────────────────
    Book: standing at a slight tilt with a thick page edge. Bookmark: a hairline and a faint shadow that deepens on

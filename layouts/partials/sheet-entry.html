@@ -1,0 +1,52 @@
+{{- /* The sheet of one entry, drawn on the server so the address reads without scripts. The same shape as sheetHTML() in
+       sheet.js: the object, the title, the tags, the text, then the foot (the button out, and the full date linked to this
+       address). Only the object, the tags and the button's words differ by type. */ -}}
+{{- $p := . -}}
+{{- $t := $p.Section -}}
+{{- $e := partial "sheet-self.html" $p -}}
+{{- $title := or $e.localTitle $p.Title -}}
+{{- $out := or $p.Params.link $p.Params.href "" -}}
+{{- $label := index (dict "reading" "View book" "cinema" "View film" "bookmarks" "Visit page") $t -}}
+{{- $isRec := or (eq $p.Params.recommended true) (eq (lower (printf "%v" (default "" $p.Params.recommended))) "yes") -}}
+{{- $image := $p.Params.image | default "" -}}
+{{- $wide := in (slice "reading" "cinema") $t -}}
+{{- $tags := slice -}}
+{{- if eq $t "reading" }}{{ range split ($p.Params.author | default "") "," }}{{ with strings.TrimSpace . }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ $tags = $tags | append $p.Params.language $p.Params.genre }}{{ end -}}
+{{- if eq $t "cinema" }}{{ $tags = $tags | append $p.Params.language (printf "%v" (default "" $p.Params.year)) $p.Params.director }}{{ end -}}
+{{- if eq $t "bookmarks" }}{{ $tags = $tags | append $p.Params.category }}{{ end -}}
+{{- $shown := slice }}{{ range $tags }}{{ with . }}{{ $shown = $shown | append (printf "%v" .) }}{{ end }}{{ end -}}
+{{- $ext := partial "icon.html" (dict "name" "ext" "class" "icon-sm") -}}
+{{- $cover := cond (ne $image "") (printf `<img class="modal-cover-img" src="%s" alt="%s">` $image $title) `<div class="modal-cover-blank"></div>` -}}
+{{- $hit := "" -}}
+{{- $cls := "modal-book" -}}
+{{- if eq $t "reading" }}{{ $hit = printf `<div class="modal-book-3d"><div class="modal-book-pages"></div>%s<div class="modal-book-spine"></div></div>` $cover }}{{ end -}}
+{{- if eq $t "cinema" }}{{ $cls = "modal-book modal-poster" }}{{ $hit = printf `<div class="modal-poster-art">%s</div>` $cover }}{{ end -}}
+{{- if eq $t "bookmarks" }}{{ $cls = "modal-bm" }}{{ end -}}
+<div class="sheet-overlay open" id="sheetOverlay" onclick="closeSheetOutside(event)">
+  <div class="sheet{{ if $wide }} sheet--wide{{ end }}" id="sheet">
+    <button class="sheet-close" onclick="closeSheet()" aria-label="Close">{{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}</button>
+    <div class="sheet-inner" id="sheetInner">
+<div class="{{ $cls }}">
+  {{- if $hit }}
+  <div class="modal-cover-col">{{ if $out }}<a class="modal-cover-hit" href="{{ partial "ref-url.html" $out }}" target="_blank" rel="noopener" aria-label="{{ $label }}">{{ end }}{{ $hit | safeHTML }}{{ if $out }}</a>{{ end }}</div>
+  {{- else if eq $t "bookmarks" }}
+  <div class="modal-bm-bar"><div class="bm-dots"><span></span><span></span><span></span></div><span class="modal-bm-url">{{ $e.domain | default (replaceRE "^https?://([^/?#]+).*" "$1" $out) }}</span></div>
+  {{- end }}
+  <div class="modal-body-col">
+    <div class="modal-title">{{ $title }}</div>
+    {{- if or $shown (and $isRec (ne $t "bookmarks")) }}
+    <div class="modal-meta">
+      {{- range $shown }}{{ with . }}<a class="tag tag-pill tag-quiet" href="/{{ $t }}/?q={{ . | urlquery }}">{{ . }}</a>{{ end }}{{ end -}}
+      {{- if and $isRec (ne $t "bookmarks") }}<a class="tag tag-pill tag-rec" href="/{{ $t }}/?q=recommended">✦ Recommended</a>{{ end -}}
+    </div>
+    {{- end }}
+    {{- with $p.Content }}<div class="modal-body">{{ . }}</div>{{ end }}
+    <div class="modal-foot">
+      {{- if $out }}<a class="btn btn-primary" href="{{ partial "ref-url.html" $out }}" target="_blank" rel="noopener">{{ $ext | safeHTML }} {{ $label }}</a>{{ end -}}
+      {{- if not $p.Date.IsZero }}<a class="modal-date-inline" href="{{ $p.RelPermalink }}">{{ $p.Date | dateFormat "2 Jan, 2006" }}</a>{{ end }}
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+</div>

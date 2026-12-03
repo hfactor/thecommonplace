@@ -79,10 +79,10 @@
   ) -}}
 {{- end -}}
 
-{{- range hugo.Data.lists -}}
+{{- range hugo.Data.views -}}
   {{- $items = $items | append (dict
     "title"   .title
-    "type"    "lists"
+    "type"    "views"
     "date"    (time "2026-11-22")
     "extra"   .meta
     "permalink" .url

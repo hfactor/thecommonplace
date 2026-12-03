@@ -5,3 +5,26 @@
     list = "never"
   [cascade.target]
     path = "/design"
+
+# /compare/ (every modal and dialog side by side, with real entries) is for hugo server only too.
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "never"
+  [cascade.target]
+    path = "/compare"
+
+# Watching and Coffee have no entries yet, so their pages are not built in production (the addresses are 404s), and they stay
+# out of the menu. Delete these two blocks when each gets its first real entry.
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "never"
+  [cascade.target]
+    path = "/cinema"
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "never"
+  [cascade.target]
+    path = "/coffee"
