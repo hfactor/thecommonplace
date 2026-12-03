@@ -201,7 +201,6 @@ LABELS = {
     '--card-h-bookmark': 'The height of every bookmark',
     '--card-w-floppy': 'A project floppy disk',
     '--card-w-product-wide': 'A product on the page (Uses)',
-    '--card-w-text': 'A paragraph of an old life log',
     '--z-page': 'Anything raised inside a page: a sticky rail, a sticker, a tooltip',
     '--z-dialog': 'Menus and dialogs',
     '--z-sheet': 'The side sheet, above everything',

@@ -5,7 +5,7 @@
        Notes are evergreen — edited in place, no fixed "published"
        moment — so they're excluded here. A feed reader would otherwise
        re-surface the same note every time a typo gets fixed. Reading,
-       Bookmarks, Projects, and Life Logs are each a one-time dated entry,
+       Bookmarks and Projects are each a one-time dated entry,
        so they're the right shape for a feed.
 
        Section feeds (/reading/index.xml etc.) pass their own pages, title and
@@ -31,7 +31,6 @@
   {{- $pages = where $pages "Section" "!=" "notes" -}}
   {{- $pages = where $pages "Section" "!=" "articles" -}}
   {{- $pages = where $pages "Section" "!=" "newsletter" -}}
-  {{- $pages = where $pages "Section" "!=" "lifelog" -}}
   {{- $pages = where $pages "Section" "!=" "scenes" -}}
   {{- $scenes := where site.RegularPages "Section" "scenes" -}}
   {{- $pages = ($pages | union $scenes).ByDate.Reverse | first 50 -}}

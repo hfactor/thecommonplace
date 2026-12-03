@@ -79,7 +79,6 @@
   --card-h-bookmark:     190px;   /* the same for every bookmark */
   --card-w-floppy:       220px;   /* a project's floppy disk */
   --card-w-product-wide: 240px;   /* a product on the page (Uses) */
-  --card-w-text:         260px;   /* a paragraph of an old life log */
 
   /* ── Spacing · a 4px grid with one half step ────────
      padding, margin and gap use only these. Anything else is a width, a height or a position, not spacing. ── */
@@ -138,7 +137,6 @@
     --card-h-bookmark: 176px;
     --card-w-floppy: 140px;
     --card-w-product-wide: 190px;
-    --card-w-text: 220px;
   }
 }
 

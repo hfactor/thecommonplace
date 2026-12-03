@@ -1,11 +1,10 @@
 {{- /* A page for every year and month that has entries: /2026/ and /2026/11/. Pages made here cannot ask for the site's
-       entries, so the months are read from the dates in the same files layouts/partials/feed-months.html lists.
-       Life Logs are retired and make no month. */ -}}
+       entries, so the months are read from the dates in the same files layouts/partials/feed-months.html lists. */ -}}
 {{- $months := dict -}}
-{{- /* Every type that makes dated entries from a folder of files: the logs and the lists, except the ones read below
-       (Uses from its data file), the Lists page and the retired Life Logs */ -}}
+{{- /* Every type that makes dated entries from a folder of files: the logs and the lists, except Uses, read below from
+       its data file */ -}}
 {{- $sections := slice -}}
-{{- range hugo.Data.types }}{{ if and (in (slice "log" "list") .kind) (not (in (slice "lifelog" "views" "uses") .id)) }}{{ $sections = $sections | append .id }}{{ end }}{{ end -}}
+{{- range hugo.Data.types }}{{ if and (in (slice "log" "list") .kind) (ne .dated false) (ne .id "uses") }}{{ $sections = $sections | append .id }}{{ end }}{{ end -}}
 {{- range $sections -}}
   {{- $dir := printf "content/%s" . -}}
   {{- range os.ReadDir $dir -}}

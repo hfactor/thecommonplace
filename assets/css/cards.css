@@ -296,27 +296,6 @@
   .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 2; font-size: var(--text-xs); line-height: var(--lh-tight); }
 }
 
-/* ── Life Log paragraph (archive — plain text, no card chrome) ──── */
-.lg-para {
-  display: -webkit-box;
-  -webkit-line-clamp: 6;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  width: var(--card-w-text);
-  padding-left: var(--space-2);
-  font-size: var(--text-base);
-  color: var(--color-text-muted);
-  opacity: var(--opacity-muted);
-  line-height: var(--lh-display);
-  text-decoration: none;
-  transition: color var(--duration-ui), opacity var(--duration-ui);
-  -webkit-mask-image: linear-gradient(to bottom, black 25%, color-mix(in srgb, black 20%, transparent) 100%);
-  mask-image: linear-gradient(to bottom, black 25%, color-mix(in srgb, black 20%, transparent) 100%);
-}
-.lg-para:hover,
-.lg-para.kb-active { color: var(--color-text); opacity: 1; }
-.cv-items .lg-para { flex-shrink: 0; margin-bottom: 0; }
-
 /* ── Article and newsletter card — a 16:9 image, straight, with a shadow that deepens on hover ── */
 .card-article { display: block; border-radius: var(--r-xxs); overflow: hidden; box-shadow: var(--shadow-1); transition: box-shadow var(--duration-ui); cursor: pointer; }
 .card:hover .card-article { box-shadow: var(--shadow-2); }

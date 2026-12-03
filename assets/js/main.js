@@ -408,11 +408,6 @@ function cardHTML(e, idx) {
     return `<a class="card" data-type="essays" data-uid="${uid}" href="${e.permalink}" ${si}><div class="essay-card"><span class="essay-card-title">${e.title}</span></div></a>`;
   }
 
-  // ── lifelog (life log archive — plain text paragraph, no card chrome) ──
-  if (tmpl === 'lifelog') {
-    return `<a class="lg-para" data-type="lifelog" href="${e.permalink}" ${si}>${e.summary || ''}</a>`;
-  }
-
   // ── product: a Uses product, standing on the page and opening a sheet, or a Project, a floppy disk opening its page ──
   if (tmpl === 'product') {
     if (e.type === 'uses') {

@@ -1,6 +1,5 @@
-      {{- /* Everything built, in groups, A to Z inside each, from the data that builds it: the pages (pages.yaml, Work, the resume, Contact), every section (types.yaml, without the retired Life Logs), their category pages, the notes collections, the lists (lists.yaml), the years and the feeds.  A new page, type or list shows up here by itself. */ -}}
+      {{- /* Everything built, in groups, A to Z inside each, from the data that builds it: the pages (pages.yaml, the resume, Contact), every section (types.yaml), their category pages, the notes collections, the lists (lists.yaml), the years and the feeds.  A new page, type or list shows up here by itself. */ -}}
       {{- $rows := slice
-        (dict "title" "Work" "url" (relURL "work/") "kind" "Page")
         (dict "title" "Resume" "url" (relURL "resume/Hiran-Venugopalan-Resume.pdf") "kind" "Page")
         (dict "title" "Everything" "url" (relURL "everything/") "kind" "Section")
         (dict "title" "Site feed" "url" (relURL "feed.xml") "kind" "Feed")
@@ -9,7 +8,7 @@
         (dict "title" "Scenes feed" "url" (relURL "scenes/index.xml") "kind" "Feed")
       -}}
       {{- range hugo.Data.pages }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "Page") }}{{ end -}}
-      {{- range hugo.Data.types }}{{ if not (in (slice "pages" "lifelog" "views") .id) }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
+      {{- range hugo.Data.types }}{{ if not (in (slice "pages" "views") .id) }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
       {{- /* Category pages: the filtered pages under a section, named "Section · Category" */ -}}
       {{- range where (where site.Pages "Kind" "section") "Params.filters" "!=" nil -}}
         {{- $page := . -}}

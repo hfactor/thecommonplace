@@ -1,6 +1,6 @@
 ---
 title: Coffee
-description: "Coffee I have tasted, and who roasted it."
+description: "Coffee I have tasted, by roaster."
 layout: listing
 listingType: coffee
 outputs: ["HTML", "SectionData"]

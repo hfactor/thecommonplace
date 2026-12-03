@@ -58,15 +58,6 @@
     {{- end -}}
   {{- end -}}
 
-{{- else if eq $lt "lifelog" -}}
-  {{/* The newest entry lives exclusively at /now, not in this archive —
-       so 3 entries on disk show as 2 here. */}}
-  {{- $latest := partialCached "lifelog-latest.html" . "global" -}}
-  {{- range (where .Site.RegularPages "Section" "lifelog").ByDate.Reverse -}}
-    {{- $p := . -}}
-    {{- if ne $p.RelPermalink $latest.RelPermalink -}}{{- $pages = $pages | append $p -}}{{- end -}}
-  {{- end -}}
-
 {{- else if eq $lt "projects" -}}
   {{- range .Site.RegularPages.ByDate.Reverse -}}
     {{- $p := . -}}

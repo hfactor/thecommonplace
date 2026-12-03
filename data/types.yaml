@@ -1,16 +1,15 @@
 # Content types — drives the Explore panel navigation and JS rendering.
 # id:            URL slug and filter key
-# kind:          log (dated: Home shows only these) | list (evergreen, in its own section) | static (the static pages in
-#                the Index). Everything, the year and month pages and the Archive hold both logs and lists. Life Logs are
-#                a retired log.
+# kind:          log (dated: Home shows only these) | list (evergreen, in its own section) | view (the saved filters, a
+#                rule inside Everything, its Index only) | static (the static pages in the Index). Everything, the year
+#                and month pages and the Archive hold both logs and lists.
 # in_everything: whether this type's entries appear in the Everything feed
 # in_dropdown:   whether this type appears in the Explore/section dropdown
-#                (independent of in_everything — Life Logs is in the feed
-#                but not offered as a filter option)
 # card_template: named rendering template — book | browser | product | note | essay
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
 # group_by:      Grouping — month (the logs) | category (a list, by context) | none
+# dated:         false = the entries have no date that matters: they make no month and stay out of the year and month pages.
 # sort:          title = inside a group, A to Z. Left out, newest first.
 # index_group:   category = the Index groups by category (Notes). Left out, it is A to Z under a letter (Everything).
 #                The Index is only on Everything and Notes; every other page shows cards.
@@ -36,13 +35,15 @@
   group_by: category
 
 - id: coffee
-  kind: log
+  kind: list
   label: Coffee
   in_everything: true
   in_dropdown: true
   card_template: label
-  on_click: external   # no modal: the label opens the coffee's page, or its roaster's site
-  group_by: month
+  on_click: external   # no modal: the label opens the coffee's page
+  group_by: category   # by roaster
+  sort: title
+  dated: false         # when a coffee was tasted does not matter: no date, no month, not in the year and month pages
 
 - id: bookmarks
   kind: list
@@ -117,17 +118,8 @@
   on_click: page
   group_by: none
 
-- id: lifelog
-  kind: log
-  label: Life Logs
-  in_everything: false   # retired: its pages remain, listed nowhere else
-  in_dropdown: false
-  card_template: lifelog
-  on_click: page
-  group_by: month
-
 - id: views
-  kind: list
+  kind: view
   label: Views
   in_everything: true     # in the Everything Index only (indexOnly), never in its Log
   in_dropdown: false

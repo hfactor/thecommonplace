@@ -7,7 +7,6 @@ roast: "Medium dark"
 notes: "Cocoa, Caramel"
 tried: [indian-filter, cold-brew]
 best: []
-date: 2026-11-05
 link: "https://example.com/sample-house-blend"
 ---
 A made-up sample.

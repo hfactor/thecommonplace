@@ -53,8 +53,6 @@ ignoreFiles = [
     render = true
   [params.sections.work]
     render = true
-  [params.sections.lifelog]
-    render = true
   [params.sections.scenes]
     render = true
 

@@ -752,8 +752,8 @@
     "note": "",
     "sample": "<span style=\"line-height:var(--lh-display);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
     "defined": "<code>1.2</code>",
-    "used": "<b>20</b> <code>.cl-name</code>, <code>.bm-note</code>, <code>.lg-para</code>, <code>.floppy-tagline</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code>, <code>.btn</code>, <code>.tag</code> <span class=\"none\">+13 more</span> ",
-    "count": 20,
+    "used": "<b>19</b> <code>.cl-name</code>, <code>.bm-note</code>, <code>.floppy-tagline</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code>, <code>.btn</code>, <code>.tag</code>, <code>.cv-grouprow-name</code> <span class=\"none\">+12 more</span> ",
+    "count": 19,
     "short": "1.2"
    },
    {
@@ -824,8 +824,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-base);line-height:1.1\">Aa</span>",
     "defined": "<code>16px</code>",
-    "used": "<b>24</b> <code>.bm-title</code>, <code>.note-card-title</code>, <code>.lg-para</code>, <code>.input</code>, <code>.text</code>, <code>.text-short</code>, <code>.sf-icon-btn</code> <span class=\"none\">+17 more</span> ",
-    "count": 24,
+    "used": "<b>23</b> <code>.bm-title</code>, <code>.note-card-title</code>, <code>.input</code>, <code>.text</code>, <code>.text-short</code>, <code>.sf-icon-btn</code>, <code>html</code> <span class=\"none\">+16 more</span> ",
+    "count": 23,
     "short": "16px"
    },
    {
@@ -977,8 +977,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>61</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-brews</code>, <code>.cl-brew-set</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.lg-para</code> <span class=\"none\">+54 more</span> ",
-    "count": 61,
+    "used": "<b>60</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-brews</code>, <code>.cl-brew-set</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.floppy-label-body</code> <span class=\"none\">+53 more</span> ",
+    "count": 60,
     "short": "8px"
    },
    {
@@ -1148,8 +1148,8 @@
     "note": "Every change in the interface, like a hover or a menu opening",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>0.2s</code>",
-    "used": "<b>73</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-poster .card-ext</code>, <code>.card-label</code>, <code>.cl-go</code> <span class=\"none\">+66 more</span> ",
-    "count": 73,
+    "used": "<b>72</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-poster .card-ext</code>, <code>.card-label</code>, <code>.cl-go</code> <span class=\"none\">+65 more</span> ",
+    "count": 72,
     "short": "0.2s"
    },
    {
@@ -1202,8 +1202,8 @@
     "note": "Secondary icons and notes",
     "sample": "",
     "defined": "<code>0.6</code>",
-    "used": "<b>20</b> <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code>, <code>.lg-para</code>, <code>.btn:disabled</code> <span class=\"none\">+13 more</span> ",
-    "count": 20,
+    "used": "<b>19</b> <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code>, <code>.btn:disabled</code>, <code>:is(h1</code> <span class=\"none\">+12 more</span> ",
+    "count": 19,
     "short": "0.6"
    }
   ]
@@ -1369,15 +1369,6 @@
     "short": "240px"
    },
    {
-    "name": "--card-w-text",
-    "note": "A paragraph of an old life log",
-    "sample": "",
-    "defined": "all <code>260px</code><br>all <code>220px</code>",
-    "used": "<b>1</b> <code>.lg-para</code> ",
-    "count": 1,
-    "short": "260px"
-   },
-   {
     "name": "--z-page",
     "note": "Anything raised inside a page: a sticky rail, a sticker, a tooltip",
     "sample": "",
@@ -1472,8 +1463,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
     "defined": "light <code>#111111</code><br>dark <code>#ededed</code>",
-    "used": "<b>74</b> <code>[data-tooltip]::after</code>, <code>.cl-go-mark</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.note-card-title</code>, <code>.lg-para:hover</code> <span class=\"none\">+66 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 74,
+    "used": "<b>73</b> <code>[data-tooltip]::after</code>, <code>.cl-go-mark</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.note-card-title</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code> <span class=\"none\">+65 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 73,
     "short": ""
    },
    {
@@ -1481,8 +1472,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
     "defined": "light <code>#555555</code><br>dark <code>#aaaaaa</code>",
-    "used": "<b>78</b> <code>.bm-url</code>, <code>.bm-ext</code>, <code>.bm-note</code>, <code>.lg-para</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.btn-link</code> <span class=\"none\">+70 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 78,
+    "used": "<b>77</b> <code>.bm-url</code>, <code>.bm-ext</code>, <code>.bm-note</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.btn-link</code>, <code>.input::placeholder</code> <span class=\"none\">+69 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 77,
     "short": ""
    },
    {
