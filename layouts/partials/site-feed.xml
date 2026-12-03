@@ -1,8 +1,8 @@
 {{- /* One feed body, for the site feed (/feed.xml and /index.xml) and the section feeds (/reading/index.xml etc.).
        dict: selfURL (the feed's own address); a section feed also passes pages, title, link and description.
 
-       The site feed holds every log and list (data/types.yaml) except Notes, which are evergreen and edited in place,
-       and Coffee, left out for now. Static pages and Views are not entries. Uses comes from its data file.
+       The site feed holds the same types as Home (partials/new-types.html: every log and list except Notes and Coffee).
+       Static pages and Views are not entries. Uses comes from its data file.
 
        Every item reads the same way: the title is "Type: Title" (the type's name as the site shows it), the content
        is the entry's text, its image if it has one, then its links out. A [[wikilink]] reads as its plain words, and links and images inside are
@@ -14,11 +14,8 @@
 {{- $base := strings.TrimSuffix "/" site.BaseURL -}}
 
 {{- $labels := dict -}}
-{{- $ids := slice -}}
-{{- range hugo.Data.types -}}
-  {{- $labels = merge $labels (dict .id .label) -}}
-  {{- if and (in (slice "log" "list") .kind) (not (in (slice "notes" "coffee") .id)) -}}{{- $ids = $ids | append .id -}}{{- end -}}
-{{- end -}}
+{{- range hugo.Data.types -}}{{- $labels = merge $labels (dict .id .label) -}}{{- end -}}
+{{- $ids := partialCached "new-types.html" . "global" -}}
 
 {{- $pages := slice -}}
 {{- $section := isset . "pages" -}}

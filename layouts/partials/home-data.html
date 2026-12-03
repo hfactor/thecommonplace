@@ -1,13 +1,14 @@
-{{- /* What the home page carries: the latest 12 log entries, plus any entry their text links to with [[Title]] so those links
-       work. Everything else is a file of its own, fetched when the arrow asks for more. */ -}}
+{{- /* What the home page carries: every new entry (partials/new-types.html) of the latest 2 months that have any, plus any
+       entry their text links to with [[Title]] so those links work. Everything else is a file of its own, fetched when the
+       arrow asks for 2 more months. */ -}}
 {{- $feed := partialCached "feed-months.html" (dict "page" site.Home "lt" "") "all-entries" -}}
-{{- $logs := partialCached "log-types.html" . "global" -}}
+{{- $types := partialCached "new-types.html" . "global" -}}
 {{- $all := dict -}}
 {{- $keys := slice -}}
 {{- $total := 0 -}}
 {{- range $key, $entries := $feed -}}
   {{- if findRE `^\d{4}-\d{2}$` $key -}}
-    {{- with where $entries "type" "in" $logs -}}
+    {{- with where $entries "type" "in" $types -}}
       {{- $all = merge $all (dict $key .) -}}
       {{- $keys = $keys | append $key -}}
       {{- $total = add $total (len .) -}}
@@ -16,13 +17,9 @@
 {{- end -}}
 {{- $first := dict -}}
 {{- $own := slice -}}
-{{- range sort $keys "value" "desc" -}}
-  {{- $room := sub 12 (len $own) -}}
-  {{- if gt $room 0 -}}
-    {{- $some := first $room (sort (index $all .) "day" "desc") -}}
-    {{- $first = merge $first (dict . $some) -}}
-    {{- $own = $own | append $some -}}
-  {{- end -}}
+{{- range first 2 (sort $keys "value" "desc") -}}
+  {{- $first = merge $first (dict . (index $all .)) -}}
+  {{- $own = $own | append (index $all .) -}}
 {{- end -}}
 {{- $wanted := slice -}}
 {{- range $own -}}{{- range findRESubmatch `\[\[([^\]|]+)` (.content | default "") -}}{{- $wanted = $wanted | append (lower (index . 1 | htmlUnescape)) -}}{{- end -}}{{- end -}}
@@ -35,5 +32,5 @@
 const NEW_SINCE = "{{ (now.AddDate 0 0 -25).Format "2006-01-02" }}", NEW_UNTIL = "{{ now.Format "2006-01-02" }}";
 const DATA = {{ $first | jsonify | safeJS }};
 const LINKED = {{ $linked | jsonify | safeJS }};
-const MORE = { url: {{ $file.RelPermalink | jsonify | safeJS }}, total: {{ $total }} };
+const MORE = { url: {{ $file.RelPermalink | jsonify | safeJS }}, months: {{ len $keys }} };
 </script>

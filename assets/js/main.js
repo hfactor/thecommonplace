@@ -428,19 +428,17 @@ function cardHTML(e, idx) {
   return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="bm-card"><div class="bm-title">${e.title}</div></div></div>`;
 }
 
-// ── Home: the latest entries, a step at a time ───────────
-let shown = 0, fetching = null;
-const placed = new Set();   // what is already on the page, so entries of one day never repeat or go missing
+// ── Home: the latest months, a step (2 months) at a time ───────────
+let shown = 0, fetching = null;   // shown: how many months are on the page
 const isStepped = () => !!(typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.step) && !_urlQ && !_hasUrlF;
-const latestEntries = () => filteredKeys.filter(k => /^\d{4}-\d{2}$/.test(k))
-  .flatMap(k => (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day));
+const monthKeys = () => filteredKeys.filter(k => /^\d{4}-\d{2}$/.test(k));
+const monthEntries = keys => keys.flatMap(k => (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day));
 
 // Puts cards at the end of the page, each into its month's column, then the arrow while there is more to show
 function placeCards(track, list) {
   track.querySelector('.cv-more')?.remove();
   list.forEach((e, i) => {
     S[e.uid] = e;
-    placed.add(e.uid);
     let col = track.querySelector(`.cv-month[data-month="${e._ym}"]`);
     if (!col) {
       track.insertAdjacentHTML('beforeend', `<div class="cv-month" data-month="${e._ym}"><div class="cv-label">${kFull(e._ym)}</div><div class="cv-items"></div></div>`);
@@ -448,7 +446,7 @@ function placeCards(track, list) {
     }
     col.querySelector('.cv-items').insertAdjacentHTML('beforeend', cardHTML(e, i));
   });
-  if (typeof MORE !== 'undefined' && placed.size < MORE.total) {
+  if (typeof MORE !== 'undefined' && shown < MORE.months) {
     track.insertAdjacentHTML('beforeend', `<button type="button" class="cv-more" aria-label="Show more" data-tip="Show more">${icon('arrow-right')}</button>`);
     track.lastElementChild.addEventListener('click', addMore);
   }
@@ -469,9 +467,9 @@ function addMore() {
   const button = document.querySelector('.cv-more');
   if (button) button.disabled = true;
   fetchAll().then(() => {
-    const next = latestEntries().filter(e => !placed.has(e.uid)).slice(0, window.__LISTING__.step);
-    shown += next.length;
-    placeCards(document.getElementById('cvTrack'), next);
+    const keys = monthKeys().slice(shown, shown + window.__LISTING__.step);
+    shown += window.__LISTING__.step;
+    placeCards(document.getElementById('cvTrack'), monthEntries(keys));
   }).catch(() => { if (button) button.disabled = false; });
 }
 
@@ -643,12 +641,11 @@ function buildCardView() {
     return;
   }
 
-  // The home page shows the latest entries, a step at a time, under their month names; an arrow after the last adds the
-  // next step (addMore). A filtered address (?q=...) shows all that matches.
+  // The home page shows the latest months, a step at a time, under their month names; an arrow after the last adds the
+  // next 2 months (addMore). A filtered address (?q=...) shows all that matches.
   if (isStepped()) {
     track.innerHTML = '';
-    placed.clear();
-    const list = latestEntries().slice(0, shown);
+    const list = monthEntries(monthKeys().slice(0, shown));
     if (!list.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
     placeCards(track, list);
     return;
@@ -691,46 +688,37 @@ function buildCardView() {
   }
 
   const CUTOFF = 2022;
-  const homeLimit = (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.homeLimit) || 0;
-  const isHome = !!document.getElementById('cardView')?.classList.contains('cv-home');
 
   const recentKeys = filteredKeys.filter(k => parseInt(k.split('-')[0], 10) > CUTOFF);
   const oldKeys    = filteredKeys.filter(k => parseInt(k.split('-')[0], 10) <= CUTOFF);
 
-  let itemCount = 0;
   const jump = [];
   const months = recentKeys.map(key => {
-    if (homeLimit && isHome && itemCount >= homeLimit) return '';
-    let entries = (DATA[key] || [])
+    const entries = (DATA[key] || [])
       .filter(e => entryMatches(e))
       .sort((a, b) => b.day - a.day);
     if (!entries.length) return '';
-    if (homeLimit && isHome) {
-      entries = entries.slice(0, homeLimit - itemCount);
-    }
-    itemCount += entries.length;
     entries.forEach(e => { S[e.uid] = e; });
     const cards = entries.map((e, i) => cardHTML(e, i)).join('');
     jump.push([key, kFull(key), entries.length]);
     return `<div class="cv-month" data-group="${key}" data-label="${kFull(key)}"><div class="cv-label">${kFull(key)}</div><div class="cv-items">${cards}</div></div>`;
   }).filter(Boolean);
 
-  if (!isHome || !homeLimit) {
-    const oldEntries = oldKeys.flatMap(k =>
-      (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
-    );
-    if (oldEntries.length) {
-      oldEntries.forEach(e => { S[e.uid] = e; });
-      const cards = oldEntries.map((e, i) => cardHTML(e, i)).join('');
-      jump.push(['earlier', '2022 & Earlier', oldEntries.length]);
-      months.push(`<div class="cv-month" data-group="earlier" data-label="2022 & Earlier"><div class="cv-label">2022 & Earlier</div><div class="cv-items">${cards}</div></div>`);
-    }
+  // The years up to 2022, as one group
+  const oldEntries = oldKeys.flatMap(k =>
+    (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
+  );
+  if (oldEntries.length) {
+    oldEntries.forEach(e => { S[e.uid] = e; });
+    const cards = oldEntries.map((e, i) => cardHTML(e, i)).join('');
+    jump.push(['earlier', '2022 & Earlier', oldEntries.length]);
+    months.push(`<div class="cv-month" data-group="earlier" data-label="2022 & Earlier"><div class="cv-label">2022 & Earlier</div><div class="cv-items">${cards}</div></div>`);
   }
 
   track.innerHTML = months.length
     ? months.join('')
     : `<div class="cv-empty">${emptyState()}</div>`;
-  renderJump(isHome ? [] : jump);
+  renderJump(document.getElementById('cardView')?.classList.contains('cv-home') ? [] : jump);   // Home has no jump
 }
 
 // ── List view ─────────────────────────────────────────────

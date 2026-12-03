@@ -11,7 +11,7 @@
     "does": "The frame all three buttons share: shape, border, font and the press. It is never used on its own.",
     "sample": "<span class=\"none\">the frame, no sample</span>",
     "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>border: <b>var(--line) solid transparent</b><br>border-radius: <b>var(--r-sm)</b>",
-    "used": "404.html, Antilibrary, Index and Log views, Post Cards, Sheets, Work, archive.js, dialog.html, sheet-entry.html, work-dialog.html <span class=\"none\">(styled in panel.css, sheet.css, work.css)</span>"
+    "used": "404.html, Antilibrary, Index and Log views, Post Cards, Sheets, Work, archive.js, dialog.html, everything-page.html, sheet-entry.html, work-dialog.html <span class=\"none\">(styled in panel.css, sheet.css, work.css)</span>"
    },
    {
     "name": ".btn-primary",
@@ -139,7 +139,7 @@
     "does": "",
     "sample": "<svg class=\"icon icon-sm\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon-sm)</b>",
-    "used": "Index and Log views, Bar and theme, 404.html, bar-menu.html, sketchbook-after.html, dialog.html, entry-page.html, note-embed.html, search.html, section-page.html, sheet-entry.html, sheet.html, Work"
+    "used": "Index and Log views, Bar and theme, 404.html, bar-menu.html, sketchbook-after.html, dialog.html, entry-page.html, everything-page.html, note-embed.html, search.html, section-page.html, sheet-entry.html, sheet.html, Work"
    },
    {
     "name": ".title",
@@ -293,6 +293,15 @@
   "kind": "icon",
   "note": "The whole icon set, from data/icons.json. One style: a 16 by 16 grid, a 1.5px line, round ends, no fill, the colour of the text around it. Two sizes, 16 and small (12). Templates draw one with the icon partial, scripts with icon(name).",
   "rows": [
+   {
+    "name": "arrow-right",
+    "note": "",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   },
    {
     "name": "back",
     "note": "",
@@ -815,8 +824,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-sm);line-height:1.1\">Aa</span>",
     "defined": "<code>14px</code>",
-    "used": "<b>56</b> <code>[data-tooltip]::after</code>, <code>.bm-url</code>, <code>.bm-note</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.floppy-tagline</code>, <code>.btn</code> <span class=\"none\">+48 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 56,
+    "used": "<b>57</b> <code>[data-tooltip]::after</code>, <code>.bm-url</code>, <code>.bm-note</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.floppy-tagline</code>, <code>.btn</code> <span class=\"none\">+49 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 57,
     "short": "14px"
    },
    {
@@ -968,8 +977,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-1);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>4px</code>",
-    "used": "<b>37</b> <code>[data-tooltip]::after</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code>, <code>.bm-bar</code>, <code>.bm-dots</code>, <code>.bm-note a</code> <span class=\"none\">+30 more</span> ",
-    "count": 37,
+    "used": "<b>38</b> <code>[data-tooltip]::after</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code>, <code>.bm-bar</code>, <code>.bm-dots</code>, <code>.bm-note a</code> <span class=\"none\">+31 more</span> ",
+    "count": 38,
     "short": "4px"
    },
    {
@@ -977,8 +986,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>60</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-brews</code>, <code>.cl-brew-set</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.floppy-label-body</code> <span class=\"none\">+53 more</span> ",
-    "count": 60,
+    "used": "<b>61</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-brews</code>, <code>.cl-brew-set</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.floppy-label-body</code> <span class=\"none\">+54 more</span> ",
+    "count": 61,
     "short": "8px"
    },
    {
@@ -986,8 +995,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>56</b> <code>.bm-bar</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.dialog-close</code>, <code>.dialog-form</code> <span class=\"none\">+48 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 56,
+    "used": "<b>57</b> <code>.bm-bar</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.dialog-close</code>, <code>.dialog-form</code> <span class=\"none\">+49 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 57,
     "short": "12px"
    },
    {
@@ -995,8 +1004,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>56</b> <code>.card</code>, <code>.card-label</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code>, <code>.essay-card</code>, <code>.note-card</code> <span class=\"none\">+49 more</span> ",
-    "count": 56,
+    "used": "<b>57</b> <code>.card</code>, <code>.card-label</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code>, <code>.essay-card</code>, <code>.note-card</code> <span class=\"none\">+50 more</span> ",
+    "count": 57,
     "short": "16px"
    },
    {
@@ -1004,8 +1013,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>55</b> <code>.card-label</code>, <code>.cl-name</code>, <code>.cl-brew</code>, <code>.dialog-backdrop</code>, <code>.dialog</code>, <code>.page-nav</code>, <code>.site-footer</code> <span class=\"none\">+47 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 55,
+    "used": "<b>58</b> <code>.card-label</code>, <code>.cl-name</code>, <code>.cl-brew</code>, <code>.dialog-backdrop</code>, <code>.dialog</code>, <code>.page-nav</code>, <code>.site-footer</code> <span class=\"none\">+50 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 58,
     "short": "24px"
    },
    {
@@ -1013,8 +1022,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-8);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>32px</code>",
-    "used": "<b>44</b> <code>:is(h1</code>, <code>.dialog-title</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>.cv-more</code>, <code>#lView</code>, <code>.content--feed #cvTrack</code> <span class=\"none\">+34 more</span> <span class=\"none\">in compare.html, period-page.html, section-page.html</span>",
-    "count": 44,
+    "used": "<b>45</b> <code>:is(h1</code>, <code>.dialog-title</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>.cv-more</code>, <code>.home-intro</code>, <code>#lView</code> <span class=\"none\">+35 more</span> <span class=\"none\">in compare.html, period-page.html, section-page.html</span>",
+    "count": 45,
     "short": "32px"
    },
    {
@@ -1022,8 +1031,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-10);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>40px</code>",
-    "used": "<b>18</b> <code>.cl-brand</code>, <code>.cv-wheel-band</code>, <code>.cv-wheel</code>, <code>.cv-wheel button</code>, <code>.cv-more</code>, <code>.cv-more .icon</code>, <code>.cv-items</code> <span class=\"none\">+11 more</span> ",
-    "count": 18,
+    "used": "<b>19</b> <code>.cl-brand</code>, <code>.cv-wheel-band</code>, <code>.cv-wheel</code>, <code>.cv-wheel button</code>, <code>.cv-more</code>, <code>.cv-more .icon</code>, <code>.cv-items</code> <span class=\"none\">+12 more</span> ",
+    "count": 19,
     "short": "40px"
    },
    {
@@ -1031,8 +1040,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-12);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>48px</code>",
-    "used": "<b>6</b> <code>.cv-grouprow</code>, <code>.empty-state</code>, <code>.content--feed .cv-month</code>, <code>.notes-reading</code>, <code>.notes-reading:has(.work-header)</code> <span class=\"none\">in compare.html</span>",
-    "count": 6,
+    "used": "<b>7</b> <code>.cv-grouprow</code>, <code>.empty-state</code>, <code>.content--feed .cv-month</code>, <code>.home-intro</code>, <code>.notes-reading</code>, <code>.notes-reading:has(.work-header)</code> <span class=\"none\">in compare.html</span>",
+    "count": 7,
     "short": "48px"
    },
    {
@@ -1040,8 +1049,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-16);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>64px</code>",
-    "used": "<b>8</b> <code>.cv-jump</code>, <code>.cv-more</code>, <code>.content--feed:has(.cv-grouprow) #cvTrack</code>, <code>.content--feed:has(.cv-grouprow) .cv-month</code>, <code>.content--period #cvTrack</code>, <code>.pc-greeting .pc-msg</code>, <code>.work-intro</code> <span class=\"none\">+1 more</span> ",
-    "count": 8,
+    "used": "<b>10</b> <code>.cv-jump</code>, <code>.cv-more</code>, <code>.home-col</code>, <code>.home-avatar</code>, <code>.content--feed:has(.cv-grouprow) #cvTrack</code>, <code>.content--feed:has(.cv-grouprow) .cv-month</code>, <code>.content--period #cvTrack</code> <span class=\"none\">+3 more</span> ",
+    "count": 10,
     "short": "64px"
    }
   ]
@@ -1085,8 +1094,8 @@
     "note": "Pills and circles",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-round)\"></i>",
     "defined": "<code>999px</code>",
-    "used": "<b>21</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-go-mark</code>, <code>.bm-dots span</code>, <code>.tag-pill</code>, <code>.tag-dot::before</code>, <code>.btn-icon-round</code> <span class=\"none\">+14 more</span> ",
-    "count": 21,
+    "used": "<b>23</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-go-mark</code>, <code>.bm-dots span</code>, <code>.tag-pill</code>, <code>.tag-dot::before</code>, <code>.btn-icon-round</code> <span class=\"none\">+16 more</span> ",
+    "count": 23,
     "short": "999px"
    }
   ]
@@ -1148,8 +1157,8 @@
     "note": "Every change in the interface, like a hover or a menu opening",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>0.2s</code>",
-    "used": "<b>72</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-poster .card-ext</code>, <code>.card-label</code>, <code>.cl-go</code> <span class=\"none\">+65 more</span> ",
-    "count": 72,
+    "used": "<b>74</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-poster .card-ext</code>, <code>.card-label</code>, <code>.cl-go</code> <span class=\"none\">+67 more</span> ",
+    "count": 74,
     "short": "0.2s"
    },
    {
@@ -1202,8 +1211,8 @@
     "note": "Secondary icons and notes",
     "sample": "",
     "defined": "<code>0.6</code>",
-    "used": "<b>19</b> <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code>, <code>.btn:disabled</code>, <code>:is(h1</code> <span class=\"none\">+12 more</span> ",
-    "count": 19,
+    "used": "<b>20</b> <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code>, <code>.btn:disabled</code>, <code>:is(h1</code> <span class=\"none\">+13 more</span> ",
+    "count": 20,
     "short": "0.6"
    }
   ]
@@ -1454,8 +1463,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-surface)\"></i>",
     "defined": "light <code>#f5f5f5</code><br>dark <code>#1f1f1f</code>",
-    "used": "<b>34</b> <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-poster-blank</code>, <code>.bm-card</code>, <code>.bm-bar</code>, <code>.bm-url</code>, <code>.gc-img-blank</code> <span class=\"none\">+27 more</span> ",
-    "count": 34,
+    "used": "<b>35</b> <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-poster-blank</code>, <code>.bm-card</code>, <code>.bm-bar</code>, <code>.bm-url</code>, <code>.gc-img-blank</code> <span class=\"none\">+28 more</span> ",
+    "count": 35,
     "short": ""
    },
    {
@@ -1463,8 +1472,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
     "defined": "light <code>#111111</code><br>dark <code>#ededed</code>",
-    "used": "<b>73</b> <code>[data-tooltip]::after</code>, <code>.cl-go-mark</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.note-card-title</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code> <span class=\"none\">+65 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 73,
+    "used": "<b>74</b> <code>[data-tooltip]::after</code>, <code>.cl-go-mark</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.note-card-title</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code> <span class=\"none\">+66 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 74,
     "short": ""
    },
    {
@@ -1472,8 +1481,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
     "defined": "light <code>#555555</code><br>dark <code>#aaaaaa</code>",
-    "used": "<b>77</b> <code>.bm-url</code>, <code>.bm-ext</code>, <code>.bm-note</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.btn-link</code>, <code>.input::placeholder</code> <span class=\"none\">+69 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 77,
+    "used": "<b>79</b> <code>.bm-url</code>, <code>.bm-ext</code>, <code>.bm-note</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.btn-link</code>, <code>.input::placeholder</code> <span class=\"none\">+71 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 79,
     "short": ""
    },
    {
@@ -1481,8 +1490,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
     "defined": "light <code>#e8e8e8</code><br>dark <code>#282828</code>",
-    "used": "<b>39</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.dialog</code> <span class=\"none\">+31 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 39,
+    "used": "<b>40</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.dialog</code> <span class=\"none\">+32 more</span> <span class=\"none\">in compare.html</span>",
+    "count": 40,
     "short": ""
    },
    {

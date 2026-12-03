@@ -131,6 +131,28 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   position: relative;   /* no z-index: it would make a stacking context and stop the Uses blend seeing the page */
 }
 
+/* ── Home: the intro is half a screen wide and the first thing in the cards' sideways scroll, so it moves away as you
+   scroll. A narrow column at its centre: the head drawing (as in the bar), the intro, the newsletter button, a closing line
+   and the contact button ── */
+.content--home #cardView { display: flex; }
+.home-intro { flex: 0 0 50vw; display: flex; align-items: center; justify-content: center; padding: 0 var(--space-8); }
+.home-col { width: 100%; max-width: calc(var(--space-16) * 6); }
+.home-avatar { width: var(--space-16); height: var(--space-16); margin-bottom: var(--space-6); }
+.home-avatar svg { display: block; width: 100%; height: 100%; }
+.home-action { margin-top: var(--space-6); }
+.home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* The sign-up is one soft pill: the field and the button sit inside it, on the surface colour, no box around the field */
+.home-subscribe { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); background: var(--color-surface); border: var(--line) solid transparent; border-radius: var(--r-round); transition: border-color var(--duration-ui); }
+.home-subscribe:focus-within { border-color: var(--color-border); }
+.home-email { flex: 1; min-width: 0; padding: 0; font-family: inherit; font-size: var(--text-sm); color: var(--color-text); background: none; border: 0; outline: none; }
+.home-email::placeholder { color: var(--color-text-muted); }
+.home-subscribe .home-send { border-radius: var(--r-round); }
+/* The arrow after the first paragraph, to About: quiet, the colour of the text, darker on hover */
+.home-col .sp-text a[href$="/about/"] { color: var(--color-text-muted); opacity: var(--opacity-muted); text-decoration: none; transition: opacity var(--duration-ui); }
+.home-col .sp-text a[href$="/about/"]:hover { opacity: 1; }
+.home-outro { margin-top: var(--space-10); }
+.content--home #cvTrack { flex-shrink: 0; padding-left: 0; }
+
 /* ── List view ────────────────────────────────────── */
 #lView { display: none; height: 100%; overflow-y: auto; padding: var(--space-8) max(var(--space-8), calc((100% - var(--content-w)) / 2)) var(--clear-bar); }
 
@@ -169,6 +191,10 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   .cv-grouprow { top: 0; left: 0; right: 0; gap: var(--space-8); padding: var(--space-3) var(--space-6); background: var(--color-bg); }
   .content--feed:has(.cv-grouprow) #cvTrack { padding-top: var(--space-16); }
   .content--feed:has(.cv-grouprow) .cv-month { scroll-margin-top: calc(var(--space-16) + var(--space-8)); }
+  /* Home on a phone: the intro sits above the cards, and the page scrolls down */
+  .content--home #cardView { flex-direction: column; }
+  .home-intro { flex: none; justify-content: flex-start; padding: var(--space-12) var(--space-6) 0; }
+  .home-col { max-width: none; }
   .cv-more { margin: var(--space-8) 0 0; transform: rotate(90deg); }   /* the cards run down the page, so it points down */
   .cv-more::after { content: none; }
   .content--period #cvTrack { padding-top: var(--space-16); }   /* room for the name in the corner */

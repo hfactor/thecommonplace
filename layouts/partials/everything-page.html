@@ -1,14 +1,42 @@
 {{- /* Everything, in its two forms: cards at / (also behind the dialog at /contact/) and the Index at /everything/.
        The Index is "Everything" in the Explore menu; the logo goes home.
-       The cards at home start with the latest 12 entries; its arrow adds 12 more each time
-       (partials/home-data.html). Takes {page, view ("cards" or "index")}. */ -}}
+       Home opens with an intro half a screen wide, the first thing in the same sideways scroll as the cards, so it moves away as
+       you scroll: a narrow column at its centre with the head drawing (as in the bar), the intro, the newsletter button, a
+       closing line and the contact button (content/_index.md). The cards follow: the latest 2 months, with an arrow that adds
+       2 more (partials/home-data.html). Takes {page, view ("cards" or "index")}. */ -}}
 {{- $index := eq .view "index" -}}
 {{- with .page -}}
 <div class="app">
 {{ partial "page-nav.html" (dict "page" . "ctx" "section" "activeType" "") }}
 
-<main class="content content--feed">
+<main class="content content--feed{{ if not $index }} content--home{{ end }}">
   <div id="cardView">
+    {{- if not $index }}
+    {{- with site.Home.Params }}
+    <aside class="home-intro">
+      <div class="home-col">
+        {{- with resources.Get "img/hiran-head.svg" }}<div class="home-avatar" aria-hidden="true">{{ .Content | safeHTML }}</div>{{ end }}
+        {{- with .intro }}<div class="sp-text">{{ . | markdownify }}</div>{{ end }}
+        {{- with .subscribe }}
+        {{- /* Subscribe right here: the email goes to the newsletter's own Substack subscribe address, which opens its
+               confirmation in a new tab */}}
+        <form class="home-action home-subscribe" action="{{ strings.TrimSuffix "/" .url }}/api/v1/free?nojs=true" method="post" target="_blank">
+          <label class="sr-only" for="homeEmail">Your email</label>
+          <input class="home-email" id="homeEmail" type="email" name="email" placeholder="{{ .placeholder | default "Your email" }}" autocomplete="email" required>
+          <button class="btn btn-primary home-send" type="submit">{{ .label }}</button>
+        </form>
+        {{- end }}
+        {{- with .outro }}<div class="sp-text home-outro">{{ . | markdownify }}</div>{{ end }}
+        {{- if or .contact .meet }}
+        <p class="home-action home-actions">
+          {{- with .contact }}<a class="btn btn-ghost" href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}
+          {{- with .meet }}<a class="btn btn-ghost" href="{{ partial "ref-url.html" .url }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "ext" "class" "icon-sm") }}{{ .label }}</a>{{ end }}
+        </p>
+        {{- end }}
+      </div>
+    </aside>
+    {{- end }}
+    {{- end }}
     <div id="cvTrack"></div>
   </div>
   <div id="lView"></div>
@@ -23,7 +51,7 @@
 {{- if $index }}
 window.__LISTING__ = { type: null, filters: {}, indexOnly: true, months: {{ sort $months "value" "desc" | jsonify | safeJS }}, earlier: {{ partialCached "earlier-page.html" . "global" | jsonify | safeJS }} };
 {{- else }}
-window.__LISTING__ = { type: null, filters: {}, cardsOnly: true, step: 12 };
+window.__LISTING__ = { type: null, filters: {}, cardsOnly: true, step: 2 };
 {{- end }}
 </script>
 {{ if $index }}{{ partialCached "page-data.html" . "global" }}{{ else }}{{ partialCached "home-data.html" . "global" }}{{ end }}
