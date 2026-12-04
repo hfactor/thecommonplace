@@ -1077,8 +1077,8 @@
     "note": "Controls and small surfaces, like buttons, fields and chips",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-sm)\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>25</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.al-state::after</code>, <code>.al-toggle:focus-visible</code>, <code>.card-spine</code> <span class=\"none\">+17 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 25,
+    "used": "<b>26</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.al-state::after</code>, <code>.al-toggle:focus-visible</code>, <code>.card-spine</code> <span class=\"none\">+18 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 26,
     "short": "8px"
    },
    {
@@ -1086,8 +1086,8 @@
     "note": "Panels, like cards, dialogs, sheets and menus",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r)\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>11</b> <code>.colo-card</code>, <code>.bm-card</code>, <code>.essay-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.cv-jump</code> <span class=\"none\">+3 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 11,
+    "used": "<b>12</b> <code>.colo-card</code>, <code>.bm-card</code>, <code>.essay-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.cv-jump</code> <span class=\"none\">+4 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 12,
     "short": "12px"
    },
    {
@@ -1131,8 +1131,8 @@
     "note": "Floating things, like menus, previews, the bar and tooltips",
     "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-3);border-color:transparent\"></i>",
     "defined": "all <code>0 8px 40px rgba(0,0,0,0.18)</code><br>dark <code>0 8px 40px rgba(0,0,0,0.50)</code>",
-    "used": "<b>7</b> <code>.err404-link-badge</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.site-footer</code>, <code>.cv-jump</code>, <code>.wl-preview</code>, <code>.search-box</code> ",
-    "count": 7,
+    "used": "<b>8</b> <code>.err404-link-badge</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.site-footer</code>, <code>.cv-jump</code>, <code>.home-avatar:hover .home-avatar-photo</code>, <code>.wl-preview</code> <span class=\"none\">+1 more</span> ",
+    "count": 8,
     "short": "floating"
    }
   ]
@@ -1149,8 +1149,8 @@
     "note": "Every change in the interface, like a hover or a menu opening",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>0.2s</code>",
-    "used": "<b>70</b> <code>[data-tooltip]::after</code>, <code>.colo-card</code>, <code>.people-avatar</code>, <code>.people-tip</code>, <code>.al-title</code>, <code>.al-state::after</code>, <code>.err404-board</code> <span class=\"none\">+62 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 70,
+    "used": "<b>72</b> <code>[data-tooltip]::after</code>, <code>.colo-card</code>, <code>.people-avatar</code>, <code>.people-tip</code>, <code>.al-title</code>, <code>.al-state::after</code>, <code>.err404-board</code> <span class=\"none\">+64 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 72,
     "short": "0.2s"
    },
    {
@@ -1167,8 +1167,8 @@
     "note": "The usual curve",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>cubic-bezier(0.4, 0, 0.2, 1)</code>",
-    "used": "<b>17</b> <code>.app &gt; :not(.site-footer)</code>, <code>.people-avatar</code>, <code>.gc-img</code>, <code>.essay-card</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.btn</code> <span class=\"none\">+10 more</span> ",
-    "count": 17,
+    "used": "<b>19</b> <code>.app &gt; :not(.site-footer)</code>, <code>.people-avatar</code>, <code>.gc-img</code>, <code>.essay-card</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.btn</code> <span class=\"none\">+12 more</span> ",
+    "count": 19,
     "short": "the usual curve"
    },
    {
@@ -1374,8 +1374,8 @@
     "note": "Anything raised inside a page: a sticky rail, a sticker, a tooltip",
     "sample": "",
     "defined": "<code>20</code>",
-    "used": "<b>6</b> <code>.people-tip</code>, <code>.site-footer</code>, <code>.cv-grouprow</code>, <code>.ix-rail</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code> ",
-    "count": 6,
+    "used": "<b>7</b> <code>.people-tip</code>, <code>.site-footer</code>, <code>.cv-grouprow</code>, <code>.home-avatar:hover</code>, <code>.ix-rail</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code> ",
+    "count": 7,
     "short": "20"
    },
    {
