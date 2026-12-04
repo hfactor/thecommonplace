@@ -35,3 +35,6 @@ TODO.md
 IA.md
 ARCHITECTURE.md
 2027-design-guideline.md
+
+# No sample or dummy entries, ever: a type is seen once its first real entry arrives
+/samples/
