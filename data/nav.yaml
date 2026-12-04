@@ -1,4 +1,5 @@
-# The bottom bar, left to right: the logo, the section menu, these links, the buttons.
+# The bottom bar, left to right: the logo, the section menu, these links, the buttons. About and Contact live on the home page
+# (the arrow after the name, Say hello), so the bar has no Connect menu.
 # The section menu (Everything, every type with in_dropdown in types.yaml) is built from types.yaml, so it is not listed here.
 # label: what it says. short: a shorter word for a narrow phone. icon: a name from data/icons.json shown instead of the word on a narrow phone. url: where it goes. also: other address starts that light it up.
 # menu: a dropdown of label and url. A link to /contact/ opens the Contact dialog where you are.
@@ -7,10 +8,3 @@
   also: [/note/]
 - label: Now
   url: /now/
-- label: Connect
-  icon: chat
-  menu:
-    - label: About
-      url: /about/
-    - label: Contact
-      url: /contact/

@@ -1,20 +1,29 @@
-{{- /* The bottom bar. What it holds comes from data: the section menu from types.yaml, the links and the Connect menu from nav.yaml. nav-counts.html says which types have entries; the menu shows no numbers (only the Index on Everything does). */ -}}
+{{- /* The bottom bar. What it holds comes from data: the section menu from types.yaml, the links from nav.yaml. nav-counts.html says which types have entries; the menu shows no numbers (only the Index on Everything does). */ -}}
 {{- $cur := .RelPermalink -}}
 {{- $n := partialCached "nav-counts.html" . "global" -}}
 
-{{- /* The Explore menu: each type that is in the dropdown and has entries (in types.yaml's order), then Everything (the Index). Inside
-       one of them the button takes its name and lights up. */ -}}
+{{- /* The Explore menu, three levels: each log that is in the dropdown and has entries (in types.yaml's order), then Lists, which
+       opens the lists under it, then Everything (the Index). Inside one of them the button takes its name and lights up, and on a
+       list's page Lists starts open. */ -}}
 {{- $sections := slice -}}
-{{- range hugo.Data.types -}}
-  {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
-    {{- $sections = $sections | append (dict "label" .label "short" .short "url" (printf "%s/" .id | relURL) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
-  {{- end -}}
-{{- end -}}
-{{- $sections = $sections | append (dict "label" "Everything" "url" ("everything/" | relURL) "active" (eq $cur "/everything/")) -}}
+{{- $lists := slice -}}
 {{- $label := "Explore" -}}
 {{- $short := "" -}}
 {{- $lit := false -}}
-{{- range $sections -}}{{- if .active -}}{{- $label = .label -}}{{- $short = .short | default "" -}}{{- $lit = true -}}{{- end -}}{{- end -}}
+{{- range hugo.Data.types -}}
+  {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
+    {{- $on := strings.HasPrefix $cur (printf "/%s/" .id) -}}
+    {{- if $on }}{{ $label = .label }}{{ $short = .short | default "" }}{{ $lit = true }}{{ end -}}
+    {{- $item := dict "label" .label "url" (printf "%s/" .id | relURL) "active" $on -}}
+    {{- if eq .kind "list" }}{{ $lists = $lists | append $item }}{{ else }}{{ $sections = $sections | append $item }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $lists -}}
+  {{- $open := false -}}{{- range . }}{{ if .active }}{{ $open = true }}{{ end }}{{ end -}}
+  {{- $sections = $sections | append (dict "label" "Lists" "items" . "open" $open) -}}
+{{- end -}}
+{{- $sections = $sections | append (dict "label" "Everything" "url" ("everything/" | relURL) "active" (eq $cur "/everything/")) -}}
+{{- if eq $cur "/everything/" }}{{ $label = "Everything" }}{{ $lit = true }}{{ end -}}
 
 <nav class="site-footer" aria-label="Site">
   {{- with resources.Get "img/hiran-head.svg" }}
