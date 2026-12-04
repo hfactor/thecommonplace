@@ -9,6 +9,8 @@
 - [Resume (Markdown)](https://hiran.in/work/resume.md)
 - [Now](https://hiran.in/now/): what I am up to these days
 - [Colophon](https://hiran.in/colophon/): how this site is made
+- [Approach](https://hiran.in/approach/): the thinking behind this site, and how to build your own the same way
+- [The skill (Markdown)](https://hiran.in/website-like-hiran.in.md): the same approach as a skill for an AI tool, to build a website like this one
 
 ## Writing and logs
 - [Essays](https://hiran.in/essays/)

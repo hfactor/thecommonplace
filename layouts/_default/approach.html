@@ -1,0 +1,245 @@
+{{ define "main" }}
+{{- /* /approach/: the approach behind the site, for anyone who wants to build their own the same way. What I believe, the
+       foundation (each choice with mine and how to make it yours), the six sizes, the colours in light and dark, the two
+       ways to read, and how to give every kind of thing its own object, ending with how to take it with you (this page
+       as the reference, the skill as the method). Drawn with the live stylesheet from real entries. Public. */ -}}
+{{- $short := `<p>The plan was simple. Carry one hand grinder, one brewer and a small notebook, and see how far that goes.</p><h2>The first morning</h2><p>A paragraph after the heading, then a short list.</p><ul><li>A hand grinder</li><li>A small notebook</li></ul>` | safeHTML -}}
+
+{{ partial "readable-open.html" (dict) }}
+<style>
+  .ds-sec { margin-top: var(--space-16); }
+  .ds-sec > h2 { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); font-size: var(--text-xl); line-height: var(--lh-display); color: var(--color-text); margin: 0 0 var(--space-6); }
+  .ds code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text); }
+  .ds b, .ds strong { font-weight: var(--weight-semibold); }
+  /* Fonts */
+  .ds-fonts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+  .ds-fonts > div { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-6); background: var(--color-surface); border-radius: var(--r-sm); font-size: var(--text-sm); color: var(--color-text-muted); }
+  .ds-fonts b { color: var(--color-text); }
+  .ds-font-big { font-size: var(--text-xxl); line-height: var(--lh-display); color: var(--color-text); margin-bottom: var(--space-3); }
+  .ds-sora { font-family: var(--font-display); font-weight: var(--weight-semibold); }
+  /* Type */
+  .ds-themes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .ds-theme { padding: var(--space-6); background: var(--color-bg); color: var(--color-text); border: var(--line) solid var(--color-border); border-radius: var(--r); }
+  .ds-theme-name { display: block; margin-bottom: var(--space-4); font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-base); color: var(--color-text); }
+  .ds-theme ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text); }
+  .ds-theme li { display: flex; align-items: center; gap: var(--space-3); }
+  .ds-chip { display: inline-block; flex: none; width: var(--space-6); height: var(--space-6); margin-right: 0; vertical-align: middle; background: var(--chip); border: var(--line) solid color-mix(in srgb, var(--color-text) 15%, transparent); border-radius: var(--r-round); }
+  .ds-beliefs { margin: 0; padding: 0; list-style: none; counter-reset: belief; }
+  .ds-beliefs li { counter-increment: belief; position: relative; padding: var(--space-3) 0 var(--space-3) var(--space-8); border-top: var(--line) solid var(--color-border); font-size: var(--text-base); line-height: var(--lh-prose); color: var(--color-text-muted); }
+  .ds-beliefs li::before { content: counter(belief); position: absolute; left: 0; top: var(--space-3); font-family: var(--font-display); font-weight: var(--weight-semibold); color: var(--color-text); }
+  .ds-beliefs b { color: var(--color-text); }
+  .ds-beliefs.ds-small li { padding-left: 0; }
+  .ds-beliefs.ds-small li::before { content: none; }
+  .ds-doc-text h3 { margin: var(--space-8) 0 var(--space-2); }
+  .ds-doc-text > :first-child { margin-top: 0; }
+  .ds-doc-text + .ds-fonts, .ds-doc-text + .ds-sizes, .ds-doc-text + .ds-themes { margin-top: var(--space-4); }
+  .ds-fonts + .ds-doc-text, .ds-sizes + .ds-doc-text, .ds-themes + .ds-doc-text { margin-top: var(--space-8); }
+  .ds-download { margin: var(--space-6) 0 0; }
+  .ds-sizes > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: var(--line) solid var(--color-border); }
+  .ds-h2 { font-size: var(--text-xl); }
+  .ds-page-text { --t-size: var(--text-lg); }
+  .ds-sizes i { font-style: normal; font-size: var(--text-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  /* Spacing, colour, foundations */
+  /* Content */
+  .ds .sheet { max-height: none; animation: none; }
+  .ds .page-modal { animation: none; }
+  .ds-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-6); margin-bottom: var(--space-4); border-bottom: var(--line) solid var(--color-border); }
+  .ds-tab { padding: var(--space-2) 0; margin-bottom: calc(-1 * var(--line)); font: inherit; font-size: var(--text-base); color: var(--color-text-muted); background: none; border: 0; border-bottom: var(--line-strong) solid transparent; cursor: pointer; transition: color var(--duration-ui); }
+  .ds-tab:hover { color: var(--color-text); }
+  .ds-tab[aria-selected="true"] { color: var(--color-text); border-bottom-color: var(--color-text); }
+  .ds-screen[hidden] { display: none; }
+  .ds-screen { position: relative; overflow: hidden; border: var(--line) solid var(--color-border); border-radius: var(--r); background: var(--color-bg); }
+  .ds-screen--list { height: 440px; }
+  .ds-behind { isolation: isolate; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-6); padding: var(--space-8); --card-w-book: 112px; --card-w-cover: 104px; --card-w-floppy: 140px; --card-w-photos: 128px; --card-w-product-wide: 128px; --card-w-bookmark: 240px; }
+  .ds-behind .card { flex: none; margin: 0; }
+  .ds-dim { position: absolute; inset: 0; background: var(--color-overlay); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .ds-float { position: absolute; top: 50%; left: 50%; width: min(420px, calc(100% - var(--space-8))); transform: translate(-50%, -50%); }
+  .ds-float .sheet { width: 100%; }
+  .ds-screen--page { padding: var(--space-10) var(--space-8) var(--space-8); max-height: 520px; }
+  .ds-screen--page::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--space-16); background: linear-gradient(transparent, var(--color-bg)); }
+  /* Listing */
+  .ds-bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; grid-auto-flow: dense; align-items: stretch; gap: var(--space-3);
+    --card-w-book: 176px; --card-w-cover: 168px; --card-w-floppy: 148px; --card-w-photos: 210px; --card-w-product-wide: 150px;
+    --card-w-bookmark: 196px; --card-w-label: 300px; --card-w-image: 300px; --card-w-poster: 176px; }   /* the objects, sized to sit in a cell */
+  .ds-cell { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; background: var(--color-surface); border-radius: var(--r); }
+  .ds-cell--wide { grid-column: span 2; }
+  .ds-cell--tall { grid-row: span 2; }
+  .ds-cell--yours { flex-direction: column; gap: var(--space-1); background: none; border: var(--line) dashed var(--color-border); font-size: var(--text-sm); color: var(--color-text-muted); text-align: center; }
+  .ds-cell--yours b { font-family: var(--font-display); font-weight: var(--weight-semibold); color: var(--color-text); }
+  .ds-cell .card { flex: none; margin: 0; }
+  .ds-note { margin: var(--space-6) 0 0; font-size: var(--text-sm); line-height: var(--lh-normal); color: var(--color-text-muted); }
+  /* Reference */
+  @media (max-width: 639px) {
+      .ds-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+    .ds-themes { grid-template-columns: 1fr; }
+    .ds-screen--page { padding: var(--space-8) var(--space-4); }
+    .ds-fonts { grid-template-columns: repeat(2, 1fr); }
+      }
+</style>
+
+<div class="ds">
+  {{ partial "page-head.html" (dict "title" .Title) }}
+
+  <div class="sp-text">
+    <p>This page explains how this site is designed: what it believes in, the few choices underneath it, and how each kind of thing gets its own look.</p>
+    <p>Hand it to an AI tool together with the skill below, and build a site of your own the same way. Not a copy of mine, but yours.</p>
+  </div>
+  <p class="ds-download"><a class="btn btn-primary" href="{{ "website-like-hiran.in.md" | relURL }}" download>{{ partial "icon.html" (dict "name" "down" "class" "icon-sm") }}website-like-hiran.in.md</a></p>
+
+  <section class="ds-sec">
+    <h2>Beliefs</h2>
+    <ol class="ds-beliefs">
+      <li><b>Personal, not a product.</b> Made by someone.</li>
+      <li><b>Made for one, read by many.</b> I write it and I read it most. Everyone else is a bonus, and still gets a good read.</li>
+      <li><b>Easy to read on any screen.</b> Phone, laptop or a big monitor.</li>
+      <li><b>Made of lists.</b> Ten things or ten thousand.</li>
+      <li><b><a href="{{ "everything/" | relURL }}">Everything</a>, in one place.</b> One flat index to wander.</li>
+      <li><b>Each kind of thing looks like itself.</b> A book looks like a book.</li>
+      <li><b>The rest stays quiet.</b> So the things can stand out.</li>
+      <li><b>Small things stay the same.</b> One icon, one link, one button, everywhere.</li>
+      <li><b>New things fit old rules.</b> A new look, never a new system.</li>
+    </ol>
+  </section>
+
+  <section class="ds-sec">
+    <h2>The foundation</h2>
+    <div class="sp-text ds-doc-text">
+      <p>A few choices hold everything up. They're mine, and each one serves the beliefs. Change any of them.</p>
+
+      <h3>Fonts</h3>
+      <p>A calm font carries the words and one with a little character names things. Only two weights, so emphasis stays rare and means something. Malayalam has a font of its own, because I write in it too.</p>
+    </div>
+    <div class="ds-fonts">
+      <div><span class="ds-font-big">Aa</span><b>Work Sans</b><span>reading</span></div>
+      <div><span class="ds-font-big ds-sora">Aa</span><b>Sora</b><span>titles</span></div>
+      <div><span class="ds-font-big">അ</span><b>Manjari</b><span>Malayalam</span></div>
+    </div>
+
+    <div class="sp-text ds-doc-text">
+      <h3>Type sizes</h3>
+      <p>Six sizes, so each one means something. You can always tell a title from a note at a glance.</p>
+    </div>
+    <div class="ds-sizes">
+      <div><span class="title title--page">Page title</span><i>32</i></div>
+      <div><span class="heading ds-h2">Heading</span><i>24</i></div>
+      <div><span class="text ds-page-text">Reading on a page</span><i>18</i></div>
+      <div><span class="text">Reading in a modal, a list</span><i>15</i></div>
+      <div><span class="meta">Dates, notes, buttons</span><i>14</i></div>
+      <div><span class="tag tag-pill tag-quiet">Tags</span><i>12</i></div>
+    </div>
+
+    <div class="sp-text ds-doc-text">
+      <h3>Spacing</h3>
+      <p>One 4px grid keeps everything in step. Pages feel calm without anyone noticing why.</p>
+
+      <h3>Colours</h3>
+      <p>Named for what they do, not how they look. One colour means you can press it, another means I recommend it, and light and dark say the same thing.</p>
+    </div>
+    <div class="ds-themes">{{ $items := slice (slice "Background" "color-bg") (slice "Surface" "color-surface") (slice "Text" "color-text") (slice "Muted text" "color-text-muted") (slice "Border" "color-border") (slice "Accent" "color-accent") (slice "Accent soft" "color-accent-soft") (slice "Recommend" "color-recommend") (slice "Overlay" "color-overlay") }}{{ range slice (slice "chalk" "Light") (slice "ink" "Dark") }}<div class="ds-theme" data-theme="{{ index . 0 }}"><span class="ds-theme-name">{{ index . 1 }}</span><ul>{{ range $items }}<li><i class="ds-chip" data-tok="{{ index . 1 }}"></i>{{ index . 0 }}</li>{{ end }}</ul></div>{{ end }}</div>
+
+    <div class="sp-text ds-doc-text">
+      <h3>Corners, lines and shadows</h3>
+      <p>Used sparingly, mostly to make a thing feel like something you could pick up. Shadows only lift.</p>
+
+      <h3>Screens</h3>
+      <p>Reading text never shrinks. The layout bends around it instead, from a row on a wide screen to one column on a phone.</p>
+    </div>
+  </section>
+
+  <section class="ds-sec">
+    <h2>How it's organised</h2>
+    <div class="sp-text ds-doc-text">
+      <p>Everything here is either a log or a list. A log is dated, like what I read or where I went, and reads newest first, month by month. A list is kept, like what I use or what I've made, and is grouped by what it is.</p>
+      <p>Each one can be seen two ways. Cards to browse, rows to find. All of them meet in <a href="{{ "everything/" | relURL }}">Everything</a>, one flat index of every entry and page, so nothing is ever more than a step away.</p>
+      <p>Time is a way in too. Every year and month has its own page, and the home page shows the last two months, with more a tap away. Notes link to each other, so you can follow a thought sideways.</p>
+
+      <h3>Two ways to read</h3>
+      <p>Short things open over the list, so you never lose your place. Long things get a page of their own, with room to read.</p></div>
+    <div class="ds-tabs" role="tablist">
+      <button class="ds-tab" type="button" role="tab" aria-selected="true" data-tab="short">Modal</button>
+      <button class="ds-tab" type="button" role="tab" aria-selected="false" data-tab="long">Page</button>
+    </div>
+    <div class="ds-screen ds-screen--list" data-panel="short"><div class="ds-behind cv-items" id="dsBehind"></div><div class="ds-dim"></div><div class="ds-float" id="dsModal"></div></div>
+    {{- with index (where site.RegularPages "Section" "essays") 0 }}
+    <div class="ds-screen ds-screen--page" data-panel="long" hidden><div class="page-modal"><div class="sp-header"><a class="back-link meta" href="{{ .RelPermalink }}">&larr; All Essays</a><h1 class="page-title title title--page">{{ .Title }}</h1><div class="sp-meta-row meta"><span class="sp-meta-left"><span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span></span></div></div><div class="sc-photos sp-text">{{ range first 3 (findRE `(?s)<p>.*?</p>` (partial "essay-body.html" .)) }}{{ . | safeHTML }}{{ end }}</div></div></div>
+    {{- end }}
+  </section>
+
+  <section class="ds-sec">
+    <h2>Things</h2>
+    <div class="sp-text ds-doc-text">
+      <p>This is where the fun lives. Each kind of thing is drawn as itself, something you'd recognise if you held it. To find its look, ask what it is, what you'd hold if it were real, and the one detail that makes it recognisable. Then draw only that.</p>
+    </div>
+    <div class="ds-bento cv-items" id="dsCards"></div>
+    <div class="sp-text ds-doc-text">
+      <p>Here, a book has a spine, a project is a floppy disk because I mostly build tech, a trip is a stack of photos, a bookmark is a browser window, a film is a poster on a wall and a coffee is the label on its bag. Things that are alike can share a look. A note and an essay are both paper.</p>
+      <p>Yours will be different. Travel could be a boarding pass, recipes an index card, music a record sleeve.</p>
+    </div>
+  </section>
+
+  <section class="ds-sec">
+    <h2>Small decisions</h2>
+    <ul class="ds-beliefs ds-small">
+      <li>One bar at the bottom, built from the site's own lists, so a new section shows up there on its own.</li>
+      <li>A link inside the site looks like a link. A link that leaves carries a small arrow.</li>
+      <li>A link to another note shows a preview before you go.</li>
+      <li>One set of icons, drawn the same way. A toggle is a plus and a minus.</li>
+      <li>What I recommend gets a ribbon, and anything new a small tag.</li>
+      <li>A list doesn't exist until it has its first entry.</li>
+      <li>Every page works in light and dark, and reads the same in both.</li>
+    </ul>
+  </section>
+
+  <section class="ds-sec">
+    <h2>Making it yours</h2>
+    <div class="sp-text ds-doc-text">
+      <p>Keep the beliefs and the shape of the foundation. Change the values, your fonts, your colours, your script if you have one. Then find a look for each kind of thing you list. That should get you most of the way. The rest is yours.</p>
+    </div>
+  </section>
+</div>
+{{ partial "readable-close.html" (dict "page" .) }}
+{{ partial "page-data.html" . }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const ds = document.querySelector('.ds');
+  document.querySelectorAll('[data-css]').forEach(d => d.setAttribute('style', d.dataset.css));
+
+  // Objects: one real card of every kind of thing, drawn by the site's own builders
+  const all = Object.values(DATA).flat();
+  const seen = new Set(), picks = [];
+  all.forEach(e => { if (!seen.has(e.type) && e.type !== 'pages' && e.type !== 'views') { seen.add(e.type); picks.push(e); } });
+  const WIDE = ['coffee', 'articles', 'newsletter'];   // things that lie on their side take two columns
+  const ORDER = ['reading', 'notes', 'projects', 'uses', 'scenes', 'essays', 'bookmarks', 'cinema', 'coffee', 'articles', 'newsletter'];   // tall pieces first, so the grid packs
+  const laid = [...picks].sort((a, b) => (ORDER.indexOf(a.type) + 1 || 99) - (ORDER.indexOf(b.type) + 1 || 99));
+  const TALL = ['reading', 'scenes', 'notes', 'essays', 'cinema'];     // things that stand up take two rows
+  document.getElementById('dsCards').innerHTML = laid.map((e, i) => `<div class="ds-cell${WIDE.includes(e.type) ? ' ds-cell--wide' : ''}${TALL.includes(e.type) ? ' ds-cell--tall' : ''}">${cardHTML(e, i)}</div>`).join('');
+  document.querySelectorAll('#dsCards [onclick]').forEach(el => el.removeAttribute('onclick'));
+  requestAnimationFrame(() => {
+    const grid = document.getElementById('dsCards'), cs = getComputedStyle(grid);
+    const cols = cs.gridTemplateColumns.split(' ').length, rowH = parseFloat(cs.gridAutoRows), gap = parseFloat(cs.rowGap);
+    const rows = Math.round((grid.getBoundingClientRect().height + gap) / (rowH + gap));
+    const used = [...grid.children].reduce((n, c) => n + (c.classList.contains('ds-cell--wide') ? 2 : 1) * (c.classList.contains('ds-cell--tall') ? 2 : 1), 0);
+    for (let i = 0; i < rows * cols - used; i++) grid.insertAdjacentHTML('beforeend', '<div class="ds-cell ds-cell--yours"><b>Yours</b>your next kind of thing</div>');
+  });
+  document.querySelectorAll('.ds a').forEach(a => { if (a.closest('#dsCards') || a.getAttribute('href') === '#') a.addEventListener('click', ev => ev.preventDefault()); });
+
+  // The modal, over the list: the cards behind, then a real bookmark's sheet on top
+  document.getElementById('dsBehind').innerHTML = picks.map((e, i) => cardHTML(e, i)).join('');
+  const bm = all.find(e => e.type === 'bookmarks' && e.content);
+  if (bm) { const { html } = sheetHTML(bm); document.getElementById('dsModal').innerHTML = `<div class="sheet"><div class="sheet-inner">${html}</div></div>`; const col = document.querySelector('#dsModal .modal-body-col'); if (col) { col.setAttribute('data-ruler', ''); col.setAttribute('data-pad', ''); } }
+  document.querySelectorAll('#dsBehind [onclick], #dsModal [onclick]').forEach(el => el.removeAttribute('onclick'));
+  document.querySelectorAll('#dsBehind a, #dsModal a').forEach(a => a.addEventListener('click', ev => ev.preventDefault()));
+
+  // Colours: each chip carries its own theme, so light and dark show side by side; its value is read from the stylesheet
+  const hex = v => { const m = v.match(/[\d.]+/g); if (!m) return v; const [r, g, b, a] = m.map(Number); const h = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join(''); return a !== undefined && a < 1 ? `${h} ${Math.round(a * 100)}%` : h; };
+  document.querySelectorAll('.ds-chip').forEach(c => { c.style.setProperty('--chip', `var(--${c.dataset.tok})`); c.title = hex(getComputedStyle(c).backgroundColor); });
+
+  // Two ways to read: one tab shows at a time
+  document.querySelectorAll('.ds-tab[data-tab]').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.ds-tab[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+  }));
+
+});
+</script>
+{{ end }}

@@ -1,18 +1,3 @@
-# The /design/ page is for hugo server only. In a production build it is not built at all, so the address is a 404.
-[[cascade]]
-  [cascade.build]
-    render = "never"
-    list = "never"
-  [cascade.target]
-    path = "/design"
-
-# /compare/ (every modal and dialog side by side, with real entries) is for hugo server only too.
-[[cascade]]
-  [cascade.build]
-    render = "never"
-    list = "never"
-  [cascade.target]
-    path = "/compare"
 
 # Watching and Coffee have no entries yet, so their pages are not built in production (the addresses are 404s), and they stay
 # out of the menu. Delete these two blocks when each gets its first real entry.
@@ -28,3 +13,4 @@
     list = "never"
   [cascade.target]
     path = "/coffee"
+

@@ -2,6 +2,8 @@
 # One line per page: a title and the page's address. Add or remove lines to change what the Index shows.
 - title: About
   url: /about/
+- title: Approach
+  url: /approach/
 - title: Antilibrary
   url: /antilibrary/
 - title: Colophon
