@@ -33,17 +33,17 @@
   <div class="modal-bm-bar"><div class="bm-dots"><span></span><span></span><span></span></div><span class="modal-bm-url">{{ $e.domain | default (replaceRE "^https?://([^/?#]+).*" "$1" $out) }}</span></div>
   {{- end }}
   <div class="modal-body-col">
-    <div class="modal-title">{{ $title }}</div>
+    <div class="modal-title title">{{ $title }}</div>
     {{- if or $shown (and $isRec (ne $t "bookmarks")) }}
-    <div class="modal-meta">
+    <div class="modal-meta meta">
       {{- range $shown }}{{ with . }}<a class="tag tag-pill tag-quiet" href="/{{ $t }}/?q={{ . | urlquery }}">{{ . }}</a>{{ end }}{{ end -}}
       {{- if and $isRec (ne $t "bookmarks") }}<a class="tag tag-pill tag-rec" href="/{{ $t }}/?q=recommended">✦ Recommended</a>{{ end -}}
     </div>
     {{- end }}
-    {{- with $p.Content }}<div class="modal-body">{{ . }}</div>{{ end }}
+    {{- with $p.Content }}<div class="modal-body sp-text sp-text--sheet">{{ . }}</div>{{ end }}
     <div class="modal-foot">
       {{- if $out }}<a class="btn btn-primary" href="{{ partial "ref-url.html" $out }}" target="_blank" rel="noopener">{{ $ext | safeHTML }} {{ $label }}</a>{{ end -}}
-      {{- if not $p.Date.IsZero }}<a class="modal-date-inline" href="{{ $p.RelPermalink }}">{{ $p.Date | dateFormat "2 Jan, 2006" }}</a>{{ end }}
+      {{- if not $p.Date.IsZero }}<a class="modal-date-inline meta" href="{{ $p.RelPermalink }}">{{ $p.Date | dateFormat "2 Jan, 2006" }}</a>{{ end }}
     </div>
   </div>
 </div>

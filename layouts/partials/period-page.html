@@ -29,7 +29,7 @@
 <main class="content content--feed content--period">
   {{- /* The name of the period, big in the corner. It opens the picker. */}}
   <div class="cv-head cv-head--pick">
-    <button type="button" class="cv-title cv-pick" id="archivePick" aria-haspopup="dialog" aria-label="{{ $page.Title }}, choose another month or year">{{ if $before }}Before {{ $from }}{{ else if eq (len $period) 4 }}{{ $period }}{{ else }}{{ time.Format "Jan ’06" (time.AsTime (printf "%s-01" $period)) }}{{ end }}</button>
+    <button type="button" class="cv-title display display--name cv-pick" id="archivePick" aria-haspopup="dialog" aria-label="{{ $page.Title }}, choose another month or year">{{ if $before }}Before {{ $from }}{{ else if eq (len $period) 4 }}{{ $period }}{{ else }}{{ time.Format "Jan ’06" (time.AsTime (printf "%s-01" $period)) }}{{ end }}</button>
   </div>
   <nav class="sr-only entry-links" aria-label="{{ $page.Title }}">
     <ul>

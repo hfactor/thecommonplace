@@ -3,7 +3,7 @@
         <a class="colo-card" href="{{ partial "ref-url.html" $project.url }}" target="_blank" rel="noopener">
           <div class="colo-name">#{{ add $index 1 }} {{ $project.name }}</div>
           {{ with $project.description }}
-          <div class="colo-desc">{{ . }}</div>
+          <div class="colo-desc meta">{{ . }}</div>
           {{ end }}
           <div class="people-badges">
             {{ range $project.maintainers }}

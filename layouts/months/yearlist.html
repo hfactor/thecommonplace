@@ -13,20 +13,20 @@
 {{- range $y, $n := $years -}}{{- if ne $y $year -}}{{- $others = $others | append (dict "year" $y "count" $n) -}}{{- end -}}{{- end -}}
 {{ partial "readable-open.html" (dict "extraClass" "sm-wide") }}
 
-      <h1 class="page-title sr-only">Months of {{ $year }}</h1>
+      <h1 class="page-title title title--page sr-only">Months of {{ $year }}</h1>
       <div class="ix">
         <div class="ix-cols">
           <section class="ix-sec ix-sec--keep ix-sec--named">
-            <h2 class="ix-letter"><span class="ix-big">{{ $year }}</span></h2>
+            <h2 class="ix-letter"><span class="ix-big display">{{ $year }}</span></h2>
             {{- range sort $mine "key" "desc" }}
-            <a class="l-row" href="{{ printf "%s/%s/" $year (substr .key 5 2) | relURL }}"><div class="l-title"><span class="l-title-text">{{ time.Format "January" (time.AsTime (printf "%s-01" .key)) }}</span></div><span class="tag">{{ .count }}</span></a>
+            <a class="l-row" href="{{ printf "%s/%s/" $year (substr .key 5 2) | relURL }}"><div class="l-title row"><span class="l-title-text">{{ time.Format "January" (time.AsTime (printf "%s-01" .key)) }}</span></div><span class="tag">{{ .count }}</span></a>
             {{- end }}
           </section>
           {{- with $others }}
           <section class="ix-sec ix-sec--keep ix-sec--named">
-            <h2 class="ix-letter"><span class="ix-big">Years</span></h2>
+            <h2 class="ix-letter"><span class="ix-big display">Years</span></h2>
             {{- range sort . "year" "desc" }}
-            <a class="l-row" href="{{ printf "%s/list/" .year | relURL }}"><div class="l-title"><span class="l-title-text">{{ .year }}</span></div><span class="tag">{{ .count }}</span></a>
+            <a class="l-row" href="{{ printf "%s/list/" .year | relURL }}"><div class="l-title row"><span class="l-title-text">{{ .year }}</span></div><span class="tag">{{ .count }}</span></a>
             {{- end }}
           </section>
           {{- end }}

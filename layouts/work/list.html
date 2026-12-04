@@ -6,7 +6,7 @@
 
       <div class="work-header">
         <h1 class="work-title">
-          <span class="work-title-name">Hiran Venugopalan</span>
+          <span class="work-title-name heading">Hiran Venugopalan</span>
         </h1>
         <div class="pt-nav work-resume">
           <button type="button" class="btn btn-ghost pt-nav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="resumeMenu">
@@ -24,7 +24,7 @@
 
       {{- with .Params.experience }}
       <div class="work-timeline">
-        <div class="work-section-label">Experience</div>
+        <div class="work-section-label heading">Experience</div>
         <div class="work-roles">
           {{- range . }}
           <div class="work-role">
@@ -34,7 +34,7 @@
               <span class="work-role-dates">{{ .dates }}</span>
             </div>
             {{- range .paras }}
-            <p class="work-role-body">{{ . }}</p>
+            <p class="work-role-body text">{{ . }}</p>
             {{- end }}
             {{- if .private }}<button type="button" class="btn btn-ghost" data-dialog-open="workDialog" data-about="{{ .role }} at {{ .org }}" aria-label="Inquire about this role">{{ partial "icon.html" (dict "name" "lock" "class" "icon-sm") }}Inquire</button>{{ end }}
             {{- with .quote }}
@@ -59,8 +59,8 @@
 
       {{- with .Params.community }}
       <div class="work-community">
-        <div class="work-section-label">Communities</div>
-        {{- with $.Params.community_intro }}<p class="work-community-intro">{{ . }}</p>{{ end }}
+        <div class="work-section-label heading">Communities</div>
+        {{- with $.Params.community_intro }}<p class="work-community-intro text">{{ . }}</p>{{ end }}
         <div class="work-community-grid">
         {{- range . }}
         <div class="work-community-item">
@@ -82,15 +82,15 @@
 
       {{- with .Params.tags }}
       <div class="work-tags-wrap">
-        <div class="work-section-label">Areas of focus</div>
-        <div class="work-tags">{{ delimit . " · " }}</div>
+        <div class="work-section-label heading">Areas of focus</div>
+        <div class="work-tags meta">{{ delimit . " · " }}</div>
       </div>
       {{- end }}
 
       <div class="work-contact">
-        <div class="work-section-label">Get in touch</div>
-        <p class="work-contact-copy">Interested in where design, product and technology meet. Always open to conversations about ambitious products, interesting problems and teams doing things differently, especially at established, remote-first startups where design helps shape what gets built.</p>
-        <a class="about-email-jumbo" href="mailto:hiran.v@gmail.com">hiran.v@gmail.com</a>
+        <div class="work-section-label heading">Get in touch</div>
+        <p class="work-contact-copy text">Interested in where design, product and technology meet. Always open to conversations about ambitious products, interesting problems and teams doing things differently, especially at established, remote-first startups where design helps shape what gets built.</p>
+        <a class="page-email title title--link" href="mailto:hiran.v@gmail.com">hiran.v@gmail.com</a>
       </div>
 
       {{ partial "work-dialog.html" . }}

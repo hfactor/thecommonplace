@@ -127,9 +127,9 @@
 .card:hover .card-label, .card.kb-active .card-label { scale: 1.03; box-shadow: 3px 5px 4px color-mix(in srgb, var(--color-shade) 28%, transparent), 12px 18px 30px color-mix(in srgb, var(--color-shade) 40%, transparent); }
 /* The rule is printed ink, not a drawn line: lighter than the type, and broken here and there where the ink did not take */
 .card-label { --label-rule: color-mix(in srgb, var(--color-label-ink) 55%, transparent); }
-.cl-brand { padding-right: var(--space-10); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); line-height: var(--lh-tight); text-transform: uppercase; opacity: var(--opacity-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-brand { padding-right: var(--space-10); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); line-height: var(--lh-normal); text-transform: uppercase; opacity: var(--opacity-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cl-name { align-self: center; min-width: 0; padding-right: var(--space-6); font-family: var(--font-display); font-size: var(--cl-name-size, var(--text-lg)); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-display); text-transform: uppercase; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.cl-facts { font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-tight); text-transform: uppercase; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* up to two lines, so the origin is read in full */
+.cl-facts { font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide); line-height: var(--lh-normal); text-transform: uppercase; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* up to two lines, so the origin is read in full */
 .card-label .card-rec { top: 0; left: auto; right: var(--space-4); }
 /* The brewing methods: the five, always in the same order, drawn thin at 20px. Tried in ink, not tried faint, and a small
    filled star on the upper right of a recommended one (the site's mark for recommended). */
@@ -161,14 +161,12 @@
 .bm-ext { flex-shrink: 0; width: var(--size-icon); height: var(--size-icon); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); text-decoration: none; transition: color var(--duration-ui); }
 .bm-ext:hover { color: var(--color-text); }
 .bm-body { padding: var(--space-4); }
-.bm-title { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--color-text); line-height: var(--lh-tight); margin-bottom: var(--space-2); }
-.bm-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--lh-display); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.bm-note a { color: var(--color-text); text-decoration: none; padding: 0 var(--space-1); border-radius: var(--r-sm); background-color: var(--color-accent-soft); transition: color var(--duration-ui); }
-.bm-note a:hover { color: var(--color-accent); }
+/* The titles printed on the card objects (the bookmark's page, the note's paper, the essay's cover) are the objects' own
+   print, like the floppy's label and the coffee label: Sora 500 at 15, the object's ink */
+.bm-title, .note-card-title, .essay-card-title { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--lh-display); font-size: var(--text-base); color: var(--color-text); }
+.bm-title { margin-bottom: var(--space-2); }
+.bm-note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-@media (max-width: 639px) {
-  .bm-title { font-size: var(--text-sm); }
-}
 
 /* Touch devices */
 @media (hover: none) {
@@ -262,10 +260,8 @@
   background-image: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--color-paper-white) 30%, transparent) 0 4px, transparent 4px 10px);
 }
 .essay-card-title {
-  font-size: var(--text-lg);
-  color: var(--color-paper-white);
-  line-height: var(--lh-tight);
   text-align: center;
+  color: var(--color-paper-white);
 }
 
 /* ── Note card: the same footprint as an essay cover (a page from the same book), paper-coloured ── */
@@ -282,9 +278,6 @@
   box-shadow: var(--shadow-1);
 }
 .note-card-title {
-  font-size: var(--text-base);
-  color: var(--color-text);
-  line-height: var(--lh-tight);
   text-align: center;
 }
 .cv-items .card:is([data-type="essays"], [data-type="notes"]) { width: var(--card-w-cover); margin-bottom: 0; flex-shrink: 0; text-decoration: none; }
@@ -293,7 +286,7 @@
 @media (max-width: 639px) {
   /* Phones: the note is cut to two smaller lines (three on wider screens). The
      card is as tall as its content instead of a fixed 170px. */
-  .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 2; font-size: var(--text-xs); line-height: var(--lh-tight); }
+  .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 2; }
 }
 
 /* ── Article and newsletter card — a 16:9 image, straight, with a shadow that deepens on hover ── */
@@ -391,7 +384,7 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   color: var(--color-floppy-ink);
-  line-height: var(--lh-tight);
+  line-height: var(--lh-normal);
 }
 .floppy-tagline {
   font-size: var(--text-sm);
@@ -486,6 +479,6 @@
 .cv-items .card[data-type="bookmarks"] .bm-note { flex: 0 0 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
 @media (max-width: 639px) {
   .cv-items .card[data-type="bookmarks"] .bm-card { height: 100%; }
-  .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 3; font-size: var(--text-xs); line-height: var(--lh-tight); }
+  .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 3; }
 }
 

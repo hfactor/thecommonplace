@@ -11,7 +11,7 @@
     headEl.className = 'wl-preview-head';
 
     titleEl = document.createElement('div');
-    titleEl.className = 'wl-preview-title';
+    titleEl.className = 'wl-preview-title title';
     headEl.appendChild(titleEl);
 
     openEl = document.createElement('a');
@@ -25,7 +25,7 @@
     popover.appendChild(headEl);
 
     textEl = document.createElement('div');
-    textEl.className = 'wl-preview-text';
+    textEl.className = 'wl-preview-text meta';
     popover.appendChild(textEl);
 
     popover.addEventListener('mouseenter', cancelHide);

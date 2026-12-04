@@ -29,10 +29,10 @@
           {{- range $groups }}
           {{- $kind := .kind -}}
           <section class="ix-sec ix-sec--keep ix-sec--named">
-            <h3 class="ix-letter"><span class="ix-big">{{ .name }}</span></h3>
+            <h3 class="ix-letter"><span class="ix-big display">{{ .name }}</span></h3>
             {{- $in := where (sort $sorted "key") "kind" $kind -}}{{- if eq $kind "Year" }}{{ $in = sort $in "key" "desc" }}{{ end -}}
             {{- range $in }}
-            <a class="l-row" href="{{ .url }}"><div class="l-title"><span class="l-title-text">{{ .title }}</span></div></a>
+            <a class="l-row" href="{{ .url }}"><div class="l-title row"><span class="l-title-text">{{ .title }}</span></div></a>
             {{- end }}
           </section>
           {{- end }}

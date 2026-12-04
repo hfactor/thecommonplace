@@ -1,44 +1,13 @@
-/* ── Modal overlay ───────────────────────────────── */
-.sheet-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--color-overlay);
-  z-index: var(--z-sheet);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
+/* ── Sheet: the panel (components.css) a card opens. Only what is a sheet's own is here. ── */
+.sheet-overlay { z-index: var(--z-sheet); display: none; }
 .sheet-overlay.open { display: flex; animation: fade-in var(--duration-ui) var(--ease-ui) forwards; }
 
-/* ── Modal box ───────────────────────────────────── */
-.sheet {
-  width: 100%;
-  max-width: 480px;
-  max-height: 90dvh;
-  background: var(--color-bg);
-  border-radius: var(--r);
-  box-shadow: var(--shadow-4);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  animation: modal-in var(--duration-ui) var(--ease-arrive);
-  position: relative;
-}
+.sheet { overflow: hidden; display: flex; flex-direction: column; }
 
 /* Wide variant for books (two-column layout) */
 .sheet--wide { max-width: 700px; }
 
-/* Close button */
-.sheet-close {
-  position: absolute;
-  top: var(--space-3); right: var(--space-3);
-  font-size: var(--text-base);
-  line-height: 1;
-  z-index: 2;
-}
+
 
 @keyframes modal-in {
   from { opacity: 0; transform: scale(0.96) translateY(6px); }
@@ -56,19 +25,7 @@
 /* Bookmark close button — same position as all modals */
 
 @media (max-width: 639px) {
-  .sheet-overlay { align-items: flex-end; padding: 0; }
-  .sheet {
-    max-width: 100%;
-    max-height: 88dvh;
-    border-radius: var(--r) var(--r) 0 0;
-    border-bottom: none;
-    animation: slide-up var(--duration-ui) var(--ease-ui);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
   .sheet-inner { padding: var(--space-6) var(--space-6) var(--space-8); }
-  /* A close button a thumb can find, on its own disc so it reads over a cover or scrolling text */
-  .sheet-close { display: flex; align-items: center; justify-content: center; width: var(--space-10); height: var(--space-10); color: var(--color-text); background: var(--color-surface); border-radius: var(--r-round); }
-  .sheet-close .icon { width: var(--size-badge); height: var(--size-badge); }
 }
 
 /* ── Book modal: two-column layout ──────────────── */
@@ -162,7 +119,6 @@
   padding: var(--space-8) var(--space-8) var(--space-8) var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
   overflow-y: auto;
   text-decoration: none;
   color: inherit;
@@ -206,20 +162,14 @@
 .modal-bm .modal-body-col { padding: var(--space-6) var(--space-8) var(--space-8); }
 
 /* ── Shared modal typography ─────────────────────── */
-.modal-title {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text);
-  line-height: var(--lh-display);
-  letter-spacing: var(--tracking-tight);
-}
+
 
 /* Ribbon — top-right of the cover column, flush with modal top */
 .modal-cover-col { position: relative; overflow: visible; }
 
 
 /* Clickable meta tags */
-.modal-meta { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-1); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.modal-meta { margin-top: var(--space-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
 /* Date as permalink */
 a.modal-date-inline {
@@ -228,43 +178,30 @@ a.modal-date-inline {
 }
 a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
 
-.modal-body {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  line-height: var(--lh-prose);
-  flex: 1;
-  margin-top: var(--space-4);
+/* The sheet variant of the text style. It adds no rules: it points the text style's tokens (page.css) at smaller
+   steps of the same scales. The sheet's frame (its padding, the title, tags and foot) is the modal's own layout. */
+.sp-text.sp-text--sheet {
+  --t-size: var(--text-base);  --t-h1: var(--text-lg);
+  --t-gap: var(--space-4);     --t-item: var(--space-2);
+  --t-head: var(--space-6);    --t-head-after: var(--space-2);
+  --t-sub: var(--space-6);     --t-sub-after: var(--space-2);
+  --t-object: var(--space-6);  --t-break: var(--space-8);
 }
+/* The frame of a sheet, on the text's steps: title to tags 8 (they belong together), to the text 16, text to the foot 24, padding 32 */
+.modal-body { flex: 1; margin-top: var(--space-4); }
 
 /* A sheet with no picture column (Articles, Newsletter) is text only, like a bookmark */
 .modal-book--plain .modal-body-col { padding: var(--space-8); }
-/* A note of more than one paragraph keeps a line between them */
-.modal-body p { margin: 0 0 var(--space-3); }
-.modal-body p:last-child { margin-bottom: 0; }
-.modal-body a {
-  color: var(--color-accent);
-  display: inline;
-  white-space: normal;
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--duration-ui) var(--ease-ui);
-}
-.modal-body a:hover { text-decoration-color: var(--color-accent); transition-duration: var(--duration-ui); }
 
 /* A form that stacks its fields (Antilibrary) */
 .form-stack { display: flex; flex-direction: column; gap: var(--space-3); }
 
 /* The foot of every sheet: the action button on the left, the date on the right, on one line */
-.modal-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-4); }
+.modal-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-6); }
 .modal-foot .modal-date-inline { margin-top: 0; margin-left: auto; }
 
 /* Date shown as small trailing info after body */
 .modal-date-inline {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  opacity: var(--opacity-muted);
   margin-top: var(--space-3);
   text-align: right;
 }
@@ -335,7 +272,7 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
   max-height: 70vh;
   background: var(--color-bg);
   border-radius: var(--r);
-  box-shadow: var(--shadow-4);
+  box-shadow: var(--shadow-3);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -357,8 +294,6 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
   border: none;
   background: none;
   outline: none;
-  font-family: inherit;
-  font-size: var(--text-base);
   color: var(--color-text);
 }
 .search-input::placeholder { color: var(--color-text-muted); }
@@ -408,8 +343,6 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
 }
 .search-suggestion:hover { background: var(--color-surface); }
 .search-suggestion-meta {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -427,14 +360,11 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
 .search-result.kb-active { background: var(--color-surface); }
 .search-result-title {
   color: var(--color-text);
-  font-size: var(--text-sm);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .search-result-meta {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
   margin-left: auto;
   white-space: nowrap;
   flex-shrink: 0;
@@ -453,7 +383,7 @@ button.search-result { width: 100%; border: none; background: none; font-family:
   padding: var(--space-2) var(--space-3);
   border-top: var(--line) solid var(--color-border);
 }
-.search-hint { font-size: var(--text-xs); color: var(--color-text-muted); }
+
 .search-hint kbd {
   font-family: inherit;
   font-size: var(--text-xs);
@@ -493,8 +423,6 @@ button.search-result { width: 100%; border: none; background: none; font-family:
 .search-act-latest.is-visible { display: flex; }
 .search-empty {
   padding: var(--space-8) var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
   text-align: center;
 }
 

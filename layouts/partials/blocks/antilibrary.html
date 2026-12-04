@@ -7,10 +7,10 @@
 
       <div class="al-wrap" id="alWrap">
         <form id="alForm" class="al-form form-stack" autocomplete="off">
-          <h2 class="al-form-title"><button type="button" class="al-toggle" id="alToggle" aria-expanded="true" aria-controls="alGrid">Add to my Antilibrary{{ partial "icon-toggle.html" (dict "class" "al-toggle-ico") }}</button></h2>
+          <h2 class="al-form-title title"><button type="button" class="al-toggle" id="alToggle" aria-expanded="true" aria-controls="alGrid">Add to my Antilibrary{{ partial "icon-toggle.html" (dict "class" "al-toggle-ico") }}</button></h2>
           <div class="al-grid" id="alGrid">
             <label class="al-f">
-              <span>Type</span>
+              <span class="field-label">Type</span>
               <select name="kind" class="input al-select">
                 <option value="Book">Book</option>
                 <option value="Film/Series">Film / Series</option>
@@ -19,15 +19,15 @@
               </select>
             </label>
             <div class="al-fields" id="alFields">
-              <label class="al-f al-f--title"><span id="alF1Label">Title</span><input type="text" name="f1" class="input" maxlength="300"></label>
-              <label class="al-f al-f--wide"><span id="alF2Label">Author</span><input type="text" name="f2" class="input" maxlength="200"></label>
+              <label class="al-f al-f--title"><span class="field-label" id="alF1Label">Title</span><input type="text" name="f1" class="input" maxlength="300"></label>
+              <label class="al-f al-f--wide"><span class="field-label" id="alF2Label">Author</span><input type="text" name="f2" class="input" maxlength="200"></label>
             </div>
-            <label class="al-f al-f--name"><span>Your name</span><input type="text" name="recommendedBy" class="input" maxlength="100" autocomplete="name"></label>
-            <label class="al-f al-f--c2"><span id="alLinkLabel">Your profile or website</span><input type="url" name="link" class="input" maxlength="500"></label>
-            <div class="al-f al-f--add"><span aria-hidden="true">&nbsp;</span><button type="submit" class="btn btn-secondary">Add</button></div>
+            <label class="al-f al-f--name"><span class="field-label">Your name</span><input type="text" name="recommendedBy" class="input" maxlength="100" autocomplete="name"></label>
+            <label class="al-f al-f--c2"><span class="field-label" id="alLinkLabel">Your profile or website</span><input type="url" name="link" class="input" maxlength="500"></label>
+            <div class="al-f al-f--add"><span class="field-label" aria-hidden="true">&nbsp;</span><button type="submit" class="btn btn-secondary">Add</button></div>
           </div>
           <input type="text" name="hp_check" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
-          <p class="al-msg" id="alMsg" role="status" hidden></p>
+          <p class="al-msg meta" id="alMsg" role="status" hidden></p>
         </form>
 
         {{- /* Placeholder rows until the sheet answers; JS replaces them. */}}
@@ -36,5 +36,5 @@
           <li class="al-item al-skeleton" aria-hidden="true"><div class="al-body"><div class="al-line"><span class="al-sk al-sk-ico"></span><span class="al-sk al-sk-title"></span></div><div class="al-line"><span class="al-sk al-sk-sub"></span></div></div><span class="al-sk al-sk-state"></span></li>
           <li class="al-item al-skeleton" aria-hidden="true"><div class="al-body"><div class="al-line"><span class="al-sk al-sk-ico"></span><span class="al-sk al-sk-title"></span></div><div class="al-line"><span class="al-sk al-sk-sub"></span></div></div><span class="al-sk al-sk-state"></span></li>
         </ul>
-        <p class="al-empty" id="alEmpty" hidden>Nothing here yet. Be the first to add something.</p>
+        <p class="al-empty meta" id="alEmpty" hidden>Nothing here yet. Be the first to add something.</p>
       </div>

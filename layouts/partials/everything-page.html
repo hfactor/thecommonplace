@@ -22,7 +22,7 @@
                confirmation in a new tab */}}
         <form class="home-action home-subscribe" action="{{ strings.TrimSuffix "/" .url }}/api/v1/free?nojs=true" method="post" target="_blank">
           <label class="sr-only" for="homeEmail">Your email</label>
-          <input class="home-email" id="homeEmail" type="email" name="email" placeholder="{{ .placeholder | default "Your email" }}" autocomplete="email" required>
+          <input class="home-email field" id="homeEmail" type="email" name="email" placeholder="{{ .placeholder | default "Your email" }}" autocomplete="email" required>
           <button class="btn btn-primary home-send" type="submit">{{ .label }}</button>
         </form>
         {{- end }}

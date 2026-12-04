@@ -7,12 +7,12 @@
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="{{ .id }}Label">
     <button type="button" class="dialog-close" aria-label="Close">{{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}</button>
     <div class="dialog-body">
-      <h2 class="dialog-title" id="{{ .id }}Label" data-dialog-intro>{{ .title }}</h2>
-      {{- with .copy }}<p class="dialog-copy" data-dialog-intro>{{ . }}</p>{{ end }}
+      <h2 class="dialog-title title" id="{{ .id }}Label" data-dialog-intro>{{ .title }}</h2>
+      {{- with .copy }}<p class="dialog-copy text" data-dialog-intro>{{ . }}</p>{{ end }}
       <form class="dialog-form" data-dialog-form>
         {{- range .fields }}
         <label class="dialog-field">
-          <span class="dialog-label">{{ .label }}{{ if .optional }} <span class="dialog-optional">(optional)</span>{{ end }}</span>
+          <span class="dialog-label field-label">{{ .label }}{{ if .optional }} <span class="dialog-optional">(optional)</span>{{ end }}</span>
           {{- if eq .type "textarea" }}
           <textarea class="input" name="{{ .name }}" rows="{{ .rows | default 3 }}"{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ with .autocomplete }} autocomplete="{{ . }}"{{ end }}{{ if .required }} required{{ end }}></textarea>
           {{- else }}
@@ -22,11 +22,11 @@
         {{- end }}
         <input type="text" name="hp_check" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
         <button type="submit" class="btn btn-primary">{{ .submit }}</button>
-        <p class="dialog-hint" role="status" hidden></p>
+        <p class="dialog-hint meta" role="status" hidden></p>
       </form>
       <div data-dialog-done hidden>
-        <h3 class="dialog-title">{{ .done.title }}</h3>
-        <p class="dialog-copy">{{ .done.copy }}</p>
+        <h3 class="dialog-title title">{{ .done.title }}</h3>
+        <p class="dialog-copy text">{{ .done.copy }}</p>
       </div>
       {{- with .after }}{{ . | safeHTML }}{{ end }}
     </div>

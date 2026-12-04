@@ -1,4 +1,4 @@
-{{- /* The bottom bar. What it holds comes from data: the section menu from types.yaml, the links and the Connect menu from nav.yaml. The sums come from nav-counts.html. */ -}}
+{{- /* The bottom bar. What it holds comes from data: the section menu from types.yaml, the links and the Connect menu from nav.yaml. nav-counts.html says which types have entries; the menu shows no numbers (only the Index on Everything does). */ -}}
 {{- $cur := .RelPermalink -}}
 {{- $n := partialCached "nav-counts.html" . "global" -}}
 
@@ -7,10 +7,10 @@
 {{- $sections := slice -}}
 {{- range hugo.Data.types -}}
   {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
-    {{- $sections = $sections | append (dict "label" .label "short" .short "url" (printf "%s/" .id | relURL) "count" (index $n.by .id | default 0) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
+    {{- $sections = $sections | append (dict "label" .label "short" .short "url" (printf "%s/" .id | relURL) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
   {{- end -}}
 {{- end -}}
-{{- $sections = $sections | append (dict "label" "Everything" "url" ("everything/" | relURL) "count" $n.total "active" (eq $cur "/everything/")) -}}
+{{- $sections = $sections | append (dict "label" "Everything" "url" ("everything/" | relURL) "active" (eq $cur "/everything/")) -}}
 {{- $label := "Explore" -}}
 {{- $short := "" -}}
 {{- $lit := false -}}

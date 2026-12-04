@@ -5,7 +5,8 @@
 #                and month pages and the Archive hold both logs and lists.
 # in_everything: whether this type's entries appear in the Everything feed
 # in_dropdown:   whether this type appears in the Explore/section dropdown
-# card_template: named rendering template — book | browser | product | note | essay
+# card_template: the object inside the one card shell (CARD_OBJECTS in main.js) — book | poster | label | browser | article |
+#                note | essay | scenes | product
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
 # group_by:      Grouping — month (the logs) | category (a list, by context) | none

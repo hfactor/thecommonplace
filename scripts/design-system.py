@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes data/designsystem.json for the /design/ page (layouts/_default/design.html, shown only by `hugo server`).
+"""Checks the design system and writes its full inventory to data/designsystem.json and the review to data/designreview.json.
 
 Nothing here is a hand-kept list. Every token is discovered from tokens.css and objects.css, every local variable from the
 other stylesheets, every shared class from components.css and the dialog classes. "Used in" is found by searching the
@@ -14,8 +14,7 @@ os.chdir(ROOT)
 
 CSS = {f: open(f).read() for f in sorted(glob.glob('assets/css/*.css'))}
 OTHER = {f: open(f).read() for f in sorted(
-    glob.glob('layouts/**/*.html', recursive=True) + glob.glob('assets/js/*.js') + glob.glob('content/**/*.md', recursive=True) + ['data/icons.json'])
-    if not f.endswith('design.html')}
+    glob.glob('layouts/**/*.html', recursive=True) + glob.glob('assets/js/*.js') + glob.glob('content/**/*.md', recursive=True) + ['data/icons.json'])}
 
 PAGES = {
     'layouts/partials/blocks/antilibrary.html': 'Antilibrary', 'assets/js/antilibrary.js': 'Antilibrary',
@@ -160,15 +159,15 @@ def in_file(name, tail):
 
 
 GROUPS = [
-    ('fonts', 'Fonts', 'Two typefaces. Bricolage Grotesque is for titles and the big display type. Public Sans is for everything we read. Manjari steps in behind Public Sans for Malayalam.', lambda n: n.startswith('--font')),
+    ('fonts', 'Fonts', 'Two typefaces. Sora is for titles and the big display type. Work Sans is for everything we read. Manjari steps in behind both for Malayalam.', lambda n: n.startswith('--font')),
     ('weights', 'Weights', 'The two weights.', lambda n: n.startswith('--weight-')),
-    ('leading', 'Line heights', 'The four line heights.', lambda n: n.startswith('--lh-')),
-    ('type', 'Type', 'Four steps and one display size. No other font size is written anywhere, in CSS, templates or scripts.',
+    ('leading', 'Line heights', 'The three line heights.', lambda n: n.startswith('--lh-')),
+    ('type', 'Type', 'Six steps and two display sizes. No other font size is written anywhere, in CSS, templates or scripts.',
      lambda n: n.startswith(('--text-', '--ghost-opacity', '--tracking-'))),
     ('spacing', 'Spacing', 'A 4px grid with one half step. Padding, margin and gap use only these. Anything else is a width, a height or a position.',
      lambda n: n.startswith('--space-')),
     ('radius', 'Radius', 'Four values.', lambda n: re.match(r'^--r(-|$)', n) is not None),
-    ('shadow', 'Shadow', "Four elevations. A book's 3D (leaves of paper, cast shadow, page edge, spine, tilt) is the book's own, not a token: see .card-cover in cards.css.",
+    ('shadow', 'Shadow', "Three elevations. A book's 3D (leaves of paper, cast shadow, page edge, spine, tilt) is the book's own, not a token: see .card-cover in cards.css.",
      lambda n: n.startswith('--shadow-')),
     ('motion', 'Motion', 'Named by what moves. Hover a bar.', lambda n: n.startswith(('--duration-', '--ease-'))),
     ('opacity', 'Opacity', 'Two values, for things that are dimmed.', lambda n: n.startswith('--opacity-')),
@@ -328,6 +327,10 @@ DOES = {
     'anchor': 'A link to a heading itself. It shows when the heading is pointed at, and faintly on a touch screen.',
     'embed-link': 'A very quiet link beside an embedded note\'s title, to the note itself.',
     'form-stack': "Stacks a form's fields in a column with an even gap.",
+    'sheet-overlay': 'The dimmed, blurred layer behind a sheet. The same as a dialog\'s.',
+    'sheet': 'The panel a card opens: the same panel as a dialog, with a picture and a foot inside.',
+    'sheet-close': 'The cross in the corner of a sheet; a round button on a phone.',
+    'sk-modal': 'The SketchBook viewer: the panel as a picture frame, kept in the middle on a phone.',
     'dialog-backdrop': 'The dimmed layer behind a dialog. Clicking it closes the dialog.',
     'dialog': 'The dialog card itself.',
     'dialog-close': 'The small cross at the top right of a dialog.',
@@ -357,6 +360,11 @@ DIALOG_SAMPLES = {
 
 SAMPLES = {
     **{k: ('raw', v, '') for k, v in DIALOG_SAMPLES.items() if k.startswith('dialog')},
+    # The panel: a sheet is the same component as a dialog (components.css)
+    'sheet-overlay': ('raw', '<i class="sq" style="background:var(--color-overlay);width:96px"></i>', ''),
+    'sheet': ('raw', '<div class="sheet" style="position:static;max-width:200px;animation:none;padding:var(--space-4)">A sheet</div>', ''),
+    'sheet-close': ('raw', f'<button type="button" class="sheet-close" style="position:static" aria-label="Close">{X}</button>', ''),
+    'sk-modal': ('raw', '<div class="dialog sk-modal" style="position:static;max-width:120px;animation:none"><i class="sq" style="width:96px"></i></div>', ''),
     'btn': ('none', '', ''), 'btn-primary': ('button', 'Button', 'btn btn-primary'),
     'btn-secondary': ('button', 'Button', 'btn btn-secondary'), 'btn-ghost': ('button', 'Button', 'btn btn-ghost'),
     'btn-link': ('button', 'Button', 'btn btn-link'),
@@ -551,6 +559,8 @@ def review():
         if f.endswith('components.css'):
             for one in sel.split(','):
                 covered |= set(re.findall(r'\.([\w-]+)', one))
+
+    covered |= {'footnotes'}   # made by Hugo's Markdown, not written in any template
 
     # decisions that wait on you: written by hand, because they are choices and not findings
     dec = []   # choices that wait on a decision go here; the group disappears when it is empty

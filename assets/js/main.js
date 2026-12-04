@@ -98,7 +98,7 @@ function entryMatches(e) {
   return true;
 }
 
-const emptyState = () => `<div class="empty-state"><div class="empty-state-icon">◌</div>Nothing here.<br>Try a different filter or search.</div>`;
+const emptyState = () => `<div class="empty-state text text--hint"><div class="empty-state-icon">◌</div>Nothing here.<br>Try a different filter or search.</div>`;
 
 // The chosen view is remembered across pages for the visit: 'index' (list) or 'log' (cards). A new visit opens in Log.
 const VIEW_KEY = 'view';
@@ -162,7 +162,7 @@ function show() {
 }
 
 // Fades a title with a mask only once it's actually clipped — see the
-// .is-truncated notes in list.css/panel.css for why this can't be pure CSS.
+// .is-truncated notes in list.css/page.css for why this can't be pure CSS.
 function updateTitleTruncation() {
   document.querySelectorAll('.l-title-text').forEach(el => {
     el.classList.toggle('is-truncated', el.scrollWidth > el.clientWidth + 1);
@@ -352,89 +352,54 @@ function labelHTML(e) {
   `</div>`;
 }
 
+// ── Cards: one shell, one object ───────────────────────────────────────
+// Every card is the same shell (the frame, its order and its click) around one object, the thing itself: a book, a poster,
+// a browser window, a label, a 16:9 picture, a paper page or cover, a photo pile, a product or a floppy. A new type adds
+// an object and picks how it opens; it never builds its own frame.
+//   open 'sheet'   the card opens its sheet over the list
+//   open 'out'     the card is a link that leaves the site (e.link)
+//   open a path    the card is a link to a page of the site
+function cardShell(e, idx, obj, open) {
+  const at = `data-uid="${e.uid}" data-type="${e.type}" style="--i:${idx || 0}"`;
+  if (open === 'sheet') return `<div class="card" ${at} onclick="openSheet(this.dataset.uid)">${obj}</div>`;
+  if (open === 'out')   return `<a class="card" ${at} href="${withRef(e.link || '')}" target="_blank" rel="noopener">${obj}</a>`;
+  return `<a class="card" ${at} href="${open}"${e.type === 'scenes' ? ` aria-label="${e.title}"` : ''}>${obj}</a>`;
+}
+// The small arrow on a card that leaves the site, and the Recommended ribbon: both sit inside the object, so they move with it
+function cardExt(url) { return url ? `<a class="card-ext" href="${withRef(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a>` : ''; }
+function cardRec(e) { return isRec(e) ? `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="currentColor"/></svg><span class="card-rec-label">Recommended</span>` : ''; }
+// A picture, or a blank of the same shape when there is none
+function cardImg(src, alt, img, blank) { return src ? `<img class="${img}" src="${src}" alt="${alt}" ${imgLoad()}>` : `<div class="${blank}"></div>`; }
+
+// Built on first use: main.js draws its first cards before this part of the file has run
+var CARD_OBJECTS;
+function cardObjects() { return CARD_OBJECTS || (CARD_OBJECTS = {
+  // A cover with a spine (Reading) or a poster pasted on a wall (Watching): one cover, two objects
+  book:    e => [`<div class="card-cover">${cardImg(e.image, e.localTitle || e.title, 'card-cover-img', 'card-cover-blank')}<div class="card-spine"></div>${cardRec(e)}${cardExt(e.link)}</div>`, 'sheet'],
+  poster:  e => (wallPasteFilter(), [`<div class="card-poster">${cardImg(e.image, e.title, 'card-poster-img', 'card-poster-blank')}${pasteMarks(e.uid)}${cardRec(e)}${cardExt(e.link)}</div>`, 'sheet']),
+  // A coffee has no sheet: the label is a link to the roaster
+  label:   e => [labelHTML(e), 'out'],
+  browser: e => [`<div class="bm-card"><div class="bm-bar"><div class="bm-dots"><span></span><span></span><span></span></div><span class="bm-url">${e.domain || ''}</span><a class="bm-ext" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a></div><div class="bm-body"><div class="bm-title">${e.title}</div>${e.summary ? `<div class="bm-note meta">${e.summary}</div>` : ''}</div></div>`, 'sheet'],
+  // Articles and Newsletter: a 16:9 picture, straight
+  article: e => [`<div class="card-article">${cardImg(e.image, e.title, 'card-article-img', 'card-article-blank')}</div>`, 'sheet'],
+  // Paper: a note is a page, an essay a notebook cover. One object, two kinds
+  note:    e => [paperHTML(e, 'note-card', 'note-card-title'), e.permalink],
+  essay:   e => [paperHTML(e, 'essay-card', 'essay-card-title'), e.permalink],
+  // A trip: up to four photos in a pile, the title only on hover
+  scenes:  e => [`<div class="sc-pile">${(e.images || []).slice(0, 4).map((src, k) => `<img class="sc-pile-img" src="${src}" alt="" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('sc-pile-img--tall')" ${k === 0 ? imgLoad() : 'loading="lazy" decoding="async"'}>`).join('')}</div>`, e.permalink],
+  // A tile: a product standing on the page (Uses) or a floppy disk (Projects)
+  product: e => e.type === 'projects' ? [floppyHTML(e), e.permalink || e.href || ''] : e.type !== 'uses' ? null : [`<div class="gc gc--uses"><div class="gc-img-wrap">${e.image ? `<img class="gc-img" src="${e.image}" alt="${e.title}" onload="var r=this.naturalHeight/this.naturalWidth;if(r>1.2||r<.83)this.classList.add('gc-img--off')" ${imgLoad()}>` : '<div class="gc-img-blank"></div>'}</div></div>`, 'sheet'],
+}); }
+function paperHTML(e, card, title) { return `<div class="${card}"><span class="${title}">${e.title}</span></div>`; }
+function floppyHTML(e) {
+  const desc = e.tagline ? `<span class="floppy-tagline">${e.tagline}</span>` : '';
+  return `<div class="floppy-card"><div class="floppy"><div class="floppy-top"><div class="floppy-tab"></div><div class="floppy-shutter-zone"><div class="floppy-shutter"><div class="floppy-rw"></div></div></div><div class="floppy-tab"></div></div><div class="floppy-divider"></div><div class="floppy-label" style="--lc:${floppyLabelColor(e.title)}"><div class="floppy-label-stripe"></div><div class="floppy-label-body">${floppySticker(e)}<div class="floppy-name">${e.title}</div>${desc}</div></div><div class="floppy-wp-l"></div><div class="floppy-wp-r"></div></div></div>`;
+}
+
 function cardHTML(e, idx) {
-  const uid  = e.uid;
-  const si   = `style="--i:${idx || 0}"`;
-  const cfg  = typeCfg(e.type);
-  const tmpl = cfg.card_template || e.type;
-  const recEl = isRec(e) ? `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="currentColor"/></svg><span class="card-rec-label">Recommended</span>` : '';
-
-  // ── book ─────────────────────────────────────────────
-  if (tmpl === 'book') {
-    const title = e.localTitle || e.title;
-    const img   = e.image
-      ? `<img class="card-cover-img" src="${e.image}" alt="${title}" ${imgLoad()}>`
-      : `<div class="card-cover-blank"></div>`;
-    const extBadge = e.link ? `<a class="card-ext" href="${withRef(e.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a>` : '';
-    // Both recEl and extBadge inside card-cover so they tilt with the 3D hover
-    return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="card-cover">${img}<div class="card-spine"></div>${recEl}${extBadge}</div></div>`;
-  }
-
-  // ── label ────────────────────────────────────────────
-  if (tmpl === 'label') {
-    // A coffee has no modal: the label is a link to the coffee's page, or to its roaster's site
-    return `<a class="card" data-uid="${uid}" data-type="${e.type}" href="${withRef(e.link || '')}" target="_blank" rel="noopener" ${si}>${labelHTML(e)}</a>`;
-  }
-
-  // ── poster ───────────────────────────────────────────
-  // A film's poster: portrait, with a printed white edge, a gloss and a slight lift. Not a book, so no spine.
-  if (tmpl === 'poster') {
-    wallPasteFilter();
-    const img = e.image
-      ? `<img class="card-poster-img" src="${e.image}" alt="${e.title}" ${imgLoad()}>`
-      : `<div class="card-poster-blank"></div>`;
-    const extBadge = e.link ? `<a class="card-ext" href="${withRef(e.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a>` : '';
-    return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="card-poster">${img}${pasteMarks(uid)}${recEl}${extBadge}</div></div>`;
-  }
-
-  // ── browser ───────────────────────────────────────────
-  if (tmpl === 'browser') {
-    const noteEl = e.summary ? `<div class="bm-note">${e.summary}</div>` : '';
-    const dots   = `<div class="bm-dots"><span></span><span></span><span></span></div>`;
-    return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="bm-card"><div class="bm-bar">${dots}<span class="bm-url">${e.domain || ''}</span><a class="bm-ext" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a></div><div class="bm-body"><div class="bm-title">${e.title}</div>${noteEl}</div></div></div>`;
-  }
-
-  // ── article and newsletter: a 16:9 image, straight ──
-  if (tmpl === 'article') {
-    const img = e.image ? `<img class="card-article-img" src="${e.image}" alt="${e.title}" ${imgLoad()}>` : `<div class="card-article-blank"></div>`;
-    return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="card-article">${img}</div></div>`;
-  }
-
-  // ── note: a paper page that opens as a page ──
-  if (tmpl === 'note') {
-    return `<a class="card" data-type="notes" data-uid="${uid}" href="${e.permalink}" ${si}><div class="note-card"><span class="note-card-title">${e.title}</span></div></a>`;
-  }
-
-  // ── scenes (photo-pile card, up to 4 images stacked, title on hover) ──
-  if (tmpl === 'scenes') {
-    const imgs = (e.images || []).slice(0, 4)
-      .map((src, k) => `<img class="sc-pile-img" src="${src}" alt="" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('sc-pile-img--tall')" ${k === 0 ? imgLoad() : 'loading="lazy" decoding="async"'}>`).join('');
-    return `<a class="card" data-type="scenes" href="${e.permalink}" aria-label="${e.title}" ${si}><div class="sc-pile">${imgs}</div></a>`;
-  }
-
-  // ── essay: a notebook cover, which opens as a page ──
-  if (tmpl === 'essay') {
-    return `<a class="card" data-type="essays" data-uid="${uid}" href="${e.permalink}" ${si}><div class="essay-card"><span class="essay-card-title">${e.title}</span></div></a>`;
-  }
-
-  // ── product: a Uses product, standing on the page and opening a sheet, or a Project, a floppy disk opening its page ──
-  if (tmpl === 'product') {
-    if (e.type === 'uses') {
-      const src = e.image || '';
-      const img = src ? `<img class="gc-img" src="${src}" alt="${e.title}" onload="var r=this.naturalHeight/this.naturalWidth;if(r>1.2||r<.83)this.classList.add('gc-img--off')" ${imgLoad()}>` : `<div class="gc-img-blank"></div>`;
-      return `<div class="card" data-type="uses" data-uid="${uid}" ${si} onclick="openSheet(this.dataset.uid)"><div class="gc gc--uses"><div class="gc-img-wrap">${img}</div></div></div>`;
-    }
-
-    if (e.type === 'projects') {
-      const lc      = floppyLabelColor(e.title);
-      const desc    = e.tagline ? `<span class="floppy-tagline">${e.tagline}</span>` : '';
-      const sticker = floppySticker(e);
-      return `<a class="card" data-type="projects" href="${e.permalink || e.href || ''}" ${si}><div class="floppy-card"><div class="floppy"><div class="floppy-top"><div class="floppy-tab"></div><div class="floppy-shutter-zone"><div class="floppy-shutter"><div class="floppy-rw"></div></div></div><div class="floppy-tab"></div></div><div class="floppy-divider"></div><div class="floppy-label" style="--lc:${lc}"><div class="floppy-label-stripe"></div><div class="floppy-label-body">${sticker}<div class="floppy-name">${e.title}</div>${desc}</div></div><div class="floppy-wp-l"></div><div class="floppy-wp-r"></div></div></div></a>`;
-    }
-  }
-
-  // ── fallback ──────────────────────────────────────────
-  return `<div class="card" data-uid="${uid}" data-type="${e.type}" ${si} onclick="openSheet(this.dataset.uid)"><div class="bm-card"><div class="bm-title">${e.title}</div></div></div>`;
+  const make = cardObjects()[typeCfg(e.type).card_template || e.type];
+  const made = (make && make(e)) || [`<div class="bm-card"><div class="bm-title">${e.title}</div></div>`, 'sheet'];
+  return cardShell(e, idx, made[0], made[1]);
 }
 
 // ── Home: the latest months, a step (2 months) at a time ───────────
@@ -450,7 +415,7 @@ function placeCards(track, list) {
     S[e.uid] = e;
     let col = track.querySelector(`.cv-month[data-month="${e._ym}"]`);
     if (!col) {
-      track.insertAdjacentHTML('beforeend', `<div class="cv-month" data-month="${e._ym}"><div class="cv-label">${kFull(e._ym)}</div><div class="cv-items"></div></div>`);
+      track.insertAdjacentHTML('beforeend', `<div class="cv-month" data-month="${e._ym}"><div class="cv-label display">${kFull(e._ym)}</div><div class="cv-items"></div></div>`);
       col = track.lastElementChild;
     }
     col.querySelector('.cv-items').insertAdjacentHTML('beforeend', cardHTML(e, i));
@@ -643,7 +608,7 @@ function buildCardView() {
     const columns = filteredKeys.filter(k => before ? k < window.__LISTING__.from : k.startsWith(period)).map(k => {
       const entries = (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day);
       entries.forEach(e => { S[e.uid] = e; });
-      const label = k === period ? '' : before ? `<div class="cv-label">${kFull(k)}</div>` : `<a class="cv-label" href="/${k.replace('-', '/')}/">${kFull(k)}</a>`;
+      const label = k === period ? '' : before ? `<div class="cv-label display">${kFull(k)}</div>` : `<a class="cv-label display" href="/${k.replace('-', '/')}/">${kFull(k)}</a>`;
       return `<div class="cv-month">${label}<div class="cv-items">${entries.map((e, i) => cardHTML(e, i)).join('')}</div></div>`;
     });
     track.innerHTML = columns.join('') || `<div class="cv-empty">${emptyState()}</div>`;
@@ -690,7 +655,7 @@ function buildCardView() {
     track.innerHTML = names.map(cat => {
       const list = typeCfg(byCat[cat][0].type).sort === 'title' ? byCat[cat].sort((a, b) => (a.title || '').localeCompare(b.title || '')) : byCat[cat];
       const cards = list.map((e, i) => cardHTML(e, i)).join('');
-      return `<div class="cv-month" data-group="${cat}" data-label="${cat}"><div class="cv-label">${cat}</div><div class="cv-items">${cards}</div></div>`;
+      return `<div class="cv-month" data-group="${cat}" data-label="${cat}"><div class="cv-label display">${cat}</div><div class="cv-items">${cards}</div></div>`;
     }).join('');
     renderJump(names.map(n => [n, n, byCat[n].length]));
     return;
@@ -710,7 +675,7 @@ function buildCardView() {
     entries.forEach(e => { S[e.uid] = e; });
     const cards = entries.map((e, i) => cardHTML(e, i)).join('');
     jump.push([key, kFull(key), entries.length]);
-    return `<div class="cv-month" data-group="${key}" data-label="${kFull(key)}"><div class="cv-label">${kFull(key)}</div><div class="cv-items">${cards}</div></div>`;
+    return `<div class="cv-month" data-group="${key}" data-label="${kFull(key)}"><div class="cv-label display">${kFull(key)}</div><div class="cv-items">${cards}</div></div>`;
   }).filter(Boolean);
 
   // The years up to 2022, as one group
@@ -721,7 +686,7 @@ function buildCardView() {
     oldEntries.forEach(e => { S[e.uid] = e; });
     const cards = oldEntries.map((e, i) => cardHTML(e, i)).join('');
     jump.push(['earlier', '2022 & Earlier', oldEntries.length]);
-    months.push(`<div class="cv-month" data-group="earlier" data-label="2022 & Earlier"><div class="cv-label">2022 & Earlier</div><div class="cv-items">${cards}</div></div>`);
+    months.push(`<div class="cv-month" data-group="earlier" data-label="2022 & Earlier"><div class="cv-label display">2022 & Earlier</div><div class="cv-items">${cards}</div></div>`);
   }
 
   track.innerHTML = months.length
@@ -749,7 +714,7 @@ function listRowHTML(e) {
   }
   const ext   = external ? `<span class="l-ext">${ICO.ext}</span>` : '';
   const fresh = e._new ? '<span class="tag tag-pill tag-dot ix-new">New</span>' : '';
-  const body  = `<div class="l-title"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${fresh}${ext}</div><span class="tag">${ixWord(e)}</span>`;
+  const body  = `<div class="l-title row"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${fresh}${ext}</div><span class="tag">${ixWord(e)}</span>`;
   const dataUid = `data-uid="${e.uid}"`;
 
   if (href) {
@@ -786,7 +751,7 @@ function indexParts(entries, mode) {
   const byTitle = (a, b) => coll.compare(indexKey(indexTitle(a)), indexKey(indexTitle(b)));
   const rowsOf = list => list.map(listRowHTML).join('');
   const section = (list, head, id, tab, extra) =>
-    `<section class="ix-sec${list.length <= 14 ? ' ix-sec--keep' : ''}${extra || ''}"><h3 class="ix-letter" id="${id}" data-tab="${tab}"><span class="ix-big${extra && extra.includes('named') ? '' : (/^[A-Z#]$/.test(head) ? '' : ' ix-big--local')}">${head}</span></h3>${rowsOf(list)}</section>`;
+    `<section class="ix-sec${list.length <= 14 ? ' ix-sec--keep' : ''}${extra || ''}"><h3 class="ix-letter" id="${id}" data-tab="${tab}"><span class="ix-big display${extra && extra.includes('named') ? '' : (/^[A-Z#]$/.test(head) ? '' : ' ix-big--local')}">${head}</span></h3>${rowsOf(list)}</section>`;
 
   if (mode === 'category') {
     const groups = {};
@@ -822,7 +787,7 @@ function buildIndex(entries, mode) {
   const back = scope ? `<a class="btn-icon ix-back" href="/everything/" aria-label="Back to Everything">${icon('back', 'icon-sm')}</a>` : '';
   const label = scope ? `Search ${scope}` : 'Search';
   const filter = scope ? '' : indexFilter(entries);
-  return `<div class="ix"><div class="ix-find">${back}<input type="search" class="input-line" id="ixInput" placeholder="${label}" autocomplete="off" spellcheck="false" aria-label="${label}">${filter || `<span class="ix-found" id="ixFound">${entries.length}</span>`}</div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
+  return `<div class="ix"><div class="ix-find">${back}<input type="search" class="input-line" id="ixInput" placeholder="${label}" autocomplete="off" spellcheck="false" aria-label="${label}">${filter || `<span class="ix-found meta" id="ixFound">${entries.length}</span>`}</div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
 }
 
 // The filter beside the count (Everything only): the types in the list, in the site's own dropdown (.pt-nav, opened and
@@ -853,8 +818,8 @@ function archiveRows() {
 }
 function archiveParts(rows) {
   const years = [...new Set(rows.map(r => r.year))];
-  const row = r => `<a class="l-row" href="${r.url}"><div class="l-title"><span class="l-title-text">${r.name}</span></div></a>`;
-  return { rail: '', cols: years.map(y => `<section class="ix-sec ix-sec--keep ix-sec--named"><h3 class="ix-letter"><span class="ix-big">${y}</span></h3>${rows.filter(r => r.year === y).map(row).join('')}</section>`).join('') };
+  const row = r => `<a class="l-row" href="${r.url}"><div class="l-title row"><span class="l-title-text">${r.name}</span></div></a>`;
+  return { rail: '', cols: years.map(y => `<section class="ix-sec ix-sec--keep ix-sec--named"><h3 class="ix-letter"><span class="ix-big display">${y}</span></h3>${rows.filter(r => r.year === y).map(row).join('')}</section>`).join('') };
 }
 
 // Live search along the top line, with the filter: re-files only the entries that match both
@@ -872,7 +837,7 @@ function wireIndexSearch(entries, mode) {
     const p = archive ? archiveParts(list) : indexParts(list, mode);
     const rail = document.getElementById('ixRail');
     if (rail) rail.innerHTML = p.rail;
-    document.getElementById('ixCols').innerHTML = p.cols || '<div class="ix-none">Nothing matches.</div>';
+    document.getElementById('ixCols').innerHTML = p.cols || '<div class="ix-none text text--hint">Nothing matches.</div>';
     const found = document.getElementById('ixFound');   // Notes only: on Everything the counts are in the filter
     if (found) found.textContent = list.length;
     updateIndexRail();
@@ -1010,7 +975,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if ((e.key === 'Enter' || e.key === ' ') && kbIndex !== -1) {
       const el = kbItems()[kbIndex];
-      if (el?.dataset.uid) { e.preventDefault(); openSheet(el.dataset.uid); }
+      if (el?.dataset.uid && el.tagName !== 'A') { e.preventDefault(); openSheet(el.dataset.uid); }   // a card that is a link opens its link
     }
   });
 

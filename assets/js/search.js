@@ -170,20 +170,20 @@ function renderSearchResults() {
   searchActiveIdx = -1;
 
   if (!suggestions.length && !items.length) {
-    resultsEl.innerHTML = `<div class="search-empty">Nothing found.</div>`;
+    resultsEl.innerHTML = `<div class="search-empty text text--hint">Nothing found.</div>`;
     return;
   }
 
   let html = '';
   if (suggestions.length) {
     html += `<div class="search-suggestions">${suggestions.map(s =>
-      `<button type="button" class="search-suggestion" data-value="${s.value}"><span>${s.label}</span><span class="search-suggestion-meta">${s.meta}</span></button>`
+      `<button type="button" class="search-suggestion" data-value="${s.value}"><span>${s.label}</span><span class="search-suggestion-meta meta">${s.meta}</span></button>`
     ).join('')}</div>`;
   }
   if (items.length) {
     html += items.map(it => `<a class="search-result" href="${it.permalink}">
-        <span class="search-result-title">${it.title}</span>
-        <span class="search-result-meta">${searchTypeLabel(it.type)}</span>
+        <span class="search-result-title row">${it.title}</span>
+        <span class="search-result-meta label">${searchTypeLabel(it.type)}</span>
       </a>`).join('');
   }
   resultsEl.innerHTML = html;

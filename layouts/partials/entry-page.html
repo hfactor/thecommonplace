@@ -1,43 +1,64 @@
-{{- /* The long-form page of one entry: a Scene, an Essay, a Note, a Project, and a stored article or newsletter issue (no page is
-       made for those two yet: render: never in the cascade of their _index.md). A back link, the title, the month, the people
-       it was made with (Projects), the link, the top image when the entry names one, then the text and photos. The note about
-       sketches and photographs is for Scenes only. */ -}}
+{{- /* The one long-form page. Every page of text uses it: an entry (a Scene, an Essay, a Note, a Project, and a stored article
+       or newsletter issue, which have no page yet: render: never in the cascade of their _index.md) and a static page (About,
+       Now, Colophon, UXFOSS, SketchBook, Sitemap, through _default/single.html). The text is the same; only the head and the
+       extras are variants:
+         entry   a back link, the title, the month, the people it was made with (Projects), the link, the top image; after the
+                 text, the credit on Scenes
+         static  the page's name big and faint in the corner (partials/page-head.html); after the text, the blocks its front
+                 matter names (`blocks: [colophon]`) and its footer line; `class` widens the page (sk-wide) */ -}}
+{{- $static := not .Section -}}
 {{- $section := .Site.GetPage (printf "/%s" .Section) -}}
 {{- $link       := .Params.link | default .Params.href | default "" -}}
 {{ partial "page-title.html" (dict "cur" .RelPermalink) }}
-{{ partial "readable-open.html" (dict "extraClass" "page-modal") }}
+{{ partial "readable-open.html" (dict "extraClass" (cond $static (.Params.class | default "") "page-modal")) }}
 
+      {{- if $static }}
+      {{ partial "page-head.html" (dict "title" .Title) }}
+      {{- else }}
       <div class="sp-header">
-        <a class="back-link" href="{{ $section.RelPermalink }}">&larr; All {{ pluralize $section.Title }}</a>
-        <h1 class="page-title">{{ .Title }}</h1>
+        <a class="back-link meta" href="{{ $section.RelPermalink }}">&larr; All {{ pluralize $section.Title }}</a>
+        <h1 class="page-title title title--page">{{ .Title }}</h1>
 
-        <div class="sp-meta-row">
+        <div class="sp-meta-row meta">
           <span class="sp-meta-left">
             <span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span>
             {{- partial "collaborators.html" . -}}
             {{- with $link -}}
             {{- $parsed := urls.Parse . -}}
-            <span class="sp-sep">·</span> <a class="sp-proj-url" href="{{ partial "ref-url.html" . }}" target="_blank" rel="noopener">{{ $parsed.Host }} {{ partial "icon.html" (dict "name" "ext" "class" "icon-sm") }}</a>
+            <span class="sp-sep">·</span> <a class="sp-proj-url meta" href="{{ partial "ref-url.html" . }}" target="_blank" rel="noopener">{{ $parsed.Host }} {{ partial "icon.html" (dict "name" "ext" "class" "icon-sm") }}</a>
             {{- end -}}
           </span>
         </div>
       </div>
+      {{- end }}
 
-      {{/* Plain markdown images in the body, rendered as .sc-photo figures
-           by render-image.html. Goldmark wraps every standalone image in
-           its own <p> (images are inline content inside a paragraph
-           block) — left alone, that wrapper becomes the actual grid item
-           instead of the figure, always full-width regardless of the
-           figure's own split class. Strip <p> tags that wrap nothing but
-           a single figure; real text paragraphs are untouched and still
-           span full width via .sc-photos > p. */}}
+      {{/* Plain Markdown images in the body come out as .sc-photo figures (render-image.html). Goldmark puts images
+           on lines next to each other in one paragraph: that paragraph becomes one .sc-row, the only grid on the page,
+           where two photos marked "split" share a row. Everything else flows as plain .sp-text, like a static page. */}}
       {{- $text := .Content -}}
       {{- if eq .Section "essays" }}{{ $text = partial "essay-body.html" . }}{{ end -}}
-      {{- if eq .Section "notes" }}{{ $text = partial "wikilinks-resolve.html" (dict "content" .Content "canon" (partialCached "notes-canon.html" site.Home "global") "notes" (where site.RegularPages "Section" "notes")) }}{{ end -}}
-      {{- $content := $text | replaceRE `(?s)<p>(\s*<figure class="sc-photo[^"]*">.*?</figure>\s*)</p>` "$1" -}}
-      <div class="sc-photos{{ if in (slice "notes" "essays" "scenes" "projects") .Section }} sp-text{{ end }}">{{ with .Params.image | default .Params.cover }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
+      {{- if eq .Section "notes" }}{{ $text = partial "wikilinks-resolve.html" (dict "content" $text "canon" (partialCached "notes-canon.html" site.Home "global") "notes" (where site.RegularPages "Section" "notes")) }}{{ end -}}
+      {{- $content := $text | replaceRE `(?s)<p>(\s*<figure class="sc-photo[^"]*">.*?</figure>\s*)</p>` `<div class="sc-row">$1</div>` -}}
+      {{- if or (not $static) (strings.TrimSpace $content) }}
+      <div class="sc-photos{{ if or $static (in (slice "notes" "essays" "scenes" "projects") .Section) }} sp-text{{ end }}">{{ with and (not $static) (.Params.image | default .Params.cover) }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
+      {{- end }}
       {{- if eq .Section "scenes" }}
-      <p class="sc-note">All sketches and photographs in Scenes are by Hiran Venugopalan, unless stated otherwise. The sketches are licensed under <a href="{{ partial "ref-url.html" "https://creativecommons.org/licenses/by-nc/4.0/" }}" target="_blank" rel="noopener">Creative Commons BY-NC 4.0</a>.</p>
+      <p class="sc-note meta">All sketches and photographs in Scenes are by Hiran Venugopalan, unless stated otherwise. The sketches are licensed under <a href="{{ partial "ref-url.html" "https://creativecommons.org/licenses/by-nc/4.0/" }}" target="_blank" rel="noopener">Creative Commons BY-NC 4.0</a>.</p>
+      {{- end }}
+
+      {{- if $static }}
+      {{- range .Params.blocks }}
+      {{ partial (printf "blocks/%s.html" .) $ }}
+      {{- end }}
+      {{ if .Params.footer }}<p class="sp-footer meta">{{ .Params.footer | markdownify }}</p>{{ end }}
       {{- end }}
 
 {{ partial "readable-close.html" (dict "page" .) }}
+{{- if $static }}
+{{- range .Params.blocks }}
+{{- $after := printf "blocks/%s-after.html" . }}
+{{- if templates.Exists (printf "partials/%s" $after) }}
+{{ partial $after $ }}
+{{- end }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,235 @@
+/* ── The page: the one long-form page (partials/entry-page.html) and everything that reads in it: the head, the text
+   style and its tokens, photos, links, notes and their previews. Every page of text uses it. ── */
+
+/* ─── Project meta row — date + collaborators inline ── */
+.sp-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  flex-wrap: nowrap;
+}
+.sp-meta-left { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 1; min-width: 0; white-space: nowrap; overflow: visible; }
+
+/* Tooltip below avatar in project meta (sp-body clips upward overflow) */
+.sp-meta-left .people-tip {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+
+
+/* ─── Scenes — photo blog grid: every photo is full-width by default.
+   Two photos only share a row when BOTH are explicitly marked to
+   split (![](img.jpg "split") in markdown) — no automatic pairing
+   by orientation. Each photo keeps its real ratio, no cropping. ── */
+/* The text of an entry page flows exactly like a static page's (.sp-text). Only a row of photos is a grid: photos on
+   lines next to each other in the Markdown come out as one .sc-row (entry-page.html). Each photo takes the full width,
+   unless it is marked to split (![](img.jpg "split")), then two share a row. Each keeps its real ratio, no cropping. */
+.sc-photos { margin-top: var(--space-10); }
+.sc-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.sc-row > .sc-photo { margin: 0; grid-column: 1 / -1; }
+.sc-row > .sc-photo--split { grid-column: auto; }
+/* A note brought into an essay reads as the essay's own text */
+.embed { margin: var(--t-head) 0 var(--t-gap); }   /* a section: the space above an H2, a paragraph space after */
+.sc-note { margin-top: var(--space-12); }
+.sc-photo figcaption {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 639px) {
+  .sc-row { gap: var(--space-3); }
+}
+
+.page-title { margin-top: 0; margin-bottom: var(--space-4); }
+.back-link { display: inline-block; text-decoration: none; margin-bottom: var(--space-3); transition: color var(--duration-ui); }
+
+/* Page-as-modal content pages (Notes, Projects, Scenes, Essays) — bigger h1, tighter to what follows it, for clearer
+   hierarchy now that there's no header/back-link above it either. */
+.page-modal .page-title { margin-bottom: var(--space-3); }
+
+/* Back-link + title + meta as one visual cluster — used on every
+   page-modal and static page (Projects, Scenes, Essays, Notes,
+   Now, About, Colophon, Antilibrary...). Not every page has all three
+   pieces; whichever are present sit tight against each other as one
+   group, with only the group's own margin-bottom creating the break
+   before content. */
+.sp-header { margin-bottom: var(--space-10); }   /* the head is 40 from the text */
+.sp-header .back-link { margin-bottom: var(--space-2); }
+.sp-header .page-title { margin-bottom: var(--space-2); }
+.sp-header .sp-meta-row,
+.sp-header .sp-updated { margin-top: var(--space-1); margin-bottom: 0; }
+.back-link:hover { color: var(--color-text); }
+.sp-proj-url {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  text-decoration: none;
+  transition: color var(--duration-ui);
+}
+.sp-proj-url:hover { color: var(--color-accent); }
+.sp-proj-url .icon { vertical-align: middle; }
+.sp-updated { margin: var(--space-8) 0 var(--space-8); }
+/* On /now this line sits at the very end of the page (after Currently
+   Reading), not right under the title — needs the same generous top
+   clearance the old standalone .sp-footer line had. */
+/* ── The text style: every long text on the site (static pages, entry pages, an essay's notes, sheets, home) ──
+   Token based. The rules below are written once and read only these tokens; a variant (.sp-text--sheet) never adds a
+   rule, it only points the tokens at other steps of the same two scales: a size from the type scale (tokens.css) and a
+   space from the 4px grid. A new context is a few token values, never new rules.
+
+   Token           what it sets                      page (the base)
+   --t-size        the text                          lg 18
+   --t-color       the text's colour                 text
+   --t-h1          H1 and H2                         xl 24 (H3 is 18 and H4 15 everywhere, so they are plain sizes)
+   --t-gap         paragraph to paragraph, lists     24
+   --t-item        list item to list item            8
+   --t-head        above an H1 or H2 · below it      48 · 16
+   --t-sub         above an H3 to H6 · below it      32 · 8
+   (a heading straight after a heading sits the space under a heading below it: --t-head-after)
+   --t-object      around a photo, table, quote      32
+   --t-break       around a rule, above footnotes    48
+   Margins collapse, so of two neighbours the larger space wins. */
+.sp-text {
+  --t-size: var(--text-lg);    --t-h1: var(--text-xl);
+  --t-gap: var(--space-6);     --t-item: var(--space-2);
+  --t-head: var(--space-12);   --t-head-after: var(--space-4);
+  --t-sub: var(--space-8);     --t-sub-after: var(--space-2);
+  --t-object: var(--space-8);  --t-break: var(--space-12);
+  --t-color: var(--color-text);
+}
+.sp-text > :first-child { margin-top: 0; }
+.sp-text p { margin: 0 0 var(--t-gap); }
+
+.sp-text h1, .sp-text h2 { margin: var(--t-head) 0 var(--t-head-after); }
+.sp-text h3 { margin: var(--t-sub) 0 var(--t-sub-after); }
+.sp-text :is(h4, h5, h6) { margin: var(--t-sub) 0 var(--t-sub-after); }
+
+.sp-text :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) { margin-top: var(--t-head-after); }
+.sp-text ul, .sp-text ol { margin: 0 0 var(--t-gap) var(--space-6); }
+.sp-text li { margin-bottom: var(--t-item); }
+.sp-text li > ul, .sp-text li > ol { margin: var(--t-item) 0 0 var(--space-6); }
+.sp-text :is(p, ul, ol):last-child { margin-bottom: 0; }
+.sp-text strong { font-weight: var(--weight-semibold); }
+.sp-text em { font-style: italic; }
+.sp-text blockquote { border-left: var(--line-strong) solid var(--color-border); padding-left: var(--space-4); margin: var(--t-object) 0; font-style: italic; }
+.sp-text hr { border: none; border-top: var(--line) solid var(--color-border); margin: var(--t-break) 0; }
+.sp-text table { width: 100%; border-collapse: collapse; margin: var(--t-object) 0; font-size: var(--text-base); }
+.sp-text th, .sp-text td { text-align: left; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: var(--line) solid var(--color-border); vertical-align: top; }
+.sp-text th:first-child, .sp-text td:first-child { width: 30%; }
+.sp-text th { font-weight: var(--weight-semibold); }
+.sp-text td { color: var(--color-text-muted); }
+.sp-text pre { background: var(--color-surface); border: var(--line) solid var(--color-border); border-radius: var(--r-sm); padding: var(--space-4); overflow-x: auto; margin: var(--t-object) 0; font-size: var(--text-sm); line-height: var(--lh-normal); }
+.sp-text pre code { background: none; border: none; padding: 0; font-size: inherit; color: var(--color-text-muted); }
+.sp-text code { font-family: var(--font-mono); font-size: var(--text-base); background: var(--color-surface); border: var(--line) solid var(--color-border); border-radius: var(--r-sm); padding: 0 var(--space-1); }
+/* Photos: one corner, one space. A plain image (a static page) and a photo row (an entry page) sit the same way. */
+.sp-text img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); }
+.sp-text > img, .sp-text p > img, .sp-text > figure, .sp-text > .sc-row { margin: var(--t-object) 0; }
+.sp-text figure { margin-inline: 0; }
+.sp-text .footnotes { margin-top: var(--t-break); font-size: var(--text-sm); line-height: var(--lh-normal); color: var(--color-text-muted); }
+.sp-text .footnotes ol { margin-bottom: 0; }
+.sp-text a { display: inline; white-space: normal; }
+
+/* The email at the end of About and Work: a link to write to, at heading size (type.css), on one line */
+.page-email { display: inline-block; margin-top: var(--space-8); text-decoration: none; white-space: nowrap; transition: color var(--duration-ui); }
+.page-email:hover { color: var(--color-accent); }
+
+.sp-footer { margin-top: var(--space-10); }
+
+
+/* Shared accent-underline link treatment — reused by every prose/meta link
+   context (.sp-text/.sp-updated/.sp-footer/.wikilink all used it as an
+   identical hand-copied block; consolidated to one place). Underline is
+   transparent at rest and reveals to --color-accent on hover. */
+.sp-text a,
+.sp-updated a,
+.sp-footer a,
+.sc-photos a,
+.sc-note a,
+.al-from a,
+.bm-note a,
+.wikilink {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-ui) var(--ease-ui);
+}
+.sp-text a:hover,
+.sp-updated a:hover,
+.sp-footer a:hover,
+.sc-photos a:hover,
+.sc-note a:hover,
+.al-from a:hover,
+.bm-note a:hover,
+.wikilink:hover { text-decoration-color: var(--color-accent); transition-duration: var(--duration-ui); }
+
+/* Wiki-links */
+.wikilink { display: inline; white-space: normal; cursor: pointer; }
+.wikilink-dead { position: relative; color: var(--color-text-muted); text-decoration: none; cursor: default; }
+.wikilink-dead::after { content: 'Private link'; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--color-text); color: var(--color-bg); font-family: var(--font); font-size: var(--text-sm); font-weight: var(--weight-normal); padding: var(--space-1) var(--space-2); border-radius: var(--r-sm); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--duration-ui); z-index: var(--z-page); }
+.wikilink-dead:hover::after { opacity: 1; }
+
+/* Notes pages — shared scroll + reading layout */
+.notes-scroll-area {
+  position: relative;   /* the page's name (.cv-title) sits in its top left corner and scrolls away with the page */
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-reading {
+  flex: 1;
+  width: 100%;
+  max-width: var(--read-w);
+  margin: 0 auto;
+  /* No header above any more, so the top gap scales with the viewport to
+     keep text pages sitting slightly below centre-top, not hugging the edge. */
+  padding: var(--page-top) 0 calc(var(--space-12) + var(--ftr-h));
+}
+/* Room under the page's name in the corner, so the text starts below it. The name is darker than the ghost month names */
+.notes-reading .cv-head, .cv-head--pick { --title-ink: var(--opacity-faint); }   /* static pages, and month and year pages */
+.notes-reading:has(.cv-title) { padding-top: max(var(--page-top), calc(var(--text-jumbo) * 1.4 + var(--space-6))); }
+
+@media (max-width: 639px) {
+  .notes-reading { padding: var(--space-12) var(--space-6) calc(var(--space-10) + var(--ftr-h)); }
+  .notes-reading:has(.cv-title) { padding-top: calc(var(--text-jumbo) * 1.4 + var(--space-6)); }
+}
+
+/* Wikilink hover-preview popover — same glass-card treatment as .pt-nav-menu,
+   for one consistent floating-panel look sitewide. */
+.wl-preview {
+  position: fixed;
+  z-index: var(--z-page);
+  width: min(300px, calc(100vw - 32px));
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--r);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-4);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity var(--duration-ui), transform var(--duration-ui);
+}
+.wl-preview.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.wl-preview-head { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-2); }
+.wl-preview-title {
+  flex: 1;
+  min-width: 0;
+}
+.wl-preview-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-badge);
+  height: var(--size-badge);
+  flex-shrink: 0;
+  border-radius: var(--r-round);
+  color: var(--color-text-muted);
+  transition: color var(--duration-ui), background var(--duration-ui);
+}
+.wl-preview-open:hover { color: var(--color-accent); background: var(--color-surface); }
+.wl-preview-open svg { display: block; }

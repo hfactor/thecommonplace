@@ -1,16 +1,16 @@
       {{ range hugo.Data.colophon.tool_groups }}
       <div class="colo-group">
-        <div class="colo-group-label">{{ .label }}</div>
+        <div class="colo-group-label heading heading--caps">{{ .label }}</div>
         {{ range .items }}
-        <a class="colo-row" href="{{ partial "ref-url.html" .url }}" target="_blank" rel="noopener">
-          <span class="colo-row-name">{{ .name }}</span>
-          <span class="colo-row-desc">{{ .description }}</span>
+        <a class="l-row l-row--note" href="{{ partial "ref-url.html" .url }}" target="_blank" rel="noopener">
+          <span class="l-title row">{{ .name }}</span>
+          <span class="meta">{{ .description }}</span>
         </a>
         {{ end }}
       </div>
       {{ end }}
 
-      {{ with hugo.Data.colophon.people_heading }}<div class="colo-section-label">{{ . }}</div>{{ end }}
+      {{ with hugo.Data.colophon.people_heading }}<div class="colo-section-label heading heading--caps">{{ . }}</div>{{ end }}
       {{ with hugo.Data.colophon.people_intro }}<div class="sp-text colo-people-intro">{{ . | markdownify }}</div>{{ end }}
       <div class="people-badges people-grid" id="peopleBadges">
         {{ range hugo.Data.colophon.people }}

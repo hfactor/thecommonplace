@@ -6,16 +6,22 @@
   --font-mono:    ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* code */
   --font-serif:   Georgia, 'Times New Roman', serif;                    /* the big quote mark on the Work page */
 
-  /* ── Type scale · four steps ───────────────────────
-     xs 12 (tags, captions, the smallest) · sm 14 (small text, the Index) · base 16 (text) · lg 20 (every heading).
-     No other size is written anywhere. ── */
+  /* ── Type scale · six sizes, each with one job ────
+     Two reading sizes: lg 18 to read (long text on a page), base 15 to glance (sheets, dialogs, rows, cards, the interface).
+     Above them, headings: xl 24 (H2) and xxl 32 (a page's title). Below them, notes: sm 14 (dates, captions, footnotes,
+     buttons) and xs 12 (tags, counts, H5 and H6 in capitals). H3, and sheet and dialog titles, are lg in bold; H4 is base
+     in bold. A phone field is lg, since a phone zooms into any field under 16. No other size is written anywhere;
+     the faint display names (jumbo) are decoration, outside the six. ── */
   --text-xs:   12px;
   --text-sm:   14px;
-  --text-base: 16px;
-  --text-lg:   20px;
+  --text-base: 15px;
+  --text-lg:   18px;
+  --text-xl:   24px;
+  --text-xxl:  32px;
 
   /* ── Jumbo: decorative watermark numerals only (month and category labels, Index letters), not part of the reading scale ── */
-  --text-jumbo: clamp(36px, 6vw, 72px);
+  --text-jumbo: clamp(36px, 6vw, 72px);     /* the page's name in the corner (1.4 times this), the Work page's quote mark */
+  --text-display: clamp(32px, 4vw, 48px);   /* the faint names: months, groups, Index letters, the 404 code; small enough that a one-card month's name stays in its column */
 
   /* ── Letter spacing · three ───────────────────────── */
   --tracking-display: -0.03em;   /* the big display type */
@@ -30,13 +36,11 @@
 
   /* ── Weights ────────────────────────────────────── */
   --weight-normal:   400;
-  --weight-semibold: 500;
+  --weight-semibold: 500;   /* the only other weight: everything in Sora, and emphasis in Work Sans (bold words, buttons, labels) */
 
-  /* ── Line heights ───────────────────────────────── */
+  /* ── Line heights · three: headings and titles, the interface and notes, reading ── */
   --lh-display: 1.2;
-  --lh-tight:   1.35;
   --lh-normal:  1.45;   /* the page default */
-  --lh-relaxed: 1.5;
   --lh-prose:   1.6;
 
   /* ── Lines · two ───────────────────────────────────
@@ -65,6 +69,7 @@
   --size-icon-sm: 12px;   /* the small size of an icon */
   --size-badge:   20px;   /* a round badge or icon button */
   --size-control: 32px;   /* the height of a bar control or a round icon button */
+  --read-w: 650px;    /* the column of long text (static pages and entry pages): about 66 characters at 18 */
   --content-w: 560px; /* shared reading-column width — static pages, notes,
                           list view, card track, and the header row all
                           center on this same value */
@@ -116,8 +121,7 @@
      Light falls from the upper right, so shadows fall to the lower left. A book's own 3D is not here (cards.css). ── */
   --shadow-1: -3px 4px 10px rgba(0,0,0,.12);
   --shadow-2: -5px 8px 16px rgba(0,0,0,.20);
-  --shadow-3: 0 0 0 0.5px rgba(0,0,0,0.07), 0 1px 0 0 rgba(255,255,255,0.85) inset, 0 -1px 0 0 rgba(0,0,0,0.04) inset, 0 4px 16px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06);
-  --shadow-4: 0 8px 40px rgba(0,0,0,0.18);
+  --shadow-3: 0 8px 40px rgba(0,0,0,0.18);
   --color-overlay:  rgba(0,0,0,0.30);   /* behind dialogs */
   --color-shade:        rgba(0,0,0,0.36);        /* a dark overlay for edges, spines and drop shadows. A softer one is mixed from it */
   --color-shade-light:  rgba(255,255,255,0.20);   /* a white overlay for a sheen or an edge */
@@ -166,8 +170,7 @@
 
   --shadow-1: -3px 4px 10px rgba(0,0,0,.35);
   --shadow-2: -5px 8px 16px rgba(0,0,0,.5);
-  --shadow-3: 0 0 0 0.5px rgba(255,255,255,0.10), 0 1px 0 0 rgba(255,255,255,0.10) inset, 0 4px 16px rgba(0,0,0,0.35), 0 12px 40px rgba(0,0,0,0.28);
-  --shadow-4: 0 8px 40px rgba(0,0,0,0.50);
+  --shadow-3: 0 8px 40px rgba(0,0,0,0.50);
   --color-overlay:  rgba(0,0,0,0.55);
 
 }

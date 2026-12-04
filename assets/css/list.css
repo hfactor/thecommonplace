@@ -1,5 +1,5 @@
 .l-row { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; cursor: pointer; text-decoration: none; transition: opacity var(--duration-ui); }
-.l-title { font-size: var(--text-base); color: var(--color-text-muted); font-weight: var(--weight-normal); flex: 1; min-width: 0; line-height: var(--lh-tight); display: flex; align-items: center; gap: var(--space-1); transition: color var(--duration-ui); }
+.l-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-1); transition: color var(--duration-ui); }
 .l-title-text {
   flex: 0 1 auto;
   min-width: 0;
@@ -14,6 +14,15 @@
   mask-image: linear-gradient(to right, black calc(100% - 28px), transparent 100%);
 }
 .l-row .tag, .l-row .mark { flex-shrink: 0; }
+/* A row with a note beside the name (the Colophon's tools): the name in a column, the note after it; on a phone, one under the other */
+.l-row--note { justify-content: flex-start; padding: var(--space-3) 0; border-bottom: var(--line) solid var(--color-border); }
+.l-row--note:first-of-type { border-top: var(--line) solid var(--color-border); }
+.l-row--note .l-title { flex: 0 0 160px; }
+.l-row--note:hover .l-title { color: var(--color-text); }
+@media (max-width: 639px) {
+  .l-row--note { flex-wrap: wrap; gap: var(--space-1); }
+  .l-row--note > * { flex: 0 0 100%; }
+}
 .l-ext { display: inline-flex; align-items: center; opacity: var(--opacity-muted); flex-shrink: 0; transition: opacity var(--duration-ui); }
 
 /* ── Alphabetical index (the list view) ─────────────────────────────────
@@ -29,10 +38,10 @@
 /* The group's letter is the card view's month name (Nov '26) in miniature: the same jumbo display type, semibold,
    tightly tracked, 5% ink, sitting behind the group's first lines. */
 .ix-letter { position: absolute; top: 0; left: 0; z-index: 0; margin: 0; scroll-margin-top: 56px; pointer-events: none; }
-.ix-big { display: block; font-family: var(--font-display); font-size: var(--text-jumbo); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-display); line-height: 1; color: var(--color-text); opacity: var(--ghost-opacity); white-space: nowrap; user-select: none; }
+.ix-big { display: block; white-space: nowrap; user-select: none; }
 .ix-big--local { font-family: var(--font); letter-spacing: 0; }
 .ix .l-row { padding: var(--space-2) 0; border-bottom: var(--line) solid var(--color-border); }
-.ix .l-title { flex: 1; font-size: var(--text-sm); }
+.ix .l-title { flex: 1; }
 .ix .l-title-text { text-overflow: ellipsis; }
 .ix .mark, .ix .l-ext { margin-left: var(--space-1); }
 
@@ -51,12 +60,12 @@ a.ix-jump.is-on { color: var(--color-text); box-shadow: inset 0 calc(-1 * var(--
 .ix-find { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-8) 0 0; border-bottom: var(--line) solid var(--color-border); }
 /* The back arrow takes the same padding as the search text, so the two share a centre line; its tip sits on the column edge */
 .ix-back { align-self: stretch; flex-shrink: 0; display: inline-flex; align-items: center; padding: var(--space-2) 0 var(--space-3); margin-left: calc(-1 * var(--space-1)); }
-.ix-found { font-size: var(--text-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.ix-found { font-variant-numeric: tabular-nums; }
 .ix-filter { flex-shrink: 0; align-self: center; margin-bottom: var(--space-2); }
 /* Drawn as a dropdown: the choice in a bordered box with a down arrow, which turns over while the list is open */
 .ix-filter .ix-caret { color: var(--color-text-muted); transition: transform var(--duration-ui); }
 .ix-filter.pt-nav--open .ix-caret { transform: rotate(180deg); }
-.ix-none { padding: var(--space-8) 0; font-size: var(--text-base); color: var(--color-text-muted); }
+.ix-none { padding: var(--space-8) 0; }
 
 /* "New" after the title of the ten newest entries (a tag-pill with a dot, see components.css). It never gets squeezed by a long title: the title shortens first. */
 .ix-new { flex: 0 0 auto; margin-left: var(--space-2); }
@@ -72,7 +81,7 @@ a.ix-jump.is-on { color: var(--color-text); box-shadow: inset 0 calc(-1 * var(--
    (Uses by category) carries its category name as the ghost label, set a little smaller than a letter so a long
    name fits. */
 /* A flat run has no letter headings. The gap above it sits on the columns, not on the section, so every column starts on the same line. */
-.ix-sec--named .ix-big { font-size: var(--text-jumbo); }
+.ix-sec--named .ix-big { font-size: var(--text-display); }
 
 /* Index hover: the pointed-at line becomes a full dark cell with paper-coloured type. The other lines are left as
    they are. The keyboard selection looks the same. */

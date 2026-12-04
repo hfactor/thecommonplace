@@ -10,8 +10,8 @@
     "note": "",
     "does": "The frame all three buttons share: shape, border, font and the press. It is never used on its own.",
     "sample": "<span class=\"none\">the frame, no sample</span>",
-    "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>border: <b>var(--line) solid transparent</b><br>border-radius: <b>var(--r-sm)</b>",
-    "used": "404.html, Antilibrary, Index and Log views, Post Cards, Sheets, Work, archive.js, dialog.html, everything-page.html, sheet-entry.html, work-dialog.html <span class=\"none\">(styled in panel.css, sheet.css, work.css)</span>"
+    "defined": "border: <b>var(--line) solid transparent</b><br>border-radius: <b>var(--r-sm)</b>",
+    "used": "404.html, Antilibrary, Index and Log views, Post Cards, Sheets, Work, approach.html, archive.js, dialog.html, everything-page.html, sheet-entry.html, work-dialog.html <span class=\"none\">(styled in blocks.css, sheet.css, type.css, work.css)</span>"
    },
    {
     "name": ".btn-primary",
@@ -58,16 +58,16 @@
     "note": "",
     "does": "Every text field and the text area. 14px, and 16px on a phone so it does not zoom in.",
     "sample": "<input class=\"input\" placeholder=\"you@example.com\">",
-    "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text)</b><br>background: <b>var(--color-bg)</b><br>border: <b>var(--line) solid var(--color-border)</b><br>border-radius: <b>var(--r-sm)</b><br>padding: <b>var(--space-2) var(--space-3)</b>",
-    "used": "Antilibrary, dialog.html, work-dialog.html"
+    "defined": "color: <b>var(--color-text)</b><br>background: <b>var(--color-bg)</b><br>border: <b>var(--line) solid var(--color-border)</b><br>border-radius: <b>var(--r-sm)</b><br>padding: <b>var(--space-2) var(--space-3)</b>",
+    "used": "Antilibrary, dialog.html, work-dialog.html <span class=\"none\">(styled in type.css)</span>"
    },
    {
     "name": ".input-line",
     "note": "",
     "does": "The big search line in the Index. No box, set like a title.",
     "sample": "<input class=\"input-line\" placeholder=\"Search\">",
-    "defined": "padding: <b>var(--space-2) 0 var(--space-3)</b><br>border: <b>0</b><br>border-radius: <b>0</b><br>background: <b>transparent</b><br>box-shadow: <b>none</b><br>font-size: <b>var(--text-lg)</b><br>font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text)</b>",
-    "used": "Index and Log views"
+    "defined": "padding: <b>var(--space-2) 0 var(--space-3)</b><br>border: <b>0</b><br>border-radius: <b>0</b><br>background: <b>transparent</b><br>box-shadow: <b>none</b><br>color: <b>var(--color-text)</b>",
+    "used": "Index and Log views <span class=\"none\">(styled in type.css)</span>"
    },
    {
     "name": ".honeypot",
@@ -82,16 +82,16 @@
     "note": "",
     "does": "A short plain label beside a title, like the type of a row.",
     "sample": "<span class=\"tag\">Reading</span>",
-    "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Index and Log views, Sheets, yearlist.html, sheet-entry.html <span class=\"none\">(styled in list.css)</span>"
+    "defined": "",
+    "used": "Index and Log views, Sheets, approach.html, yearlist.html, sheet-entry.html <span class=\"none\">(styled in list.css, type.css)</span>"
    },
    {
     "name": ".tag-pill",
     "note": "",
     "does": "A tag in a soft tint of the accent.",
     "sample": "<span class=\"tag tag-pill\">Portfolio</span>",
-    "defined": "height: <b>19px</b><br>padding: <b>0 var(--space-2)</b><br>font-size: <b>var(--text-xs)</b><br>font-weight: <b>var(--weight-semibold)</b><br>color: <b>var(--color-accent)</b><br>background: <b>var(--color-accent-soft)</b><br>border-radius: <b>var(--r-round)</b>",
-    "used": "Index and Log views, Sheets, sheet-entry.html"
+    "defined": "padding: <b>var(--space-1) var(--space-3)</b><br>font-weight: <b>var(--weight-semibold)</b><br>color: <b>var(--color-accent)</b><br>background: <b>var(--color-accent-soft)</b><br>border-radius: <b>var(--r-round)</b>",
+    "used": "Index and Log views, Sheets, approach.html, sheet-entry.html"
    },
    {
     "name": ".tag-dot",
@@ -106,8 +106,8 @@
     "note": "",
     "does": "A small sign after a name, like a count.",
     "sample": "<span class=\"mark\">313</span>",
-    "defined": "font-size: <b>var(--text-xs)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Index and Log views, bar-menu.html <span class=\"none\">(styled in header.css, list.css)</span>"
+    "defined": "",
+    "used": "Index and Log views <span class=\"none\">(styled in header.css, list.css, type.css)</span>"
    },
    {
     "name": ".icon",
@@ -115,7 +115,7 @@
     "does": "",
     "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon)</b>",
-    "used": "Bar and theme, bar-menu.html, icon.html <span class=\"none\">(styled in cards.css, layout.css, panel.css, sheet.css)</span>"
+    "used": "Also styles <code>.dialog:not(.sk-modal) &gt; .dialog-close .icon</code>"
    },
    {
     "name": ".icon-toggle",
@@ -139,39 +139,7 @@
     "does": "",
     "sample": "<svg class=\"icon icon-sm\" viewBox=\"0 0 16 16\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
     "defined": "height: <b>var(--size-icon-sm)</b>",
-    "used": "Index and Log views, Bar and theme, 404.html, bar-menu.html, sketchbook-after.html, dialog.html, entry-page.html, everything-page.html, note-embed.html, search.html, section-page.html, sheet-entry.html, sheet.html, Work"
-   },
-   {
-    "name": ".title",
-    "note": "",
-    "does": "The one heading recipe: the display face, semibold, tight letter spacing. Size and colour stay with the place.",
-    "sample": "<h3 class=\"title\" style=\"margin:0;font-size:var(--text-lg)\">Heading</h3>",
-    "defined": "font-weight: <b>var(--weight-semibold)</b>",
-    "used": "Also styles <code>.page-title</code>, <code>.sp-text h1</code>, <code>.sp-text h2</code>, <code>.sp-text h3</code>, <code>.sp-text h4</code>, <code>.sp-text h5</code>, <code>.sp-text h6</code>, <code>.err404-title</code>, <code>.work-title-name</code>, <code>.work-section-label</code>, <code>.dialog-title</code>, <code>.al-form-title</code> <span class=\"none\">+2 more</span>"
-   },
-   {
-    "name": ".text",
-    "note": "",
-    "does": "Paragraph for reading: base size, muted, airy leading.",
-    "sample": "<p class=\"text\" style=\"margin:0\">A paragraph for reading.</p>",
-    "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Also styles <code>.sp-text</code>, <code>.work-role-body</code>, <code>.work-community-intro</code>, <code>.work-contact-copy</code>"
-   },
-   {
-    "name": ".text-short",
-    "note": "",
-    "does": "A line or two of text: base size, muted.",
-    "sample": "<p class=\"text-short\" style=\"margin:0\">A line or two of text.</p>",
-    "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Also styles <code>.empty-state</code>, <code>.err404-copy</code>, <code>.dialog-copy</code>"
-   },
-   {
-    "name": ".text-small",
-    "note": "",
-    "does": "A small note: 14px, muted.",
-    "sample": "<p class=\"text-small\" style=\"margin:0\">A small note.</p>",
-    "defined": "font-size: <b>var(--text-sm)</b><br>color: <b>var(--color-text-muted)</b>",
-    "used": "Also styles <code>.sp-footer</code>, <code>.wl-preview-text</code>, <code>.work-tags</code>"
+    "used": "Index and Log views, Bar and theme, 404.html, approach.html, bar-menu.html, sketchbook-after.html, dialog.html, entry-page.html, everything-page.html, note-embed.html, search.html, section-page.html, sheet-entry.html, sheet.html, Work"
    },
    {
     "name": ".btn-icon",
@@ -206,35 +174,59 @@
     "used": "Also styles <code>.sf-icon-btn</code>, <code>.search-act</code>"
    },
    {
+    "name": ".sheet-overlay",
+    "note": "",
+    "does": "The dimmed, blurred layer behind a sheet. The same as a dialog&#x27;s.",
+    "sample": "<i class=\"sq\" style=\"background:var(--color-overlay);width:96px\"></i>",
+    "defined": "padding: <b>0</b><br>background: <b>var(--color-overlay)</b>",
+    "used": "Also styles <code>.dialog-backdrop</code>, <code>.dialog-backdrop:not(:has(.sk-modal))</code>"
+   },
+   {
     "name": ".dialog-backdrop",
     "note": "",
     "does": "The dimmed layer behind a dialog. Clicking it closes the dialog.",
     "sample": "<i class=\"sq\" style=\"background:var(--color-overlay);width:96px\"></i>",
     "defined": "padding: <b>var(--space-6)</b><br>background: <b>var(--color-overlay)</b>",
-    "used": "dialog.js, compare.html, sketchbook-after.html, dialog.html"
+    "used": "dialog.js, sketchbook-after.html, dialog.html"
+   },
+   {
+    "name": ".sheet",
+    "note": "",
+    "does": "The panel a card opens: the same panel as a dialog, with a picture and a foot inside.",
+    "sample": "<div class=\"sheet\" style=\"position:static;max-width:200px;animation:none;padding:var(--space-4)\">A sheet</div>",
+    "defined": "background: <b>var(--color-bg)</b><br>border-radius: <b>var(--r) var(--r) 0 0</b><br>box-shadow: <b>var(--shadow-3)</b>",
+    "used": "Also styles <code>.dialog</code>, <code>.dialog:not(.sk-modal)</code>"
    },
    {
     "name": ".dialog",
     "note": "",
     "does": "The dialog card itself.",
     "sample": "<div class=\"dialog\" style=\"position:static;max-width:200px;padding:var(--space-4)\">A dialog</div>",
-    "defined": "padding: <b>var(--space-6)</b><br>background: <b>var(--color-bg)</b><br>border: <b>var(--line) solid var(--color-border)</b><br>border-radius: <b>var(--r)</b><br>box-shadow: <b>var(--shadow-4)</b>",
-    "used": "sketchbook-after.html, dialog.html <span class=\"none\">(styled in panel.css)</span>"
+    "defined": "background: <b>var(--color-bg)</b><br>border-radius: <b>var(--r)</b><br>box-shadow: <b>var(--shadow-3)</b><br>padding: <b>var(--space-8)</b>",
+    "used": "sketchbook-after.html, dialog.html <span class=\"none\">(styled in blocks.css)</span>"
    },
    {
-    "name": ".dialog-close",
+    "name": ".sheet-close",
     "note": "",
-    "does": "The small cross at the top right of a dialog.",
-    "sample": "<button type=\"button\" class=\"dialog-close\" style=\"position:static\" aria-label=\"Close\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"1\" y1=\"1\" x2=\"11\" y2=\"11\"/><line x1=\"11\" y1=\"1\" x2=\"1\" y2=\"11\"/></svg></button>",
-    "defined": "padding: <b>var(--space-1)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>none</b><br>border: <b>none</b>",
-    "used": "dialog.js, sketchbook-after.html, dialog.html"
+    "does": "The cross in the corner of a sheet; a round button on a phone.",
+    "sample": "<button type=\"button\" class=\"sheet-close\" style=\"position:static\" aria-label=\"Close\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><line x1=\"1\" y1=\"1\" x2=\"11\" y2=\"11\"/><line x1=\"11\" y1=\"1\" x2=\"1\" y2=\"11\"/></svg></button>",
+    "defined": "padding: <b>var(--space-1)</b><br>color: <b>var(--color-text)</b><br>background: <b>var(--color-surface)</b><br>border: <b>none</b><br>height: <b>var(--space-10)</b><br>border-radius: <b>var(--r-round)</b>",
+    "used": "Also styles <code>.dialog-close</code>, <code>.dialog:not(.sk-modal) &gt; .dialog-close</code>"
+   },
+   {
+    "name": ".sk-modal",
+    "note": "",
+    "does": "The SketchBook viewer: the panel as a picture frame, kept in the middle on a phone.",
+    "sample": "<div class=\"dialog sk-modal\" style=\"position:static;max-width:120px;animation:none\"><i class=\"sq\" style=\"width:96px\"></i></div>",
+    "defined": "",
+    "used": "sketchbook-after.html <span class=\"none\">(styled in blocks.css)</span>"
    },
    {
     "name": ".dialog-title",
     "note": "",
     "does": "The dialog&#x27;s heading, and the thank you heading after sending.",
     "sample": "<h3 class=\"dialog-title\" style=\"margin:0\">Contact</h3>",
-    "defined": "font-weight: <b>var(--weight-semibold)</b><br>font-size: <b>var(--text-lg)</b><br>color: <b>var(--color-text)</b>",
+    "defined": "",
     "used": "dialog.html"
    },
    {
@@ -242,7 +234,7 @@
     "note": "",
     "does": "The paragraph under the heading.",
     "sample": "<p class=\"dialog-copy\" style=\"margin:0\">Say hello, ask something or share an idea.</p>",
-    "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
+    "defined": "",
     "used": "dialog.html"
    },
    {
@@ -266,7 +258,7 @@
     "note": "",
     "does": "A field&#x27;s label.",
     "sample": "<span class=\"dialog-label\">Email</span>",
-    "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>color: <b>var(--color-text)</b>",
+    "defined": "color: <b>var(--color-text)</b>",
     "used": "dialog.html"
    },
    {
@@ -282,7 +274,7 @@
     "note": "",
     "does": "A small quiet line for a message, like &#x27;That did not go through&#x27; or &#x27;That password isn&#x27;t right&#x27;.",
     "sample": "<p class=\"dialog-hint\" style=\"margin:0\">That didn't go through.</p>",
-    "defined": "font-size: <b>var(--text-sm)</b><br>color: <b>var(--color-text-muted)</b>",
+    "defined": "",
     "used": "dialog.js, dialog.html, work-dialog.html <span class=\"none\">(styled in work.css)</span>"
    }
   ]
@@ -565,14 +557,14 @@
       "does": "The dimmed layer behind a dialog. Clicking it closes the dialog.",
       "sample": "<i class=\"sq\" style=\"background:var(--color-overlay);width:96px\"></i>",
       "defined": "padding: <b>var(--space-6)</b><br>background: <b>var(--color-overlay)</b>",
-      "used": "dialog.js, compare.html, sketchbook-after.html, dialog.html"
+      "used": "dialog.js, sketchbook-after.html, dialog.html"
      },
      {
       "name": ".dialog",
       "note": "",
       "does": "The dialog card itself.",
       "sample": "<div class=\"dialog\" style=\"position:static;max-width:200px;padding:var(--space-4)\">A dialog</div>",
-      "defined": "max-width: <b>440px</b><br>padding: <b>var(--space-6)</b><br>background: <b>var(--color-bg)</b><br>border-radius: <b>var(--r)</b><br>box-shadow: <b>var(--shadow-4)</b>",
+      "defined": "max-width: <b>480px</b><br>background: <b>var(--color-bg)</b><br>border-radius: <b>var(--r)</b><br>box-shadow: <b>var(--shadow-3)</b><br>padding: <b>var(--space-8)</b>",
       "used": "sketchbook-after.html, dialog.html"
      },
      {
@@ -596,7 +588,7 @@
       "note": "",
       "does": "The dialog&#x27;s heading, and the thank you heading after sending.",
       "sample": "<h3 class=\"dialog-title\" style=\"margin:0\">Contact</h3>",
-      "defined": "font-weight: <b>var(--weight-semibold)</b><br>font-size: <b>var(--text-lg)</b><br>color: <b>var(--color-text)</b>",
+      "defined": "",
       "used": "dialog.html"
      },
      {
@@ -604,7 +596,7 @@
       "note": "",
       "does": "The paragraph under the heading.",
       "sample": "<p class=\"dialog-copy\" style=\"margin:0\">Say hello, ask something or share an idea.</p>",
-      "defined": "font-size: <b>var(--text-base)</b><br>color: <b>var(--color-text-muted)</b>",
+      "defined": "",
       "used": "dialog.html"
      },
      {
@@ -612,7 +604,7 @@
       "note": "",
       "does": "A small quiet line for a message, like &#x27;That did not go through&#x27; or &#x27;That password isn&#x27;t right&#x27;.",
       "sample": "<p class=\"dialog-hint\" style=\"margin:0\">That didn't go through.</p>",
-      "defined": "font-size: <b>var(--text-sm)</b><br>color: <b>var(--color-text-muted)</b>",
+      "defined": "",
       "used": "dialog.js, dialog.html, work-dialog.html"
      }
     ]
@@ -652,7 +644,7 @@
       "note": "",
       "does": "A field&#x27;s label.",
       "sample": "<span class=\"dialog-label\">Email</span>",
-      "defined": "font-size: <b>var(--text-sm)</b><br>font-weight: <b>var(--weight-semibold)</b><br>color: <b>var(--color-text)</b>",
+      "defined": "color: <b>var(--color-text)</b>",
       "used": "dialog.html"
      },
      {
@@ -673,7 +665,7 @@
   "title": "Fonts",
   "kind": "token",
   "grid": true,
-  "note": "Two typefaces. Bricolage Grotesque is for titles and the big display type. Public Sans is for everything we read. Manjari steps in behind Public Sans for Malayalam.",
+  "note": "Two typefaces. Sora is for titles and the big display type. Work Sans is for everything we read. Manjari steps in behind both for Malayalam.",
   "rows": [
    {
     "name": "--font-malayalam",
@@ -689,8 +681,8 @@
     "note": "",
     "sample": "<span style=\"font-family:var(--font);font-size:var(--text-lg);line-height:1.3\">The quick brown fox<br>മലയാളം</span>",
     "defined": "<code>&#x27;Work Sans&#x27;, var(--font-malayalam), -apple-system, sans-serif</code>",
-    "used": "<b>4</b> <code>html</code>, <code>button</code>, <code>.ix-big--local</code>, <code>.wikilink-dead::after</code> ",
-    "count": 4,
+    "used": "<b>5</b> <code>html</code>, <code>button</code>, <code>.ix-big--local</code>, <code>.wikilink-dead::after</code>, <code>.row</code> ",
+    "count": 5,
     "short": "Work Sans, then Manjari"
    },
    {
@@ -698,7 +690,7 @@
     "note": "",
     "sample": "<span style=\"font-family:var(--font-display);font-size:var(--text-lg);line-height:1.3\">The quick brown fox</span>",
     "defined": "<code>&#x27;Sora&#x27;, var(--font-malayalam), sans-serif</code>",
-    "used": "<b>14</b> <code>.cl-name</code>, <code>.input-line</code>, <code>.title</code>, <code>.pt-nav-link</code>, <code>.cv-title</code>, <code>.cv-wheel button</code>, <code>.ix-big</code> <span class=\"none\">+7 more</span> ",
+    "used": "<b>14</b> <code>.colo-name</code>, <code>.pc-gplace</code>, <code>.cl-name</code>, <code>.bm-title</code>, <code>.pt-nav-link</code>, <code>.cv-wheel button</code>, <code>.display</code> <span class=\"none\">+6 more</span> <span class=\"none\">in approach.html</span>",
     "count": 14,
     "short": "Sora, then Manjari"
    },
@@ -707,8 +699,8 @@
     "note": "code",
     "sample": "<span style=\"font-family:var(--font-mono);font-size:var(--text-lg);line-height:1.3\">The quick brown fox</span>",
     "defined": "<code>ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace</code>",
-    "used": "<b>1</b> <code>.sp-text code</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.sp-text code</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "ui-monospace, then SF Mono, then Menlo, then Consolas, then monospace"
    },
    {
@@ -734,17 +726,17 @@
     "note": "",
     "sample": "<span style=\"font-weight:var(--weight-normal)\">The quick brown fox</span>",
     "defined": "<code>400</code>",
-    "used": "<b>11</b> <code>.anchor</code>, <code>.btn-link</code>, <code>.input-line</code>, <code>.tag-quiet</code>, <code>.dialog-optional</code>, <code>.l-title</code>, <code>.colo-group-label</code> <span class=\"none\">+4 more</span> ",
-    "count": 11,
+    "used": "<b>9</b> <code>.people-tip</code>, <code>.al-from strong</code>, <code>.anchor</code>, <code>.btn-link</code>, <code>.tag-quiet</code>, <code>.dialog-optional</code>, <code>.wikilink-dead::after</code> <span class=\"none\">+2 more</span> ",
+    "count": 9,
     "short": "400"
    },
    {
     "name": "--weight-semibold",
-    "note": "",
+    "note": "the only other weight: everything in Sora, and emphasis in Work Sans (bold words, buttons, labels)",
     "sample": "<span style=\"font-weight:var(--weight-semibold)\">The quick brown fox</span>",
     "defined": "<code>500</code>",
-    "used": "<b>27</b> <code>[data-tooltip]::after</code>, <code>.cl-name</code>, <code>.cl-facts</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.btn</code>, <code>.tag-pill</code> <span class=\"none\">+19 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 27,
+    "used": "<b>21</b> <code>[data-tooltip]::after</code>, <code>.colo-name</code>, <code>.cl-name</code>, <code>.cl-facts</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.tag-pill</code> <span class=\"none\">+13 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 21,
     "short": "500"
    }
   ]
@@ -754,51 +746,33 @@
   "title": "Line heights",
   "kind": "token",
   "grid": true,
-  "note": "The four line heights.",
+  "note": "The three line heights.",
   "rows": [
    {
     "name": "--lh-display",
     "note": "",
     "sample": "<span style=\"line-height:var(--lh-display);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
     "defined": "<code>1.2</code>",
-    "used": "<b>19</b> <code>.cl-name</code>, <code>.bm-note</code>, <code>.floppy-tagline</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code>, <code>.btn</code>, <code>.tag</code>, <code>.cv-grouprow-name</code> <span class=\"none\">+12 more</span> ",
-    "count": 19,
+    "used": "<b>14</b> <code>.colo-name</code>, <code>.cl-name</code>, <code>.bm-title</code>, <code>.floppy-tagline</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-title</code>, <code>.cv-grouprow-name</code>, <code>.title</code> <span class=\"none\">+6 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 14,
     "short": "1.2"
-   },
-   {
-    "name": "--lh-tight",
-    "note": "",
-    "sample": "<span style=\"line-height:var(--lh-tight);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
-    "defined": "<code>1.35</code>",
-    "used": "<b>17</b> <code>.cl-brand</code>, <code>.cl-facts</code>, <code>.bm-title</code>, <code>.essay-card-title</code>, <code>.note-card-title</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.floppy-name</code> <span class=\"none\">+10 more</span> ",
-    "count": 17,
-    "short": "1.35"
    },
    {
     "name": "--lh-normal",
     "note": "the page default",
     "sample": "<span style=\"line-height:var(--lh-normal);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
     "defined": "<code>1.45</code>",
-    "used": "<b>1</b> <code>html</code> ",
-    "count": 1,
+    "used": "<b>19</b> <code>.pc-gplace</code>, <code>.pc-text</code>, <code>.al-state::after</code>, <code>.cl-brand</code>, <code>.cl-facts</code>, <code>.floppy-name</code>, <code>textarea.input</code> <span class=\"none\">+11 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 19,
     "short": "1.45"
-   },
-   {
-    "name": "--lh-relaxed",
-    "note": "",
-    "sample": "<span style=\"line-height:var(--lh-relaxed);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
-    "defined": "<code>1.5</code>",
-    "used": "<b>6</b> <code>textarea.input</code>, <code>.text-short</code>, <code>.text-small</code>, <code>.sp-text pre</code>, <code>.pc-text</code>, <code>.work-quote-text</code> ",
-    "count": 6,
-    "short": "1.5"
    },
    {
     "name": "--lh-prose",
     "note": "",
     "sample": "<span style=\"line-height:var(--lh-prose);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
     "defined": "<code>1.6</code>",
-    "used": "<b>5</b> <code>.text</code>, <code>.sp-text li</code>, <code>.pc-text</code>, <code>.modal-body</code>, <code>.work-community-body</code> ",
-    "count": 5,
+    "used": "<b>4</b> <code>.pc-text</code>, <code>.sp-text</code>, <code>.work-community-body</code> <span class=\"none\">in approach.html</span>",
+    "count": 4,
     "short": "1.6"
    }
   ]
@@ -808,15 +782,15 @@
   "title": "Type",
   "kind": "token",
   "grid": true,
-  "note": "Four steps and one display size. No other font size is written anywhere, in CSS, templates or scripts.",
+  "note": "Six steps and two display sizes. No other font size is written anywhere, in CSS, templates or scripts.",
   "rows": [
    {
     "name": "--text-xs",
     "note": "",
     "sample": "<span style=\"font-size:var(--text-xs);line-height:1.1\">Aa</span>",
     "defined": "<code>12px</code>",
-    "used": "<b>26</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-brand</code>, <code>.cl-facts</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-note</code>, <code>.tag</code>, <code>.tag-pill</code> <span class=\"none\">+19 more</span> ",
-    "count": 26,
+    "used": "<b>19</b> <code>.pc-pin-label</code>, <code>.pc-seal-date</code>, <code>.pc-gfoot</code>, <code>.pc-text</code>, <code>.pc-lines</code>, <code>.pc-place</code>, <code>.pc-pin span</code> <span class=\"none\">+11 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 19,
     "short": "12px"
    },
    {
@@ -824,44 +798,71 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-sm);line-height:1.1\">Aa</span>",
     "defined": "<code>14px</code>",
-    "used": "<b>57</b> <code>[data-tooltip]::after</code>, <code>.bm-url</code>, <code>.bm-note</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.floppy-tagline</code>, <code>.btn</code> <span class=\"none\">+49 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 57,
+    "used": "<b>29</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.pc-text</code>, <code>.pc-arrived</code>, <code>.pc-gfoot</code>, <code>.pc-gplace</code>, <code>.bm-url</code> <span class=\"none\">+21 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 29,
     "short": "14px"
    },
    {
     "name": "--text-base",
     "note": "",
     "sample": "<span style=\"font-size:var(--text-base);line-height:1.1\">Aa</span>",
-    "defined": "<code>16px</code>",
-    "used": "<b>23</b> <code>.bm-title</code>, <code>.note-card-title</code>, <code>.input</code>, <code>.text</code>, <code>.text-short</code>, <code>.sf-icon-btn</code>, <code>html</code> <span class=\"none\">+16 more</span> ",
-    "count": 23,
-    "short": "16px"
+    "defined": "<code>15px</code>",
+    "used": "<b>19</b> <code>.colo-name</code>, <code>.people-avatar-init</code>, <code>.pc-place</code>, <code>.pc-pin span</code>, <code>.pc-seal-code</code>, <code>.bm-title</code>, <code>.sf-icon-btn</code> <span class=\"none\">+11 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 19,
+    "short": "15px"
    },
    {
     "name": "--text-lg",
     "note": "",
     "sample": "<span style=\"font-size:var(--text-lg);line-height:1.1\">Aa</span>",
-    "defined": "<code>20px</code>",
-    "used": "<b>20</b> <code>.cl-name</code>, <code>.essay-card-title</code>, <code>.input-line</code>, <code>.dialog-title</code>, <code>.cv-wheel button[aria-selected=&quot;true&quot;]</code>, <code>.empty-state-icon</code>, <code>.page-title</code> <span class=\"none\">+13 more</span> ",
-    "count": 20,
-    "short": "20px"
+    "defined": "<code>18px</code>",
+    "used": "<b>16</b> <code>.pc-gplace</code>, <code>.cl-name</code>, <code>.cv-wheel button[aria-selected=&quot;true&quot;]</code>, <code>.empty-state-icon</code>, <code>.sp-text</code>, <code>.sp-text.sp-text--sheet</code>, <code>.title</code> <span class=\"none\">+8 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 16,
+    "short": "18px"
+   },
+   {
+    "name": "--text-xl",
+    "note": "",
+    "sample": "<span style=\"font-size:var(--text-xl);line-height:1.1\">Aa</span>",
+    "defined": "<code>24px</code>",
+    "used": "<b>3</b> <code>.sp-text</code>, <code>.title--link</code> <span class=\"none\">in approach.html</span>",
+    "count": 3,
+    "short": "24px"
+   },
+   {
+    "name": "--text-xxl",
+    "note": "",
+    "sample": "<span style=\"font-size:var(--text-xxl);line-height:1.1\">Aa</span>",
+    "defined": "<code>32px</code>",
+    "used": "<b>2</b> <code>.title--page</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
+    "short": "32px"
    },
    {
     "name": "--text-jumbo",
-    "note": "",
+    "note": "the page&#x27;s name in the corner (1.4 times this), the Work page&#x27;s quote mark",
     "sample": "<span style=\"font-size:var(--text-jumbo);line-height:1\">Aa</span>",
     "defined": "<code>clamp(36px, 6vw, 72px)</code>",
-    "used": "<b>11</b> <code>.cv-month</code>, <code>.cv-label</code>, <code>.cv-head</code>, <code>.cv-grouprow-name</code>, <code>.content--feed .cv-label</code>, <code>.ix-big</code>, <code>.ix-sec--named .ix-big</code> <span class=\"none\">+4 more</span> ",
-    "count": 11,
+    "used": "<b>3</b> <code>.cv-head</code>, <code>.notes-reading:has(.cv-title)</code>, <code>.work-quote::before</code> ",
+    "count": 3,
     "short": "clamp(36px, 6vw, 72px)"
+   },
+   {
+    "name": "--text-display",
+    "note": "the faint names: months, groups, Index letters, the 404 code; small enough that a one-card month&#x27;s name stays in its column",
+    "sample": "<span style=\"font-size:var(--text-display);line-height:1.1\">Aa</span>",
+    "defined": "<code>clamp(32px, 4vw, 48px)</code>",
+    "used": "<b>5</b> <code>.cv-month</code>, <code>.cv-grouprow-name</code>, <code>.content--feed .cv-label</code>, <code>.ix-sec--named .ix-big</code>, <code>.display</code> ",
+    "count": 5,
+    "short": "clamp(32px, 4vw, 48px)"
    },
    {
     "name": "--tracking-display",
     "note": "The big display type",
     "sample": "<span style=\"letter-spacing:var(--tracking-display);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
     "defined": "<code>-0.03em</code>",
-    "used": "<b>6</b> <code>.input-line</code>, <code>.cv-label</code>, <code>.cv-title</code>, <code>.cv-grouprow-name</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
-    "count": 6,
+    "used": "<b>3</b> <code>.cv-grouprow-name</code>, <code>.display</code>, <code>.input-line</code> ",
+    "count": 3,
     "short": "-0.03em"
    },
    {
@@ -869,8 +870,8 @@
     "note": "Headings and titles",
     "sample": "<span style=\"letter-spacing:var(--tracking-tight);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
     "defined": "<code>-0.02em</code>",
-    "used": "<b>2</b> <code>.title</code>, <code>.modal-title</code> ",
-    "count": 2,
+    "used": "<b>5</b> <code>.colo-name</code>, <code>.bm-title</code>, <code>.title</code>, <code>.sp-text :is(h1</code> <span class=\"none\">in approach.html</span>",
+    "count": 5,
     "short": "-0.02em"
    },
    {
@@ -878,8 +879,8 @@
     "note": "Small capitals and numbers",
     "sample": "<span style=\"letter-spacing:var(--tracking-wide);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
     "defined": "<code>0.06em</code>",
-    "used": "<b>7</b> <code>.cl-brand</code>, <code>.cl-name</code>, <code>.cl-facts</code>, <code>.sp-text h6</code>, <code>.colo-group-label</code>, <code>.colo-section-label</code>, <code>.pc-seal-code</code> ",
-    "count": 7,
+    "used": "<b>5</b> <code>.pc-seal-code</code>, <code>.cl-brand</code>, <code>.cl-name</code>, <code>.cl-facts</code>, <code>.sp-text :is(h5</code> ",
+    "count": 5,
     "short": "0.06em"
    },
    {
@@ -887,8 +888,8 @@
     "note": "body text: Work Sans is set a touch closer",
     "sample": "<span style=\"letter-spacing:var(--tracking-text);font-size:var(--text-lg);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa Bb</span>",
     "defined": "<code>-0.01em</code>",
-    "used": "<b>1</b> <code>html</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>html</code>, <code>.home-col .sp-text</code> ",
+    "count": 2,
     "short": "-0.01em"
    },
    {
@@ -896,8 +897,8 @@
     "note": "the watermark: month and category names in the Log, letters in the Index. Stronger in dark, where a pale word on a dark page vanishes",
     "sample": "<span style=\"opacity:var(--ghost-opacity);font-size:var(--text-jumbo);font-family:var(--font-display);font-weight:var(--weight-semibold)\">Aa</span>",
     "defined": "light <code>0.06</code><br>dark <code>0.16</code>",
-    "used": "<b>5</b> <code>.cv-label</code>, <code>.cv-head</code>, <code>.cv-grouprow-name</code>, <code>.ix-big</code>, <code>.about-email-jumbo</code> ",
-    "count": 5,
+    "used": "<b>3</b> <code>.cv-head</code>, <code>.cv-grouprow-name</code>, <code>.display</code> ",
+    "count": 3,
     "short": "0.06"
    },
    {
@@ -968,7 +969,7 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-half);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>2px</code>",
-    "used": "<b>12</b> <code>.bm-url</code>, <code>.floppy-label-body</code>, <code>.site-footer</code>, <code>.sf-divider</code>, <code>.sp-text a[href^=&quot;http&quot;]::after</code>, <code>.pc-seal</code>, <code>.al-line--sub</code> <span class=\"none\">+5 more</span> ",
+    "used": "<b>12</b> <code>.pc-seal</code>, <code>.al-line--sub</code>, <code>.bm-url</code>, <code>.floppy-label-body</code>, <code>.site-footer</code>, <code>.sf-divider</code>, <code>.sp-text a[href^=&quot;http&quot;]::after</code> <span class=\"none\">+5 more</span> ",
     "count": 12,
     "short": "2px"
    },
@@ -977,8 +978,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-1);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>4px</code>",
-    "used": "<b>38</b> <code>[data-tooltip]::after</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code>, <code>.bm-bar</code>, <code>.bm-dots</code>, <code>.bm-note a</code> <span class=\"none\">+31 more</span> ",
-    "count": 38,
+    "used": "<b>33</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.al-f</code>, <code>.pc-seal</code>, <code>.al-body</code>, <code>.al-toggle</code>, <code>.crease--soft</code> <span class=\"none\">+25 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 33,
     "short": "4px"
    },
    {
@@ -986,7 +987,7 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>61</b> <code>[data-tooltip]::after</code>, <code>.card-poster .card-ext</code>, <code>.cl-brews</code>, <code>.cl-brew-set</code>, <code>.bm-url</code>, <code>.bm-title</code>, <code>.floppy-label-body</code> <span class=\"none\">+54 more</span> ",
+    "used": "<b>61</b> <code>[data-tooltip]::after</code>, <code>.colo-grid</code>, <code>.colo-card</code>, <code>.people-badges</code>, <code>.people-badges .people-badge</code>, <code>.people-tip</code>, <code>.pc-pin-label</code> <span class=\"none\">+53 more</span> <span class=\"none\">in approach.html</span>",
     "count": 61,
     "short": "8px"
    },
@@ -995,8 +996,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>57</b> <code>.bm-bar</code>, <code>.floppy-card</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-body</code>, <code>.input</code>, <code>.input-line</code>, <code>.dialog-close</code>, <code>.dialog-form</code> <span class=\"none\">+49 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 57,
+    "used": "<b>54</b> <code>.colo-card</code>, <code>.colo-group-label</code>, <code>.people-grid</code>, <code>.al-form</code>, <code>.al-grid</code>, <code>.pc-gplace</code>, <code>.pc-gfoot</code> <span class=\"none\">+46 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 54,
     "short": "12px"
    },
    {
@@ -1004,8 +1005,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>57</b> <code>.card</code>, <code>.card-label</code>, <code>.card-label .card-rec</code>, <code>.bm-body</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]</code>, <code>.essay-card</code>, <code>.note-card</code> <span class=\"none\">+50 more</span> ",
-    "count": 57,
+    "used": "<b>56</b> <code>.colo-card</code>, <code>.colo-section-label</code>, <code>.al-form</code>, <code>.pc-msg</code>, <code>.pc-greeting .pc-msg</code>, <code>.pc-pin</code>, <code>.al-empty</code> <span class=\"none\">+48 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 56,
     "short": "16px"
    },
    {
@@ -1013,8 +1014,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>58</b> <code>.card-label</code>, <code>.cl-name</code>, <code>.cl-brew</code>, <code>.dialog-backdrop</code>, <code>.dialog</code>, <code>.page-nav</code>, <code>.site-footer</code> <span class=\"none\">+50 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 58,
+    "used": "<b>53</b> <code>.colo-people-intro</code>, <code>.al-f--add .btn</code>, <code>.pc-cards</code>, <code>.pc-msg</code>, <code>.pc-addr</code>, <code>.pc-pin</code>, <code>.pc-greeting .pc-msg</code> <span class=\"none\">+45 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 53,
     "short": "24px"
    },
    {
@@ -1022,8 +1023,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-8);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>32px</code>",
-    "used": "<b>45</b> <code>:is(h1</code>, <code>.dialog-title</code>, <code>#cvTrack</code>, <code>.cv-month</code>, <code>.cv-more</code>, <code>.home-intro</code>, <code>#lView</code> <span class=\"none\">+35 more</span> <span class=\"none\">in compare.html, period-page.html, section-page.html</span>",
-    "count": 45,
+    "used": "<b>47</b> <code>.colo-grid</code>, <code>.colo-group</code>, <code>.colo-group + .colo-group</code>, <code>.al-wrap</code>, <code>.al-form</code>, <code>.al-select</code>, <code>.pc-msg</code> <span class=\"none\">+37 more</span> <span class=\"none\">in approach.html, period-page.html, section-page.html</span>",
+    "count": 47,
     "short": "32px"
    },
    {
@@ -1031,8 +1032,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-10);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>40px</code>",
-    "used": "<b>19</b> <code>.cl-brand</code>, <code>.cv-wheel-band</code>, <code>.cv-wheel</code>, <code>.cv-wheel button</code>, <code>.cv-more</code>, <code>.cv-more .icon</code>, <code>.cv-items</code> <span class=\"none\">+12 more</span> ",
-    "count": 19,
+    "used": "<b>20</b> <code>.colo-section-label</code>, <code>.err404-wrap</code>, <code>.cl-brand</code>, <code>.sheet-close</code>, <code>.cv-wheel-band</code>, <code>.cv-wheel</code>, <code>.cv-wheel button</code> <span class=\"none\">+12 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 20,
     "short": "40px"
    },
    {
@@ -1040,8 +1041,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-12);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>48px</code>",
-    "used": "<b>7</b> <code>.cv-grouprow</code>, <code>.empty-state</code>, <code>.content--feed .cv-month</code>, <code>.home-intro</code>, <code>.notes-reading</code>, <code>.notes-reading:has(.work-header)</code> <span class=\"none\">in compare.html</span>",
-    "count": 7,
+    "used": "<b>8</b> <code>.cv-grouprow</code>, <code>.empty-state</code>, <code>.content--feed .cv-month</code>, <code>.home-intro</code>, <code>.sc-note</code>, <code>.sp-text</code>, <code>.notes-reading</code> <span class=\"none\">+1 more</span> ",
+    "count": 8,
     "short": "48px"
    },
    {
@@ -1049,8 +1050,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-16);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>64px</code>",
-    "used": "<b>10</b> <code>.cv-jump</code>, <code>.cv-more</code>, <code>.home-col</code>, <code>.home-avatar</code>, <code>.content--feed:has(.cv-grouprow) #cvTrack</code>, <code>.content--feed:has(.cv-grouprow) .cv-month</code>, <code>.content--period #cvTrack</code> <span class=\"none\">+3 more</span> ",
-    "count": 10,
+    "used": "<b>11</b> <code>.pc-greeting .pc-msg</code>, <code>.cv-jump</code>, <code>.cv-more</code>, <code>.home-col</code>, <code>.home-avatar</code>, <code>.content--feed:has(.cv-grouprow) #cvTrack</code>, <code>.content--feed:has(.cv-grouprow) .cv-month</code> <span class=\"none\">+3 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 11,
     "short": "64px"
    }
   ]
@@ -1067,7 +1068,7 @@
     "note": "The edge of paper things: books, photos and notebooks",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-xxs)\"></i>",
     "defined": "<code>2px</code>",
-    "used": "<b>24</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-label</code>, <code>.essay-card</code>, <code>.note-card</code> <span class=\"none\">+17 more</span> ",
+    "used": "<b>24</b> <code>.err404-board</code>, <code>.err404-board::before</code>, <code>.dialog.sk-modal img</code>, <code>.sk-item img</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-cover-img</code> <span class=\"none\">+17 more</span> ",
     "count": 24,
     "short": "2px"
    },
@@ -1076,7 +1077,7 @@
     "note": "Controls and small surfaces, like buttons, fields and chips",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-sm)\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>25</b> <code>[data-tooltip]::after</code>, <code>.card-spine</code>, <code>.bm-url</code>, <code>.bm-note a</code>, <code>.gc-img-blank</code>, <code>.sc-pile-img</code>, <code>.floppy-rw</code> <span class=\"none\">+18 more</span> ",
+    "used": "<b>25</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.al-state::after</code>, <code>.al-toggle:focus-visible</code>, <code>.card-spine</code> <span class=\"none\">+17 more</span> <span class=\"none\">in approach.html</span>",
     "count": 25,
     "short": "8px"
    },
@@ -1085,8 +1086,8 @@
     "note": "Panels, like cards, dialogs, sheets and menus",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r)\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>13</b> <code>.bm-card</code>, <code>.essay-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.dialog</code>, <code>.pt-nav-menu</code>, <code>.cv-jump</code>, <code>.sp-text img</code> <span class=\"none\">+5 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 13,
+    "used": "<b>11</b> <code>.colo-card</code>, <code>.bm-card</code>, <code>.essay-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.cv-jump</code> <span class=\"none\">+3 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 11,
     "short": "12px"
    },
    {
@@ -1094,8 +1095,8 @@
     "note": "Pills and circles",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-round)\"></i>",
     "defined": "<code>999px</code>",
-    "used": "<b>23</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-go-mark</code>, <code>.bm-dots span</code>, <code>.tag-pill</code>, <code>.tag-dot::before</code>, <code>.btn-icon-round</code> <span class=\"none\">+16 more</span> ",
-    "count": 23,
+    "used": "<b>24</b> <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.al-sk-state</code>, <code>.pc-seal</code>, <code>.al-state:focus-visible</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+16 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 24,
     "short": "999px"
    }
   ]
@@ -1105,14 +1106,14 @@
   "title": "Shadow",
   "kind": "token",
   "grid": true,
-  "note": "Four elevations. A book's 3D (leaves of paper, cast shadow, page edge, spine, tilt) is the book's own, not a token: see .card-cover in cards.css.",
+  "note": "Three elevations. A book's 3D (leaves of paper, cast shadow, page edge, spine, tilt) is the book's own, not a token: see .card-cover in cards.css.",
   "rows": [
    {
     "name": "--shadow-1",
     "note": "Notebooks, notes, cards, photos and bookmarks at rest",
     "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-1);border-color:transparent\"></i>",
     "defined": "all <code>-3px 4px 10px rgba(0,0,0,.12)</code><br>dark <code>-3px 4px 10px rgba(0,0,0,.35)</code>",
-    "used": "<b>8</b> <code>.sc-pile-img</code>, <code>.essay-card</code>, <code>.note-card</code>, <code>.card-article</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;] .bm-card</code>, <code>.pc-card</code> <span class=\"none\">+1 more</span> ",
+    "used": "<b>8</b> <code>.pc-card</code>, <code>.sk-item img</code>, <code>.sc-pile-img</code>, <code>.essay-card</code>, <code>.note-card</code>, <code>.card-article</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code> <span class=\"none\">+1 more</span> ",
     "count": 8,
     "short": "at rest"
    },
@@ -1121,7 +1122,7 @@
     "note": "The same objects when you point at them",
     "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-2);border-color:transparent\"></i>",
     "defined": "all <code>-5px 8px 16px rgba(0,0,0,.20)</code><br>dark <code>-5px 8px 16px rgba(0,0,0,.5)</code>",
-    "used": "<b>8</b> <code>.cl-go-mark</code>, <code>.card:hover .bm-card</code>, <code>.card:active .bm-card</code>, <code>.card:hover .essay-card</code>, <code>.card:hover .card-article</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]:hover .sc-pile-img</code>, <code>.cv-items .card[data-type=&quot;bookmarks&quot;]:hover .bm-card</code> <span class=\"none\">+1 more</span> ",
+    "used": "<b>8</b> <code>.sk-item a:hover img</code>, <code>.cl-go-mark</code>, <code>.card:hover .bm-card</code>, <code>.card:active .bm-card</code>, <code>.card:hover .essay-card</code>, <code>.card:hover .card-article</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;]:hover .sc-pile-img</code> <span class=\"none\">+1 more</span> ",
     "count": 8,
     "short": "raised"
    },
@@ -1129,19 +1130,10 @@
     "name": "--shadow-3",
     "note": "Floating things, like menus, previews, the bar and tooltips",
     "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-3);border-color:transparent\"></i>",
-    "defined": "all <code>0 0 0 0.5px rgba(0,0,0,0.07), 0 1px 0 0 rgba(255,255,255,0.85) inset, 0 -1px 0 0 rgba(0,0,0,0.04) inset, 0 4px 16px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06)</code><br>dark <code>0 0 0 0.5px rgba(255,255,255,0.10), 0 1px 0 0 rgba(255,255,255,0.10) inset, 0 4px 16px rgba(0,0,0,0.35), 0 12px 40px rgba(0,0,0,0.28)</code>",
-    "used": "<b>5</b> <code>.pt-nav-menu</code>, <code>.site-footer</code>, <code>.cv-jump</code>, <code>.wl-preview</code>, <code>.err404-link-badge</code> ",
-    "count": 5,
-    "short": "floating"
-   },
-   {
-    "name": "--shadow-4",
-    "note": "Dialogs and sheets",
-    "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-4);border-color:transparent\"></i>",
     "defined": "all <code>0 8px 40px rgba(0,0,0,0.18)</code><br>dark <code>0 8px 40px rgba(0,0,0,0.50)</code>",
-    "used": "<b>3</b> <code>.dialog</code>, <code>.sheet</code>, <code>.search-box</code> ",
-    "count": 3,
-    "short": "overlay"
+    "used": "<b>7</b> <code>.err404-link-badge</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.site-footer</code>, <code>.cv-jump</code>, <code>.wl-preview</code>, <code>.search-box</code> ",
+    "count": 7,
+    "short": "floating"
    }
   ]
  },
@@ -1157,8 +1149,8 @@
     "note": "Every change in the interface, like a hover or a menu opening",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>0.2s</code>",
-    "used": "<b>74</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-poster .card-ext</code>, <code>.card-label</code>, <code>.cl-go</code> <span class=\"none\">+67 more</span> ",
-    "count": 74,
+    "used": "<b>70</b> <code>[data-tooltip]::after</code>, <code>.colo-card</code>, <code>.people-avatar</code>, <code>.people-tip</code>, <code>.al-title</code>, <code>.al-state::after</code>, <code>.err404-board</code> <span class=\"none\">+62 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 70,
     "short": "0.2s"
    },
    {
@@ -1175,8 +1167,8 @@
     "note": "The usual curve",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>cubic-bezier(0.4, 0, 0.2, 1)</code>",
-    "used": "<b>18</b> <code>.app &gt; :not(.site-footer)</code>, <code>.gc-img</code>, <code>.essay-card</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.btn</code>, <code>.btn-icon</code> <span class=\"none\">+11 more</span> ",
-    "count": 18,
+    "used": "<b>17</b> <code>.app &gt; :not(.site-footer)</code>, <code>.people-avatar</code>, <code>.gc-img</code>, <code>.essay-card</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code>, <code>.btn</code> <span class=\"none\">+10 more</span> ",
+    "count": 17,
     "short": "the usual curve"
    },
    {
@@ -1184,7 +1176,7 @@
     "note": "Dialogs and tooltips, with a small overshoot",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-arrive)\"></div>",
     "defined": "<code>cubic-bezier(0.34, 1.2, 0.64, 1)</code>",
-    "used": "<b>5</b> <code>.page-modal</code>, <code>.err404-board.is-win-flash</code>, <code>.err404-link-badge</code>, <code>.sheet</code>, <code>.search-box</code> ",
+    "used": "<b>5</b> <code>.err404-board.is-win-flash</code>, <code>.err404-link-badge</code>, <code>.sheet</code>, <code>.page-modal</code>, <code>.search-box</code> ",
     "count": 5,
     "short": "small overshoot"
    }
@@ -1202,8 +1194,8 @@
     "note": "Hints and dimmed rows",
     "sample": "",
     "defined": "<code>0.4</code>",
-    "used": "<b>12</b> <code>.cl-brew</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.cv-jumpable .cv-month[data-group] .cv-label:hover</code>, <code>.cv-wheel button[data-none]</code>, <code>.cv-grouprow-name:hover</code>, <code>.empty-state-icon</code> <span class=\"none\">+5 more</span> ",
-    "count": 12,
+    "used": "<b>10</b> <code>0%</code>, <code>.sp-sep</code>, <code>.cl-brew</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.cv-jumpable .cv-month[data-group] .cv-label:hover</code>, <code>.cv-wheel button[data-none]</code> <span class=\"none\">+3 more</span> ",
+    "count": 10,
     "short": "0.4"
    },
    {
@@ -1211,8 +1203,8 @@
     "note": "Secondary icons and notes",
     "sample": "",
     "defined": "<code>0.6</code>",
-    "used": "<b>20</b> <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code>, <code>.btn:disabled</code>, <code>:is(h1</code> <span class=\"none\">+13 more</span> ",
-    "count": 20,
+    "used": "<b>17</b> <code>.al-dot</code>, <code>.al-type</code>, <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code> <span class=\"none\">+10 more</span> ",
+    "count": 17,
     "short": "0.6"
    }
   ]
@@ -1256,7 +1248,7 @@
     "note": "A small glyph",
     "sample": "",
     "defined": "<code>16px</code>",
-    "used": "<b>4</b> <code>.bm-ext</code>, <code>.icon</code>, <code>.al-sk-ico</code>, <code>.al-sk-state</code> ",
+    "used": "<b>4</b> <code>.al-sk-ico</code>, <code>.al-sk-state</code>, <code>.bm-ext</code>, <code>.icon</code> ",
     "count": 4,
     "short": "16px"
    },
@@ -1274,7 +1266,7 @@
     "note": "A round badge or icon button",
     "sample": "",
     "defined": "<code>20px</code>",
-    "used": "<b>6</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-brew .icon</code>, <code>.people-avatar--sm</code>, <code>.wl-preview-open</code>, <code>.sheet-close .icon</code> ",
+    "used": "<b>6</b> <code>.people-avatar--sm</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-brew .icon</code>, <code>.sheet-close .icon</code>, <code>.wl-preview-open</code> ",
     "count": 6,
     "short": "20px"
    },
@@ -1283,7 +1275,7 @@
     "note": "The height of a bar control, and a round icon button",
     "sample": "",
     "defined": "<code>32px</code>",
-    "used": "<b>7</b> <code>.cl-go-mark</code>, <code>.btn-icon-round</code>, <code>.sf-link</code>, <code>.sf-avatar</code>, <code>.sf-icon-btn</code>, <code>.err404-link-badge</code>, <code>.search-act</code> ",
+    "used": "<b>7</b> <code>.err404-link-badge</code>, <code>.cl-go-mark</code>, <code>.btn-icon-round</code>, <code>.sf-link</code>, <code>.sf-avatar</code>, <code>.sf-icon-btn</code>, <code>.search-act</code> ",
     "count": 7,
     "short": "32px"
    },
@@ -1292,8 +1284,8 @@
     "note": "The width of the reading column",
     "sample": "",
     "defined": "<code>560px</code>",
-    "used": "<b>6</b> <code>.page-nav</code>, <code>#cvTrack</code>, <code>#lView</code>, <code>.notes-reading</code>, <code>.notes-reading.sk-wide</code>, <code>.dialog.sk-modal</code> ",
-    "count": 6,
+    "used": "<b>5</b> <code>.notes-reading.sk-wide</code>, <code>.dialog.sk-modal</code>, <code>.page-nav</code>, <code>#cvTrack</code>, <code>#lView</code> ",
+    "count": 5,
     "short": "560px"
    },
    {
@@ -1301,8 +1293,8 @@
     "note": "A book cover or a film poster",
     "sample": "",
     "defined": "all <code>180px</code><br>all <code>130px</code>",
-    "used": "<b>1</b> <code>.cv-items .card[data-type=&quot;reading&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card[data-type=&quot;reading&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "180px"
    },
    {
@@ -1310,8 +1302,8 @@
     "note": "A coffee label, lying on its side",
     "sample": "",
     "defined": "all <code>320px</code><br>all <code>280px</code>",
-    "used": "<b>1</b> <code>.cv-items .card[data-type=&quot;coffee&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card[data-type=&quot;coffee&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "320px"
    },
    {
@@ -1319,8 +1311,8 @@
     "note": "A 16:9 image card (Articles, Newsletter)",
     "sample": "",
     "defined": "all <code>300px</code><br>all <code>260px</code>",
-    "used": "<b>1</b> <code>.cv-items .card:is([data-type=&quot;articles&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card:is([data-type=&quot;articles&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "300px"
    },
    {
@@ -1328,8 +1320,8 @@
     "note": "A stack of photos (Scenes)",
     "sample": "",
     "defined": "<code>210px</code>",
-    "used": "<b>1</b> <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card[data-type=&quot;scenes&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "210px"
    },
    {
@@ -1337,8 +1329,8 @@
     "note": "A notebook cover (Essays) or a note, upright",
     "sample": "",
     "defined": "all <code>150px</code><br>all <code>120px</code>",
-    "used": "<b>1</b> <code>.cv-items .card:is([data-type=&quot;essays&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card:is([data-type=&quot;essays&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "150px"
    },
    {
@@ -1346,8 +1338,8 @@
     "note": "A bookmark window",
     "sample": "",
     "defined": "all <code>260px</code><br>all <code>220px</code>",
-    "used": "<b>1</b> <code>.cv-items .card[data-type=&quot;bookmarks&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card[data-type=&quot;bookmarks&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "260px"
    },
    {
@@ -1364,8 +1356,8 @@
     "note": "A project floppy disk",
     "sample": "",
     "defined": "all <code>220px</code><br>all <code>140px</code>",
-    "used": "<b>1</b> <code>.cv-items .card[data-type=&quot;projects&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card[data-type=&quot;projects&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "220px"
    },
    {
@@ -1373,8 +1365,8 @@
     "note": "A product on the page (Uses)",
     "sample": "",
     "defined": "all <code>240px</code><br>all <code>190px</code>",
-    "used": "<b>1</b> <code>.cv-items .card[data-type=&quot;uses&quot;]</code> ",
-    "count": 1,
+    "used": "<b>2</b> <code>.cv-items .card[data-type=&quot;uses&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "count": 2,
     "short": "240px"
    },
    {
@@ -1382,7 +1374,7 @@
     "note": "Anything raised inside a page: a sticky rail, a sticker, a tooltip",
     "sample": "",
     "defined": "<code>20</code>",
-    "used": "<b>6</b> <code>.site-footer</code>, <code>.cv-grouprow</code>, <code>.ix-rail</code>, <code>.people-tip</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code> ",
+    "used": "<b>6</b> <code>.people-tip</code>, <code>.site-footer</code>, <code>.cv-grouprow</code>, <code>.ix-rail</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code> ",
     "count": 6,
     "short": "20"
    },
@@ -1418,7 +1410,7 @@
     "note": "behind dialogs",
     "sample": "<i class=\"sw\" style=\"background:var(--color-overlay)\"></i>",
     "defined": "all <code>rgba(0,0,0,0.30)</code><br>dark <code>rgba(0,0,0,0.55)</code>",
-    "used": "<b>5</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.dialog-backdrop</code>, <code>.sheet-overlay</code>, <code>.search-overlay</code> ",
+    "used": "<b>5</b> <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.sheet-overlay</code>, <code>.search-overlay</code> <span class=\"none\">in approach.html</span>",
     "count": 5,
     "short": ""
    },
@@ -1427,7 +1419,7 @@
     "note": "a dark overlay for edges, spines and drop shadows. A softer one is mixed from it",
     "sample": "<i class=\"sw\" style=\"background:var(--color-shade)\"></i>",
     "defined": "<code>rgba(0,0,0,0.36)</code>",
-    "used": "<b>15</b> <code>.card-rec</code>, <code>.card-cover</code>, <code>[data-theme=&quot;ink&quot;] .card-cover</code>, <code>.card-cover::before</code>, <code>.card-spine</code>, <code>.card-label</code>, <code>.card:hover .card-label</code> <span class=\"none\">+8 more</span> ",
+    "used": "<b>15</b> <code>.pc-greeting</code>, <code>.err404-board::before</code>, <code>.card-rec</code>, <code>.card-cover</code>, <code>[data-theme=&quot;ink&quot;] .card-cover</code>, <code>.card-cover::before</code>, <code>.card-spine</code> <span class=\"none\">+8 more</span> ",
     "count": 15,
     "short": ""
    },
@@ -1454,7 +1446,7 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-bg)\"></i>",
     "defined": "light <code>#ffffff</code><br>dark <code>#0f0f0f</code>",
-    "used": "<b>27</b> <code>[data-tooltip]::after</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-go-mark</code>, <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.input</code> <span class=\"none\">+19 more</span> <span class=\"none\">in icons.json</span>",
+    "used": "<b>27</b> <code>[data-tooltip]::after</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.people-tip</code>, <code>.al-state::after</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+18 more</span> <span class=\"none\">in icons.json, approach.html</span>",
     "count": 27,
     "short": ""
    },
@@ -1463,8 +1455,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-surface)\"></i>",
     "defined": "light <code>#f5f5f5</code><br>dark <code>#1f1f1f</code>",
-    "used": "<b>35</b> <code>.card-cover-img</code>, <code>.card-cover-blank</code>, <code>.card-poster-blank</code>, <code>.bm-card</code>, <code>.bm-bar</code>, <code>.bm-url</code>, <code>.gc-img-blank</code> <span class=\"none\">+28 more</span> ",
-    "count": 35,
+    "used": "<b>36</b> <code>.colo-card:hover</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code> <span class=\"none\">+28 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 36,
     "short": ""
    },
    {
@@ -1472,8 +1464,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
     "defined": "light <code>#111111</code><br>dark <code>#ededed</code>",
-    "used": "<b>74</b> <code>[data-tooltip]::after</code>, <code>.cl-go-mark</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code>, <code>.bm-note a</code>, <code>.note-card-title</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code> <span class=\"none\">+66 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 74,
+    "used": "<b>58</b> <code>[data-tooltip]::after</code>, <code>.colo-name</code>, <code>.people-tip</code>, <code>a.al-title:hover</code>, <code>.al-from strong</code>, <code>.al-state::after</code>, <code>.al-state--collected</code> <span class=\"none\">+50 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 58,
     "short": ""
    },
    {
@@ -1481,8 +1473,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
     "defined": "light <code>#555555</code><br>dark <code>#aaaaaa</code>",
-    "used": "<b>79</b> <code>.bm-url</code>, <code>.bm-ext</code>, <code>.bm-note</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.btn-link</code>, <code>.input::placeholder</code> <span class=\"none\">+71 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 79,
+    "used": "<b>48</b> <code>.people-avatar-init</code>, <code>.al-type</code>, <code>.al-state--suggested</code>, <code>.al-toggle-ico</code>, <code>.bm-url</code>, <code>.bm-ext</code>, <code>.anchor</code> <span class=\"none\">+40 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 48,
     "short": ""
    },
    {
@@ -1490,8 +1482,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
     "defined": "light <code>#e8e8e8</code><br>dark <code>#282828</code>",
-    "used": "<b>40</b> <code>.bm-card</code>, <code>.card:hover .bm-card</code>, <code>.bm-bar</code>, <code>.card:active .bm-card</code>, <code>.btn-ghost</code>, <code>.input</code>, <code>.dialog</code> <span class=\"none\">+32 more</span> <span class=\"none\">in compare.html</span>",
-    "count": 40,
+    "used": "<b>39</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+31 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 39,
     "short": ""
    },
    {
@@ -1499,8 +1491,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-accent)\"></i>",
     "defined": "light <code>#113e9f</code><br>dark <code>#5b8fff</code>",
-    "used": "<b>22</b> <code>.bm-note a:hover</code>, <code>.input:focus</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>:focus-visible</code>, <code>.cv-slash:hover</code>, <code>.cv-pick:hover</code> <span class=\"none\">+15 more</span> ",
-    "count": 22,
+    "used": "<b>20</b> <code>.al-state:focus-visible</code>, <code>.al-state--completed</code>, <code>.al-toggle:focus-visible</code>, <code>.err404-tile.is-drop-target</code>, <code>.err404-link-badge</code>, <code>.input:focus</code>, <code>.tag-pill</code> <span class=\"none\">+13 more</span> ",
+    "count": 20,
     "short": ""
    },
    {
@@ -1508,8 +1500,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-accent-soft)\"></i>",
     "defined": "light <code>rgba(91, 143, 255, 0.15)</code><br>dark <code>rgba(91, 143, 255, 0.30)</code>",
-    "used": "<b>4</b> <code>.bm-note a</code>, <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>body::after</code> ",
-    "count": 4,
+    "used": "<b>3</b> <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>body::after</code> ",
+    "count": 3,
     "short": ""
    }
   ]
@@ -1531,7 +1523,7 @@
       "note": "an off-white that stays the same in both themes: text on a cover, the greeting card",
       "sample": "<i class=\"sw\" style=\"background:var(--color-paper-white)\"></i>",
       "defined": "<code>#f4f4f2</code>",
-      "used": "<b>4</b> <code>.crease--light</code>, <code>.essay-card::before</code>, <code>.essay-card-title</code>, <code>.pc-greeting</code> "
+      "used": "<b>4</b> <code>.pc-greeting</code>, <code>.crease--light</code>, <code>.essay-card::before</code>, <code>.essay-card-title</code> "
      },
      {
       "name": "--color-cover",
@@ -1545,7 +1537,7 @@
       "note": "cream paper: torn card, note, the edge of a book",
       "sample": "<i class=\"sw\" style=\"background:var(--color-paper)\"></i>",
       "defined": "light <code>#f1ebdc</code><br>dark <code>#2d2b25</code>",
-      "used": "<b>6</b> <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.note-card</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover::before</code>, <code>.err404-board::before</code>, <code>.modal-book-pages</code> "
+      "used": "<b>6</b> <code>.err404-board::before</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.note-card</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover::before</code>, <code>.modal-book-pages</code> "
      }
     ]
    },
@@ -1567,14 +1559,14 @@
       "note": "cards.css",
       "sample": "",
       "defined": "all <code>var(--book-leaves), -7px 6px 14px color-mix(in srgb, var(--color-shade) 40%, transparent), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code><br>dark <code>var(--book-leaves), -7px 6px 14px var(--color-shade), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code>",
-      "used": "<b>3</b> <code>.card-cover</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover</code>, <code>.err404-board</code> "
+      "used": "<b>3</b> <code>.err404-board</code>, <code>.card-cover</code>, <code>.cv-items .card[data-type=&quot;reading&quot;] .card-cover</code> "
      },
      {
       "name": "--book-shadow-hover",
       "note": "cards.css",
       "sample": "",
       "defined": "all <code>var(--book-leaves), -10px 10px 20px color-mix(in srgb, var(--color-shade) 40%, transparent), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code><br>dark <code>var(--book-leaves), -10px 10px 20px var(--color-shade), -1px 4px 3px color-mix(in srgb, var(--color-shade) 40%, transparent)</code>",
-      "used": "<b>4</b> <code>.card:hover .card-cover</code>, <code>.card:active .card-cover</code>, <code>.cv-items .card[data-type=&quot;reading&quot;]:hover .card-cover</code>, <code>.err404-board.is-solved</code> "
+      "used": "<b>4</b> <code>.err404-board.is-solved</code>, <code>.card:hover .card-cover</code>, <code>.card:active .card-cover</code>, <code>.cv-items .card[data-type=&quot;reading&quot;]:hover .card-cover</code> "
      }
     ]
    },
@@ -1741,28 +1733,28 @@
      },
      {
       "name": "--pc-paper",
-      "note": "panel.css",
+      "note": "blocks.css",
       "sample": "",
       "defined": "all <code>var(--color-card-stock)</code><br>all <code>var(--color-paper-white)</code>",
       "used": "<b>2</b> <code>.pc-card</code>, <code>.pc-seal</code> "
      },
      {
       "name": "--seal",
-      "note": "panel.css",
+      "note": "blocks.css",
       "sample": "",
       "defined": "all <code>92px</code><br>all <code>76px</code>",
       "used": "<b>3</b> <code>.pc-greeting .pc-msg</code>, <code>.pc-seal</code>, <code>.pc-addr</code> "
      },
      {
       "name": "--pc-ink2",
-      "note": "panel.css",
+      "note": "blocks.css",
       "sample": "<i class=\"sw\" style=\"background:var(--pc-ink2)\"></i>",
-      "defined": "<code>color-mix(in srgb, var(--color-card-stock-ink) 70%, var(--pc-paper))</code><br><span class=\"none\">panel.css: .pc-card</span>",
+      "defined": "<code>color-mix(in srgb, var(--color-card-stock-ink) 70%, var(--pc-paper))</code><br><span class=\"none\">blocks.css: .pc-card</span>",
       "used": "<b>4</b> <code>.pc-card</code>, <code>.pc-text</code>, <code>.pc-arrived</code>, <code>.pc-gfoot</code> "
      },
      {
       "name": "--pc-row",
-      "note": "panel.css",
+      "note": "blocks.css",
       "sample": "",
       "defined": "all <code>var(--space-8)</code><br>all <code>var(--space-6)</code>",
       "used": "<b>1</b> <code>.pc-lines</code> "
@@ -1841,10 +1833,87 @@
      },
      {
       "name": "--title-ink",
-      "note": "layout.css, panel.css",
+      "note": "layout.css, page.css",
       "sample": "",
       "defined": "all <code>var(--ghost-opacity)</code><br>all <code>var(--opacity-faint)</code>",
-      "used": "<b>1</b> <code>.cv-title</code> "
+      "used": "<b>1</b> <code>.display--name</code> "
+     },
+     {
+      "name": "--t-size",
+      "note": "layout.css, page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--text-base)</code><br>all <code>var(--text-lg)</code><br>all <code>var(--text-base)</code>",
+      "used": "<b>2</b> <code>.sp-text</code> <span class=\"none\">in approach.html</span>"
+     },
+     {
+      "name": "--t-color",
+      "note": "layout.css, page.css, type.css",
+      "sample": "",
+      "defined": "all <code>var(--color-text-muted)</code><br>all <code>var(--color-text)</code><br>all <code>var(--color-text-muted)</code>",
+      "used": "<b>1</b> <code>.sp-text</code> "
+     },
+     {
+      "name": "--t-gap",
+      "note": "layout.css, page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-4)</code><br>all <code>var(--space-6)</code><br>all <code>var(--space-4)</code>",
+      "used": "<b>3</b> <code>.embed</code>, <code>.sp-text p</code>, <code>.sp-text ul</code> "
+     },
+     {
+      "name": "--t-h1",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--text-xl)</code><br>all <code>var(--text-lg)</code>",
+      "used": "<b>1</b> <code>.sp-text :is(h1</code> "
+     },
+     {
+      "name": "--t-item",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-2)</code><br>all <code>var(--space-2)</code>",
+      "used": "<b>2</b> <code>.sp-text li</code>, <code>.sp-text li &gt; ul</code> "
+     },
+     {
+      "name": "--t-head",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-12)</code><br>all <code>var(--space-6)</code>",
+      "used": "<b>2</b> <code>.embed</code>, <code>.sp-text h1</code> "
+     },
+     {
+      "name": "--t-head-after",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-4)</code><br>all <code>var(--space-2)</code>",
+      "used": "<b>2</b> <code>.sp-text h1</code>, <code>.sp-text :is(h1</code> "
+     },
+     {
+      "name": "--t-sub",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-8)</code><br>all <code>var(--space-6)</code>",
+      "used": "<b>2</b> <code>.sp-text h3</code>, <code>.sp-text :is(h4</code> "
+     },
+     {
+      "name": "--t-sub-after",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-2)</code><br>all <code>var(--space-2)</code>",
+      "used": "<b>2</b> <code>.sp-text h3</code>, <code>.sp-text :is(h4</code> "
+     },
+     {
+      "name": "--t-object",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-8)</code><br>all <code>var(--space-6)</code>",
+      "used": "<b>4</b> <code>.sp-text blockquote</code>, <code>.sp-text table</code>, <code>.sp-text pre</code>, <code>.sp-text &gt; img</code> "
+     },
+     {
+      "name": "--t-break",
+      "note": "page.css, sheet.css",
+      "sample": "",
+      "defined": "all <code>var(--space-12)</code><br>all <code>var(--space-8)</code>",
+      "used": "<b>2</b> <code>.sp-text hr</code>, <code>.sp-text .footnotes</code> "
      },
      {
       "name": "--sheet-max",
@@ -1852,6 +1921,20 @@
       "sample": "",
       "defined": "<code>min(88dvh, calc(100dvh - var(--kb, 0px) - 12px))</code><br><span class=\"none\">sheet.css: .search-overlay</span>",
       "used": "<b>2</b> <code>.search-box</code>, <code>.search-results</code> "
+     },
+     {
+      "name": "--title-size",
+      "note": "type.css",
+      "sample": "",
+      "defined": "all <code>var(--text-xxl)</code><br>dark <code>var(--text-xl)</code>",
+      "used": "<b>1</b> <code>.title</code> "
+     },
+     {
+      "name": "--chip",
+      "note": "a script",
+      "sample": "",
+      "defined": "<span class=\"none\">set from script</span>",
+      "used": "<b>1</b> <span class=\"none\">in approach.html</span>"
      },
      {
       "name": "--kb",

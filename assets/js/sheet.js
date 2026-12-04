@@ -39,7 +39,7 @@ function sheetDate(e) {
   if (!e.date) return '';
   const m = String(e.date).match(/^(\w{3}) (\d{1,2}), (\d{4})$/);
   const text = m ? `${m[2]} ${m[1]}, ${m[3]}` : e.date;
-  return e.permalink ? `<a class="modal-date-inline" href="${e.permalink}">${text}</a>` : `<div class="modal-date-inline">${text}</div>`;
+  return e.permalink ? `<a class="modal-date-inline meta" href="${e.permalink}">${text}</a>` : `<div class="modal-date-inline meta">${text}</div>`;
 }
 
 // The object or picture that leads to the thing itself (a cover, a poster, a product), linked out when there is a link
@@ -94,9 +94,9 @@ function sheetHTML(e) {
   return {
     wide: !!s.wide,
     html: `<div class="${s.cls}">${s.side || ''}<div class="modal-body-col">${s.lead || ''}`
-      + `<div class="modal-title">${s.title || e.title}</div>`
-      + (s.tags ? `<div class="modal-meta">${s.tags}</div>` : '')
-      + (body ? `<div class="modal-body">${body}</div>` : '')
+      + `<div class="modal-title title">${s.title || e.title}</div>`
+      + (s.tags ? `<div class="modal-meta meta">${s.tags}</div>` : '')
+      + (body ? `<div class="modal-body sp-text sp-text--sheet">${body}</div>` : '')
       + `<div class="modal-foot">${s.actions || ''}${sheetDate(e)}</div></div></div>`,
   };
 }

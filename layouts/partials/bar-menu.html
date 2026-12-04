@@ -1,5 +1,5 @@
 {{- /* One dropdown in the bottom bar: a button and the menu it opens upward. Opening and closing is menu.js.
-       dict: id, label, short (optional, a shorter word on a phone), icon (optional, an icon instead of the word on a phone), aria (optional name for the button), items (label, url, count, active, class), active (lights the button), arrow (shows the arrow of a menu that opens upward). */ -}}
+       dict: id, label, short (optional, a shorter word on a phone), icon (optional, an icon instead of the word on a phone), aria (optional name for the button), items (label, url, active, class), active (lights the button), arrow (shows the arrow of a menu that opens upward). */ -}}
 <div class="pt-nav sf-nav">
   <button type="button" class="sf-link pt-nav-toggle{{ if .active }} sf-link--active{{ end }}{{ if .icon }} sf-link--icon{{ end }}" aria-haspopup="true" aria-expanded="false" aria-controls="{{ .id }}" aria-label="{{ .aria | default .label }}">
     {{ if .icon }}<span class="sf-full">{{ .label }}</span><span class="sf-short">{{ partial "icon.html" (dict "name" .icon) }}</span>{{ else if .short }}<span class="sf-full">{{ .label }}</span><span class="sf-short">{{ .short }}</span>{{ else }}{{ .label }}{{ end }}
@@ -9,7 +9,7 @@
   </button>
   <div class="pt-nav-menu sf-nav-menu" id="{{ .id }}" aria-hidden="true">
     {{- range .items }}
-    <a class="pt-nav-link{{ if .active }} pt-nav-link--active{{ end }}{{ with .class }} {{ . }}{{ end }}" href="{{ partial "ref-url.html" .url }}">{{ .label }}{{ if isset . "count" }} <span class="mark">{{ .count }}</span>{{ end }}</a>
+    <a class="pt-nav-link{{ if .active }} pt-nav-link--active{{ end }}{{ with .class }} {{ . }}{{ end }}" href="{{ partial "ref-url.html" .url }}">{{ .label }}</a>
     {{- end }}
   </div>
 </div>

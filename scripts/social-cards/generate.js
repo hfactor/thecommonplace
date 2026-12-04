@@ -44,8 +44,8 @@ const T = {
 function bookHtml(f, note) {
   const t = T;
   const isMalayalam = f.language === 'Malayalam';
-  const titleFont   = isMalayalam ? "'Manjari',sans-serif" : "'Bricolage Grotesque',sans-serif";
-  const bodyFont    = isMalayalam ? "'Manjari','Public Sans',sans-serif" : "'Public Sans',sans-serif";
+  const titleFont   = isMalayalam ? "'Manjari',sans-serif" : "'Sora','Manjari',sans-serif";
+  const bodyFont    = isMalayalam ? "'Manjari','Work Sans',sans-serif" : "'Work Sans','Manjari',sans-serif";
   const extraFont   = isMalayalam
     ? `<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@100;400;700&display=swap" rel="stylesheet">`
     : '';
@@ -58,7 +58,7 @@ function bookHtml(f, note) {
     : '';
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;1,400&family=Bricolage+Grotesque:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;500&family=Manjari:wght@400&display=swap" rel="stylesheet">
 ${extraFont}
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -84,7 +84,7 @@ body::after{content:'';position:absolute;inset:0;background:${t.bgGradient};poin
     background:linear-gradient(to right,rgba(0,0,0,0.4),transparent);"></div>
 </div>
 
-<div style="font-family:'Bricolage Grotesque',sans-serif;font-size:54px;font-weight:500;
+<div style="font-family:'Sora','Manjari',sans-serif;font-size:54px;font-weight:500;
   color:${t.title};line-height:1.25;margin-bottom:18px;flex-shrink:0;font-family:${titleFont};">${esc(f.localTitle || f.title)}${rec}</div>
 
 <div style="font-size:34px;color:${t.author};flex-shrink:0;">${esc(f.author || '')}</div>
@@ -100,13 +100,13 @@ function bookmarkHtml(f, note) {
   const t = T;
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;1,400&family=Bricolage+Grotesque:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;1,400&family=Sora:wght@400;500&family=Manjari:wght@400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{width:1080px;height:1920px;overflow:hidden;}
 body{
   background:${t.bg};
-  font-family:'Public Sans',sans-serif;
+  font-family:'Work Sans','Manjari',sans-serif;
   display:flex;flex-direction:column;align-items:center;
   text-align:center;
   padding:260px 120px 200px;
@@ -120,7 +120,7 @@ body::after{content:'';position:absolute;inset:0;background:${t.bgGradient};poin
 </head><body>
 
 <div class="content">
-  <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:66px;font-weight:500;
+  <div style="font-family:'Sora','Manjari',sans-serif;font-size:66px;font-weight:500;
     color:${t.title};line-height:1.3;">${esc(f.title)}</div>
   <div class="note-wrap" id="note">
     <div style="font-size:38px;color:${t.note};line-height:1.6;">${esc(note)}</div>
@@ -129,7 +129,7 @@ body::after{content:'';position:absolute;inset:0;background:${t.bgGradient};poin
 
 <div class="bottom">
   <div style="font-size:52px;font-weight:300;color:${t.dot};line-height:1;margin-bottom:20px;">+</div>
-  <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;
+  <div style="font-family:'Sora','Manjari',sans-serif;font-size:28px;
     letter-spacing:0.05em;color:${t.brand};">hiran.in</div>
 </div>
 

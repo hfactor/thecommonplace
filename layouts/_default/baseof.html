@@ -11,7 +11,7 @@
   gtag('config', 'G-DPDPTWYWKW');
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ if .IsHome }}{{ site.Title }} - {{ site.Params.tagline }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
 {{ partial "seo.html" . }}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -30,10 +30,12 @@
   (resources.Get "css/objects.css")
   (resources.Get "css/layout.css")
   (resources.Get "css/header.css")
+  (resources.Get "css/type.css")
   (resources.Get "css/components.css")
   (resources.Get "css/cards.css")
   (resources.Get "css/sheet.css")
-  (resources.Get "css/panel.css")
+  (resources.Get "css/page.css")
+  (resources.Get "css/blocks.css")
   (resources.Get "css/list.css")
   (resources.Get "css/animations.css")
   (resources.Get "css/work.css")

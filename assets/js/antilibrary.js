@@ -57,10 +57,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const isLink = kind === 'Link';
     const label = escapeHTML(e.title);
     const title = log
-      ? `<a class="al-title" href="${escapeHTML(log)}">${label}${extIcon()}</a>`
+      ? `<a class="al-title row" href="${escapeHTML(log)}">${label}${extIcon()}</a>`
       : isLink && own
-        ? `<a class="al-title" href="${escapeHTML(withRef(own))}" target="_blank" rel="noopener nofollow">${label}${extIcon()}</a>`
-        : `<span class="al-title">${label}</span>`;
+        ? `<a class="al-title row" href="${escapeHTML(withRef(own))}" target="_blank" rel="noopener nofollow">${label}${extIcon()}</a>`
+        : `<span class="al-title row">${label}</span>`;
     const name = escapeHTML(e.recommendedBy || '');
     const nameHTML = own && !isLink
       ? `<a href="${escapeHTML(withRef(own))}" target="_blank" rel="noopener nofollow">${name}</a>`
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // found ("yes" in the sheet) switches the wording for things I came across myself.
     const via = e.found ? 'Found through' : 'Recommended by';
     const from = name ? `<span class="al-from">${via} <strong>${nameHTML}</strong></span>` : '';
-    const sub = by || from ? `<div class="al-line al-line--sub">${by}${by && from ? '<span class="al-dot" aria-hidden="true">·</span>' : ''}${from}</div>` : '';
+    const sub = by || from ? `<div class="al-line al-line--sub meta">${by}${by && from ? '<span class="al-dot" aria-hidden="true">·</span>' : ''}${from}</div>` : '';
     return `<li class="al-item">
       <div class="al-body">
         <div class="al-line"><span class="al-type" title="${escapeHTML(kind)}" role="img" aria-label="${escapeHTML(kind)}">${(window.AL_KIND_ICONS || {})[kind] || ''}</span>${title}</div>
