@@ -39,19 +39,18 @@
   {{- if eq $type "reading" -}}
     {{- with .Params.image }}{{ $image = printf `<p><img src="%s" alt="Cover of %s" width="160"></p>` . $p.Title }}{{ end -}}
     {{- with .Params.link }}{{ $links = $links | append (dict "label" "View book" "url" .) }}{{ end -}}
-  {{- else if eq $type "cinema" -}}
-    {{- with .Params.image }}{{ $image = printf `<p><img src="%s" alt="Poster of %s" width="160"></p>` . $p.Title }}{{ end -}}
-    {{- with .Params.link }}{{ $links = $links | append (dict "label" "View film" "url" .) }}{{ end -}}
   {{- else if eq $type "bookmarks" -}}
     {{- with .Params.href }}{{ $links = $links | append (dict "label" "Visit page" "url" .) }}{{ end -}}
   {{- else if eq $type "projects" -}}
     {{- with .Params.href }}{{ $links = $links | append (dict "label" "View project" "url" .) }}{{ end -}}
-  {{- else if in (slice "articles" "newsletter") $type -}}
-    {{- /* No page is made for these: the item is the description, and it links to the article itself */ -}}
-    {{- $text = .RenderString (dict "display" "block") (default "" .Params.description) -}}
-    {{- range .Params.links }}{{ if .url }}{{ $links = $links | append (dict "label" (.label | default "Open") "url" .url) }}{{ end }}{{ end -}}
   {{- else if eq $type "essays" -}}
-    {{- $text = partial "essay-body.html" . -}}
+    {{- if .Params.link -}}
+      {{- /* Published elsewhere: the item is the description, and it links to the piece itself */ -}}
+      {{- $text = .RenderString (dict "display" "block") (default "" .Params.description) -}}
+      {{- $links = $links | append (dict "label" (printf "Read on %s" (.Params.where | default "the web")) "url" .Params.link) -}}
+    {{- else -}}
+      {{- $text = partial "essay-body.html" . -}}
+    {{- end -}}
   {{- end -}}
   {{- $foot := "" -}}
   {{- range $links }}{{ $foot = printf `%s<p><a href="%s">%s →</a></p>` $foot (partial "ref-url.html" .url) .label }}{{ end -}}

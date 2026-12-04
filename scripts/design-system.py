@@ -193,7 +193,6 @@ LABELS = {
     '--content-w': 'The width of the reading column',
     '--card-w-book': 'A book cover or a film poster',
     '--card-w-label': 'A coffee label, lying on its side',
-    '--card-w-image': 'A 16:9 image card (Articles, Newsletter)',
     '--card-w-photos': 'A stack of photos (Scenes)',
     '--card-w-cover': 'A notebook cover (Essays) or a note, upright',
     '--card-w-bookmark': 'A bookmark window',

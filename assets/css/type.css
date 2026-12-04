@@ -13,7 +13,7 @@
    Row       .row                            one name in a list                      15, muted
    Meta      .meta                           a note about something                  14, muted
    Label     .label · .tag · .mark           the smallest word                       12
-   Control   .btn · .field-label · .input · .field · .input-line    words you act on   14; fields 18 on a phone
+   Control   .btn · .field-label · .input · .field · .input-line    words you act on   14; fields 16 on a phone
 
    Everything in Sora is 500; Work Sans is 400, with 500 for emphasis. There is no third weight. */
 
@@ -44,7 +44,7 @@
 .text--hint { --t-color: var(--color-text-muted); }
 
 
-/* Row ─ one name among many in a list: the Index, the Antilibrary and list pages, the Colophon, a search result */
+/* Row ─ one name among many in a list: the Index, the Antilibrary and list pages, the Colophon */
 .row { font-family: var(--font); font-weight: var(--weight-normal); font-size: var(--text-base); line-height: var(--lh-normal); color: var(--color-text-muted); }
 
 /* Meta ─ a note about something: where you came from, when, what kind, a caption, a footnote. Never faded. */
@@ -53,8 +53,8 @@
 /* Label ─ the smallest word: a tag, a pill, a count. A pill sets its own ink (components.css). */
 .label, .tag, .mark { font-size: var(--text-xs); line-height: var(--lh-display); color: var(--color-text-muted); }
 
-/* Control ─ words you act on. A phone zooms into any field under 16px, so fields take the reading size there. */
+/* Control ─ words you act on. A phone zooms into any field under 16px, so fields are 16 there, and no larger. */
 .btn, .field-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: var(--lh-display); }
 .input, .field { font-family: inherit; font-size: var(--text-sm); line-height: var(--lh-normal); }
 .input-line { font-family: var(--font-display); font-weight: var(--weight-normal); letter-spacing: var(--tracking-display); font-size: var(--text-lg); line-height: var(--lh-normal); }
-@media (max-width: 639px) { .input, .field { font-size: var(--text-lg); } }
+@media (max-width: 639px) { .input, .field { font-size: var(--text-field); } }

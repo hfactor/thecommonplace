@@ -5,7 +5,7 @@
 #                and month pages and the Archive hold both logs and lists.
 # in_everything: whether this type's entries appear in the Everything feed
 # in_dropdown:   whether this type appears in the Explore/section dropdown
-# card_template: the object inside the one card shell (CARD_OBJECTS in main.js) — book | poster | label | browser | article |
+# card_template: the object inside the one card shell (CARD_OBJECTS in main.js) — book | poster | label | browser |
 #                note | essay | scenes | product
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
@@ -16,6 +16,7 @@
 #                The Index is only on Everything and Notes; every other page shows cards.
 #
 # Order here is the order of the bar's Explore menu (those with in_dropdown) and of the Index filter on Everything.
+# In the menu the logs come first, then Lists, which opens the lists (kind: list) under it, then Everything.
 
 - id: reading
   kind: log
@@ -24,44 +25,6 @@
   in_dropdown: true
   card_template: book
   on_click: sheet
-  group_by: month
-
-- id: cinema
-  kind: list
-  label: Watching
-  in_everything: true
-  in_dropdown: true
-  card_template: poster
-  on_click: sheet
-  group_by: category
-
-- id: coffee
-  kind: list
-  label: Coffee
-  in_everything: true
-  in_dropdown: true
-  card_template: label
-  on_click: external   # no modal: the label opens the coffee's page
-  group_by: category   # by roaster
-  sort: title
-  dated: false         # when a coffee was tasted does not matter: no date, no month, not in the year and month pages
-
-- id: bookmarks
-  kind: list
-  label: Bookmarks
-  in_everything: true
-  in_dropdown: true
-  card_template: browser
-  on_click: sheet
-  group_by: category
-
-- id: projects
-  kind: log
-  label: Projects
-  in_everything: true
-  in_dropdown: true
-  card_template: product
-  on_click: page
   group_by: month
 
 - id: scenes
@@ -73,6 +36,35 @@
   on_click: page
   group_by: month
 
+# Essays: everything I write, wherever it is published. Written here, it opens as its own page; published elsewhere
+# (the newsletter, Mathrubhumi), its card links out, and `where` names the place.
+- id: essays
+  kind: log
+  label: Essays
+  in_everything: true
+  in_dropdown: true
+  card_template: essay
+  on_click: page
+  group_by: month
+
+- id: projects
+  kind: log
+  label: Projects
+  in_everything: true
+  in_dropdown: true
+  card_template: product
+  on_click: page
+  group_by: month
+
+- id: bookmarks
+  kind: list
+  label: Bookmarks
+  in_everything: true
+  in_dropdown: true
+  card_template: browser
+  on_click: sheet
+  group_by: category
+
 - id: uses
   kind: list
   label: Uses
@@ -83,32 +75,26 @@
   group_by: category
   sort: title
 
-- id: articles
-  kind: log
-  label: Articles
+- id: cinema
+  kind: list
+  label: Watching
   in_everything: true
   in_dropdown: true
-  card_template: article
-  on_click: sheet
-  group_by: month
+  card_template: poster
+  on_click: external   # no modal: the poster opens the film's page, like a coffee's label
+  group_by: category   # by language
+  dated: false         # when I watched it does not matter: no date, no month, not in the year and month pages
 
-- id: newsletter
-  kind: log
-  label: Newsletter
+- id: coffee
+  kind: list
+  label: Coffee
   in_everything: true
   in_dropdown: true
-  card_template: article
-  on_click: sheet
-  group_by: month
-
-- id: essays
-  kind: log
-  label: Essays
-  in_everything: true
-  in_dropdown: true
-  card_template: essay
-  on_click: page
-  group_by: month
+  card_template: label
+  on_click: external   # no modal: the label opens the coffee's page
+  group_by: category   # by roaster
+  sort: title
+  dated: false         # when a coffee was tasted does not matter: no date, no month, not in the year and month pages
 
 - id: notes
   kind: list

@@ -1,4 +1,4 @@
-# Views, in the Everything Index only: the saved filters of a section (the address carries the filter). They are also the Popular Searches of Cmd+K.
+# Views, in the Everything Index only: the saved filters of a section (the address carries the filter).
 # One line each: title, url, kind (always view), and meta (the small line under the title: the section it filters).
 - title: Malayalam Fiction Recommendations
   url: /reading/?language=Malayalam&genre=Fiction&recommended=yes

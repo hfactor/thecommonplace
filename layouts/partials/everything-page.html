@@ -16,7 +16,7 @@
     <aside class="home-intro">
       <div class="home-col">
         {{- with resources.Get "img/hiran-head.svg" }}<div class="home-avatar" aria-hidden="true">{{ .Content | safeHTML }}<img class="home-avatar-photo" src="{{ "assets/img/hiran.png" | relURL }}" alt="" loading="lazy" decoding="async"></div>{{ end }}
-        {{- with .intro }}<div class="sp-text">{{ . | markdownify }}</div>{{ end }}
+        {{- with .intro }}<div class="sp-text">{{ . | markdownify | replaceRE `<a href="([^"]*)" title="([^"]*)">→</a>` `<a class="home-more" href="$1"><span class="home-more-words">$2</span>→</a>` | safeHTML }}</div>{{ end }}
         {{- with .subscribe }}
         {{- /* Subscribe right here: the email goes to the newsletter's own Substack subscribe address, which opens its
                confirmation in a new tab */}}

@@ -21,6 +21,7 @@
 
   /* ── Jumbo: decorative watermark numerals only (month and category labels, Index letters), not part of the reading scale ── */
   --text-jumbo: clamp(36px, 6vw, 72px);     /* the page's name in the corner (1.4 times this), the Work page's quote mark */
+  --text-field: 16px;                       /* a field on a phone: the smallest a phone does not zoom into */
   --text-display: clamp(32px, 4vw, 48px);   /* the faint names: months, groups, Index letters, the 404 code; small enough that a one-card month's name stays in its column */
 
   /* ── Letter spacing · three ───────────────────────── */
@@ -77,7 +78,6 @@
   /* ── Card widths · how wide each kind of card is in a Log or List view (phone values below) ── */
   --card-w-book:         180px;   /* a book cover or film poster */
   --card-w-label:        320px;   /* a coffee label, lying on its side */
-  --card-w-image:        300px;   /* a 16:9 image card (Articles, Newsletter) */
   --card-w-photos:       210px;   /* a stack of photos (Scenes) */
   --card-w-cover:        150px;   /* a notebook cover or a note, upright */
   --card-w-bookmark:     260px;   /* a bookmark's browser window */
@@ -135,7 +135,6 @@
   :root {
     --card-w-book: 130px;
     --card-w-label: 280px;
-    --card-w-image: 260px;
     --card-w-cover: 120px;
     --card-w-bookmark: 220px;
     --card-h-bookmark: 176px;

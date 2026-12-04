@@ -2,5 +2,5 @@
        evergreen and edited in place, and Coffee, which is left out for now. Home shows these, a month at a time, and the
        feeds carry them. */ -}}
 {{- $ids := slice -}}
-{{- range hugo.Data.types -}}{{- if and (in (slice "log" "list") .kind) (not (in (slice "notes" "coffee") .id)) -}}{{- $ids = $ids | append .id -}}{{- end -}}{{- end -}}
+{{- range hugo.Data.types -}}{{- if and (in (slice "log" "list") .kind) (not (in (slice "notes") .id)) (ne .dated false) -}}{{- $ids = $ids | append .id -}}{{- end -}}{{- end -}}
 {{- return $ids -}}

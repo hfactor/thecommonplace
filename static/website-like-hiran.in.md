@@ -101,7 +101,7 @@ Two more sizes sit outside the six, for decoration only, never for words someone
 
 **Motion.** Two speeds. 0.2s for every change in the interface, 0.9s for a page arriving. One loop only, the loading skeleton.
 
-**Screens.** One breakpoint, at 640. Below it a list turns from a row into one column, things get a little smaller, a modal rises from the bottom, and form fields grow to 18 so a phone doesn't zoom in. Reading text keeps its size on every screen. A part changes its layout on a phone rather than shrinking its text.
+**Screens.** One breakpoint, at 640. Below it a list turns from a row into one column, things get a little smaller, a modal rises from the bottom, and form fields grow to 16, the smallest a phone doesn't zoom into. Reading text keeps its size on every screen. A part changes its layout on a phone rather than shrinking its text.
 
 ### Starter tokens
 
@@ -160,7 +160,7 @@ Every piece of text is one of a few styles. Give each element its style's class;
 | Row | One name in a list | 15, muted |
 | Meta | Dates, captions, notes | 14, muted |
 | Label | Tags and counts | 12 |
-| Control | Buttons, fields, labels | 14, 500 for buttons and labels. Fields 18 on a phone |
+| Control | Buttons, fields, labels | 14, 500 for buttons and labels. Fields 16 on a phone |
 | Display | Big faint words behind things, like month names | Title font, 500, 32 to 48, 6% ink (16% in dark) |
 
 A variant only re-points values on the same scale. It never adds a size.
@@ -207,7 +207,7 @@ Static pages (About, Now, Colophon) are neither. They sit in the index, never am
 
 **Long things get a page of their own.** A back link, the title (32), the date, then the text at 18 in a 650 column, about 65 letters to a line. In long text, paragraphs sit 24 apart and a heading sits close to the text it leads (16 below) and far from what came before (48 above).
 
-Decide for each kind of thing which way it opens. A book, a bookmark or a film is short. An essay, a trip or a project is long.
+Decide for each kind of thing which way it opens. A book or a bookmark is short. An essay, a trip or a project is long. Some things only point elsewhere, like a film or a coffee, and simply link out.
 
 ## Things
 
@@ -233,7 +233,7 @@ The design grows with the content. Don't design looks for kinds of things the ow
 
 These are the details that make it feel finished. Each one follows from a belief.
 
-**The bar.** One bar, fixed at the bottom of the screen, where a thumb reaches on a phone. It holds the logo (home), one menu of the lists, a few links, a Connect menu, and the light and dark switch. It is built from data (a list of types and a nav file), so a new list shows up in the menu on its own, once it has its first entry. Every dropdown on the site opens and closes through one script. On narrow phones the words shrink to 12 and Connect becomes an icon.
+**The bar.** One bar, fixed at the bottom of the screen, where a thumb reaches on a phone. It holds the logo (home), one menu of the lists, a few links, and the light and dark switch. The menu puts what is visited most at the top (the dated logs), then one row that opens the evergreen lists as a next level beside the menu, then everything. The menu never grows taller, and it works the same on a phone. Nothing more: who the owner is and how to reach them live on the home page, so the bar doesn't repeat them. It is built from data (a list of types and a nav file), so a new list shows up in the menu on its own, once it has its first entry. Every dropdown on the site opens and closes through one script.
 
 **Links.** A link in text is the accent colour, with an underline that appears on hover. Links in the interface (the bar, menus) are muted and turn the text colour on hover. A link that leaves the site carries a small arrow (↗) after it, and outgoing links add `?ref=` with the site's domain (or `utm_source=` where a service expects it) so the other side knows where the visit came from. Card titles and modal titles are never links; the button in the modal's foot is.
 
@@ -268,7 +268,7 @@ Before you hand it over:
 - Only the six sizes, the two weights and the three line heights. Nothing under 12. A modal steps headings down the same scale, never to a new size.
 - Colours are named by what they do, and mean the same in light and dark.
 - Long text is 18 in a column about 65 letters wide, and reads well on a phone, a laptop and a big screen.
-- Each kind of thing opens either in a modal or on a page, never both.
+- Each kind of thing opens in a modal, on a page or links out, never two of these.
 - There is one index of everything, flat, with search.
 - Each kind of thing has its own look, built from the same tokens, with its reason written down.
 - Adding a new kind of thing would mean a new look, not a new system.

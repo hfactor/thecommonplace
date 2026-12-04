@@ -68,12 +68,6 @@ ignoreFiles = [
   isPlainText = true
   notAlternative = true
 
-[outputFormats.SearchIndex]
-  mediaType = "application/json"
-  baseName = "search-index"
-  isPlainText = true
-  notAlternative = true
-
 # Same RSS document, just at the more conventional /feed.xml URL alongside
 # Hugo's default /index.xml — kept both since nothing has pointed at either
 # yet and there's no reason to break either.
@@ -84,6 +78,6 @@ ignoreFiles = [
   rel = "alternate"
 
 [outputs]
-  home    = ["HTML", "RSS", "Feed", "SearchIndex"]
+  home    = ["HTML", "RSS", "Feed"]
   section = ["HTML"]   # only Reading, Projects and Scenes also have a feed (their _index.md says so); the whole site has /feed.xml
   term    = ["HTML"]

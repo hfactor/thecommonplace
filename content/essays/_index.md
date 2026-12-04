@@ -1,7 +1,16 @@
 ---
 title: Essays
-description: "Longer pieces, some built from my working notes."
+description: "What I write, here, in my newsletter and for Mathrubhumi."
 layout: listing
 listingType: essays
 outputs: ["HTML", "RSS"]
+# One file per piece. Written here: title, date, description, and the text; it opens as its own page.
+# Published elsewhere: add `where` (This&That, Mathrubhumi) and `link` (the piece itself), and keep the stored text
+# from becoming a page here:
+#   build:
+#     render: never
+#     list: always
+#   sitemap:
+#     disable: true
+# Its card then links out, with `where` printed on the cover.
 ---

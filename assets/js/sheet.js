@@ -56,12 +56,6 @@ const SHEETS = {
     tags: sheetTags([...(e.author || '').split(',').map(a => a.trim()), e.language, e.genre], 'reading') + recPill(e, 'reading'),
     actions: sheetAction(e.link || e.url, 'View book'),
   }),
-  cinema: e => ({
-    wide: true, cls: 'modal-book modal-poster',
-    side: `<div class="modal-cover-col">${sheetHit(e.link || e.url, 'View film', `<div class="modal-poster-art">${sheetCover(e, e.title)}</div>`)}</div>`,
-    tags: sheetTags([e.language, e.year, e.director], 'cinema') + recPill(e, 'cinema'),
-    actions: sheetAction(e.link || e.url, 'View film'),
-  }),
   bookmarks: e => ({
     cls: 'modal-bm',
     side: `<div class="modal-bm-bar"><div class="bm-dots"><span></span><span></span><span></span></div><span class="modal-bm-url">${e.domain || ''}</span></div>`,
@@ -75,17 +69,7 @@ const SHEETS = {
     body: e.note || '',
     actions: sheetAction(e.href, 'View product'),
   }),
-  // The description, then its links out, one or more (a podcast, the article, a recording): the first is the main button
-  articles: e => ({
-    cls: 'modal-book modal-book--plain',
-    lead: e.image ? `<img class="modal-article-img" src="${e.image}" alt="${e.title}">` : '',
-    body: e.content || '',
-    actions: (e.links || []).filter(l => l && l.url).map((l, i) => i === 0
-      ? sheetAction(l.url, l.label || 'Open')
-      : `<a class="btn btn-ghost" href="${withRef(l.url)}" target="_blank" rel="noopener">${ICO.ext} ${l.label || 'Open'}</a>`).join(''),
-  }),
 };
-SHEETS.newsletter = SHEETS.articles;
 
 // Every sheet, one shape: the object, then the title, the tags, the text, and the foot (the button out, the date)
 function sheetHTML(e) {

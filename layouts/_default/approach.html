@@ -60,7 +60,7 @@
   /* Listing */
   .ds-bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; grid-auto-flow: dense; align-items: stretch; gap: var(--space-3);
     --card-w-book: 176px; --card-w-cover: 168px; --card-w-floppy: 148px; --card-w-photos: 210px; --card-w-product-wide: 150px;
-    --card-w-bookmark: 196px; --card-w-label: 300px; --card-w-image: 300px; --card-w-poster: 176px; }   /* the objects, sized to sit in a cell */
+    --card-w-bookmark: 196px; --card-w-label: 300px; --card-w-poster: 176px; }   /* the objects, sized to sit in a cell */
   .ds-cell { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; background: var(--color-surface); border-radius: var(--r); }
   .ds-cell--wide { grid-column: span 2; }
   .ds-cell--tall { grid-row: span 2; }
@@ -208,8 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const all = Object.values(DATA).flat();
   const seen = new Set(), picks = [];
   all.forEach(e => { if (!seen.has(e.type) && e.type !== 'pages' && e.type !== 'views') { seen.add(e.type); picks.push(e); } });
-  const WIDE = ['coffee', 'articles', 'newsletter'];   // things that lie on their side take two columns
-  const ORDER = ['reading', 'notes', 'projects', 'uses', 'scenes', 'essays', 'bookmarks', 'cinema', 'coffee', 'articles', 'newsletter'];   // tall pieces first, so the grid packs
+  const WIDE = ['coffee'];   // things that lie on their side take two columns
+  const ORDER = ['reading', 'notes', 'projects', 'uses', 'scenes', 'essays', 'bookmarks', 'cinema', 'coffee'];   // tall pieces first, so the grid packs
   const laid = [...picks].sort((a, b) => (ORDER.indexOf(a.type) + 1 || 99) - (ORDER.indexOf(b.type) + 1 || 99));
   const TALL = ['reading', 'scenes', 'notes', 'essays', 'cinema'];     // things that stand up take two rows
   document.getElementById('dsCards').innerHTML = laid.map((e, i) => `<div class="ds-cell${WIDE.includes(e.type) ? ' ds-cell--wide' : ''}${TALL.includes(e.type) ? ' ds-cell--tall' : ''}">${cardHTML(e, i)}</div>`).join('');

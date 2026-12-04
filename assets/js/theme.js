@@ -45,7 +45,7 @@ function updateFabIcons() {
     const t = dark ? 'Switch to light theme' : 'Switch to dark theme';
     themeBtn.setAttribute('aria-label', t); themeBtn.setAttribute('title', t);
   }
-  // Desktop bar buttons: same icons and labels as the ⌘K overlay actions.
+  // The bar's theme and view buttons
   const barTheme = document.querySelector('.sf-theme-btn');
   if (barTheme) {
     const t = dark ? 'Switch to light theme' : 'Switch to dark theme';
@@ -57,11 +57,6 @@ function updateFabIcons() {
     barView.setAttribute('aria-label', tip); barView.setAttribute('title', tip);
     const ico = barView.querySelector('.sf-view-ico');
     if (ico) ico.innerHTML = toCards ? ICO.grid : ICO.list;
-  }
-  const viewBtn = document.getElementById('viewAction');
-  if (viewBtn) {
-    viewBtn.hidden = !hasViews();
-    viewBtn.setAttribute('aria-label', tip); viewBtn.setAttribute('title', tip);
   }
 }
 

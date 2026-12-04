@@ -103,10 +103,8 @@
 /* ── Poster card (Cinema) ────────────────────────
    A film poster pasted on a wall. It does not lift or turn when pointed at, because it is stuck: it lies flat and straight, with no frame, no shadow and no turn. What makes it look pasted is the paper itself following the wall:
    the wall-paste filter (wallPasteFilter() in main.js) bends the image a little and shades it with the same bumps. */
-.card-poster, .modal-poster-art { position: relative; overflow: hidden; }
-/* The sheet shows the poster plainly: the paste and the creases belong to the card on the wall */
+.card-poster { position: relative; overflow: hidden; }
 .card-poster-img { display: block; width: 100%; height: auto; filter: url(#wall-paste) saturate(0.94); }
-.modal-poster-art img { display: block; width: 100%; height: auto; }
 .poster-marks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .crease { fill: none; stroke-width: var(--line); stroke-linecap: round; vector-effect: non-scaling-stroke; filter: blur(0.4px); }
 .crease--soft { stroke: color-mix(in srgb, var(--color-floppy-shell-dark) 14%, transparent); stroke-width: var(--space-1); filter: blur(2px); }
@@ -263,6 +261,10 @@
   text-align: center;
   color: var(--color-paper-white);
 }
+/* Published elsewhere: the place, small at the foot of the cover, and the arrow in its corner */
+.essay-card-where { position: absolute; left: 0; right: 0; bottom: var(--space-4); text-align: center; color: var(--color-paper-white); opacity: var(--opacity-muted); }
+.essay-card .card-ext { position: absolute; top: var(--space-2); right: var(--space-2); color: var(--color-paper-white); opacity: 0; transition: opacity var(--duration-ui); }
+.card:hover .essay-card .card-ext { opacity: 1; }
 
 /* ── Note card: the same footprint as an essay cover (a page from the same book), paper-coloured ── */
 .note-card {
@@ -288,13 +290,6 @@
      card is as tall as its content instead of a fixed 170px. */
   .cv-items .card[data-type="bookmarks"] .bm-note { -webkit-line-clamp: 2; }
 }
-
-/* ── Article and newsletter card — a 16:9 image, straight, with a shadow that deepens on hover ── */
-.card-article { display: block; border-radius: var(--r-xxs); overflow: hidden; box-shadow: var(--shadow-1); transition: box-shadow var(--duration-ui); cursor: pointer; }
-.card:hover .card-article { box-shadow: var(--shadow-2); }
-.card-article-img, .card-article-blank { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.card-article-blank { background: var(--color-surface); }
-.cv-items .card:is([data-type="articles"], [data-type="newsletter"]) { width: var(--card-w-image); margin-bottom: 0; flex-shrink: 0; }
 
 /* ── Floppy disk card ─────────────────────────────────────────────────────── */
 

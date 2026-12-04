@@ -48,7 +48,6 @@
 <body>
 {{ block "main" . }}{{ end }}
 {{ block "sheet" . }}{{ partial "sheet.html" . }}{{ end }}
-{{ partial "search.html" . }}
 
 <script>window.ICONS = {{ hugo.Data.icons | jsonify | safeJS }};</script>
 {{ partialCached "views-data.html" . "global" }}
@@ -62,7 +61,6 @@
   (resources.Get "js/sheet.js")
   (resources.Get "js/notes.js")
   (resources.Get "js/antilibrary.js")
-  (resources.Get "js/search.js")
   | resources.Concat "js/bundle.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}"></script>
 </body>

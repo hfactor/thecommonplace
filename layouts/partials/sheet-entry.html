@@ -6,13 +6,12 @@
 {{- $e := partial "sheet-self.html" $p -}}
 {{- $title := or $e.localTitle $p.Title -}}
 {{- $out := or $p.Params.link $p.Params.href "" -}}
-{{- $label := index (dict "reading" "View book" "cinema" "View film" "bookmarks" "Visit page") $t -}}
+{{- $label := index (dict "reading" "View book" "bookmarks" "Visit page") $t -}}
 {{- $isRec := or (eq $p.Params.recommended true) (eq (lower (printf "%v" (default "" $p.Params.recommended))) "yes") -}}
 {{- $image := $p.Params.image | default "" -}}
-{{- $wide := in (slice "reading" "cinema") $t -}}
+{{- $wide := eq $t "reading" -}}
 {{- $tags := slice -}}
 {{- if eq $t "reading" }}{{ range split ($p.Params.author | default "") "," }}{{ with strings.TrimSpace . }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ $tags = $tags | append $p.Params.language $p.Params.genre }}{{ end -}}
-{{- if eq $t "cinema" }}{{ $tags = $tags | append $p.Params.language (printf "%v" (default "" $p.Params.year)) $p.Params.director }}{{ end -}}
 {{- if eq $t "bookmarks" }}{{ $tags = $tags | append $p.Params.category }}{{ end -}}
 {{- $shown := slice }}{{ range $tags }}{{ with . }}{{ $shown = $shown | append (printf "%v" .) }}{{ end }}{{ end -}}
 {{- $ext := partial "icon.html" (dict "name" "ext" "class" "icon-sm") -}}
@@ -20,7 +19,6 @@
 {{- $hit := "" -}}
 {{- $cls := "modal-book" -}}
 {{- if eq $t "reading" }}{{ $hit = printf `<div class="modal-book-3d"><div class="modal-book-pages"></div>%s<div class="modal-book-spine"></div></div>` $cover }}{{ end -}}
-{{- if eq $t "cinema" }}{{ $cls = "modal-book modal-poster" }}{{ $hit = printf `<div class="modal-poster-art">%s</div>` $cover }}{{ end -}}
 {{- if eq $t "bookmarks" }}{{ $cls = "modal-bm" }}{{ end -}}
 <div class="sheet-overlay open" id="sheetOverlay" onclick="closeSheetOutside(event)">
   <div class="sheet{{ if $wide }} sheet--wide{{ end }}" id="sheet">

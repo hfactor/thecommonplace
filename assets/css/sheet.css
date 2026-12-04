@@ -134,10 +134,10 @@
   .modal-cover-img { max-height: 180px; width: auto; max-width: 100%; }
   .modal-body-col { padding: var(--space-6) var(--space-6) var(--space-6); }
   /* Cover, the button in the middle, the words, then the date: a long note never pushes the button out of sight */
-  .modal-book:not(.modal-book--plain) .modal-body-col { display: flex; flex-direction: column; padding-top: var(--space-3); }
-  .modal-book:not(.modal-book--plain) .modal-foot { display: contents; }
-  .modal-book:not(.modal-book--plain) .modal-foot .btn { order: -1; align-self: center; margin-bottom: var(--space-6); }
-  .modal-book:not(.modal-book--plain) .modal-foot .modal-date-inline { align-self: flex-start; margin: var(--space-4) 0 0; }
+  .modal-book .modal-body-col { display: flex; flex-direction: column; padding-top: var(--space-3); }
+  .modal-book .modal-foot { display: contents; }
+  .modal-book .modal-foot .btn { order: -1; align-self: center; margin-bottom: var(--space-6); }
+  .modal-book .modal-foot .modal-date-inline { align-self: flex-start; margin: var(--space-4) 0 0; }
 
 }
 
@@ -191,7 +191,6 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
 .modal-body { flex: 1; margin-top: var(--space-4); }
 
 /* A sheet with no picture column (Articles, Newsletter) is text only, like a bookmark */
-.modal-book--plain .modal-body-col { padding: var(--space-8); }
 
 /* A form that stacks its fields (Antilibrary) */
 .form-stack { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -251,194 +250,5 @@ a.modal-date-inline:hover { color: var(--color-accent); opacity: 1; }
   .modal-uses-img { max-height: 140px; width: auto; }
 }
 
-/* ── Search overlay — cmd/ctrl+K ─────────────────── */
-.search-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--color-overlay);
-  z-index: var(--z-sheet);
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 12vh var(--space-6) var(--space-6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-.search-overlay.open { display: flex; animation: fade-in var(--duration-ui) var(--ease-ui) forwards; }
-
-.search-box {
-  width: 100%;
-  max-width: 560px;
-  max-height: 70vh;
-  background: var(--color-bg);
-  border-radius: var(--r);
-  box-shadow: var(--shadow-3);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  animation: modal-in var(--duration-ui) var(--ease-arrive);
-}
-
-.search-input-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: var(--line) solid var(--color-border);
-  color: var(--color-text-muted);
-  flex-shrink: 0;
-}
-.search-input-row svg { flex-shrink: 0; width: 13px; height: 13px; }
-.search-input {
-  flex: 1;
-  border: none;
-  background: none;
-  outline: none;
-  color: var(--color-text);
-}
-.search-input::placeholder { color: var(--color-text-muted); }
-.search-close {
-  font-size: var(--text-sm);
-}
-
-/* Fixed to exactly seven rows so the start screen and any search (however
-   many results) always give the same box height; extra results scroll, and
-   unlike the rest of the site this list keeps a visible scrollbar. */
-.search-results {
-  overflow-y: auto;
-  padding: var(--space-2);
-  box-sizing: border-box;
-  height: calc(36px * 7 + var(--space-4));
-  scrollbar-width: auto; /* undo the global hide; the webkit rules below style it */
-}
-.search-results::-webkit-scrollbar { display: block; width: 6px; }
-.search-results::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--r-xxs); }
-.search-results::-webkit-scrollbar-track { background: transparent; }
-
-.search-suggestions {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: var(--space-2);
-  margin-bottom: var(--space-2);
-  border-bottom: var(--line) solid var(--color-border);
-}
-.search-suggestion {
-  appearance: none;
-  -webkit-appearance: none;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  width: 100%;
-  background: none;
-  border: none;
-  border-radius: var(--r-sm);
-  font-family: inherit;
-  font-size: var(--text-sm);
-  color: var(--color-text);
-  text-align: left;
-  padding: var(--space-2) var(--space-3);
-  cursor: pointer;
-  transition: background var(--duration-ui);
-}
-.search-suggestion:hover { background: var(--color-surface); }
-.search-suggestion-meta {
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.search-result {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  height: 36px;
-  padding: 0 var(--space-3);
-  border-radius: var(--r-sm);
-  text-decoration: none;
-  color: inherit;
-}
-.search-result:hover,
-.search-result.kb-active { background: var(--color-surface); }
-.search-result-title {
-  color: var(--color-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.search-result-meta {
-  margin-left: auto;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-#searchHome[hidden], #searchPopular[hidden] { display: none; }
-.search-back .search-result-title { color: var(--color-text-muted); }
-button.search-result { width: 100%; border: none; background: none; font-family: inherit; text-align: left; cursor: pointer; }
-
-/* Footer: the shortcut hint on the left, a small icon pill (view, theme)
-   on the right — same idea as the old header's contained icon pill. */
-.search-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-top: var(--line) solid var(--color-border);
-}
-
-.search-hint kbd {
-  font-family: inherit;
-  font-size: var(--text-xs);
-  padding: var(--space-half) var(--space-2);
-  border: var(--line) solid var(--color-border);
-  border-radius: var(--r-sm);
-  background: var(--color-surface);
-  color: var(--color-text-muted);
-}
-@media (hover: none) { .search-hint { visibility: hidden; } }
-.search-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-half);
-  padding: var(--space-1);
-  background: var(--color-surface);
-  border-radius: var(--r-round);
-}
-.search-act {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size-control);
-  height: var(--size-control);
-  padding: 0;
-  border: none;
-  border-radius: var(--r-round);
-  background: none;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: background var(--duration-ui), color var(--duration-ui);
-}
-.search-act:hover { background: var(--color-bg); color: var(--color-text); }
-.search-act[hidden] { display: none; }
-.search-act span { display: flex; }
-.search-act-latest { display: none; }
-.search-act-latest.is-visible { display: flex; }
-.search-empty {
-  padding: var(--space-8) var(--space-4);
-  text-align: center;
-}
-
-@media (max-width: 639px) {
-  /* A bottom sheet over the page with the same content as on desktop. --kb is
-     the on-screen keyboard's height (set by search.js), so the sheet sits just
-     above the keyboard and shrinks to fit, instead of going full screen. */
-  .search-overlay { --sheet-max: min(88dvh, calc(100dvh - var(--kb, 0px) - 12px)); padding: 0 0 var(--kb, 0px); align-items: flex-end; }
-  .search-box { max-width: 100%; height: auto; max-height: var(--sheet-max); border-radius: var(--r) var(--r) 0 0; animation: slide-up var(--duration-ui) var(--ease-ui); }
-  .search-results { flex: 0 1 auto; max-height: calc(var(--sheet-max) - 130px); }
-  /* Bigger touch targets for the close button and the view / theme icons. */
-  .search-close { min-width: 44px; min-height: 44px; }
-  .search-act { width: 40px; height: 40px; }
-}
-
 .modal-cover-hit { display: block; color: inherit; text-decoration: none; }
 
-/* The article's image sits above its title in the sheet */
-.modal-article-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); margin-bottom: var(--space-4); }

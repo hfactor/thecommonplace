@@ -36,7 +36,7 @@ const typeCfg  = type => (typeof TYPES_CFG !== 'undefined' ? TYPES_CFG : []).fin
 const _urlParams = new URLSearchParams(location.search);
 const _urlQ = _urlParams.get('q') || '';
 // Exact-label filters from the URL, e.g. ?language=Malayalam&genre=Fiction&recommended=yes
-// (used by the ⌘K Popular Searches); all of them must match.
+// (the saved views in Everything); all of them must match.
 const _urlF = {
   language:    _urlParams.get('language') || '',
   genre:       _urlParams.get('genre') || '',
@@ -157,7 +157,6 @@ function show() {
     lView.style.display = 'none';
   }
   document.querySelector('.content')?.classList.toggle('cv-active', viewMode !== 'list');
-  updateLatestVisibility();
   updateTitleTruncation();
 }
 
@@ -175,34 +174,6 @@ function isVerticalFeed() {
   return !!document.querySelector('.content--feed') && window.matchMedia('(max-width: 639px)').matches;
 }
 
-function goLatest() {
-  const cv = document.getElementById('cardView');
-  if (cv && isVerticalFeed()) { window.scrollTo({ top: 0, behavior: 'smooth' }); updateLatestVisibility(); return; }
-  if (cv) cv.scrollTo({ left: 0, behavior: 'smooth' });
-  const lView = document.getElementById('lView');
-  if (lView) lView.scrollTo({ top: 0, behavior: 'smooth' });
-  if (viewMode === 'list') window.scrollTo({ top: 0, behavior: 'smooth' });
-  updateLatestVisibility();
-}
-
-// Latest chip only shows once you've scrolled away from the most recent
-// content — a fresh page load starts there, so nothing to jump back to yet.
-function updateLatestVisibility() {
-  const chip = document.getElementById('latestChip');
-  if (!chip) return;
-  const cv    = document.getElementById('cardView');
-  const lView = document.getElementById('lView');
-  let atLatest = true;
-  if (viewMode !== 'list' && isVerticalFeed()) {
-    atLatest = window.scrollY <= 4;
-  } else if (viewMode === 'list') {
-    atLatest = (!lView || lView.scrollTop <= 4) && window.scrollY <= 4;
-  } else {
-    atLatest = !cv || cv.scrollLeft <= 4;
-  }
-  chip.classList.toggle('is-visible', !atLatest);
-}
-
 // Persist card scroll position across page navigations (projects)
 const _scrollKey = 'cv-scroll:' + location.pathname;
 document.addEventListener('DOMContentLoaded', () => {
@@ -215,10 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (card) sessionStorage.setItem(_scrollKey, cv.scrollLeft);
   }, true);
 
-  cv.addEventListener('scroll', updateLatestVisibility, { passive: true });
-  const lView = document.getElementById('lView');
-  if (lView) lView.addEventListener('scroll', updateLatestVisibility, { passive: true });
-  window.addEventListener('scroll', updateLatestVisibility, { passive: true });
 
   // Drag-to-pan + wheel-redirect for the horizontal card timeline. Bound to
   // `.content`, not the narrower `#cardView` band, so panning also works
@@ -368,6 +335,8 @@ function cardShell(e, idx, obj, open) {
 // The small arrow on a card that leaves the site, and the Recommended ribbon: both sit inside the object, so they move with it
 function cardExt(url) { return url ? `<a class="card-ext" href="${withRef(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a>` : ''; }
 function cardRec(e) { return isRec(e) ? `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="currentColor"/></svg><span class="card-rec-label">Recommended</span>` : ''; }
+// The same arrow on a card that is itself a link out (a poster, a label, an essay elsewhere): a mark, not a second link
+function cardOut() { return `<span class="card-ext" aria-hidden="true">${ICO.ext}</span>`; }
 // A picture, or a blank of the same shape when there is none
 function cardImg(src, alt, img, blank) { return src ? `<img class="${img}" src="${src}" alt="${alt}" ${imgLoad()}>` : `<div class="${blank}"></div>`; }
 
@@ -376,15 +345,15 @@ var CARD_OBJECTS;
 function cardObjects() { return CARD_OBJECTS || (CARD_OBJECTS = {
   // A cover with a spine (Reading) or a poster pasted on a wall (Watching): one cover, two objects
   book:    e => [`<div class="card-cover">${cardImg(e.image, e.localTitle || e.title, 'card-cover-img', 'card-cover-blank')}<div class="card-spine"></div>${cardRec(e)}${cardExt(e.link)}</div>`, 'sheet'],
-  poster:  e => (wallPasteFilter(), [`<div class="card-poster">${cardImg(e.image, e.title, 'card-poster-img', 'card-poster-blank')}${pasteMarks(e.uid)}${cardRec(e)}${cardExt(e.link)}</div>`, 'sheet']),
+  poster:  e => (wallPasteFilter(), [`<div class="card-poster">${cardImg(e.image, e.title, 'card-poster-img', 'card-poster-blank')}${pasteMarks(e.uid)}${cardRec(e)}${cardOut()}</div>`, 'out']),
   // A coffee has no sheet: the label is a link to the roaster
   label:   e => [labelHTML(e), 'out'],
   browser: e => [`<div class="bm-card"><div class="bm-bar"><div class="bm-dots"><span></span><span></span><span></span></div><span class="bm-url">${e.domain || ''}</span><a class="bm-ext" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a></div><div class="bm-body"><div class="bm-title">${e.title}</div>${e.summary ? `<div class="bm-note meta">${e.summary}</div>` : ''}</div></div>`, 'sheet'],
-  // Articles and Newsletter: a 16:9 picture, straight
-  article: e => [`<div class="card-article">${cardImg(e.image, e.title, 'card-article-img', 'card-article-blank')}</div>`, 'sheet'],
   // Paper: a note is a page, an essay a notebook cover. One object, two kinds
   note:    e => [paperHTML(e, 'note-card', 'note-card-title'), e.permalink],
-  essay:   e => [paperHTML(e, 'essay-card', 'essay-card-title'), e.permalink],
+  // An essay written here opens its page; one published elsewhere links out, with the place on its cover
+  essay:   e => e.permalink ? [paperHTML(e, 'essay-card', 'essay-card-title'), e.permalink]
+                            : [`<div class="essay-card"><span class="essay-card-title">${e.title}</span>${e.where ? `<span class="essay-card-where label">${e.where}</span>` : ''}${cardOut()}</div>`, 'out'],
   // A trip: up to four photos in a pile, the title only on hover
   scenes:  e => [`<div class="sc-pile">${(e.images || []).slice(0, 4).map((src, k) => `<img class="sc-pile-img" src="${src}" alt="" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('sc-pile-img--tall')" ${k === 0 ? imgLoad() : 'loading="lazy" decoding="async"'}>`).join('')}</div>`, e.permalink],
   // A tile: a product standing on the page (Uses) or a floppy disk (Projects)

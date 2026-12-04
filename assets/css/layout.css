@@ -23,7 +23,8 @@ button { font-family: var(--font); }
 
 /* ── Card view (horizontal timeline) ─────────────── */
 #cardView {
-  height: clamp(340px, 70dvh, 680px);
+  --cv-h: clamp(340px, 70dvh, 680px);   /* local: the strip's height */
+  height: var(--cv-h);
   flex-shrink: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -124,6 +125,11 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
    scroll. A narrow column at its centre: the head drawing (as in the bar), the intro, the newsletter button, a closing line
    and the contact button ── */
 .content--home #cardView { display: flex; }
+/* A sideways scroller clips what rises above it, and the intro nearly fills its height: give it room above and below to
+   draw in (for the photo behind the head and its shadow), taken back by the margins, so nothing inside moves */
+@media (min-width: 640px) {
+  .content--home #cardView { height: calc(var(--cv-h) + var(--space-16) * 2); padding-block: var(--space-16); margin-block: calc(var(--space-16) * -1); }
+}
 .home-intro { flex: 0 0 50vw; display: flex; align-items: center; justify-content: center; padding: 0 var(--space-8); }
 .home-col { width: 100%; max-width: calc(var(--space-16) * 6); }
 /* Home keeps its own quieter text until its design is done (the last task): the text style at 15, muted */
@@ -137,6 +143,9 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 .home-avatar:hover { z-index: var(--z-page); }
 .home-avatar:hover svg { opacity: 0; }
 .home-avatar:hover .home-avatar-photo { opacity: 1; transform: scale(1.5); border-radius: var(--r); box-shadow: var(--shadow-3); }
+/* The arrow after the name opens into its words on hover or focus, instead of a tooltip; a phone just follows it */
+.home-more-words { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom; opacity: 0; transition: max-width var(--duration-ui) var(--ease-ui), opacity var(--duration-ui) var(--ease-ui), padding var(--duration-ui) var(--ease-ui); }
+.home-more:is(:hover, :focus-visible) .home-more-words { max-width: calc(var(--space-16) * 2); padding-right: var(--space-1); opacity: 1; }
 .home-action { margin-top: var(--space-6); }
 .home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 /* The sign-up is one soft pill: the field and the button sit inside it, on the surface colour, no box around the field */

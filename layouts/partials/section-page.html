@@ -76,9 +76,6 @@
     {{- if $match -}}{{- $yamlItems = $yamlItems | append $item -}}{{- end -}}
   {{- end -}}
 
-{{- else if or (eq $lt "articles") (eq $lt "newsletter") -}}
-  {{- range where .Site.RegularPages "Section" $lt -}}{{- $yamlItems = $yamlItems | append (dict "title" .Title) -}}{{- end -}}
-
 {{- else if eq $lt "essays" -}}
   {{- range where .Site.RegularPages "Section" "essays" -}}{{- $pages = $pages | append . -}}{{- end -}}
 
