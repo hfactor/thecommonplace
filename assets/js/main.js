@@ -229,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let dragActive = false, dragged = false, startX = 0, startScroll = 0;
     content.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0 || viewMode === 'list' || isVerticalFeed()) return;
+      if (e.target.closest('.cv-grouprow')) return;   // the row of group names is its own scroll
       dragActive = true; dragged = false;
       startX = e.clientX;
       startScroll = cv.scrollLeft;
@@ -250,6 +251,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     content.addEventListener('wheel', e => {
       if (viewMode === 'list' || cv.style.display === 'none' || isVerticalFeed()) return;
+      // Over the row of group names (a list with many groups), the wheel scrolls that row, not the cards
+      const row = e.target.closest('.cv-grouprow');
+      if (row) {
+        if (row.scrollWidth <= row.clientWidth) return;
+        e.preventDefault();
+        row.scrollLeft += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY);
+        return;
+      }
       // Inside #cardView itself, a horizontal trackpad swipe already scrolls
       // it natively — only redirect the vertical component there, or we'd
       // double-handle it. Outside that band there's nothing scrollable
