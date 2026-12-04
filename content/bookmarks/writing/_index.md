@@ -1,7 +1,7 @@
 ---
-title: Design
+title: Writing
 layout: listing
 listingType: bookmarks
 filters:
-  category: Design
+  category: Writing
 ---
