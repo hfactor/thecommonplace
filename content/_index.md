@@ -5,7 +5,7 @@
 intro: |
   **Hiran Venugopalan.** Designer, maker, coffee brewer, often found around free software and the corners of the internet. [→](/about/ "Know more")
 
-  This website is my notebook in public. An ongoing exercise in curiosity, with no particular agenda or order. The newsletter brings together interesting finds and conversations about how people work.
+  This website is my notebook in public. An ongoing exercise in curiosity, with no particular agenda or order. The newsletter is a monthly catch-up on what’s been happening here.
 subscribe:
   label: Sign me up
   placeholder: Your email

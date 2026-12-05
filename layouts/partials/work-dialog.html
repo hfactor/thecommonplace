@@ -9,7 +9,8 @@
     (dict "name" "message" "label" "Message" "type" "textarea" "rows" 3 "placeholder" "What would you like to know?" "optional" true))
   "submit" "Send message"
   "done" (dict "title" "Got it." "copy" "I'll write back soon.")
-  "endpoint" site.Params.inquiryDeployment
+  "endpoint" site.Params.formsDeployment
+  "form" "inquiry"
   "after" `<div class="work-gate" data-dialog-intro>
         <button type="button" class="btn btn-link" id="workGateToggle" aria-expanded="false">Have a password?</button>
         <form class="work-gate-row" id="workGateForm" hidden>

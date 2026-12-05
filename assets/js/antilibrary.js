@@ -1,10 +1,8 @@
 'use strict';
 
-// Fill this in after deploying the Apps Script (see scripts/antilibrary-apps-script.gs.js)
-// — Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone,
-// then paste the /exec URL (or just the deployment ID) here. Until then the list
-// stays empty and adding says it isn't switched on yet.
-const ANTILIBRARY_DEPLOYMENT = 'AKfycbxGtT6CeMokq8uAKwGOWfjbjhhT2z2ho4x7W6Zl6TEBGAoqb_TZ_g55XjaPPyqCK-vPTw';
+// The list and the form talk to the one Apps Script for the forms (scripts/site-forms-apps-script.gs.js). Its deployment ID
+// is params.formsDeployment in config.toml, handed over on #alWrap. Until it is set the list stays empty and adding says
+// it isn't switched on yet.
 
 document.addEventListener('DOMContentLoaded', () => {
   const items = document.getElementById('alItems');
@@ -15,7 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const phone = window.matchMedia('(max-width: 639px)');
   if (!items || !form) return;
 
-  const live = ANTILIBRARY_DEPLOYMENT !== 'REPLACE_WITH_YOUR_APPS_SCRIPT_URL';
+  const ANTILIBRARY_DEPLOYMENT = (document.getElementById('alWrap') || {}).dataset?.endpoint || '';
+  const live = ANTILIBRARY_DEPLOYMENT !== '';
+  const opened = Date.now();   // sent along as t: the script ignores anything sent within 3 seconds of the page opening
   const ANTILIBRARY_ENDPOINT = ANTILIBRARY_DEPLOYMENT.startsWith('http')
     ? ANTILIBRARY_DEPLOYMENT
     : `https://script.google.com/macros/s/${ANTILIBRARY_DEPLOYMENT}/exec`;
@@ -174,9 +174,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn = form.querySelector('.btn-secondary');
     btn.disabled = true;
 
-    fetch(ANTILIBRARY_ENDPOINT, { method: 'POST', body: JSON.stringify(entry) })
-      .then(res => {
-        if (!res.ok) throw new Error('bad response');
+    fetch(ANTILIBRARY_ENDPOINT, { method: 'POST', body: JSON.stringify({ ...entry, form: 'antilibrary', t: Date.now() - opened }) })
+      .then(res => res.text())
+      .then(text => {
+        if (text === 'duplicate') { say(Dialog.said(text)); return; }
+        if (text !== 'ok') throw new Error(text);
         // Show it straight away rather than waiting on a refetch.
         items.insertAdjacentHTML('afterbegin', itemHTML({ ...entry, status: 'suggested' }));
         syncEmpty();
@@ -186,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
         say('Added. Thank you!');
         if (phone.matches) setOpen(false);
       })
-      .catch(() => say('Something went wrong. Try again in a bit.'))
+      .catch(err => say(Dialog.said(err.message)))
       .finally(() => { btn.disabled = false; });
   });
 

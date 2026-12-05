@@ -5,7 +5,7 @@
       {{- $kindIcons := dict "Book" (partial "al-kind-icon.html" "Book") "Film/Series" (partial "al-kind-icon.html" "Film/Series") "Link" (partial "al-kind-icon.html" "Link") "Other" (partial "al-kind-icon.html" "Other") -}}
       <script>window.AL_ICONS = {{ $icons | jsonify | safeJS }}; window.AL_LABELS = {{ $labels | jsonify | safeJS }}; window.AL_KIND_ICONS = {{ $kindIcons | jsonify | safeJS }};</script>
 
-      <div class="al-wrap" id="alWrap">
+      <div class="al-wrap" id="alWrap" data-endpoint="{{ site.Params.formsDeployment }}">
         <form id="alForm" class="al-form form-stack" autocomplete="off">
           <h2 class="al-form-title title"><button type="button" class="al-toggle" id="alToggle" aria-expanded="true" aria-controls="alGrid">Add to my Antilibrary{{ partial "icon-toggle.html" (dict "class" "al-toggle-ico") }}</button></h2>
           <div class="al-grid" id="alGrid">

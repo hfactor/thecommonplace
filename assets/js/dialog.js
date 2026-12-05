@@ -6,17 +6,27 @@
 // - Its close button, a click on the backdrop or Escape closes it, and focus goes back to what opened it.
 // - data-links on the backdrop lists addresses whose links open it in place (/contact/), and data-path an address that opens
 //   it on arrival; closing it there leaves you on the home page behind.
-// - A dialog with data-endpoint sends its form's named fields to that Apps Script and shows its thanks.
+// - A dialog with data-endpoint sends its form's named fields to that Apps Script, with data-form saying which form, and shows its thanks.
 // The viewer listens for 'dialog:close' on its backdrop to let go of its image.
 const Dialog = (() => {
   let opener = null;
   const endpointOf = dep => !dep || dep.startsWith('REPLACE') ? '' : dep.startsWith('http') ? dep : `https://script.google.com/macros/s/${dep}/exec`;
+  // What the forms script answers, in plain words (the Antilibrary form uses these too). Anything else: it didn't reach.
+  const SAYS = {
+    'bad email': 'That email doesn’t look right. Check it and send again.',
+    'missing': 'Please fill in your name and address.',
+    'missing title': 'Add a title first.',
+    'bad link': 'That doesn’t look like a link. Paste the full address, starting with https://',
+    'duplicate': 'Got it already, thanks.',
+  };
+  const said = text => SAYS[text] || 'Didn’t send. Check your connection and try again.';
 
   function open(id, from) {
     const b = document.getElementById(id);
     if (!b) return;
     opener = from || null;
     b._about = (from && from.dataset && from.dataset.about) || b.dataset.about || '';
+    b._opened = Date.now();   // sent along as t: the script ignores anything sent within 3 seconds, too fast for a person
     const form = b.querySelector('form[data-dialog-form]');
     if (form) {
       form.reset();
@@ -72,6 +82,8 @@ const Dialog = (() => {
     const body = {};
     [...form.elements].forEach(el => { if (el.name && el.name !== 'hp_check') body[el.name] = el.value.trim(); });
     if (b._about) body.about = b._about;
+    if (b.dataset.form) body.form = b.dataset.form;
+    body.t = Date.now() - (b._opened || 0);
     btn.disabled = true;
     btn.textContent = 'Sending…';
     fetch(url, { method: 'POST', body: JSON.stringify(body) })
@@ -82,9 +94,9 @@ const Dialog = (() => {
         form.hidden = true;
         b.querySelector('[data-dialog-done]').hidden = false;
       })
-      .catch(() => say('Didn’t send. Try again.'))
+      .catch(err => say(said(err.message)))
       .finally(() => { btn.disabled = false; btn.textContent = label; });
   });
 
-  return { open, close: id => close(document.getElementById(id)) };
+  return { open, close: id => close(document.getElementById(id)), said };
 })();

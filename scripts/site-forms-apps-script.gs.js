@@ -10,7 +10,8 @@
  *   Inquiries    A date | B email | C message | D about       (Contact and Work; emailed to you, reply-to the sender)
  *   Addresses    A date | B name | C address | D email         (Post Cards; emailed to you, never read back)
  *
- * Every form sends JSON with `form`: antilibrary | inquiry | postcard. A request without it is routed by its fields
+ * Every form sends JSON with `form`: antilibrary | inquiry | postcard. Answers: ok, duplicate, or what was wrong
+ * (bad email, missing, missing title, bad link), which the page turns into plain words (SAYS in dialog.js). A request without it is routed by its fields
  * (a title is the Antilibrary, an address is a postcard, anything else an inquiry), so the site's old clients keep working.
  *
  * Setup:
@@ -21,7 +22,8 @@
  * 5. After editing this script: Deploy > Manage deployments > edit the deployment > a new version (the ID stays).
  *
  * Mail goes to the account that runs the script, so no address is written here.
- * Spam: the honeypot (`company`), the same entry twice within RATE_LIMIT_SECONDS dropped, input cut to length,
+ * Spam: the honeypot (`hp_check`, a hidden field browsers are told not to fill; the page stops a filled one before sending), the same entry twice within RATE_LIMIT_SECONDS dropped, input cut to length,
+ * anything sent within MIN_SECONDS of the form opening dropped (the page sends t, the time it was open, in ms),
  * and visitor text never run as a formula. A lock keeps two posts from writing over each other.
  */
 
@@ -29,6 +31,7 @@ const RATE_LIMIT_SECONDS = 120;
 const LIST_CACHE_SECONDS = 300;    // the Antilibrary list is served from cache; any edit to the Sheet clears it
 const MAX_ENTRIES_RETURNED = 300;
 const STATUS_KEYS = { suggested: 'suggested', collected: 'collected', completed: 'completed' };
+const MIN_SECONDS = 3;            // a form sent sooner than this after it opened is a bot
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const FORMS = {
@@ -144,7 +147,8 @@ function doGet() {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return text('bad request'); }
-  if (d.company) return text('ok');                      // the honeypot: drop it quietly
+  if (d.hp_check) return text('ok');                     // the honeypot: drop it quietly
+  if (!(Number(d.t) >= MIN_SECONDS * 1000)) return text('ok');   // sent too fast for a person (or without the page's timer): drop it quietly
   const name = formOf(d);
   const form = FORMS[name];
   const f = form.read(d);

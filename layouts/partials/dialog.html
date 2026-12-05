@@ -1,9 +1,9 @@
 {{- /* A dialog with a short form: Contact, Post Cards and Work use it. Its behaviour is dialog.js.
        dict: id, title, copy, fields (each: name, label, type text|email|textarea, rows, placeholder, autocomplete, required,
-       optional), submit (the button's words), done (the thanks: title, copy), endpoint (the Apps Script deployment), about (what
+       optional), submit (the button's words), done (the thanks: title, copy), endpoint (the Apps Script deployment), form (which form it is, so the script files it in its tab), about (what
        the message is about, sent with it), links and path (addresses that open it, see dialog.js), home (the title to restore),
        after (extra parts under the form, HTML). */ -}}
-<div class="dialog-backdrop" id="{{ .id }}" hidden{{ with .endpoint }} data-endpoint="{{ . }}"{{ end }}{{ with .about }} data-about="{{ . }}"{{ end }}{{ with .links }} data-links="{{ . }}"{{ end }}{{ with .path }} data-path="{{ . }}"{{ end }}{{ with .home }} data-home="{{ . }}"{{ end }}>
+<div class="dialog-backdrop" id="{{ .id }}" hidden{{ with .endpoint }} data-endpoint="{{ . }}"{{ end }}{{ with .form }} data-form="{{ . }}"{{ end }}{{ with .about }} data-about="{{ . }}"{{ end }}{{ with .links }} data-links="{{ . }}"{{ end }}{{ with .path }} data-path="{{ . }}"{{ end }}{{ with .home }} data-home="{{ . }}"{{ end }}>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="{{ .id }}Label">
     <button type="button" class="dialog-close" aria-label="Close">{{ partial "icon.html" (dict "name" "close" "class" "icon-sm") }}</button>
     <div class="dialog-body">

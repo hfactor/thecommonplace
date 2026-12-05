@@ -1,5 +1,5 @@
 {{- /* The Contact dialog, opened by any link to /contact/ (the Connect menu, the About page) and over the home page at that
-       address. The message goes to the same Apps Script as the Work inquiry (config.toml, params.inquiryDeployment). */ -}}
+       address. The message goes to the one Apps Script for the forms (config.toml, params.formsDeployment), as an inquiry. */ -}}
 {{ partial "dialog.html" (dict
   "id" "contactDialog"
   "title" "Contact"
@@ -9,7 +9,8 @@
     (dict "name" "message" "label" "Message" "type" "textarea" "rows" 4 "placeholder" "Your message" "required" true))
   "submit" "Send message"
   "done" (dict "title" "Thanks, got it." "copy" "I'll reply to the email you shared.")
-  "endpoint" site.Params.inquiryDeployment
+  "endpoint" site.Params.formsDeployment
+  "form" "inquiry"
   "about" "Contact"
   "links" "/contact/ #contact"
   "path" "/contact/"

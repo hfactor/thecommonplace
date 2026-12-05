@@ -25,8 +25,8 @@ ignoreFiles = [
   bookmarks = "/bookmarks/:slug"
 
 [params]
-  # Apps Script web app behind the work inquiry and the Contact modal (scripts/work-inquiry-apps-script.gs.js)
-  inquiryDeployment = "AKfycbzTxpvHJjYrif1Nw1BHGW5X0xU30sLRDAZNd48wXKklh7OuRovqdQlwXzfBw8A3EaZT"
+  # The one Apps Script behind every form: Antilibrary, Contact, Work and Post Cards (scripts/site-forms-apps-script.gs.js)
+  formsDeployment = "AKfycbxGtT6CeMokq8uAKwGOWfjbjhhT2z2ho4x7W6Zl6TEBGAoqb_TZ_g55XjaPPyqCK-vPTw"
   tagline       = "Making and learning to make things"
   description   = "Hiran Venugopalan makes things where design, technology, and culture meet. Product designer, maker, home coffee brewer."
   keywords      = "product designer, UX design, open source design, FOSS, Malayalam typography, typeface designer, Bengaluru, India, Hiran Venugopalan"
