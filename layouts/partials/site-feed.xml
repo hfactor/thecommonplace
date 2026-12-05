@@ -47,7 +47,7 @@
     {{- with .Params.href }}{{ $links = $links | append (dict "label" "Visit page" "url" .) }}{{ end -}}
   {{- else if eq $type "projects" -}}
     {{- with .Params.href }}{{ $links = $links | append (dict "label" "View project" "url" .) }}{{ end -}}
-  {{- else if eq $type "essays" -}}
+  {{- else if eq $type "articles" -}}
     {{- if .Params.link -}}
       {{- /* Published elsewhere: the item is the description, and it links to the piece itself */ -}}
       {{- $text = .RenderString (dict "display" "block") (default "" .Params.description) -}}

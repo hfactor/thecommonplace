@@ -12,13 +12,13 @@ ignoreFiles = [
   "/content/notes/AGENTS\\.md"
 ]
 
-# A note's `categories` and `order` are only labels now: the notebooks became Essays, built from notes by the `note` shortcode.
+# A note's `categories` and `order` are only labels now: the notebooks became Articles, built from notes by the `note` shortcode.
 [taxonomies]
   category = "categories"
 
 [permalinks]
   notes     = "/note/:slug"
-  essays    = "/:contentbasename"   # an essay sits at the root, named after its file
+  articles  = "/:contentbasename"   # an article sits at the root, named after its file
   reading   = "/reading/:slug"
   cinema    = "/cinema/:slug"
   coffee    = "/coffee/:slug"
@@ -37,7 +37,7 @@ ignoreFiles = [
 
   [params.sections.notes]
     render = true
-  [params.sections.essays]
+  [params.sections.articles]
     render = true
   [params.sections.projects]
     render = true

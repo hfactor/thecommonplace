@@ -76,8 +76,8 @@
     {{- if $match -}}{{- $yamlItems = $yamlItems | append $item -}}{{- end -}}
   {{- end -}}
 
-{{- else if eq $lt "essays" -}}
-  {{- range where .Site.RegularPages "Section" "essays" -}}{{- $pages = $pages | append . -}}{{- end -}}
+{{- else if eq $lt "articles" -}}
+  {{- range where .Site.RegularPages "Section" "articles" -}}{{- $pages = $pages | append . -}}{{- end -}}
 
 {{- else if eq $lt "scenes" -}}
   {{- range .Site.RegularPages.ByDate -}}

@@ -4,7 +4,7 @@
 #                rule inside Everything, its Index only) | static (the static pages in the Index). Everything, the year
 #                and month pages and the Archive hold both logs and lists.
 # in_everything: whether this type's entries appear in the Everything feed
-# in_dropdown:   whether this type appears in the bar's Everything menu (a type with no entries links to #)
+# in_dropdown:   whether this type appears in the bar's Everything menu (once it has an entry)
 # card_template: the object inside the one card shell (CARD_OBJECTS in main.js) — book | poster | label | browser |
 #                note | essay | scenes | product
 # on_click:      what happens when a card/row is clicked — sheet | external | page
@@ -36,11 +36,11 @@
   on_click: page
   group_by: month
 
-# Essays: everything I write, wherever it is published. Written here, it opens as its own page; published elsewhere
+# Articles: everything I write, wherever it is published. Written here, it opens as its own page; published elsewhere
 # (the newsletter, Mathrubhumi), its card links out, and `where` names the place.
-- id: essays
+- id: articles
   kind: log
-  label: Essays
+  label: Articles
   in_everything: true
   in_dropdown: true
   card_template: essay

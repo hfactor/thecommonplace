@@ -3,13 +3,12 @@
 {{- $n := partialCached "nav-counts.html" . "global" -}}
 
 {{- /* The Everything menu: each type that is in the dropdown (in types.yaml's order: the logs, then the lists), then Index (the
-       Everything page), in two columns of five, read down. A type with no entries yet is there already, as a link to # until its
-       first entry. Inside one of them the button takes its name and lights up. */ -}}
+       Everything page), in two columns of five, read down. A type with no entries yet is left out; it appears with its first
+       entry. Inside one of them the button takes its name and lights up. */ -}}
 {{- $sections := slice -}}
 {{- range hugo.Data.types -}}
-  {{- if .in_dropdown -}}
-    {{- $url := cond (gt (index $n.by .id | default 0) 0) (printf "%s/" .id | relURL) "#" -}}
-    {{- $sections = $sections | append (dict "label" .label "short" .short "url" $url "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
+  {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
+    {{- $sections = $sections | append (dict "label" .label "short" .short "url" (printf "%s/" .id | relURL) "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
   {{- end -}}
 {{- end -}}
 {{- $sections = $sections | append (dict "label" "Index" "url" ("everything/" | relURL) "active" (eq $cur "/everything/")) -}}

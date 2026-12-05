@@ -1,8 +1,8 @@
 ---
-title: Essays
+title: Articles
 description: "What I write, here, in my newsletter and for Mathrubhumi."
 layout: listing
-listingType: essays
+listingType: articles
 outputs: ["HTML", "RSS"]
 # One file per piece. Written here: title, date, description, and the text; it opens as its own page.
 # Published elsewhere: add `where` (This&That, Mathrubhumi) and `link` (the piece itself), and keep the stored text

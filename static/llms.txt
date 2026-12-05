@@ -1,6 +1,6 @@
 # Hiran Venugopalan
 
-> Personal website of Hiran Venugopalan, a product design leader in Bengaluru. Books read, bookmarks, sketches, essays, notes, projects and the things I use.
+> Personal website of Hiran Venugopalan, a product design leader in Bengaluru. Books read, bookmarks, sketches, articles, notes, projects and the things I use.
 
 ## About me
 - [About](https://hiran.in/about/): who I am
@@ -13,7 +13,7 @@
 - [The skill (Markdown)](https://hiran.in/website-like-hiran.in.md): the same approach as a skill for an AI tool, to build a website like this one
 
 ## Writing and logs
-- [Essays](https://hiran.in/essays/)
+- [Articles](https://hiran.in/articles/)
 - [Scenes](https://hiran.in/scenes/): sketches and photographs
 - [Reading](https://hiran.in/reading/): books I have read
 - [Notes](https://hiran.in/notes/)

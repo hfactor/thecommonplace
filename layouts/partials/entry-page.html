@@ -1,4 +1,4 @@
-{{- /* The one long-form page. Every page of text uses it: an entry (a Scene, an Essay, a Note, a Project) and a static page (About,
+{{- /* The one long-form page. Every page of text uses it: an entry (a Scene, an Article, a Note, a Project) and a static page (About,
        Now, Colophon, UXFOSS, SketchBook, Sitemap, through _default/single.html). The text is the same; only the head and the
        extras are variants:
          entry   a back link, the title, the month, the people it was made with (Projects), the link, the top image; after the
@@ -35,11 +35,11 @@
            on lines next to each other in one paragraph: that paragraph becomes one .sc-row, the only grid on the page,
            where two photos marked "split" share a row. Everything else flows as plain .sp-text, like a static page. */}}
       {{- $text := .Content -}}
-      {{- if eq .Section "essays" }}{{ $text = partial "essay-body.html" . }}{{ end -}}
+      {{- if eq .Section "articles" }}{{ $text = partial "essay-body.html" . }}{{ end -}}
       {{- if eq .Section "notes" }}{{ $text = partial "wikilinks-resolve.html" (dict "content" $text "canon" (partialCached "notes-canon.html" site.Home "global") "notes" (where site.RegularPages "Section" "notes")) }}{{ end -}}
       {{- $content := $text | replaceRE `(?s)<p>(\s*<figure class="sc-photo[^"]*">.*?</figure>\s*)</p>` `<div class="sc-row">$1</div>` -}}
       {{- if or (not $static) (strings.TrimSpace $content) }}
-      <div class="sc-photos{{ if or $static (in (slice "notes" "essays" "scenes" "projects") .Section) }} sp-text{{ end }}">{{ with and (not $static) (.Params.image | default .Params.cover) }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
+      <div class="sc-photos{{ if or $static (in (slice "notes" "articles" "scenes" "projects") .Section) }} sp-text{{ end }}">{{ with and (not $static) (.Params.image | default .Params.cover) }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
       {{- end }}
       {{- if eq .Section "scenes" }}
       <p class="sc-note meta">All sketches and photographs in Scenes are by Hiran Venugopalan, unless stated otherwise. The sketches are licensed under <a href="{{ partial "ref-url.html" "https://creativecommons.org/licenses/by-nc/4.0/" }}" target="_blank" rel="noopener">Creative Commons BY-NC 4.0</a>.</p>
