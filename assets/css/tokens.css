@@ -146,11 +146,11 @@
 [data-theme="chalk"] {
   --ghost-opacity: 0.06;   /* the watermark: month and category names in the Log, letters in the Index. Stronger in dark, where a pale word on a dark page vanishes */
   /* A light green, the day side of the dark theme's green-black */
-  --color-bg:            #f2f8f3;
-  --color-surface:       #e5f0e8;
-  --color-text:          #122019;
-  --color-text-muted:    #4b6155;
-  --color-border:        #d3e4d8;
+  --color-bg:            #f5f8f6;
+  --color-surface:       #eaf0ec;
+  --color-text:          #151c18;
+  --color-text-muted:    #525e57;
+  --color-border:        #dae3dd;
   --color-accent:        #15784a;   /* a clear leaf green, not bright: links and the one colour of the interface */
   --color-accent-soft: rgba(21, 120, 74, 0.12);
   /* The solid fills. Selected (the bar's and a menu's active item) and fill (a filled button, an Index row on hover):

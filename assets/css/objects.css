@@ -47,7 +47,7 @@
 [data-theme="chalk"] {
   --color-paper:     #f1ebdc;   /* cream: torn card, note, the edge of a book's pages */
   /* A macOS window (the bookmark card): its own neutral greys, never the site's palette. It follows the theme, as macOS does */
-  --color-window: #ffffff;  --color-window-bar: #f2f2f2;  --color-window-line: #dcdcdc;
+  --color-window: #f4f4f4;  --color-window-bar: #e8e8e8;  --color-window-line: #d4d4d4;
   --color-window-ink: #1d1d1f;  --color-window-ink-muted: #6e6e73;
 
 }

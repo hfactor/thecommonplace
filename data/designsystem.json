@@ -1383,7 +1383,7 @@
     "name": "--color-surface",
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-surface)\"></i>",
-    "defined": "all <code>var(--color-window-bar)</code><br>light <code>#e5f0e8</code><br>dark <code>#1b221f</code>",
+    "defined": "all <code>var(--color-window-bar)</code><br>light <code>#eaf0ec</code><br>dark <code>#1b221f</code>",
     "used": "<b>27</b> <code>.colo-card:hover</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code> <span class=\"none\">+19 more</span> <span class=\"none\">in approach.html</span>",
     "count": 27,
     "short": ""
@@ -1392,7 +1392,7 @@
     "name": "--color-border",
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
-    "defined": "all <code>var(--color-window-line)</code><br>light <code>#d3e4d8</code><br>dark <code>#27302c</code>",
+    "defined": "all <code>var(--color-window-line)</code><br>light <code>#dae3dd</code><br>dark <code>#27302c</code>",
     "used": "<b>32</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+24 more</span> <span class=\"none\">in approach.html</span>",
     "count": 32,
     "short": ""
@@ -1401,7 +1401,7 @@
     "name": "--color-text",
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
-    "defined": "all <code>var(--color-window-ink)</code><br>light <code>#122019</code><br>dark <code>#e6ebe7</code>",
+    "defined": "all <code>var(--color-window-ink)</code><br>light <code>#151c18</code><br>dark <code>#e6ebe7</code>",
     "used": "<b>50</b> <code>[data-tooltip]::after</code>, <code>.colo-name</code>, <code>.people-tip</code>, <code>a.al-title:hover</code>, <code>.al-from strong</code>, <code>.al-state::after</code>, <code>.al-state--collected</code> <span class=\"none\">+42 more</span> <span class=\"none\">in approach.html</span>",
     "count": 50,
     "short": ""
@@ -1410,7 +1410,7 @@
     "name": "--color-text-muted",
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
-    "defined": "all <code>var(--color-window-ink-muted)</code><br>light <code>#4b6155</code><br>dark <code>#9ea8a2</code>",
+    "defined": "all <code>var(--color-window-ink-muted)</code><br>light <code>#525e57</code><br>dark <code>#9ea8a2</code>",
     "used": "<b>43</b> <code>.people-avatar-init</code>, <code>.al-type</code>, <code>.al-state--suggested</code>, <code>.al-toggle-ico</code>, <code>.bm-url</code>, <code>.bm-ext</code>, <code>.anchor</code> <span class=\"none\">+35 more</span> <span class=\"none\">in approach.html</span>",
     "count": 43,
     "short": ""
@@ -1446,7 +1446,7 @@
     "name": "--color-bg",
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-bg)\"></i>",
-    "defined": "light <code>#f2f8f3</code><br>dark <code>#111614</code>",
+    "defined": "light <code>#f5f8f6</code><br>dark <code>#111614</code>",
     "used": "<b>26</b> <code>[data-tooltip]::after</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.people-tip</code>, <code>.al-state::after</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+17 more</span> <span class=\"none\">in icons.json, approach.html</span>",
     "count": 26,
     "short": ""
@@ -1793,21 +1793,21 @@
       "name": "--color-window",
       "note": "objects.css",
       "sample": "<i class=\"sw\" style=\"background:var(--color-window)\"></i>",
-      "defined": "light <code>#ffffff</code><br>dark <code>#1e1e1e</code>",
+      "defined": "light <code>#f4f4f4</code><br>dark <code>#1e1e1e</code>",
       "used": "<b>2</b> <code>.bm-card</code>, <code>.bm-url</code> "
      },
      {
       "name": "--color-window-bar",
       "note": "objects.css",
       "sample": "<i class=\"sw\" style=\"background:var(--color-window-bar)\"></i>",
-      "defined": "light <code>#f2f2f2</code><br>dark <code>#2b2b2b</code>",
+      "defined": "light <code>#e8e8e8</code><br>dark <code>#2b2b2b</code>",
       "used": "<b>2</b> <code>.bm-card</code>, <code>.modal-bm-bar</code> "
      },
      {
       "name": "--color-window-line",
       "note": "objects.css",
       "sample": "<i class=\"sw\" style=\"background:var(--color-window-line)\"></i>",
-      "defined": "light <code>#dcdcdc</code><br>dark <code>#3a3a3a</code>",
+      "defined": "light <code>#d4d4d4</code><br>dark <code>#3a3a3a</code>",
       "used": "<b>2</b> <code>.bm-card</code>, <code>.modal-bm-bar</code> "
      },
      {

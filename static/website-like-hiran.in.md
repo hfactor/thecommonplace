@@ -132,8 +132,8 @@ Put every value in one tokens file and use only these names in the rest of the C
   --read-w: 612px;   /* the column of long text */
 
   /* Light */
-  --color-bg: #f2f8f3;  --color-surface: #e5f0e8;  --color-border: #d3e4d8;   /* a light green */
-  --color-text: #122019;  --color-text-muted: #4b6155;
+  --color-bg: #f5f8f6;  --color-surface: #eaf0ec;  --color-border: #dae3dd;   /* a light green */
+  --color-text: #151c18;  --color-text-muted: #525e57;
   --color-accent: #15784a;  --color-accent-soft: rgba(21,120,74,.12);
   --color-overlay: rgba(0,0,0,.30);
   /* The solid fills: selected (the active item in the bar and menus) and fill (a filled button, a row on hover) */
