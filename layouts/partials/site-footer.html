@@ -2,35 +2,28 @@
 {{- $cur := .RelPermalink -}}
 {{- $n := partialCached "nav-counts.html" . "global" -}}
 
-{{- /* The Explore menu, three levels: each log that is in the dropdown and has entries (in types.yaml's order), then Lists, which
-       opens the lists under it, then Everything (the Index). Inside one of them the button takes its name and lights up, and on a
-       list's page Lists starts open. */ -}}
+{{- /* The Everything menu: each type that is in the dropdown (in types.yaml's order: the logs, then the lists), then Index (the
+       Everything page), in two columns of five, read down. A type with no entries yet is there already, as a link to # until its
+       first entry. Inside one of them the button takes its name and lights up. */ -}}
 {{- $sections := slice -}}
-{{- $lists := slice -}}
-{{- $label := "Explore" -}}
-{{- $short := "" -}}
-{{- $lit := false -}}
 {{- range hugo.Data.types -}}
-  {{- if and .in_dropdown (gt (index $n.by .id | default 0) 0) -}}
-    {{- $on := strings.HasPrefix $cur (printf "/%s/" .id) -}}
-    {{- if $on }}{{ $label = .label }}{{ $short = .short | default "" }}{{ $lit = true }}{{ end -}}
-    {{- $item := dict "label" .label "url" (printf "%s/" .id | relURL) "active" $on -}}
-    {{- if eq .kind "list" }}{{ $lists = $lists | append $item }}{{ else }}{{ $sections = $sections | append $item }}{{ end -}}
+  {{- if .in_dropdown -}}
+    {{- $url := cond (gt (index $n.by .id | default 0) 0) (printf "%s/" .id | relURL) "#" -}}
+    {{- $sections = $sections | append (dict "label" .label "short" .short "url" $url "active" (strings.HasPrefix $cur (printf "/%s/" .id))) -}}
   {{- end -}}
 {{- end -}}
-{{- with $lists -}}
-  {{- $open := false -}}{{- range . }}{{ if .active }}{{ $open = true }}{{ end }}{{ end -}}
-  {{- $sections = $sections | append (dict "label" "Lists" "items" . "open" $open) -}}
-{{- end -}}
-{{- $sections = $sections | append (dict "label" "Everything" "url" ("everything/" | relURL) "active" (eq $cur "/everything/")) -}}
-{{- if eq $cur "/everything/" }}{{ $label = "Everything" }}{{ $lit = true }}{{ end -}}
+{{- $sections = $sections | append (dict "label" "Index" "url" ("everything/" | relURL) "active" (eq $cur "/everything/")) -}}
+{{- $label := "Everything" -}}
+{{- $short := "" -}}
+{{- $lit := false -}}
+{{- range $sections -}}{{- if .active -}}{{- $label = .label -}}{{- $short = .short | default "" -}}{{- $lit = true -}}{{- end -}}{{- end -}}
 
 <nav class="site-footer" aria-label="Site">
   {{- with resources.Get "img/hiran-head.svg" }}
   <a class="sf-avatar" href="{{ "" | relURL }}" aria-label="Home">{{ .Content | safeHTML }}</a>
   <span class="sf-divider" aria-hidden="true"></span>
   {{- end }}
-  {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "short" $short "aria" "Switch section" "items" $sections "active" $lit "arrow" true) }}
+  {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "short" $short "aria" "Switch section" "items" $sections "active" $lit "arrow" true "grid" true "fixed" "Everything") }}
   {{- range hugo.Data.nav }}
   {{- if .menu }}
   {{- $items := slice -}}
@@ -44,7 +37,6 @@
   {{- end }}
   <span class="sf-divider" aria-hidden="true"></span>
   <button type="button" class="sf-link sf-icon-btn sf-tool sf-theme-btn" onclick="fabToggleTheme()" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="pt-theme"></span></button>
-  <button type="button" class="sf-link sf-icon-btn sf-tool sf-view-btn" onclick="fabToggleView()" aria-label="Switch to index view" title="Switch to index view" hidden><span class="sf-view-ico"></span></button>
 </nav>
 
 {{ partial "contact-dialog.html" . }}

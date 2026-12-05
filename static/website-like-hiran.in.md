@@ -68,7 +68,7 @@ Every rule below comes from one habit. Before adding anything, try not to.
 - **Reuse before you add.** Use what HTML, the framework or the owner's notes already give you. A heading is an `h2`, not a styled `div`. A list is a list.
 - **A variant, not a copy.** When a place needs a slightly different version of something, give it a variant that points at other values on the same scale. Never write a new value for one place.
 - **Fewer steps, each with a job.** Six sizes, two weights, three line heights, one spacing grid. If two values are close, merge them.
-- **Same element, same meaning, scaled to the place.** Text from Markdown keeps its real tags (`h2`, `h3`, `p`). A page and a modal use the same tags; the modal only steps them down the same scale. On a page an `h2` is 24 and an `h3` 18. In a modal an `h2` becomes 18, the step an `h3` uses on a page, so nothing new is invented.
+- **Same element, same meaning, scaled to the place.** Text from Markdown keeps its real tags (`h2`, `h3`, `p`). A page and a modal use the same tags; the modal only steps them down the same scale. On a page an `h2` is 24 and an `h3` 17. In a modal an `h2` becomes 17, the step an `h3` uses on a page, so nothing new is invented.
 - **Delete what isn't used.** If a token, class or style has no use, remove it.
 - **No exceptions.** If a page needs something the system doesn't have, change the system for every page, or do without. Never let one place break the rules.
 
@@ -84,14 +84,14 @@ These are choices, not rules. Keep the shape (a small number of each) and change
 |---|---|
 | 32 | A page's title |
 | 24 | A heading in long text |
-| 18 | Reading on a page |
+| 17 | Reading on a page |
 | 15 | Reading in a modal, names in a list, the interface |
 | 14 | Dates, notes, captions, buttons |
 | 12 | Tags and counts |
 
 Three line heights, 1.2 for titles, 1.45 for the interface, 1.6 for reading.
 
-Two more sizes sit outside the six, for decoration only, never for words someone has to read. Big faint names (months, groups, index letters) at 32 to 48 with the screen, at 6% ink in light and 16% in dark. A page's own name in its corner, larger still, very faint.
+Two more sizes sit outside the six, for decoration only, never for words someone has to read. Big faint names (months, groups, index letters) at 32 to 48 with the screen, at 6% ink in light and 16% in dark. A month or year page's name in its corner, larger still, very faint.
 
 **Spacing.** One 4px grid. Every gap is a step on it (4, 8, 12, 16, 24, 32, 40, 48, 64). Never write a number that isn't on it.
 
@@ -114,7 +114,7 @@ Put every value in one tokens file and use only these names in the rest of the C
   --weight-normal: 400;  --weight-semibold: 500;
 
   --text-xs: 12px;  --text-sm: 14px;  --text-base: 15px;
-  --text-lg: 18px;  --text-xl: 24px;  --text-xxl: 32px;
+  --text-lg: 17px;  --text-xl: 24px;  --text-xxl: 32px;
   --lh-display: 1.2;  --lh-normal: 1.45;  --lh-prose: 1.6;
 
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;  --space-6: 24px;
@@ -129,7 +129,7 @@ Put every value in one tokens file and use only these names in the rest of the C
   --duration-ui: 0.2s;  --duration-page: 0.9s;
   --ghost-opacity: 0.06;   /* big faint names */
 
-  --read-w: 650px;   /* the column of long text */
+  --read-w: 612px;   /* the column of long text */
 
   /* Light */
   --color-bg: #ffffff;  --color-surface: #f5f5f5;  --color-border: #e8e8e8;
@@ -154,9 +154,9 @@ Every piece of text is one of a few styles. Give each element its style's class;
 
 | Style | Use for | Set |
 |---|---|---|
-| Title | The name of the thing you're on. 32 on a page, 18 in a modal or a form | Title font, 500, 1.2, a little tight |
-| Heading | A section inside text | Title font, 500. On a page H1 and H2 24, H3 18, H4 15, H5 and H6 12 in capitals (H6 muted). In a modal H1 and H2 step down to 18 |
-| Text | Something to read | Reading font, 18 on a page or 15 in a modal, 1.6, the text colour |
+| Title | The name of the thing you're on. 32 on a page, 17 in a modal or a form | Title font, 500, 1.2, a little tight |
+| Heading | A section inside text | Title font, 500. On a page H1 and H2 24, H3 17, H4 15, H5 and H6 12 in capitals (H6 muted). In a modal H1 and H2 step down to 17 |
+| Text | Something to read | Reading font, 17 on a page or 15 in a modal, 1.6, the text colour |
 | Row | One name in a list | 15, muted |
 | Meta | Dates, captions, notes | 14, muted |
 | Label | Tags and counts | 12 |
@@ -171,8 +171,8 @@ Write the rules for long text once, as a handful of values, and let each place p
 
 | Value | On a page | In a modal |
 |---|---|---|
-| Text size | 18 | 15 |
-| H1, H2 | 24 | 18 |
+| Text size | 17 | 15 |
+| H1, H2 | 24 | 17 |
 | Between paragraphs and lists | 24 | 16 |
 | Between list items | 8 | 8 |
 | Above an H1 or H2, and below it | 48 and 16 | 24 and 8 |
@@ -205,7 +205,7 @@ Static pages (About, Now, Colophon) are neither. They sit in the index, never am
 
 **Short things open in a modal over the list**, so nobody loses their place. One panel, 480 wide (wider with a picture), 12 corners, the floating shadow, the page behind dimmed and blurred, a close in its corner. Inside, title, tags, a short text at 15, then a foot with one button and the date. On a phone it rises from the bottom.
 
-**Long things get a page of their own.** A back link, the title (32), the date, then the text at 18 in a 650 column, about 65 letters to a line. In long text, paragraphs sit 24 apart and a heading sits close to the text it leads (16 below) and far from what came before (48 above).
+**Long things get a page of their own.** A back link, the title (32), the date, then the text at 17 in a 612 column, about 70 letters to a line. In long text, paragraphs sit 24 apart and a heading sits close to the text it leads (16 below) and far from what came before (48 above).
 
 Decide for each kind of thing which way it opens. A book or a bookmark is short. An essay, a trip or a project is long. Some things only point elsewhere, like a film or a coffee, and simply link out.
 
@@ -233,9 +233,9 @@ The design grows with the content. Don't design looks for kinds of things the ow
 
 These are the details that make it feel finished. Each one follows from a belief.
 
-**The bar.** One bar, fixed at the bottom of the screen, where a thumb reaches on a phone. It holds the logo (home), one menu of the lists, a few links, and the light and dark switch. The menu puts what is visited most at the top (the dated logs), then one row that opens the evergreen lists as a next level beside the menu, then everything. The menu never grows taller, and it works the same on a phone. Nothing more: who the owner is and how to reach them live on the home page, so the bar doesn't repeat them. It is built from data (a list of types and a nav file), so a new list shows up in the menu on its own, once it has its first entry. Every dropdown on the site opens and closes through one script.
+**The bar.** One bar, fixed at the bottom of the screen, where a thumb reaches on a phone. It holds the logo (home), one menu of the lists, a few links, and the light and dark switch. The menu shows every list at once, in two short columns, with what is visited most first and everything at the end, so it never grows tall and still fits a phone. Nothing more: who the owner is and how to reach them live on the home page, so the bar doesn't repeat them. It is built from data (a list of types and a nav file), so a new list shows up in the menu on its own, once it has its first entry. Every dropdown on the site opens and closes through one script.
 
-**Links.** A link in text is the accent colour, with an underline that appears on hover. Links in the interface (the bar, menus) are muted and turn the text colour on hover. A link that leaves the site carries a small arrow (↗) after it, and outgoing links add `?ref=` with the site's domain (or `utm_source=` where a service expects it) so the other side knows where the visit came from. Card titles and modal titles are never links; the button in the modal's foot is.
+**Links.** A link in text is the accent colour, with an underline that appears on hover. Links in the interface (the bar, menus) are muted; on hover they turn the text colour, bold, on a soft round pill, the same in the bar and its menus. A link that leaves the site carries a small arrow (↗) after it, and outgoing links add `?ref=` with the site's domain (or `utm_source=` where a service expects it) so the other side knows where the visit came from. Card titles and modal titles are never links; the button in the modal's foot is.
 
 **Previews.** A link from one note to another (written as `[[wikilinks]]`, as in Obsidian) shows a small preview card on hover, with the note's title and first lines, so a reader can peek before leaving the page. A long piece can bring a note in whole, with a quiet link back to it.
 
@@ -267,7 +267,7 @@ Before you hand it over:
 - Every value comes from the tokens. No raw colour, size, spacing, corner or shadow anywhere else.
 - Only the six sizes, the two weights and the three line heights. Nothing under 12. A modal steps headings down the same scale, never to a new size.
 - Colours are named by what they do, and mean the same in light and dark.
-- Long text is 18 in a column about 65 letters wide, and reads well on a phone, a laptop and a big screen.
+- Long text is 17 in a column about 65 letters wide, and reads well on a phone, a laptop and a big screen.
 - Each kind of thing opens in a modal, on a page or links out, never two of these.
 - There is one index of everything, flat, with search.
 - Each kind of thing has its own look, built from the same tokens, with its reason written down.

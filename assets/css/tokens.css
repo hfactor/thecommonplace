@@ -7,7 +7,7 @@
   --font-serif:   Georgia, 'Times New Roman', serif;                    /* the big quote mark on the Work page */
 
   /* ── Type scale · six sizes, each with one job ────
-     Two reading sizes: lg 18 to read (long text on a page), base 15 to glance (sheets, dialogs, rows, cards, the interface).
+     Two reading sizes: lg 17 to read (long text on a page), base 15 to glance (sheets, dialogs, rows, cards, the interface).
      Above them, headings: xl 24 (H2) and xxl 32 (a page's title). Below them, notes: sm 14 (dates, captions, footnotes,
      buttons) and xs 12 (tags, counts, H5 and H6 in capitals). H3, and sheet and dialog titles, are lg in bold; H4 is base
      in bold. A phone field is lg, since a phone zooms into any field under 16. No other size is written anywhere;
@@ -15,12 +15,12 @@
   --text-xs:   12px;
   --text-sm:   14px;
   --text-base: 15px;
-  --text-lg:   18px;
+  --text-lg:   17px;
   --text-xl:   24px;
   --text-xxl:  32px;
 
   /* ── Jumbo: decorative watermark numerals only (month and category labels, Index letters), not part of the reading scale ── */
-  --text-jumbo: clamp(36px, 6vw, 72px);     /* the page's name in the corner (1.4 times this), the Work page's quote mark */
+  --text-jumbo: clamp(36px, 6vw, 72px);     /* a month or year page's name in the corner (1.4 times this), the Work page's quote mark */
   --text-field: 16px;                       /* a field on a phone: the smallest a phone does not zoom into */
   --text-display: clamp(32px, 4vw, 48px);   /* the faint names: months, groups, Index letters, the 404 code; small enough that a one-card month's name stays in its column */
 
@@ -70,7 +70,7 @@
   --size-icon-sm: 12px;   /* the small size of an icon */
   --size-badge:   20px;   /* a round badge or icon button */
   --size-control: 32px;   /* the height of a bar control or a round icon button */
-  --read-w: 650px;    /* the column of long text (static pages and entry pages): about 66 characters at 18 */
+  --read-w: 612px;    /* the column of long text (static pages and entry pages): the same line as before at 17, about 70 characters */
   --content-w: 560px; /* shared reading-column width — static pages, notes,
                           list view, card track, and the header row all
                           center on this same value */

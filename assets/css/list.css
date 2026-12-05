@@ -14,11 +14,13 @@
   mask-image: linear-gradient(to right, black calc(100% - 28px), transparent 100%);
 }
 .l-row .tag, .l-row .mark { flex-shrink: 0; }
-/* A row with a note beside the name (the Colophon's tools): the name in a column, the note after it; on a phone, one under the other */
-.l-row--note { justify-content: flex-start; padding: var(--space-3) 0; border-bottom: var(--line) solid var(--color-border); }
-.l-row--note:first-of-type { border-top: var(--line) solid var(--color-border); }
+/* A plain list (Notes, the Colophon's tools): a hairline between the rows, and the name turns the text colour on hover */
+.l-row--line { padding: var(--space-3) 0; border-bottom: var(--line) solid var(--color-border); }
+.l-row--line:first-of-type { border-top: var(--line) solid var(--color-border); }
+.l-row--line:hover .l-title { color: var(--color-text); }
+/* With a note beside the name (the Colophon's tools): the name in a column, the note after it; on a phone, one under the other */
+.l-row--note { justify-content: flex-start; }
 .l-row--note .l-title { flex: 0 0 160px; }
-.l-row--note:hover .l-title { color: var(--color-text); }
 @media (max-width: 639px) {
   .l-row--note { flex-wrap: wrap; gap: var(--space-1); }
   .l-row--note > * { flex: 0 0 100%; }

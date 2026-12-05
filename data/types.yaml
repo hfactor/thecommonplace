@@ -1,10 +1,10 @@
-# Content types — drives the Explore panel navigation and JS rendering.
+# Content types — drives the bar's Everything menu and JS rendering.
 # id:            URL slug and filter key
 # kind:          log (dated: Home shows only these) | list (evergreen, in its own section) | view (the saved filters, a
 #                rule inside Everything, its Index only) | static (the static pages in the Index). Everything, the year
 #                and month pages and the Archive hold both logs and lists.
 # in_everything: whether this type's entries appear in the Everything feed
-# in_dropdown:   whether this type appears in the Explore/section dropdown
+# in_dropdown:   whether this type appears in the bar's Everything menu (a type with no entries links to #)
 # card_template: the object inside the one card shell (CARD_OBJECTS in main.js) — book | poster | label | browser |
 #                note | essay | scenes | product
 # on_click:      what happens when a card/row is clicked — sheet | external | page
@@ -13,10 +13,10 @@
 # dated:         false = the entries have no date that matters: they make no month and stay out of the year and month pages.
 # sort:          title = inside a group, A to Z. Left out, newest first.
 # index_group:   category = the Index groups by category (Notes). Left out, it is A to Z under a letter (Everything).
-#                The Index is only on Everything and Notes; every other page shows cards.
+#                The Index is only on Everything; Notes is a plain list, and every other page shows cards.
 #
-# Order here is the order of the bar's Explore menu (those with in_dropdown) and of the Index filter on Everything.
-# In the menu the logs come first, then Lists, which opens the lists (kind: list) under it, then Everything.
+# Order here is the order of the bar's Everything menu (those with in_dropdown) and of the Index filter on Everything.
+# In the menu: two columns of five, read down, logs first, then lists, then Everything.
 
 - id: reading
   kind: log
@@ -56,6 +56,15 @@
   on_click: page
   group_by: month
 
+- id: cinema
+  kind: log
+  label: Watching
+  in_everything: true
+  in_dropdown: true
+  card_template: poster
+  on_click: external   # no modal: the poster opens the film's page, like a coffee's label
+  group_by: month
+
 - id: bookmarks
   kind: list
   label: Bookmarks
@@ -74,16 +83,6 @@
   on_click: sheet
   group_by: category
   sort: title
-
-- id: cinema
-  kind: list
-  label: Watching
-  in_everything: true
-  in_dropdown: true
-  card_template: poster
-  on_click: external   # no modal: the poster opens the film's page, like a coffee's label
-  group_by: category   # by language
-  dated: false         # when I watched it does not matter: no date, no month, not in the year and month pages
 
 - id: coffee
   kind: list

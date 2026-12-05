@@ -2,7 +2,7 @@
       <div class="colo-group">
         <div class="colo-group-label heading heading--caps">{{ .label }}</div>
         {{ range .items }}
-        <a class="l-row l-row--note" href="{{ partial "ref-url.html" .url }}" target="_blank" rel="noopener">
+        <a class="l-row l-row--line l-row--note" href="{{ partial "ref-url.html" .url }}" target="_blank" rel="noopener">
           <span class="l-title row">{{ .name }}</span>
           <span class="meta">{{ .description }}</span>
         </a>

@@ -100,18 +100,6 @@ function entryMatches(e) {
 
 const emptyState = () => `<div class="empty-state text text--hint"><div class="empty-state-icon">◌</div>Nothing here.<br>Try a different filter or search.</div>`;
 
-// The chosen view is remembered across pages for the visit: 'index' (list) or 'log' (cards). A new visit opens in Log.
-const VIEW_KEY = 'view';
-function storedView() {
-  try { const v = sessionStorage.getItem(VIEW_KEY); return v === 'index' ? 'list' : v === 'log' ? 'card' : null; } catch (e) { return null; }
-}
-function setViewMode(mode) {
-  viewMode = mode;
-  try { if (typeof window.__LISTING__ !== 'undefined') sessionStorage.setItem(VIEW_KEY, mode === 'list' ? 'index' : 'log'); } catch (e) {}
-  kbClear();
-  updateFabState();
-  show();
-}
 
 // "New" = dated within the build-time window (NEW_SINCE to NEW_UNTIL, set in page-data.html). Falls back to the last 25 days by the visitor's clock if the page carries no window.
 function markNew() {
@@ -871,10 +859,9 @@ function openEntryByUid(uid) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // /everything/ is the Index and nothing else; Notes opens in whichever view you chose earlier in this visit (Log by
-  // default); every other page has cards only
+  // One view per page: /everything/ and Notes are the Index (a list); every other page has cards
   const L = window.__LISTING__;
-  if (L) viewMode = L.indexOnly ? 'list' : L.cardsOnly ? 'card' : storedView() || 'card';
+  if (L) viewMode = L.indexOnly ? 'list' : 'card';
   if (typeof updateFabState !== 'undefined') updateFabState();
 
   if (typeof window.__SELF_ENTRY__ !== 'undefined') {
@@ -959,3 +946,14 @@ document.addEventListener('DOMContentLoaded', updateTitleTruncation);
 window.addEventListener('resize', updateTitleTruncation);
 
 
+
+// The newsletter sign-up on Home: Substack's subscribe page, with the email filled in, opens in a small window over this one,
+// so the reader stays here and one tap there subscribes. A blocked window falls back to the form's own new tab.
+document.addEventListener('submit', e => {
+  const form = e.target.closest('.home-subscribe');
+  if (!form) return;
+  const url = `${form.action}?email=${encodeURIComponent(form.email.value.trim())}`;
+  const w = 480, h = 640;
+  const left = Math.round(window.screenX + (window.outerWidth - w) / 2), top = Math.round(window.screenY + (window.outerHeight - h) / 2);
+  if (window.open(url, 'substack', `popup,width=${w},height=${h},left=${left},top=${top}`)) e.preventDefault();
+});

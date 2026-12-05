@@ -1,5 +1,5 @@
 {{- /* Everything, in its two forms: cards at / (also behind the dialog at /contact/) and the Index at /everything/.
-       The Index is "Everything" in the Explore menu; the logo goes home.
+       The Index is "Index" in the bar's Everything menu; the logo goes home.
        Home opens with an intro half a screen wide, the first thing in the same sideways scroll as the cards, so it moves away as
        you scroll: a narrow column at its centre with the head drawing (as in the bar), the intro, the newsletter button, a
        closing line and the contact button (content/_index.md). The cards follow: the latest 2 months, with an arrow that adds
@@ -16,11 +16,12 @@
     <aside class="home-intro">
       <div class="home-col">
         {{- with resources.Get "img/hiran-head.svg" }}<div class="home-avatar" aria-hidden="true">{{ .Content | safeHTML }}<img class="home-avatar-photo" src="{{ "assets/img/hiran.png" | relURL }}" alt="" loading="lazy" decoding="async"></div>{{ end }}
-        {{- with .intro }}<div class="sp-text">{{ . | markdownify | replaceRE `<a href="([^"]*)" title="([^"]*)">→</a>` `<a class="home-more" href="$1"><span class="home-more-words">$2</span>→</a>` | safeHTML }}</div>{{ end }}
+        {{- with .intro }}<div class="sp-text">{{ . | markdownify | replaceRE `<a href="([^"]*)" title="([^"]*)">→</a>` `<a class="home-more" href="$1" aria-label="$2"><span class="home-more-arrow" aria-hidden="true">→</span></a>` | safeHTML }}</div>{{ end }}
         {{- with .subscribe }}
-        {{- /* Subscribe right here: the email goes to the newsletter's own Substack subscribe address, which opens its
-               confirmation in a new tab */}}
-        <form class="home-action home-subscribe" action="{{ strings.TrimSuffix "/" .url }}/api/v1/free?nojs=true" method="post" target="_blank">
+        {{- /* Sign up: our own field. Substack has no public way to subscribe from another site's form, so the email opens
+               Substack's subscribe page, filled in, in a small window over this one (main.js); one tap there and it closes.
+               Without scripts it opens in a new tab. */}}
+        <form class="home-action home-subscribe" action="{{ strings.TrimSuffix "/" .url }}/subscribe" method="get" target="_blank">
           <label class="sr-only" for="homeEmail">Your email</label>
           <input class="home-email field" id="homeEmail" type="email" name="email" placeholder="{{ .placeholder | default "Your email" }}" autocomplete="email" required>
           <button class="btn btn-primary home-send" type="submit">{{ .label }}</button>

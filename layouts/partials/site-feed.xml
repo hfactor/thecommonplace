@@ -39,6 +39,10 @@
   {{- if eq $type "reading" -}}
     {{- with .Params.image }}{{ $image = printf `<p><img src="%s" alt="Cover of %s" width="160"></p>` . $p.Title }}{{ end -}}
     {{- with .Params.link }}{{ $links = $links | append (dict "label" "View book" "url" .) }}{{ end -}}
+  {{- else if eq $type "cinema" -}}
+    {{- /* A film has no page: the item is its poster and a link to the film */ -}}
+    {{- with .Params.image }}{{ $image = printf `<p><img src="%s" alt="Poster of %s" width="160"></p>` . $p.Title }}{{ end -}}
+    {{- with .Params.link }}{{ $links = $links | append (dict "label" "View film" "url" .) }}{{ end -}}
   {{- else if eq $type "bookmarks" -}}
     {{- with .Params.href }}{{ $links = $links | append (dict "label" "Visit page" "url" .) }}{{ end -}}
   {{- else if eq $type "projects" -}}

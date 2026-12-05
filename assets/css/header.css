@@ -33,8 +33,10 @@
    means "this is open, click to collapse". */
 .pt-nav-caret { display: block; flex-shrink: 0; color: var(--color-text-muted); }
 
-/* A floating panel: the menu, and the next level that opens beside it */
-.pt-nav-menu, .pt-nav-fly {
+.pt-nav-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
   width: max-content;
   min-width: 160px;
   max-width: min(220px, calc(100vw - 48px));
@@ -43,11 +45,6 @@
   border-radius: var(--r);
   background: var(--color-surface);
   box-shadow: var(--shadow-3);
-}
-.pt-nav-menu {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
@@ -61,7 +58,6 @@
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
-  overflow: visible;   /* so the next level can sit beside it */
   transition: opacity var(--duration-ui) var(--ease-ui), transform var(--duration-ui) var(--ease-ui);
 }
 .pt-nav-link {
@@ -76,24 +72,20 @@
   padding: var(--space-2) var(--space-3);
   border-radius: var(--r-sm);
   line-height: var(--lh-normal);
-  transition: background var(--duration-ui), color var(--duration-ui);
+  transition: color var(--duration-ui), background var(--duration-ui);
 }
 .pt-nav-link[hidden] { display: none; }
-/* A next level inside a menu (Lists): its row carries an arrow and stays lit while the level is open beside the menu,
-   its foot level with the menu's foot */
-.pt-nav-next { width: 100%; align-items: center; border: none; background: none; cursor: pointer; text-align: left; }
-.pt-nav-next[aria-expanded="true"] { background: var(--color-bg); color: var(--color-text); }
-.pt-nav-fly { position: absolute; left: calc(100% + var(--space-2)); bottom: 0; }
-.pt-nav-fly[hidden] { display: none; }
-.pt-nav-link:hover { background: var(--color-surface); color: var(--color-text); }
-/* The "you are here" indicator lives on the menu item now, not on the
-   trigger button — the trigger already shows the current section by name. */
-.pt-nav-link--active {
-  color: var(--color-text);
-  background: var(--color-surface);
-  font-weight: var(--weight-semibold);
-}
-.pt-nav-link--active:hover { background: var(--color-surface); color: var(--color-text); }
+/* The Everything menu: the types in two columns of five, read down the first column, then the second. The columns are a fixed
+   112 wide (the longest word, bold, fits), so the menu never shifts when an item turns bold on hover. It opens from the bar's left end (not
+   from its button), so the wide panel stays on a phone's screen */
+.sf-nav:has(.sf-nav-menu--grid) { position: static; }
+.sf-nav-menu--grid { max-width: none; padding: var(--space-3); bottom: calc(100% + var(--space-2)); }
+.pt-nav--open .sf-nav-menu--grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: calc(var(--space-16) + var(--space-12)); column-gap: var(--space-1); }
+/* On hover a menu item takes the bar's own hover (.sf-link:hover): a soft round pill behind the word, in the text colour and bold */
+.pt-nav-link:hover { color: var(--color-text); background: var(--color-bg); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
+/* The page you are on: the bar's own active pill (.sf-link--active), the same inside a menu */
+.pt-nav-link--active { color: var(--color-bg); background: var(--color-text); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
+.pt-nav-link--active:hover { color: var(--color-bg); }
 .pt-nav-link .mark { opacity: var(--opacity-muted); }
 
 /* Half-filled theme glyph flips in ink mode so it shows the current state. */
@@ -150,9 +142,14 @@
 .sf-link--active:hover { background: var(--color-text); }
 .sf-link--active .pt-nav-caret { color: inherit; }
 .sf-short { display: none; }
+/* The Everything button keeps one width on every page: every name it can show sits in one cell, the hidden ones bold, so
+   the widest sets the width and the bar never moves */
+.sf-label { display: grid; justify-items: start; flex: 1; margin-right: var(--space-2); }   /* the name on the left, the arrow at the right end */
+.sf-label > * { grid-area: 1 / 1; }
+.sf-label-size { visibility: hidden; font-weight: var(--weight-semibold); }
 @media (max-width: 479px) {
-  /* On a phone the bar's words are the smallest size and sit closer, so everything fits: the logo, the four links and the two buttons */
-  .sf-link { padding: 0 clamp(var(--space-1), calc((100vw - 300px) / 8), var(--space-2)); font-size: var(--text-xs); }   /* closes up on the narrowest screens */
+  /* On a phone the bar's words keep their size and sit a little closer: the logo, three words and the theme button fit */
+  .sf-link { padding: 0 var(--space-2); }
   .sf-full { display: none; }
   .sf-short { display: inline; }
 }
@@ -167,12 +164,6 @@
   left: 0;
   right: auto;
   transform-origin: bottom left;
-}
-/* The last menu sits at the right end of the bar: open it from its right edge, so it does not run past the screen. */
-.site-footer > .sf-nav:last-of-type .sf-nav-menu {
-  left: auto;
-  right: 0;
-  transform-origin: bottom right;
 }
 
 /* ─── Index / back nav ────────────────────────────── */
@@ -205,12 +196,12 @@
 .sf-icon-btn.sf-tool { display: none; align-items: center; justify-content: center; }
 .sf-icon-btn.sf-tool:not([hidden]) { display: flex; }
 .sf-tool > span { display: flex; }
-/* The arrow on the Explore button points up, where its menu opens, and turns over while it is open */
+/* The arrow on the Everything button points up, where its menu opens, and turns over while it is open */
 .sf-arrow { transform: rotate(180deg); transition: transform var(--duration-ui); }
 .pt-nav--open .sf-arrow { transform: none; }
 @media (max-width: 479px) {
   .site-footer { gap: 0; max-width: calc(100vw - 16px); }
-  /* The three icons in the bar (Connect, theme, view) are one size and one footprint, so they read as a set and none is squeezed by the others */
+  /* An icon in the bar (the theme button) keeps one footprint, so the words beside it never squeeze it */
   .sf-link--icon, .sf-icon-btn { flex: 0 0 var(--space-6); width: var(--space-6); min-width: var(--space-6); padding: 0; justify-content: center; }
 }
 

@@ -4,7 +4,7 @@
 window.__LISTING__ = {
   type:     {{ with .Params.listingType }}{{ . | jsonify | safeJS }}{{ else }}null{{ end }},
   filters:  {{ with .Params.filters }}{{ . | jsonify | safeJS }}{{ else }}{}{{ end }},
-  cardsOnly: {{ ne (.Params.listingType | default "") "notes" }}   // the Index view lives on Everything (and Notes)
+  cardsOnly: true   // a type's page is cards; the Index is on Everything
 };
 </script>
 {{ end }}

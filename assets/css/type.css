@@ -6,10 +6,10 @@
    carry a class, so long text and its headings are set by .sp-text and the tags inside it.
 
    Base      class                           what it is                              size
-   Display   .display  (--name)              the big faint words                     32 to 48; the corner name 1.4 times jumbo
-   Title     .title    (--page, --link)      the name of the thing you are on        18; a page 32; the email 24
-   Heading   .heading  (--caps) · .sp-text h* a section inside text                  H1 and H2 24, H3 18, H4 15, H5 and H6 12
-   Text      .text     (--hint) · .sp-text   something to read                       short 15; long (.sp-text) 18
+   Display   .display  (--name)              the big faint words                     32 to 48; a month or year page's corner name 1.4 times jumbo
+   Title     .title    (--page, --link)      the name of the thing you are on        17; a page 32; the email 24
+   Heading   .heading  (--caps) · .sp-text h* a section inside text                  H1 and H2 24, H3 17, H4 15, H5 and H6 12
+   Text      .text     (--hint) · .sp-text   something to read                       short 15; long (.sp-text) 17
    Row       .row                            one name in a list                      15, muted
    Meta      .meta                           a note about something                  14, muted
    Label     .label · .tag · .mark           the smallest word                       12
@@ -23,7 +23,7 @@
    can turn full strength on hover */
 .display--name { font-size: inherit; opacity: 1; color: color-mix(in srgb, var(--color-text) calc(var(--title-ink) * 100%), transparent); }
 
-/* Title ─ the name of the thing you are on: 18 in a sheet, a dialog or a form; a page's title 32; the email at the end of About and Work 24 */
+/* Title ─ the name of the thing you are on: 17 in a sheet, a dialog or a form; a page's title 32; the email at the end of About and Work 24 */
 .title { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--lh-display); color: var(--color-text); font-size: var(--title-size, var(--text-lg)); }
 .title--page { --title-size: var(--text-xxl); }
 .title--link { --title-size: var(--text-xl); }

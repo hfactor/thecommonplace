@@ -79,9 +79,9 @@
    space from the 4px grid. A new context is a few token values, never new rules.
 
    Token           what it sets                      page (the base)
-   --t-size        the text                          lg 18
+   --t-size        the text                          lg 17
    --t-color       the text's colour                 text
-   --t-h1          H1 and H2                         xl 24 (H3 is 18 and H4 15 everywhere, so they are plain sizes)
+   --t-h1          H1 and H2                         xl 24 (H3 is 17 and H4 15 everywhere, so they are plain sizes)
    --t-gap         paragraph to paragraph, lists     24
    --t-item        list item to list item            8
    --t-head        above an H1 or H2 · below it      48 · 16
@@ -173,7 +173,6 @@
 
 /* Notes pages — shared scroll + reading layout */
 .notes-scroll-area {
-  position: relative;   /* the page's name (.cv-title) sits in its top left corner and scrolls away with the page */
   flex: 1;
   overflow-y: auto;
   display: flex;
@@ -189,13 +188,11 @@
      keep text pages sitting slightly below centre-top, not hugging the edge. */
   padding: var(--page-top) 0 calc(var(--space-12) + var(--ftr-h));
 }
-/* Room under the page's name in the corner, so the text starts below it. The name is darker than the ghost month names */
-.notes-reading .cv-head, .cv-head--pick { --title-ink: var(--opacity-faint); }   /* static pages, and month and year pages */
-.notes-reading:has(.cv-title) { padding-top: max(var(--page-top), calc(var(--text-jumbo) * 1.4 + var(--space-6))); }
+/* A month or year page's name in the corner is darker than the ghost month names */
+.cv-head--pick { --title-ink: var(--opacity-faint); }
 
 @media (max-width: 639px) {
   .notes-reading { padding: var(--space-12) var(--space-6) calc(var(--space-10) + var(--ftr-h)); }
-  .notes-reading:has(.cv-title) { padding-top: calc(var(--text-jumbo) * 1.4 + var(--space-6)); }
 }
 
 /* Wikilink hover-preview popover — same glass-card treatment as .pt-nav-menu,

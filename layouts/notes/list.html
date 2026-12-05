@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- /* Notes: a plain list, not the Index. The page's title (Working Notes), then one row per note, its title only, newest
+       first. Drawn here, so it reads without scripts. */ -}}
+{{ partial "readable-open.html" (dict) }}
+  {{ partial "page-head.html" (dict "title" .Title) }}
+  <nav aria-label="{{ .Title }}">
+    {{- range .RegularPages.ByDate.Reverse }}
+    <a class="l-row l-row--line" href="{{ .RelPermalink }}"><div class="l-title row"><span class="l-title-text">{{ .Title }}</span></div></a>
+    {{- end }}
+  </nav>
+{{ partial "readable-close.html" (dict "page" .) }}
+{{ end }}
+
+{{ define "sheet" }}{{ end }}

@@ -69,17 +69,14 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   user-select: none;
 }
 
-/* A static page's name, big and faint, in the top left corner of the screen and a little cut off by it (about 5% of the letters run off the top
-   and the left edge), written as a path (/about). Drawn by partials/page-head.html. */
+/* A month or year page's name, big and faint, in the top left corner of the screen and a little cut off by it (about 5% of the
+   letters run off the top and the left edge). Drawn by partials/period-page.html. */
 .cv-head { --title-ink: var(--ghost-opacity); position: absolute; top: -0.2em; left: -0.08em; font-size: calc(var(--text-jumbo) * 1.4); pointer-events: none; z-index: 0; }
 .cv-title {
   text-transform: lowercase;   /* the name in the corner is written in small case, like a path */
   white-space: nowrap;
   user-select: none;
 }
-/* The slash is a link to the home page; the name after it is plain text */
-.cv-slash { color: inherit; text-decoration: none; pointer-events: auto; cursor: pointer; transition: color var(--duration-ui); }
-.cv-slash:hover { color: var(--color-accent); }
 /* On a month or year page the whole name is a button, above the cards, for the archive picker */
 .cv-head--pick { z-index: 1; }
 .cv-pick { background: none; border: 0; padding: 0; font-size: inherit; text-transform: none; pointer-events: auto; cursor: pointer; transition: color var(--duration-ui); }
@@ -133,7 +130,7 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 .home-intro { flex: 0 0 50vw; display: flex; align-items: center; justify-content: center; padding: 0 var(--space-8); }
 .home-col { width: 100%; max-width: calc(var(--space-16) * 6); }
 /* Home keeps its own quieter text until its design is done (the last task): the text style at 15, muted */
-.home-col .sp-text { --t-size: var(--text-base); --t-color: var(--color-text-muted); --t-gap: var(--space-4); letter-spacing: var(--tracking-text); }   /* a variant: tokens only */
+.home-col .sp-text { --t-size: var(--text-lg); --t-color: var(--color-text-muted); --t-gap: var(--space-4); letter-spacing: var(--tracking-text); }   /* a variant: tokens only */
 .home-avatar { width: var(--space-16); height: var(--space-16); margin-bottom: var(--space-6); }
 .home-avatar svg { display: block; width: 100%; height: 100%; }
 /* Point at the head and the drawing turns into a photo, growing from its lower left corner */
@@ -143,16 +140,20 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 .home-avatar:hover { z-index: var(--z-page); }
 .home-avatar:hover svg { opacity: 0; }
 .home-avatar:hover .home-avatar-photo { opacity: 1; transform: scale(1.5); border-radius: var(--r); box-shadow: var(--shadow-3); }
-/* The arrow after the name opens into its words on hover or focus, instead of a tooltip; a phone just follows it */
-.home-more-words { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom; opacity: 0; transition: max-width var(--duration-ui) var(--ease-ui), opacity var(--duration-ui) var(--ease-ui), padding var(--duration-ui) var(--ease-ui); }
-.home-more:is(:hover, :focus-visible) .home-more-words { max-width: calc(var(--space-16) * 2); padding-right: var(--space-1); opacity: 1; }
+/* The arrow after the name: on hover or focus it hops a step forward, with a small overshoot, as if to say come along. Nothing
+   around it moves; a phone just follows it */
+.home-more-arrow { display: inline-block; transition: transform var(--duration-ui) var(--ease-arrive); }
+.home-more:is(:hover, :focus-visible) .home-more-arrow { transform: translateX(var(--space-1)); }
 .home-action { margin-top: var(--space-6); }
 .home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 /* The sign-up is one soft pill: the field and the button sit inside it, on the surface colour, no box around the field */
 .home-subscribe { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); background: var(--color-surface); border: var(--line) solid transparent; border-radius: var(--r-round); transition: border-color var(--duration-ui); }
-.home-subscribe:focus-within { border-color: var(--color-border); }
+.home-subscribe:focus-within { border-color: var(--color-text-muted); }
 .home-email { flex: 1; min-width: 0; padding: 0; color: var(--color-text); background: none; border: 0; outline: none; }
 .home-email::placeholder { color: var(--color-text-muted); }
+/* The pill is the field: the email inside it never draws its own ring or autofill colour; the pill's border shows the focus */
+.home-email:focus, .home-email:focus-visible { outline: none; }
+.home-email:-webkit-autofill { -webkit-text-fill-color: var(--color-text); box-shadow: 0 0 0 100px var(--color-surface) inset; transition: background-color 9999s; }
 .home-subscribe .home-send { border-radius: var(--r-round); }
 /* The arrow after the first paragraph, to About: quiet, the colour of the text, darker on hover */
 .home-col .sp-text a[href$="/about/"] { color: var(--color-text-muted); opacity: var(--opacity-muted); text-decoration: none; transition: opacity var(--duration-ui); }

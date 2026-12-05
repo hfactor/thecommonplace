@@ -1,25 +1,15 @@
 {{- /* One dropdown in the bottom bar: a button and the menu it opens upward. Opening and closing is menu.js.
-       dict: id, label, short (optional, a shorter word on a phone), icon (optional, an icon instead of the word on a phone), aria (optional name for the button), items (label, url, active, class; or a group: label, items, open, a next level that opens beside the menu), active (lights the button), arrow (shows the arrow of a menu that opens upward). */ -}}
+       dict: id, label, short (optional, a shorter word on a phone), icon (optional, an icon instead of the word on a phone), aria (optional name for the button), items (label, url, active: the page you are on, class), active (lights the button), arrow (shows the arrow of a menu that opens upward), grid (true: the items in two columns, five to a column, and the button keeps one width whichever name it shows: the longest of the items and fixed, the menu's own name, bold). */ -}}
 <div class="pt-nav sf-nav">
   <button type="button" class="sf-link pt-nav-toggle{{ if .active }} sf-link--active{{ end }}{{ if .icon }} sf-link--icon{{ end }}" aria-haspopup="true" aria-expanded="false" aria-controls="{{ .id }}" aria-label="{{ .aria | default .label }}">
-    {{ if .icon }}<span class="sf-full">{{ .label }}</span><span class="sf-short">{{ partial "icon.html" (dict "name" .icon) }}</span>{{ else if .short }}<span class="sf-full">{{ .label }}</span><span class="sf-short">{{ .short }}</span>{{ else }}{{ .label }}{{ end }}
+    {{ if .icon }}<span class="sf-full">{{ .label }}</span><span class="sf-short">{{ partial "icon.html" (dict "name" .icon) }}</span>{{ else if .short }}<span class="sf-full">{{ .label }}</span><span class="sf-short">{{ .short }}</span>{{ else if .grid }}<span class="sf-label"><span>{{ .label }}</span>{{ range .items }}<span class="sf-label-size" aria-hidden="true">{{ .label }}</span>{{ end }}<span class="sf-label-size" aria-hidden="true">{{ .fixed }}</span></span>{{ else }}{{ .label }}{{ end }}
     {{- if .arrow }}
     {{ partial "icon.html" (dict "name" "down" "class" "icon-sm pt-nav-caret sf-arrow") }}
     {{- end }}
   </button>
-  <div class="pt-nav-menu sf-nav-menu" id="{{ .id }}" aria-hidden="true">
-    {{- range $i, $it := .items }}
-    {{- if $it.items }}
-    {{- $fly := printf "%s-%d" $.id $i }}
-    <button type="button" class="pt-nav-link pt-nav-next" aria-expanded="{{ $it.open }}" aria-controls="{{ $fly }}"{{ if $it.open }} data-start="open"{{ end }}>{{ $it.label }}{{ partial "icon.html" (dict "name" "next" "class" "icon-sm") }}</button>
-    <div class="pt-nav-fly" id="{{ $fly }}"{{ if not $it.open }} hidden{{ end }}>
-      {{- range $it.items }}
-      <a class="pt-nav-link{{ if .active }} pt-nav-link--active{{ end }}" href="{{ partial "ref-url.html" .url }}">{{ .label }}</a>
-      {{- end }}
-    </div>
-    {{- else }}
-    <a class="pt-nav-link{{ if $it.active }} pt-nav-link--active{{ end }}{{ with $it.class }} {{ . }}{{ end }}" href="{{ partial "ref-url.html" $it.url }}">{{ $it.label }}</a>
-    {{- end }}
+  <div class="pt-nav-menu sf-nav-menu{{ if .grid }} sf-nav-menu--grid{{ end }}" id="{{ .id }}" aria-hidden="true">
+    {{- range .items }}
+    <a class="pt-nav-link{{ if .active }} pt-nav-link--active{{ end }}{{ with .class }} {{ . }}{{ end }}" href="{{ partial "ref-url.html" .url }}"{{ if .active }} aria-current="page"{{ end }}>{{ .label }}</a>
     {{- end }}
   </div>
 </div>
