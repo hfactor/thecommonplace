@@ -2,7 +2,7 @@
 html, body { height: 100%; font-family: var(--font); font-size: var(--text-base); line-height: var(--lh-normal); letter-spacing: var(--tracking-text); background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
 html:has(#cardView.cv-home),
 body:has(#cardView.cv-home) { height: auto; min-height: 100%; }
-body::after { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 120% 50% at 50% 105%, var(--color-accent-soft) 0%, transparent 65%); pointer-events: none; z-index: 0; }
+body::after { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 120% 50% at 50% 105%, color-mix(in srgb, var(--color-accent) 8%, transparent) 0%, transparent 65%); pointer-events: none; z-index: 0; }
 
 /* ── Global scrollbar hiding ─────────────────────── */
 * { scrollbar-width: none; }

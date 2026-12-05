@@ -95,7 +95,7 @@ Two more sizes sit outside the six, for decoration only, never for words someone
 
 **Spacing.** One 4px grid. Every gap is a step on it (4, 8, 12, 16, 24, 32, 40, 48, 64). Never write a number that isn't on it.
 
-**Colours.** Name every colour by what it does, never by its hue, and give it the same meaning in light and dark. Keep the list short. One accent for links and anything you can press. One more for whatever the owner wants to point out (hiran.in uses it for what it recommends). Yours could be anything.
+**Colours.** Name every colour by what it does, never by its hue, and give it the same meaning in light and dark. Keep the list short. One accent for links and anything you can press. That's the whole interface. Any other colour belongs to a thing, not to the site (see Things).
 
 **Corners, lines, shadows.** Optional, and few of each. Defaults are 2 for paper edges (books, photos), 8 for small things (buttons, fields), 12 for panels (cards, modals) and round for tags, two lines (1 for hairlines, 2 for a rule you should see), and shadows only to lift things. A card rests, lifts when you point at it, and a modal floats. Light comes from one side (the top right), so shadows fall to the lower left.
 
@@ -132,17 +132,22 @@ Put every value in one tokens file and use only these names in the rest of the C
   --read-w: 612px;   /* the column of long text */
 
   /* Light */
-  --color-bg: #ffffff;  --color-surface: #f5f5f5;  --color-border: #e8e8e8;
-  --color-text: #111111;  --color-text-muted: #555555;
-  --color-accent: #113e9f;  --color-accent-soft: rgba(91,143,255,.15);
-  --color-recommend: #f0b429;   /* the same in both themes */
+  --color-bg: #f2f8f3;  --color-surface: #e5f0e8;  --color-border: #d3e4d8;   /* a light green */
+  --color-text: #122019;  --color-text-muted: #4b6155;
+  --color-accent: #15784a;  --color-accent-soft: rgba(21,120,74,.12);
   --color-overlay: rgba(0,0,0,.30);
+  /* The solid fills: selected (the active item in the bar and menus) and fill (a filled button, a row on hover) */
+  --color-selected: var(--color-text);  --color-selected-ink: var(--color-bg);
+  --color-fill: var(--color-text);  --color-fill-ink: var(--color-bg);
 }
 [data-theme="dark"] {
-  --color-bg: #0f0f0f;  --color-surface: #1f1f1f;  --color-border: #282828;
-  --color-text: #ededed;  --color-text-muted: #aaaaaa;
-  --color-accent: #5b8fff;  --color-accent-soft: rgba(91,143,255,.30);
+  --color-bg: #111614;  --color-surface: #1b221f;  --color-border: #27302c;   /* a dark green-black */
+  --color-text: #e6ebe7;  --color-text-muted: #9ea8a2;
+  --color-accent: #72b892;  --color-accent-soft: rgba(114,184,146,.22);
   --color-overlay: rgba(0,0,0,.55);
+  /* In dark the fills step down, so nothing glares */
+  --color-selected: color-mix(in srgb, var(--color-text) 14%, var(--color-surface));  --color-selected-ink: var(--color-text);
+  --color-fill: color-mix(in srgb, var(--color-text) 78%, var(--color-bg));  --color-fill-ink: var(--color-bg);
   --ghost-opacity: 0.16;
   --shadow-1: -3px 4px 10px rgba(0,0,0,.35);  --shadow-2: -5px 8px 16px rgba(0,0,0,.5);  --shadow-3: 0 8px 40px rgba(0,0,0,.5);
 }
@@ -156,7 +161,7 @@ Every piece of text is one of a few styles. Give each element its style's class;
 |---|---|---|
 | Title | The name of the thing you're on. 32 on a page, 17 in a modal or a form | Title font, 500, 1.2, a little tight |
 | Heading | A section inside text | Title font, 500. On a page H1 and H2 24, H3 17, H4 15, H5 and H6 12 in capitals (H6 muted). In a modal H1 and H2 step down to 17 |
-| Text | Something to read | Reading font, 17 on a page or 15 in a modal, 1.6, the text colour |
+| Text | Something to read | Reading font, 17 on a page or 15 in a modal, 1.6, the text colour a step softer (85%) |
 | Row | One name in a list | 15, muted |
 | Meta | Dates, captions, notes | 14, muted |
 | Label | Tags and counts | 12 |
@@ -199,7 +204,7 @@ Static pages (About, Now, Colophon) are neither. They sit in the index, never am
 
 **Links between things.** Notes link to each other with `[[wikilinks]]`, and a long piece can pull a note in. This makes a second, sideways path through the site that doesn't depend on dates or types.
 
-**Addresses.** Each type has one short address (`/reading/`, `/essays/`). A saved filter is just that address with a query (`/reading/?genre=Comics`), not a new page. When something moves, the old address redirects.
+**Addresses.** Each type has one short address (`/reading/`, `/articles/`). A saved filter is just that address with a query (`/reading/?genre=Comics`), not a new page. When something moves, the old address redirects.
 
 ### Two ways to read
 
@@ -207,7 +212,7 @@ Static pages (About, Now, Colophon) are neither. They sit in the index, never am
 
 **Long things get a page of their own.** A back link, the title (32), the date, then the text at 17 in a 612 column, about 70 letters to a line. In long text, paragraphs sit 24 apart and a heading sits close to the text it leads (16 below) and far from what came before (48 above).
 
-Decide for each kind of thing which way it opens. A book or a bookmark is short. An essay, a trip or a project is long. Some things only point elsewhere, like a film or a coffee, and simply link out.
+Decide for each kind of thing which way it opens. A book or a bookmark is short. An article, a trip or a project is long. Some things only point elsewhere, like a film or a coffee, and simply link out.
 
 ## Things
 
@@ -217,15 +222,19 @@ This is where the fun lives. Each kind of thing in a list is drawn as itself, so
 2. What would I hold if it were real?
 3. What one detail makes it recognisable?
 
-Draw only that detail, with the same fonts, colours and spacing as the rest. This is the one place the design is allowed to be different, and each look is written down with its reason.
+Draw only that detail. This is the one place the design is allowed to be different, and each look is written down with its reason.
 
-On hiran.in a book is a book with a spine, a project is a floppy disk (the owner mostly builds tech), a trip is a stack of photos, a bookmark is a browser window, a note is a page, an essay is a notebook cover, a film is a poster on a wall, and a coffee is the label on its bag.
+**The foundation looks after everything around the things, not the things.** The page, the text, the buttons, fields and tags, the bar, the panels: all of that comes from the tokens and is the same everywhere. A thing's look does not. It takes from the foundation only what is truly shared, like its text sizes and the spacing grid, and keeps the rest as its own: its colours, its shape, its marks and its features, each named as local to it and kept apart from the shared palette. Nothing outside the thing reaches for them.
+
+A feature of one kind of thing is not a feature of the site. On hiran.in a recommended book carries a ribbon, the way a real book keeps one between its pages, and the ribbon's yellow is the book's own colour, not a site colour. That doesn't make recommending a rule every kind of thing must follow. A film poster can carry the same ribbon because it's a choice for that thing; the next kind of thing may mark something else, or nothing, in its own way. Never turn one thing's feature into a global token or a shared part just because a second thing borrows it.
+
+On hiran.in a book is a book with a spine, a project is a floppy disk (the owner mostly builds tech), a trip is a stack of photos, a bookmark is a browser window, a note is a page, an article is a notebook cover, a film is a poster on a wall, and a coffee is the label on its bag.
 
 For someone else, travel could be a boarding pass, recipes an index card, music a record sleeve, machines the metal plate riveted to them. Ask the owner what feels true to them, then build the card around that one detail.
 
 Every card has the same two parts. An outer card that sets its width, spacing and click, and one inner object that is the thing itself. A new kind of thing adds an inner object and nothing else.
 
-Things that are alike can share a look. On hiran.in a note and an essay are both paper (a page and a notebook cover). That's fine: share the material, vary the detail. Give a kind of thing its own look only when it is really a different thing.
+Things that are alike can share a look. On hiran.in a note and an article are both paper (a page and a notebook cover). That's fine: share the material, vary the detail. Give a kind of thing its own look only when it is really a different thing.
 
 The design grows with the content. Don't design looks for kinds of things the owner doesn't have yet. When a new kind arrives, ask the three questions again and add one inner object.
 
@@ -241,9 +250,9 @@ These are the details that make it feel finished. Each one follows from a belief
 
 **Icons.** One set, defined once, on a 16 grid with a 1.5 line, round ends, no fill, the colour of the text around them. Two sizes, 16 and 12. Never draw an icon inline. A toggle that opens and closes shows a plus and a minus. A dropdown that picks a value shows a down arrow in a bordered button.
 
-**Marks.** What the owner recommends gets a small ribbon on its card, in the recommend colour. Anything added in the last few weeks gets a small New tag in the index. Nothing else is badged.
+**Marks.** The site has one mark of its own: anything added in the last few weeks gets a small New tag in the index. Any other mark (hiran.in's ribbon on a recommended book) belongs to the thing that carries it.
 
-**Hover.** Cards only deepen their shadow. Nothing jumps upward. Objects can move in their own way (a book leans a little further, a label grows slightly from its centre). A row in an index turns into a solid cell in the text colour, its words in the background colour.
+**Hover.** Cards only deepen their shadow. Nothing jumps upward. Objects can move in their own way (a book leans a little further, a label grows slightly from its centre). A row in an index turns into a solid cell in the fill colour (the text colour in light, a dimmed light in dark), its words in the background colour.
 
 **Empty lists.** A list doesn't exist until it has its first entry. No empty pages, no "coming soon". Don't fill a list with sample or dummy entries to see the design; wait for the first real one.
 
@@ -251,7 +260,7 @@ These are the details that make it feel finished. Each one follows from a belief
 
 **Dialogs.** Every floating panel is the same one panel: modals for entries, contact, anything else. A contact link opens the dialog wherever you are, instead of a separate page.
 
-**Light and dark.** Every page works in both, and every colour means the same in both. Physical objects (a floppy disk, a coffee label) keep their own colours and don't swap.
+**Light and dark.** Every page works in both, and every colour means the same in both. Things keep their own colours: physical objects (a floppy disk, a coffee label) don't swap, and a thing that has a light and a dark of its own (a macOS window) uses its own, never the site's.
 
 **Access.** A visible focus ring for keyboard users. Zoom is never blocked. Nothing under 12.
 
@@ -270,7 +279,7 @@ Before you hand it over:
 - Long text is 17 in a column about 65 letters wide, and reads well on a phone, a laptop and a big screen.
 - Each kind of thing opens in a modal, on a page or links out, never two of these.
 - There is one index of everything, flat, with search.
-- Each kind of thing has its own look, built from the same tokens, with its reason written down.
+- Each kind of thing has its own look, with its reason written down. It shares the foundation's text and spacing; its colours, marks and features are its own, and none of them became a site-wide token.
 - Adding a new kind of thing would mean a new look, not a new system.
 
 ## Making it yours

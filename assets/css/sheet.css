@@ -149,13 +149,13 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border-bottom: var(--line) solid var(--color-border);
+  background: var(--color-window-bar);   /* the window's own bar (objects.css) */
+  border-bottom: var(--line) solid var(--color-window-line);
 }
 
 .modal-bm-url {
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  color: var(--color-window-ink-muted);
   font-style: italic;
 }
 
@@ -167,6 +167,10 @@
 /* Ribbon — top-right of the cover column, flush with modal top */
 .modal-cover-col { position: relative; overflow: visible; }
 
+
+/* A book's Recommended pill: the book's own, tinted with its ribbon colour (objects.css), not a shared tag */
+.tag-rec { font-weight: var(--weight-normal); color: var(--color-text-muted); background: color-mix(in srgb, var(--color-ribbon) 12%, transparent); text-decoration: none; }
+a.tag-rec:hover { background: color-mix(in srgb, var(--color-ribbon) 20%, transparent); }
 
 /* Clickable meta tags */
 .modal-meta { margin-top: var(--space-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }

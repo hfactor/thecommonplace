@@ -89,9 +89,9 @@ a.ix-jump.is-on { color: var(--color-text); box-shadow: inset 0 calc(-1 * var(--
    they are. The keyboard selection looks the same. */
 /* The dark cell reaches 12px past the text on each side; the negative margin keeps the text itself on the column edge */
 .ix .l-row { padding-left: var(--space-3); padding-right: var(--space-3); margin: 0 calc(var(--space-3) * -1); }
-.ix .l-row:hover, .ix .l-row.kb-active { background: var(--color-text); }
+.ix .l-row:hover, .ix .l-row.kb-active { background: var(--color-fill); }
 .ix .l-row:hover .l-title, .ix .l-row.kb-active .l-title,
-.ix .l-row:hover .tag, .ix .l-row.kb-active .tag { color: var(--color-bg); }
+.ix .l-row:hover .tag, .ix .l-row.kb-active .tag { color: var(--color-fill-ink); }
 .ix .l-row:hover .l-ext, .ix .l-row.kb-active .l-ext { opacity: 1; }
 
 /* Uses and Bookmarks: a row opens the sheet; the right side of it (at least 30%, up to 55% for a long address) is its own link straight to the page.

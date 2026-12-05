@@ -33,6 +33,10 @@
   --color-card-stock-line: #5a3a1e;   /* the rules and boxes */
   --color-stamp:           #1f4aa8;   /* the postmark */
 
+  /* The ribbon on a recommended book or film poster, and the Recommended pill in a book's sheet. Not a site colour: it
+     belongs to the things that carry it, and a new type gets its own mark if it needs one. One yellow in both themes */
+  --color-ribbon: #f0b429;
+
   /* The three dots of a window (the bookmark card) */
   --color-dot-red:    #ff5f57;
   --color-dot-yellow: #febc2e;
@@ -42,10 +46,15 @@
 
 [data-theme="chalk"] {
   --color-paper:     #f1ebdc;   /* cream: torn card, note, the edge of a book's pages */
+  /* A macOS window (the bookmark card): its own neutral greys, never the site's palette. It follows the theme, as macOS does */
+  --color-window: #ffffff;  --color-window-bar: #f2f2f2;  --color-window-line: #dcdcdc;
+  --color-window-ink: #1d1d1f;  --color-window-ink-muted: #6e6e73;
 
 }
 
 [data-theme="ink"] {
   --color-paper:     #2d2b25;
+  --color-window: #1e1e1e;  --color-window-bar: #2b2b2b;  --color-window-line: #3a3a3a;
+  --color-window-ink: #f5f5f7;  --color-window-ink-muted: #a1a1a6;
 
 }

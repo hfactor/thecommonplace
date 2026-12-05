@@ -7,9 +7,9 @@
 .btn:active:not(:disabled) { transform: scale(0.98); }
 .btn:disabled { opacity: var(--opacity-muted); cursor: default; }
 /* Primary and secondary: a filled action. Primary is the one action of a dialog, sheet or form; secondary sits beside other things (Add, Submit). */
-.btn-primary, .btn-secondary { padding: var(--space-2) var(--space-4); color: var(--color-bg); background: var(--color-text); }
+.btn-primary, .btn-secondary { padding: var(--space-2) var(--space-4); color: var(--color-fill-ink); background: var(--color-fill); }
 /* Filled buttons soften a little on hover and press in. Nothing changes colour. */
-.btn-primary:hover:not(:disabled), .btn-secondary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-text) 82%, var(--color-bg)); }
+.btn-primary:hover:not(:disabled), .btn-secondary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-fill) 82%, var(--color-bg)); }
 /* Ghost: outlined, for any action that should not shout (Visit Random, Resume, Share your address). */
 .btn-ghost { padding: var(--space-2) var(--space-4); color: var(--color-text); background: none; border-color: var(--color-border); }
 .btn-ghost:hover:not(:disabled), .pt-nav--open > .btn-ghost { border-color: var(--color-text); }
@@ -70,12 +70,10 @@ textarea.input { resize: vertical; min-height: 88px; line-height: var(--lh-norma
 .btn-icon, .sheet-close, .dialog-close { appearance: none; -webkit-appearance: none; padding: var(--space-1); color: var(--color-text-muted); background: none; border: none; cursor: pointer; text-decoration: none; transition: color var(--duration-ui) var(--ease-ui); }
 .btn-icon:hover, .sheet-close:hover, .dialog-close:hover { color: var(--color-text); }
 
-/* Tag variants ─ quiet is a grey pill (a link to a search, like Uses or Analog). rec is the recommended yellow pill. */
-.tag-quiet, .tag-rec { font-weight: var(--weight-normal); }
+/* Tag variant ─ quiet is a grey pill (a link to a search, like Uses or Analog). */
+.tag-quiet { font-weight: var(--weight-normal); }
 .tag-quiet { color: var(--color-text-muted); background: var(--color-surface); text-decoration: none; transition: color var(--duration-ui) var(--ease-ui), background var(--duration-ui) var(--ease-ui); }
 a.tag-quiet:hover { color: var(--color-accent); background: var(--color-accent-soft); }
-.tag-rec { color: var(--color-text-muted); background: color-mix(in srgb, var(--color-recommend) 12%, transparent); text-decoration: none; }
-a.tag-rec:hover { background: color-mix(in srgb, var(--color-recommend) 20%, transparent); }
 
 /* Round icon button ─ a bare icon in a circle that fills in on hover: the bar's icons. */
 .btn-icon-round, .sf-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control); border-radius: var(--r-round); }

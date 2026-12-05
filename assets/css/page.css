@@ -80,7 +80,7 @@
 
    Token           what it sets                      page (the base)
    --t-size        the text                          lg 17
-   --t-color       the text's colour                 text
+   --t-color       the text's colour                 text, a step softer (85%)
    --t-h1          H1 and H2                         xl 24 (H3 is 17 and H4 15 everywhere, so they are plain sizes)
    --t-gap         paragraph to paragraph, lists     24
    --t-item        list item to list item            8
@@ -96,7 +96,7 @@
   --t-head: var(--space-12);   --t-head-after: var(--space-4);
   --t-sub: var(--space-8);     --t-sub-after: var(--space-2);
   --t-object: var(--space-8);  --t-break: var(--space-12);
-  --t-color: var(--color-text);
+  --t-color: color-mix(in srgb, var(--color-text) 85%, var(--color-bg));   /* long text a step softer than the headings, so a page reads easy */
 }
 .sp-text > :first-child { margin-top: 0; }
 .sp-text p { margin: 0 0 var(--t-gap); }
@@ -148,6 +148,7 @@
 .sc-note a,
 .al-from a,
 .bm-note a,
+.ds-beliefs a,
 .wikilink {
   color: var(--color-accent);
   text-decoration-line: underline;
@@ -163,6 +164,7 @@
 .sc-note a:hover,
 .al-from a:hover,
 .bm-note a:hover,
+.ds-beliefs a:hover,
 .wikilink:hover { text-decoration-color: var(--color-accent); transition-duration: var(--duration-ui); }
 
 /* Wiki-links */

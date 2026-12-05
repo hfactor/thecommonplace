@@ -258,6 +258,7 @@ OBJ_LABELS = {
     '--color-cover': 'a dark cover',
     '--color-card-stock': 'post card paper', '--color-card-stock-ink': 'post card ink', '--color-card-stock-line': 'post card rules and boxes',
     '--color-stamp': 'the postmark',
+    '--color-ribbon': 'the ribbon on a recommended book or poster, and the book sheet\'s Recommended pill',
     '--color-dot-red': 'a window dot', '--color-dot-yellow': 'a window dot', '--color-dot-green': 'a window dot',
 }
 CONTEXTS = [
@@ -265,7 +266,8 @@ CONTEXTS = [
     ('book', 'Book', "A book's own 3D: the leaves of paper under the cover and the cast shadow.", lambda n: n.startswith('--book-')),
     ('floppy', 'Floppy disk', 'One fixed palette in both themes, because a floppy is a physical object. The darker and lighter shades are mixed from it.', lambda n: 'floppy' in n),
     ('postcard', 'Post card', 'Card stock and ink, the same in both themes, and the postmark.', lambda n: n.startswith(('--color-card', '--color-stamp', '--pc-', '--seal'))),
-    ('window', 'Bookmark window', 'The three dots of a browser window.', lambda n: n.startswith('--color-dot')),
+    ('window', 'Bookmark window', 'A macOS window in its own neutral greys, light or dark with the theme, and its three dots. Never the site\'s palette.', lambda n: n.startswith(('--color-dot', '--color-window'))),
+    ('ribbon', 'Recommended ribbon', 'The yellow of the ribbon on a recommended book or poster. It belongs to the things that carry it, not to the site.', lambda n: n == '--color-ribbon'),
 ]
 
 
@@ -315,7 +317,6 @@ DOES = {
     'text-short': 'A line or two of text: base size, muted.',
     'text-small': 'A small note: 14px, muted.',
     'tag-quiet': 'A grey pill, for a link to a search like Uses or Analog.',
-    'tag-rec': 'The recommended yellow pill.',
     'btn-icon-round': 'A bare icon in a 32px circle: the bar icons and the search actions share it.',
     'btn-icon': 'A bare icon or cross that acts as a button: no box, muted, darker when pointed at.',
     'honeypot': 'A hidden field that only bots fill in. People never see it.',
@@ -378,7 +379,6 @@ SAMPLES = {
     'icon-toggle': ('raw', '<span class="icon-toggle"><svg class="icon icon-plus" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg><svg class="icon icon-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span> <span class="none">closed shows +</span> <button type="button" aria-expanded="true" style="all:unset"><span class="icon-toggle"><svg class="icon icon-plus" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg><svg class="icon icon-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span></button> <span class="none">open shows −</span>', ''),
     'icon-minus': ('raw', '<span class="none">the open half of .icon-toggle</span>', ''),
     'tag-quiet': ('raw', '<span class="tag tag-pill tag-quiet">Analog</span>', ''),
-    'tag-rec': ('raw', '<span class="tag tag-pill tag-rec">✦ Recommended</span>', ''),
     'btn-icon-round': ('raw', '<button type="button" class="btn-icon-round btn-icon" aria-label="Theme"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="6"/><path d="M7,1 A6,6 0 0,1 7,13 Z" fill="currentColor" stroke="none"/></svg></button>', ''),
     'btn-icon': ('raw', '<button type="button" class="btn-icon" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg></button>', ''),
     'tag': ('span', 'Reading', 'tag'), 'tag-pill': ('span', 'Portfolio', 'tag tag-pill'), 'tag-dot': ('span', 'New', 'tag tag-pill tag-dot'),
@@ -466,7 +466,7 @@ def component_section():
     if missing:
         print('NO SAMPLE for', missing, '— add to SAMPLES', file=sys.stderr)
     return {'id': 'components', 'title': 'Components', 'kind': 'component',
-            'note': 'Every class in components.css. Buttons: primary and secondary are filled, ghost is outlined, and filled buttons soften on hover. One .input for every field. A tag is a plain label and a pill is its tinted form. A mark is a count or the recommended star.',
+            'note': 'Every class in components.css. Buttons: primary and secondary are filled, ghost is outlined, and filled buttons soften on hover. One .input for every field. A tag is a plain label and a pill is its tinted form. A mark is a count.',
             'rows': rows}, unused, missing
 
 

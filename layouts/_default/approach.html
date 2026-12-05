@@ -133,9 +133,9 @@
       <p>One 4px grid keeps everything in step. Pages feel calm without anyone noticing why.</p>
 
       <h3>Colours</h3>
-      <p>Named for what they do, not how they look. One colour means you can press it, another means I recommend it, and light and dark say the same thing.</p>
+      <p>Named for what they do, not how they look. One colour means you can press it, and light and dark say the same thing.</p>
     </div>
-    <div class="ds-themes">{{ $items := slice (slice "Background" "color-bg") (slice "Surface" "color-surface") (slice "Text" "color-text") (slice "Muted text" "color-text-muted") (slice "Border" "color-border") (slice "Accent" "color-accent") (slice "Accent soft" "color-accent-soft") (slice "Recommend" "color-recommend") (slice "Overlay" "color-overlay") }}{{ range slice (slice "chalk" "Light") (slice "ink" "Dark") }}<div class="ds-theme" data-theme="{{ index . 0 }}"><span class="ds-theme-name">{{ index . 1 }}</span><ul>{{ range $items }}<li><i class="ds-chip" data-tok="{{ index . 1 }}"></i>{{ index . 0 }}</li>{{ end }}</ul></div>{{ end }}</div>
+    <div class="ds-themes">{{ $items := slice (slice "Background" "color-bg") (slice "Surface" "color-surface") (slice "Text" "color-text") (slice "Muted text" "color-text-muted") (slice "Border" "color-border") (slice "Accent" "color-accent") (slice "Accent soft" "color-accent-soft") (slice "Overlay" "color-overlay") }}{{ range slice (slice "chalk" "Light") (slice "ink" "Dark") }}<div class="ds-theme" data-theme="{{ index . 0 }}"><span class="ds-theme-name">{{ index . 1 }}</span><ul>{{ range $items }}<li><i class="ds-chip" data-tok="{{ index . 1 }}"></i>{{ index . 0 }}</li>{{ end }}</ul></div>{{ end }}</div>
 
     <div class="sp-text ds-doc-text">
       <h3>Corners, lines and shadows</h3>
@@ -160,8 +160,8 @@
       <button class="ds-tab" type="button" role="tab" aria-selected="false" data-tab="long">Page</button>
     </div>
     <div class="ds-screen ds-screen--list" data-panel="short"><div class="ds-behind cv-items" id="dsBehind"></div><div class="ds-dim"></div><div class="ds-float" id="dsModal"></div></div>
-    {{- with index (where site.RegularPages "Section" "essays") 0 }}
-    <div class="ds-screen ds-screen--page" data-panel="long" hidden><div class="page-modal"><div class="sp-header"><a class="back-link meta" href="{{ .RelPermalink }}">&larr; All Essays</a><h1 class="page-title title title--page">{{ .Title }}</h1><div class="sp-meta-row meta"><span class="sp-meta-left"><span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span></span></div></div><div class="sc-photos sp-text">{{ range first 3 (findRE `(?s)<p>.*?</p>` (partial "essay-body.html" .)) }}{{ . | safeHTML }}{{ end }}</div></div></div>
+    {{- with index (where site.RegularPages "Section" "articles") 0 }}
+    <div class="ds-screen ds-screen--page" data-panel="long" hidden><div class="page-modal"><div class="sp-header"><a class="back-link meta" href="{{ .RelPermalink }}">&larr; All Articles</a><h1 class="page-title title title--page">{{ .Title }}</h1><div class="sp-meta-row meta"><span class="sp-meta-left"><span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span></span></div></div><div class="sc-photos sp-text">{{ range first 3 (findRE `(?s)<p>.*?</p>` (partial "essay-body.html" .)) }}{{ . | safeHTML }}{{ end }}</div></div></div>
     {{- end }}
   </section>
 
@@ -172,7 +172,8 @@
     </div>
     <div class="ds-bento cv-items" id="dsCards"></div>
     <div class="sp-text ds-doc-text">
-      <p>Here, a book has a spine, a project is a floppy disk because I mostly build tech, a trip is a stack of photos, a bookmark is a browser window, a film is a poster on a wall and a coffee is the label on its bag. Things that are alike can share a look. A note and an essay are both paper.</p>
+      <p>Here, a book has a spine, a project is a floppy disk because I mostly build tech, a trip is a stack of photos, a bookmark is a browser window, a film is a poster on a wall and a coffee is the label on its bag. Things that are alike can share a look. A note and an article are both paper.</p>
+      <p>The foundation looks after everything around the things, like the page, the text, the buttons and fields, and the bar. It doesn't design the things. A thing's look comes from what it is, and only what is truly shared, like its text, comes from the foundation. Its colours, its marks and its features are its own. A book I recommend carries a ribbon, the way a real one keeps a ribbon between its pages. That doesn't make recommending a rule for everything. The next kind of thing may mark something else, in its own way.</p>
       <p>Yours will be different. Travel could be a boarding pass, recipes an index card, music a record sleeve.</p>
     </div>
   </section>
@@ -184,7 +185,7 @@
       <li>A link inside the site looks like a link. A link that leaves carries a small arrow.</li>
       <li>A link to another note shows a preview before you go.</li>
       <li>One set of icons, drawn the same way. A toggle is a plus and a minus.</li>
-      <li>What I recommend gets a ribbon, and anything new a small tag.</li>
+      <li>Anything new gets a small tag in the index.</li>
       <li>A list doesn't exist until it has its first entry.</li>
       <li>Every page works in light and dark, and reads the same in both.</li>
     </ul>
@@ -209,9 +210,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const seen = new Set(), picks = [];
   all.forEach(e => { if (!seen.has(e.type) && e.type !== 'pages' && e.type !== 'views') { seen.add(e.type); picks.push(e); } });
   const WIDE = ['coffee'];   // things that lie on their side take two columns
-  const ORDER = ['reading', 'notes', 'projects', 'uses', 'scenes', 'essays', 'bookmarks', 'cinema', 'coffee'];   // tall pieces first, so the grid packs
+  const ORDER = ['reading', 'notes', 'projects', 'uses', 'scenes', 'articles', 'bookmarks', 'cinema', 'coffee'];   // tall pieces first, so the grid packs
   const laid = [...picks].sort((a, b) => (ORDER.indexOf(a.type) + 1 || 99) - (ORDER.indexOf(b.type) + 1 || 99));
-  const TALL = ['reading', 'scenes', 'notes', 'essays', 'cinema'];     // things that stand up take two rows
+  const TALL = ['reading', 'scenes', 'notes', 'articles', 'cinema'];     // things that stand up take two rows
   document.getElementById('dsCards').innerHTML = laid.map((e, i) => `<div class="ds-cell${WIDE.includes(e.type) ? ' ds-cell--wide' : ''}${TALL.includes(e.type) ? ' ds-cell--tall' : ''}">${cardHTML(e, i)}</div>`).join('');
   document.querySelectorAll('#dsCards [onclick]').forEach(el => el.removeAttribute('onclick'));
   requestAnimationFrame(() => {

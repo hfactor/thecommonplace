@@ -3,7 +3,7 @@
   "id": "components",
   "title": "Components",
   "kind": "component",
-  "note": "Every class in components.css. Buttons: primary and secondary are filled, ghost is outlined, and filled buttons soften on hover. One .input for every field. A tag is a plain label and a pill is its tinted form. A mark is a count or the recommended star.",
+  "note": "Every class in components.css. Buttons: primary and secondary are filled, ghost is outlined, and filled buttons soften on hover. One .input for every field. A tag is a plain label and a pill is its tinted form. A mark is a count.",
   "rows": [
    {
     "name": ".btn",
@@ -18,7 +18,7 @@
     "note": "",
     "does": "The one main action of a dialog or a form. Large and filled.",
     "sample": "<button type=\"button\" class=\"btn btn-primary\">Button</button>",
-    "defined": "padding: <b>var(--space-2) var(--space-4)</b><br>color: <b>var(--color-bg)</b><br>background: <b>var(--color-text)</b>",
+    "defined": "padding: <b>var(--space-2) var(--space-4)</b><br>color: <b>var(--color-fill-ink)</b><br>background: <b>var(--color-fill)</b>",
     "used": "Also styles <code>.btn-secondary</code>, <code>.btn-secondary:hover:not(:disabled)</code>"
    },
    {
@@ -155,15 +155,7 @@
     "does": "A grey pill, for a link to a search like Uses or Analog.",
     "sample": "<span class=\"tag tag-pill tag-quiet\">Analog</span>",
     "defined": "font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>var(--color-surface)</b>",
-    "used": "Also styles <code>.tag-rec</code>"
-   },
-   {
-    "name": ".tag-rec",
-    "note": "",
-    "does": "The recommended yellow pill.",
-    "sample": "<span class=\"tag tag-pill tag-rec\">✦ Recommended</span>",
-    "defined": "font-weight: <b>var(--weight-normal)</b><br>color: <b>var(--color-text-muted)</b><br>background: <b>color-mix(in srgb, var(--color-recommend) 12%, transparent)</b>",
-    "used": "Sheets, sheet-entry.html"
+    "used": "approach.html, sheet-entry.html"
    },
    {
     "name": ".btn-icon-round",
@@ -708,8 +700,8 @@
     "note": "",
     "sample": "<span style=\"font-weight:var(--weight-normal)\">The quick brown fox</span>",
     "defined": "<code>400</code>",
-    "used": "<b>9</b> <code>.people-tip</code>, <code>.al-from strong</code>, <code>.anchor</code>, <code>.btn-link</code>, <code>.tag-quiet</code>, <code>.dialog-optional</code>, <code>.wikilink-dead::after</code> <span class=\"none\">+2 more</span> ",
-    "count": 9,
+    "used": "<b>10</b> <code>.people-tip</code>, <code>.al-from strong</code>, <code>.anchor</code>, <code>.btn-link</code>, <code>.tag-quiet</code>, <code>.dialog-optional</code>, <code>.wikilink-dead::after</code> <span class=\"none\">+3 more</span> ",
+    "count": 10,
     "short": "400"
    },
    {
@@ -1311,7 +1303,7 @@
     "note": "A notebook cover (Essays) or a note, upright",
     "sample": "",
     "defined": "all <code>150px</code><br>all <code>120px</code>",
-    "used": "<b>2</b> <code>.cv-items .card:is([data-type=&quot;essays&quot;]</code> <span class=\"none\">in approach.html</span>",
+    "used": "<b>2</b> <code>.cv-items .card:is([data-type=&quot;articles&quot;]</code> <span class=\"none\">in approach.html</span>",
     "count": 2,
     "short": "150px"
    },
@@ -1388,6 +1380,42 @@
   "note": "In tokens.css, two themes. Every page uses these and nothing else. Every colour token is named --color-{what it is used as}.",
   "rows": [
    {
+    "name": "--color-surface",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-surface)\"></i>",
+    "defined": "all <code>var(--color-window-bar)</code><br>light <code>#e5f0e8</code><br>dark <code>#1b221f</code>",
+    "used": "<b>27</b> <code>.colo-card:hover</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code> <span class=\"none\">+19 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 27,
+    "short": ""
+   },
+   {
+    "name": "--color-border",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
+    "defined": "all <code>var(--color-window-line)</code><br>light <code>#d3e4d8</code><br>dark <code>#27302c</code>",
+    "used": "<b>32</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+24 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 32,
+    "short": ""
+   },
+   {
+    "name": "--color-text",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
+    "defined": "all <code>var(--color-window-ink)</code><br>light <code>#122019</code><br>dark <code>#e6ebe7</code>",
+    "used": "<b>50</b> <code>[data-tooltip]::after</code>, <code>.colo-name</code>, <code>.people-tip</code>, <code>a.al-title:hover</code>, <code>.al-from strong</code>, <code>.al-state::after</code>, <code>.al-state--collected</code> <span class=\"none\">+42 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 50,
+    "short": ""
+   },
+   {
+    "name": "--color-text-muted",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
+    "defined": "all <code>var(--color-window-ink-muted)</code><br>light <code>#4b6155</code><br>dark <code>#9ea8a2</code>",
+    "used": "<b>43</b> <code>.people-avatar-init</code>, <code>.al-type</code>, <code>.al-state--suggested</code>, <code>.al-toggle-ico</code>, <code>.bm-url</code>, <code>.bm-ext</code>, <code>.anchor</code> <span class=\"none\">+35 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 43,
+    "short": ""
+   },
+   {
     "name": "--color-overlay",
     "note": "behind dialogs",
     "sample": "<i class=\"sw\" style=\"background:var(--color-overlay)\"></i>",
@@ -1415,75 +1443,66 @@
     "short": ""
    },
    {
-    "name": "--color-recommend",
-    "note": "recommended: one yellow in both themes",
-    "sample": "<i class=\"sw\" style=\"background:var(--color-recommend)\"></i>",
-    "defined": "<code>#f0b429</code>",
-    "used": "<b>3</b> <code>.card-rec</code>, <code>.tag-rec</code>, <code>a.tag-rec:hover</code> ",
-    "count": 3,
-    "short": ""
-   },
-   {
     "name": "--color-bg",
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-bg)\"></i>",
-    "defined": "light <code>#ffffff</code><br>dark <code>#0f0f0f</code>",
-    "used": "<b>28</b> <code>[data-tooltip]::after</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.people-tip</code>, <code>.al-state::after</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+19 more</span> <span class=\"none\">in icons.json, approach.html</span>",
-    "count": 28,
-    "short": ""
-   },
-   {
-    "name": "--color-surface",
-    "note": "",
-    "sample": "<i class=\"sw\" style=\"background:var(--color-surface)\"></i>",
-    "defined": "light <code>#f5f5f5</code><br>dark <code>#1f1f1f</code>",
-    "used": "<b>29</b> <code>.colo-card:hover</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.card-cover-img</code>, <code>.card-cover-blank</code> <span class=\"none\">+21 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 29,
-    "short": ""
-   },
-   {
-    "name": "--color-text",
-    "note": "",
-    "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
-    "defined": "light <code>#111111</code><br>dark <code>#ededed</code>",
-    "used": "<b>54</b> <code>[data-tooltip]::after</code>, <code>.colo-name</code>, <code>.people-tip</code>, <code>a.al-title:hover</code>, <code>.al-from strong</code>, <code>.al-state::after</code>, <code>.al-state--collected</code> <span class=\"none\">+46 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 54,
-    "short": ""
-   },
-   {
-    "name": "--color-text-muted",
-    "note": "",
-    "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
-    "defined": "light <code>#555555</code><br>dark <code>#aaaaaa</code>",
-    "used": "<b>44</b> <code>.people-avatar-init</code>, <code>.al-type</code>, <code>.al-state--suggested</code>, <code>.al-toggle-ico</code>, <code>.bm-url</code>, <code>.bm-ext</code>, <code>.anchor</code> <span class=\"none\">+36 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 44,
-    "short": ""
-   },
-   {
-    "name": "--color-border",
-    "note": "",
-    "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
-    "defined": "light <code>#e8e8e8</code><br>dark <code>#282828</code>",
-    "used": "<b>33</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+25 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 33,
+    "defined": "light <code>#f2f8f3</code><br>dark <code>#111614</code>",
+    "used": "<b>26</b> <code>[data-tooltip]::after</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.people-tip</code>, <code>.al-state::after</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+17 more</span> <span class=\"none\">in icons.json, approach.html</span>",
+    "count": 26,
     "short": ""
    },
    {
     "name": "--color-accent",
-    "note": "",
+    "note": "a clear leaf green, not bright: links and the one colour of the interface",
     "sample": "<i class=\"sw\" style=\"background:var(--color-accent)\"></i>",
-    "defined": "light <code>#113e9f</code><br>dark <code>#5b8fff</code>",
-    "used": "<b>19</b> <code>.al-state:focus-visible</code>, <code>.al-state--completed</code>, <code>.al-toggle:focus-visible</code>, <code>.err404-tile.is-drop-target</code>, <code>.err404-link-badge</code>, <code>.input:focus</code>, <code>.tag-pill</code> <span class=\"none\">+12 more</span> ",
-    "count": 19,
+    "defined": "light <code>#15784a</code><br>dark <code>#72b892</code>",
+    "used": "<b>20</b> <code>.al-state:focus-visible</code>, <code>.al-state--completed</code>, <code>.al-toggle:focus-visible</code>, <code>.err404-tile.is-drop-target</code>, <code>.err404-link-badge</code>, <code>.input:focus</code>, <code>.tag-pill</code> <span class=\"none\">+13 more</span> ",
+    "count": 20,
     "short": ""
    },
    {
     "name": "--color-accent-soft",
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-accent-soft)\"></i>",
-    "defined": "light <code>rgba(91, 143, 255, 0.15)</code><br>dark <code>rgba(91, 143, 255, 0.30)</code>",
-    "used": "<b>3</b> <code>.tag-pill</code>, <code>a.tag-quiet:hover</code>, <code>body::after</code> ",
+    "defined": "light <code>rgba(21, 120, 74, 0.12)</code><br>dark <code>rgba(114, 184, 146, 0.22)</code>",
+    "used": "<b>2</b> <code>.tag-pill</code>, <code>a.tag-quiet:hover</code> ",
+    "count": 2,
+    "short": ""
+   },
+   {
+    "name": "--color-selected",
+    "note": "a raised surface, not a light block",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-selected)\"></i>",
+    "defined": "light <code>var(--color-text)</code><br>dark <code>color-mix(in srgb, var(--color-text) 14%, var(--color-surface))</code>",
+    "used": "<b>3</b> <code>.pt-nav-link--active</code>, <code>.sf-link--active</code>, <code>.sf-link--active:hover</code> ",
     "count": 3,
+    "short": ""
+   },
+   {
+    "name": "--color-selected-ink",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-selected-ink)\"></i>",
+    "defined": "light <code>var(--color-bg)</code><br>dark <code>var(--color-text)</code>",
+    "used": "<b>3</b> <code>.pt-nav-link--active</code>, <code>.pt-nav-link--active:hover</code>, <code>.sf-link--active</code> ",
+    "count": 3,
+    "short": ""
+   },
+   {
+    "name": "--color-fill",
+    "note": "a dimmed light",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-fill)\"></i>",
+    "defined": "light <code>var(--color-text)</code><br>dark <code>color-mix(in srgb, var(--color-text) 78%, var(--color-bg))</code>",
+    "used": "<b>3</b> <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.ix .l-row:hover</code> ",
+    "count": 3,
+    "short": ""
+   },
+   {
+    "name": "--color-fill-ink",
+    "note": "",
+    "sample": "<i class=\"sw\" style=\"background:var(--color-fill-ink)\"></i>",
+    "defined": "light <code>var(--color-bg)</code><br>dark <code>var(--color-bg)</code>",
+    "used": "<b>2</b> <code>.btn-primary</code>, <code>.ix .l-row:hover .l-title</code> ",
+    "count": 2,
     "short": ""
    }
   ]
@@ -1747,7 +1766,7 @@
     "id": "local-window",
     "title": "Bookmark window",
     "kind": "token",
-    "note": "The three dots of a browser window.",
+    "note": "A macOS window in its own neutral greys, light or dark with the theme, and its three dots. Never the site's palette.",
     "rows": [
      {
       "name": "--color-dot-red",
@@ -1769,6 +1788,56 @@
       "sample": "<i class=\"sw\" style=\"background:var(--color-dot-green)\"></i>",
       "defined": "<code>#28c840</code>",
       "used": "<b>1</b> <code>.bm-dots span:nth-child(3)</code> "
+     },
+     {
+      "name": "--color-window",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-window)\"></i>",
+      "defined": "light <code>#ffffff</code><br>dark <code>#1e1e1e</code>",
+      "used": "<b>2</b> <code>.bm-card</code>, <code>.bm-url</code> "
+     },
+     {
+      "name": "--color-window-bar",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-window-bar)\"></i>",
+      "defined": "light <code>#f2f2f2</code><br>dark <code>#2b2b2b</code>",
+      "used": "<b>2</b> <code>.bm-card</code>, <code>.modal-bm-bar</code> "
+     },
+     {
+      "name": "--color-window-line",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-window-line)\"></i>",
+      "defined": "light <code>#dcdcdc</code><br>dark <code>#3a3a3a</code>",
+      "used": "<b>2</b> <code>.bm-card</code>, <code>.modal-bm-bar</code> "
+     },
+     {
+      "name": "--color-window-ink",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-window-ink)\"></i>",
+      "defined": "light <code>#1d1d1f</code><br>dark <code>#f5f5f7</code>",
+      "used": "<b>1</b> <code>.bm-card</code> "
+     },
+     {
+      "name": "--color-window-ink-muted",
+      "note": "objects.css",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-window-ink-muted)\"></i>",
+      "defined": "light <code>#6e6e73</code><br>dark <code>#a1a1a6</code>",
+      "used": "<b>2</b> <code>.bm-card</code>, <code>.modal-bm-url</code> "
+     }
+    ]
+   },
+   {
+    "id": "local-ribbon",
+    "title": "Recommended ribbon",
+    "kind": "token",
+    "note": "The yellow of the ribbon on a recommended book or poster. It belongs to the things that carry it, not to the site.",
+    "rows": [
+     {
+      "name": "--color-ribbon",
+      "note": "the ribbon on a recommended book or poster, and the book sheet&#x27;s Recommended pill",
+      "sample": "<i class=\"sw\" style=\"background:var(--color-ribbon)\"></i>",
+      "defined": "<code>#f0b429</code>",
+      "used": "<b>3</b> <code>.card-rec</code>, <code>.tag-rec</code>, <code>a.tag-rec:hover</code> "
      }
     ]
    },
@@ -1838,7 +1907,7 @@
       "name": "--t-color",
       "note": "layout.css, page.css, type.css",
       "sample": "",
-      "defined": "all <code>var(--color-text-muted)</code><br>all <code>var(--color-text)</code><br>all <code>var(--color-text-muted)</code>",
+      "defined": "all <code>var(--color-text-muted)</code><br>all <code>color-mix(in srgb, var(--color-text) 85%, var(--color-bg))</code><br>all <code>var(--color-text-muted)</code>",
       "used": "<b>1</b> <code>.sp-text</code> "
      },
      {

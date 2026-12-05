@@ -84,8 +84,8 @@
 /* On hover a menu item takes the bar's own hover (.sf-link:hover): a soft round pill behind the word, in the text colour and bold */
 .pt-nav-link:hover { color: var(--color-text); background: var(--color-bg); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
 /* The page you are on: the bar's own active pill (.sf-link--active), the same inside a menu */
-.pt-nav-link--active { color: var(--color-bg); background: var(--color-text); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
-.pt-nav-link--active:hover { color: var(--color-bg); }
+.pt-nav-link--active { color: var(--color-selected-ink); background: var(--color-selected); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
+.pt-nav-link--active:hover { color: var(--color-selected-ink); }
 .pt-nav-link .mark { opacity: var(--opacity-muted); }
 
 /* Half-filled theme glyph flips in ink mode so it shows the current state. */
@@ -135,11 +135,11 @@
 }
 .sf-link:hover { background: var(--color-bg); }
 .sf-link--active {
-  color: var(--color-bg);
-  background: var(--color-text);
+  color: var(--color-selected-ink);
+  background: var(--color-selected);
   font-weight: var(--weight-semibold);
 }
-.sf-link--active:hover { background: var(--color-text); }
+.sf-link--active:hover { background: var(--color-selected); }
 .sf-link--active .pt-nav-caret { color: inherit; }
 .sf-short { display: none; }
 /* The Everything button keeps one width on every page: every name it can show sits in one cell, the hidden ones bold, so

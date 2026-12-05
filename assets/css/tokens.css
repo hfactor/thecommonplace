@@ -125,7 +125,6 @@
   --color-overlay:  rgba(0,0,0,0.30);   /* behind dialogs */
   --color-shade:        rgba(0,0,0,0.36);        /* a dark overlay for edges, spines and drop shadows. A softer one is mixed from it */
   --color-shade-light:  rgba(255,255,255,0.20);   /* a white overlay for a sheen or an edge */
-  --color-recommend: #f0b429;   /* recommended: one yellow in both themes */
 
 
 }
@@ -146,26 +145,38 @@
 /* ── Chalk — light ──────────────────────────────────── */
 [data-theme="chalk"] {
   --ghost-opacity: 0.06;   /* the watermark: month and category names in the Log, letters in the Index. Stronger in dark, where a pale word on a dark page vanishes */
-  --color-bg:            #ffffff;
-  --color-surface:       #f5f5f5;
-  --color-text:           #111111;
-  --color-text-muted:          #555555;
-  --color-border:        #e8e8e8;
-  --color-accent:        #113e9f;
-  --color-accent-soft: rgba(91, 143, 255, 0.15);
+  /* A light green, the day side of the dark theme's green-black */
+  --color-bg:            #f2f8f3;
+  --color-surface:       #e5f0e8;
+  --color-text:          #122019;
+  --color-text-muted:    #4b6155;
+  --color-border:        #d3e4d8;
+  --color-accent:        #15784a;   /* a clear leaf green, not bright: links and the one colour of the interface */
+  --color-accent-soft: rgba(21, 120, 74, 0.12);
+  /* The solid fills. Selected (the bar's and a menu's active item) and fill (a filled button, an Index row on hover):
+     in light both are the text colour; in dark they step down, so nothing on a dark page glares */
+  --color-selected:      var(--color-text);
+  --color-selected-ink:  var(--color-bg);
+  --color-fill:          var(--color-text);
+  --color-fill-ink:      var(--color-bg);
 
 }
 
 /* ── Ink — dark ─────────────────────────────────────── */
 [data-theme="ink"] {
   --ghost-opacity: 0.16;
-  --color-bg:            #0f0f0f;
-  --color-surface:       #1f1f1f;
-  --color-text:           #ededed;
-  --color-text-muted:          #aaaaaa;
-  --color-border:        #282828;
-  --color-accent:        #5b8fff;
-  --color-accent-soft: rgba(91, 143, 255, 0.30);
+  /* A dark green-black, easier at night than a plain one */
+  --color-bg:            #111614;
+  --color-surface:       #1b221f;
+  --color-text:          #e6ebe7;
+  --color-text-muted:    #9ea8a2;
+  --color-border:        #27302c;
+  --color-accent:        #72b892;   /* a soft sage, bright enough to read on the dark page and no brighter */
+  --color-accent-soft: rgba(114, 184, 146, 0.22);
+  --color-selected:      color-mix(in srgb, var(--color-text) 14%, var(--color-surface));   /* a raised surface, not a light block */
+  --color-selected-ink:  var(--color-text);
+  --color-fill:          color-mix(in srgb, var(--color-text) 78%, var(--color-bg));        /* a dimmed light */
+  --color-fill-ink:      var(--color-bg);
 
   --shadow-1: -3px 4px 10px rgba(0,0,0,.35);
   --shadow-2: -5px 8px 16px rgba(0,0,0,.5);

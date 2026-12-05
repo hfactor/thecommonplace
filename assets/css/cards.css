@@ -32,7 +32,7 @@
   pointer-events: none;
   filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--color-shade) 40%, transparent));
   overflow: visible;
-  color: var(--color-recommend);
+  color: var(--color-ribbon);
 }
 .card-rec-label { display: none; }
 
@@ -146,7 +146,11 @@
 
 /* ── Bookmark card ───────────────────────────────── */
 .card[data-type="bookmarks"] { width: 210px; }
-.bm-card { border-radius: var(--r); overflow: hidden; border: var(--line) solid var(--color-border); background: var(--color-surface); transition: border-color var(--duration-ui), box-shadow var(--duration-ui); }
+.bm-card {
+  /* The window keeps its own colours (objects.css): the shared tokens point at them inside it */
+  --color-surface: var(--color-window-bar); --color-border: var(--color-window-line);
+  --color-text: var(--color-window-ink); --color-text-muted: var(--color-window-ink-muted);
+  border-radius: var(--r); overflow: hidden; border: var(--line) solid var(--color-border); background: var(--color-window); transition: border-color var(--duration-ui), box-shadow var(--duration-ui); }
 .card:hover .bm-card,
 .card.kb-active .bm-card { border-color: var(--color-border); box-shadow: var(--shadow-2); }
 .bm-bar { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-bottom: var(--line) solid var(--color-border); background: var(--color-surface); }
@@ -155,7 +159,7 @@
 .bm-dots span:nth-child(1) { background: var(--color-dot-red); }
 .bm-dots span:nth-child(2) { background: var(--color-dot-yellow); }
 .bm-dots span:nth-child(3) { background: var(--color-dot-green); }
-.bm-url { flex: 1; font-size: var(--text-sm); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic; background: var(--color-surface); border-radius: var(--r-sm); padding: var(--space-half) var(--space-2); }
+.bm-url { flex: 1; font-size: var(--text-sm); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic; background: var(--color-window); border-radius: var(--r-sm); padding: var(--space-half) var(--space-2); }
 .bm-ext { flex-shrink: 0; width: var(--size-icon); height: var(--size-icon); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); text-decoration: none; transition: color var(--duration-ui); }
 .bm-ext:hover { color: var(--color-text); }
 .bm-body { padding: var(--space-4); }
@@ -282,7 +286,7 @@
 .note-card-title {
   text-align: center;
 }
-.cv-items .card:is([data-type="essays"], [data-type="notes"]) { width: var(--card-w-cover); margin-bottom: 0; flex-shrink: 0; text-decoration: none; }
+.cv-items .card:is([data-type="articles"], [data-type="notes"]) { width: var(--card-w-cover); margin-bottom: 0; flex-shrink: 0; text-decoration: none; }
 .card:hover .essay-card { box-shadow: var(--shadow-2); }
 
 @media (max-width: 639px) {
