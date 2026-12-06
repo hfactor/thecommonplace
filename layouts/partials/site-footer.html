@@ -19,7 +19,7 @@
 
 <nav class="site-footer" aria-label="Site">
   {{- with resources.Get "img/hiran-head.svg" }}
-  <a class="sf-avatar" href="{{ "" | relURL }}" aria-label="Home">{{ .Content | safeHTML }}</a>
+  <a class="sf-avatar" href="{{ "" | relURL }}" aria-label="Home">{{ replace .Content "path-1-outside-1_4402_4042" "head-mask-bar" | safeHTML }}</a>
   <span class="sf-divider" aria-hidden="true"></span>
   {{- end }}
   {{ partial "bar-menu.html" (dict "id" "sfSections" "label" $label "short" $short "aria" "Switch section" "items" $sections "active" $lit "arrow" true "grid" true "fixed" "Everything") }}

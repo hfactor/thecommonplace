@@ -125,7 +125,7 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 @media (min-width: 640px) {
   .content--home #cardView { height: calc(var(--cv-h) + var(--space-16) * 2); padding-block: var(--space-16); margin-block: calc(var(--space-16) * -1); }
 }
-.home-intro { flex: 0 0 50vw; display: flex; align-items: center; justify-content: center; padding: 0 var(--space-8); }
+.home-intro { flex: 0 0 50vw; display: flex; align-items: safe center; justify-content: center; padding: 0 var(--space-8); }
 .home-col { width: 100%; max-width: calc(var(--space-16) * 6); }
 /* Home keeps its own quieter text until its design is done (the last task): the text style at 15, muted */
 .home-col .sp-text { --t-size: var(--text-lg); --t-color: var(--color-text-muted); --t-gap: var(--space-4); letter-spacing: var(--tracking-text); }   /* a variant: tokens only */
@@ -135,9 +135,11 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 .home-avatar { position: relative; }
 .home-avatar svg { transition: opacity var(--duration-ui) var(--ease-ui); }
 .home-avatar-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-sm); opacity: 0; transform: scale(0.9); transform-origin: bottom left; transition: opacity var(--duration-ui) var(--ease-ui), transform var(--duration-ui) var(--ease-ui), border-radius var(--duration-ui) var(--ease-ui); pointer-events: none; }
-.home-avatar:hover { z-index: var(--z-page); }
-.home-avatar:hover svg { opacity: 0; }
-.home-avatar:hover .home-avatar-photo { opacity: 1; transform: scale(1.5); border-radius: var(--r); box-shadow: var(--shadow-3); }
+@media (hover: hover) {
+  .home-avatar:hover { z-index: var(--z-page); }
+  .home-avatar:hover svg { opacity: 0; }
+  .home-avatar:hover .home-avatar-photo { opacity: 1; transform: scale(1.5); border-radius: var(--r); box-shadow: var(--shadow-3); }
+}
 /* The arrow after the name: on hover or focus it hops a step forward, with a small overshoot, as if to say come along. Nothing
    around it moves; a phone just follows it */
 .home-more-wrap { white-space: nowrap; }   /* the last word and the arrow wrap as one, so the arrow never sits alone on a line */
@@ -201,14 +203,10 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   /* Home on a phone: the intro sits above the cards, and the page scrolls down */
   .content--home #cardView { flex-direction: column; }
   .home-intro { flex: none; justify-content: flex-start; padding: var(--space-12) var(--space-6) 0; }
-  .home-col { max-width: none; display: flex; flex-direction: column; }
-  /* The first screen holds the intro, the closing line and both buttons: the sign-up comes after them, so the buttons are
-     never under the bar. The head and the gaps are smaller to make the room */
+  .home-col { max-width: none; }
+  /* The same order as on a desktop (intro, sign-up, closing line, buttons). The head is smaller to make room */
   .home-intro { padding-top: var(--space-8); }
   .home-avatar { width: var(--space-12); height: var(--space-12); margin-bottom: var(--space-4); }
-  .home-outro { order: 2; margin-top: var(--space-4); }
-  .home-actions { order: 3; margin-top: var(--space-4); }
-  .home-subscribe { order: 4; margin-top: var(--space-8); }
   .cv-more { margin: var(--space-8) 0 0; transform: rotate(90deg); }   /* the cards run down the page, so it points down */
   .cv-more[data-tip]::after { content: none; }   /* the arrow is turned, so its tooltip is left out */
   .content--period #cvTrack { padding-top: var(--space-16); }   /* room for the name in the corner */
