@@ -202,7 +202,14 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   /* Home on a phone: the intro sits above the cards, and the page scrolls down */
   .content--home #cardView { flex-direction: column; }
   .home-intro { flex: none; justify-content: flex-start; padding: var(--space-12) var(--space-6) 0; }
-  .home-col { max-width: none; }
+  .home-col { max-width: none; display: flex; flex-direction: column; }
+  /* The first screen holds the intro, the closing line and both buttons: the sign-up comes after them, so the buttons are
+     never under the bar. The head and the gaps are smaller to make the room */
+  .home-intro { padding-top: var(--space-8); }
+  .home-avatar { width: var(--space-12); height: var(--space-12); margin-bottom: var(--space-4); }
+  .home-outro { order: 2; margin-top: var(--space-4); }
+  .home-actions { order: 3; margin-top: var(--space-4); }
+  .home-subscribe { order: 4; margin-top: var(--space-8); }
   .cv-more { margin: var(--space-8) 0 0; transform: rotate(90deg); }   /* the cards run down the page, so it points down */
   .cv-more::after { content: none; }
   .content--period #cvTrack { padding-top: var(--space-16); }   /* room for the name in the corner */

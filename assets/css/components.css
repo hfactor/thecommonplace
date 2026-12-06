@@ -21,10 +21,9 @@
 @media (hover: none) { .anchor { opacity: var(--opacity-faint); } }
 :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: var(--space-8); }
 
-/* Embed link: beside an embedded note's title, a very quiet way to the note itself */
-.embed-link { margin-left: var(--space-2); vertical-align: middle; color: var(--color-text-muted); opacity: 0; transition: opacity var(--duration-ui); }
-.embed-link:hover, .embed-link:focus-visible, h2:hover > .embed-link { opacity: var(--opacity-muted); }
-@media (hover: none) { .embed-link { opacity: var(--opacity-faint); } }
+/* Embed link: beside an embedded note's title, the one quiet way to the note itself (an internal arrow, always there, a little clearer when pointed at) */
+.embed-link { margin-left: var(--space-2); vertical-align: middle; color: var(--color-text-muted); text-decoration: none; opacity: var(--opacity-faint); transition: opacity var(--duration-ui); }
+.embed-link:hover, .embed-link:focus-visible { opacity: 1; }
 
 /* Link: plain small text that acts as a button, like Have a password? Muted, and darker when pointed at. */
 .btn-link { padding: 0; font-weight: var(--weight-normal); color: var(--color-text-muted); background: none; }
@@ -37,6 +36,7 @@
 textarea.input { resize: vertical; min-height: 88px; line-height: var(--lh-normal); }
 /* The search line: no box, set like a title. */
 .input-line { flex: 1; min-width: 0; padding: var(--space-2) 0 var(--space-3); border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; color: var(--color-text); -webkit-appearance: none; appearance: none; }
+.input-line:focus, .input-line:focus-visible { outline: none; }   /* no box: the line under it darkens instead (list.css) */
 .input-line::placeholder { color: var(--color-text-muted); opacity: var(--opacity-muted); }
 .input-line::-webkit-search-cancel-button { -webkit-appearance: none; }
 /* A trap for bots: out of sight and out of reach for a real visitor. Its name must mean nothing to a browser's autofill

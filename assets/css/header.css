@@ -86,7 +86,7 @@
 /* The page you are on: the bar's own active pill (.sf-link--active), the same inside a menu */
 .pt-nav-link--active { color: var(--color-selected-ink); background: var(--color-selected); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
 .pt-nav-link--active:hover { color: var(--color-selected-ink); }
-.pt-nav-link .mark { opacity: var(--opacity-muted); }
+.pt-nav-link--active .mark { color: inherit; }   /* the count on the pill reads in the pill's own ink */
 
 /* Half-filled theme glyph flips in ink mode so it shows the current state. */
 [data-theme="ink"] .pt-theme svg { transform: rotate(180deg); }
@@ -144,12 +144,14 @@
 .sf-short { display: none; }
 /* The Everything button keeps one width on every page: every name it can show sits in one cell, the hidden ones bold, so
    the widest sets the width and the bar never moves */
-.sf-label { display: grid; justify-items: start; flex: 1; margin-right: var(--space-2); }   /* the name on the left, the arrow at the right end */
+.sf-label { display: grid; justify-items: start; flex: 1; margin-right: var(--space-1); }   /* the name on the left, the arrow at the right end */
 .sf-label > * { grid-area: 1 / 1; }
 .sf-label-size { visibility: hidden; font-weight: var(--weight-semibold); }
 @media (max-width: 479px) {
-  /* On a phone the bar's words keep their size and sit a little closer: the logo, three words and the theme button fit */
-  .sf-link { padding: 0 var(--space-2); }
+  /* On a phone the bar is as wide as the screen allows and its parts spread across it, so the selected pill has room
+     around it (a narrow bar looked packed). The menu still opens from its left end */
+  .site-footer { left: var(--space-3); right: var(--space-3); transform: none; justify-content: space-between; }
+  .sf-link { padding: 0 var(--space-3); }
   .sf-full { display: none; }
   .sf-short { display: inline; }
 }

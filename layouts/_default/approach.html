@@ -210,9 +210,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const seen = new Set(), picks = [];
   all.forEach(e => { if (!seen.has(e.type) && e.type !== 'pages' && e.type !== 'views') { seen.add(e.type); picks.push(e); } });
   const WIDE = ['coffee'];   // things that lie on their side take two columns
-  const ORDER = ['reading', 'notes', 'projects', 'uses', 'scenes', 'articles', 'bookmarks', 'cinema', 'coffee'];   // tall pieces first, so the grid packs
+  const ORDER = ['reading', 'notes', 'projects', 'uses', 'scenes', 'articles', 'bookmarks', 'watching', 'coffee'];   // tall pieces first, so the grid packs
   const laid = [...picks].sort((a, b) => (ORDER.indexOf(a.type) + 1 || 99) - (ORDER.indexOf(b.type) + 1 || 99));
-  const TALL = ['reading', 'scenes', 'notes', 'articles', 'cinema'];     // things that stand up take two rows
+  const TALL = ['reading', 'scenes', 'notes', 'articles', 'watching'];     // things that stand up take two rows
   document.getElementById('dsCards').innerHTML = laid.map((e, i) => `<div class="ds-cell${WIDE.includes(e.type) ? ' ds-cell--wide' : ''}${TALL.includes(e.type) ? ' ds-cell--tall' : ''}">${cardHTML(e, i)}</div>`).join('');
   document.querySelectorAll('#dsCards [onclick]').forEach(el => el.removeAttribute('onclick'));
   requestAnimationFrame(() => {

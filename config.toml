@@ -2,6 +2,9 @@ baseURL = "https://hiran.in"
 locale = "en-us"
 title = "Hiran Venugopalan"
 enableRobotsTXT = false
+
+# A note shows when it was last updated: the date of the last commit that touched its file (the deploy fetches the whole history for this)
+enableGitInfo = true
 disableKinds = ["taxonomy", "term"]
 
 ignoreFiles = [
@@ -13,6 +16,9 @@ ignoreFiles = [
 ]
 
 # A note's `categories` and `order` are only labels now: the notebooks became Articles, built from notes by the `note` shortcode.
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date"]
+
 [taxonomies]
   category = "categories"
 
@@ -20,7 +26,7 @@ ignoreFiles = [
   notes     = "/note/:slug"
   articles  = "/:contentbasename"   # an article sits at the root, named after its file
   reading   = "/reading/:slug"
-  cinema    = "/cinema/:slug"
+  watching  = "/watching/:slug"
   coffee    = "/coffee/:slug"
   bookmarks = "/bookmarks/:slug"
 
@@ -43,7 +49,7 @@ ignoreFiles = [
     render = true
   [params.sections.reading]
     render = true
-  [params.sections.cinema]
+  [params.sections.watching]
     render = true
   [params.sections.coffee]
     render = true

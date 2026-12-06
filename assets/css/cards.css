@@ -19,7 +19,7 @@
   opacity: 0;
   transition: opacity var(--duration-ui);
 }
-.card:hover .card-cover .card-ext { opacity: 1; }
+@media (hover: hover) { .card:hover .card-cover .card-ext { opacity: 1; } }
 
 /* ── Recommended — SVG bookmark ribbon inside cover ── */
 .card-rec {
@@ -56,11 +56,15 @@
   transition: box-shadow var(--duration-ui), transform var(--duration-ui);
   transform-origin: left center;
 }
-.card:hover .card-cover,
+
 .card.kb-active .card-cover {
   transform: perspective(700px) rotateY(-7deg);
   box-shadow: var(--book-shadow-hover);
 }
+@media (hover: hover) { .card:hover .card-cover {
+  transform: perspective(700px) rotateY(-7deg);
+  box-shadow: var(--book-shadow-hover);
+} }
 /* Gloss sheen */
 .card-cover::after {
   content: "";
@@ -83,8 +87,9 @@
   transition: opacity var(--duration-ui);
   z-index: 0;
 }
-.card:hover .card-cover::before,
+
 .card.kb-active .card-cover::before { opacity: 1; }
+@media (hover: hover) { .card:hover .card-cover::before { opacity: 1; } }
 /* Image clips itself to the cover shape */
 .card-cover-img { width: 100%; object-fit: cover; display: block; background: var(--color-surface); border-radius: var(--r-xxs); overflow: hidden; }
 .card-cover-blank { width: 100%; aspect-ratio: 3/4; background: var(--color-surface); border-radius: var(--r-xxs); overflow: hidden; }
@@ -100,7 +105,7 @@
 }
 
 
-/* ── Poster card (Cinema) ────────────────────────
+/* ── Poster card (Watching) ────────────────────────
    A film poster pasted on a wall. It does not lift or turn when pointed at, because it is stuck: it lies flat and straight, with no frame, no shadow and no turn. What makes it look pasted is the paper itself following the wall:
    the wall-paste filter (wallPasteFilter() in main.js) bends the image a little and shades it with the same bumps. */
 .card-poster { position: relative; overflow: hidden; }
@@ -112,7 +117,7 @@
 .crease--light { stroke: color-mix(in srgb, var(--color-paper-white) 80%, transparent); }
 .card-poster-blank { display: block; width: 100%; aspect-ratio: 2/3; background: var(--color-surface); }
 .card-poster .card-ext { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 3; font-size: var(--text-xs); color: var(--color-bg); background: var(--color-overlay); border: var(--line) solid var(--color-shade-light); border-radius: var(--r-round); width: var(--size-badge); height: var(--size-badge); display: flex; align-items: center; justify-content: center; text-decoration: none; opacity: 0; transition: opacity var(--duration-ui); }
-.card:hover .card-poster .card-ext { opacity: 1; }
+@media (hover: hover) { .card:hover .card-poster .card-ext { opacity: 1; } }
 .card-poster .card-rec { z-index: 3; }
 
 /* ── Coffee label (Coffee) ───────────────────────
@@ -122,7 +127,8 @@
    then a printed rule and the brewing methods. The top right is kept clear for the site's Recommended ribbon, inside the label.
    It floats above the page: its shadow falls to the lower right, this object's own. Three colours (objects.css), one per roaster. */
 .card-label { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; align-content: start; row-gap: var(--space-1); width: 100%; aspect-ratio: 2 / 1; padding: var(--space-4) var(--space-6); color: var(--color-label-ink); background: var(--label-color, var(--color-label-1)); border-radius: var(--r-xxs); box-shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 30%, transparent), 8px 12px 22px color-mix(in srgb, var(--color-shade) 40%, transparent); transition: scale var(--duration-ui), box-shadow var(--duration-ui); }
-.card:hover .card-label, .card.kb-active .card-label { scale: 1.03; box-shadow: 3px 5px 4px color-mix(in srgb, var(--color-shade) 28%, transparent), 12px 18px 30px color-mix(in srgb, var(--color-shade) 40%, transparent); }
+ .card.kb-active .card-label { scale: 1.03; box-shadow: 3px 5px 4px color-mix(in srgb, var(--color-shade) 28%, transparent), 12px 18px 30px color-mix(in srgb, var(--color-shade) 40%, transparent); }
+@media (hover: hover) { .card:hover .card-label { scale: 1.03; box-shadow: 3px 5px 4px color-mix(in srgb, var(--color-shade) 28%, transparent), 12px 18px 30px color-mix(in srgb, var(--color-shade) 40%, transparent); } }
 /* The rule is printed ink, not a drawn line: lighter than the type, and broken here and there where the ink did not take */
 .card-label { --label-rule: color-mix(in srgb, var(--color-label-ink) 55%, transparent); }
 .cl-brand { padding-right: var(--space-10); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); line-height: var(--lh-normal); text-transform: uppercase; opacity: var(--opacity-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -141,7 +147,8 @@
 /* The label is a link out (the coffee's page or its roaster's site): on hover it darkens and an arrow sits in its middle */
 .cl-go { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: color-mix(in srgb, var(--color-shade) 45%, transparent); opacity: 0; transition: opacity var(--duration-ui); }
 .cl-go-mark { display: flex; align-items: center; justify-content: center; width: var(--size-control); height: var(--size-control); border-radius: var(--r-round); color: var(--color-text); background: var(--color-bg); box-shadow: var(--shadow-2); }
-.card:hover .cl-go, .card:focus-visible .cl-go { opacity: 1; }
+ .card:focus-visible .cl-go { opacity: 1; }
+@media (hover: hover) { .card:hover .cl-go { opacity: 1; } }
 .card[data-type="coffee"] { color: inherit; text-decoration: none; }
 
 /* ── Bookmark card ───────────────────────────────── */
@@ -151,8 +158,9 @@
   --color-surface: var(--color-window-bar); --color-border: var(--color-window-line);
   --color-text: var(--color-window-ink); --color-text-muted: var(--color-window-ink-muted);
   border-radius: var(--r); overflow: hidden; border: var(--line) solid var(--color-border); background: var(--color-window); transition: border-color var(--duration-ui), box-shadow var(--duration-ui); }
-.card:hover .bm-card,
+
 .card.kb-active .bm-card { border-color: var(--color-border); box-shadow: var(--shadow-2); }
+@media (hover: hover) { .card:hover .bm-card { border-color: var(--color-border); box-shadow: var(--shadow-2); } }
 .bm-bar { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-bottom: var(--line) solid var(--color-border); background: var(--color-surface); }
 .bm-dots { display: flex; gap: var(--space-1); flex-shrink: 0; }
 .bm-dots span { width: 8px; height: 8px; border-radius: var(--r-round); }
@@ -161,11 +169,11 @@
 .bm-dots span:nth-child(3) { background: var(--color-dot-green); }
 .bm-url { flex: 1; font-size: var(--text-sm); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic; background: var(--color-window); border-radius: var(--r-sm); padding: var(--space-half) var(--space-2); }
 .bm-ext { flex-shrink: 0; width: var(--size-icon); height: var(--size-icon); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); text-decoration: none; transition: color var(--duration-ui); }
-.bm-ext:hover { color: var(--color-text); }
+@media (hover: hover) { .bm-ext:hover { color: var(--color-text); } }
 .bm-body { padding: var(--space-4); }
 /* The titles printed on the card objects (the bookmark's page, the note's paper, the essay's cover) are the objects' own
    print, like the floppy's label and the coffee label: Sora 500 at 15, the object's ink */
-.bm-title, .note-card-title, .essay-card-title { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--lh-display); font-size: var(--text-base); color: var(--color-text); }
+.bm-title, .note-card-title, .essay-card-title, .sc-pile-title { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--lh-display); font-size: var(--text-base); color: var(--color-text); }
 .bm-title { margin-bottom: var(--space-2); }
 .bm-note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -186,12 +194,12 @@
 .gc-img-wrap { overflow: hidden; flex-shrink: 0; }
 .gc-img { width: 100%; height: 100%; display: block; object-fit: contain; mix-blend-mode: multiply; transition: transform var(--duration-ui) var(--ease-ui); }
 [data-theme="ink"] .gc-img { mix-blend-mode: screen; }
-.gc:hover .gc-img { transform: scale(1.05); }
+@media (hover: hover) { .gc:hover .gc-img { transform: scale(1.05); } }
 .gc-img-blank { width: 100%; height: 100%; background: var(--color-surface); border-radius: var(--r-sm); }
 
 /* Card sizes within cv-items */
 /* Books */
-.cv-items .card[data-type="reading"], .cv-items .card[data-type="cinema"] { width: var(--card-w-book); margin-bottom: 0; flex-shrink: 0; }
+.cv-items .card[data-type="reading"], .cv-items .card[data-type="watching"] { width: var(--card-w-book); margin-bottom: 0; flex-shrink: 0; }
 /* A label lies on its side, like the roasters' own: it is wider than a cover, and no text on it is under 12px */
 .cv-items .card[data-type="coffee"] { width: var(--card-w-label); margin-bottom: 0; flex-shrink: 0; }
 
@@ -236,7 +244,7 @@
 .sc-pile-img:nth-child(2) { z-index: 3; opacity: var(--opacity-muted); transform: translate(-50%, -50%) rotate(-6deg); }
 .sc-pile-img:nth-child(3) { z-index: 2; opacity: var(--opacity-muted); transform: translate(-50%, -50%) rotate(7deg); }
 .sc-pile-img:nth-child(4) { z-index: 1; opacity: var(--opacity-muted); transform: translate(-50%, -50%) rotate(-4deg); }
-.card[data-type="scenes"]:hover .sc-pile-img { opacity: 1; }
+@media (hover: hover) { .card[data-type="scenes"]:hover .sc-pile-img { opacity: 1; } }
 
 /* ── Essay card: a dark notebook cover, thread-bound along the spine, with the title centred ── */
 .essay-card {
@@ -268,7 +276,7 @@
 /* Published elsewhere: the place, small at the foot of the cover, and the arrow in its corner */
 .essay-card-where { position: absolute; left: 0; right: 0; bottom: var(--space-4); text-align: center; color: var(--color-paper-white); opacity: var(--opacity-muted); }
 .essay-card .card-ext { position: absolute; top: var(--space-2); right: var(--space-2); color: var(--color-paper-white); opacity: 0; transition: opacity var(--duration-ui); }
-.card:hover .essay-card .card-ext { opacity: 1; }
+@media (hover: hover) { .card:hover .essay-card .card-ext { opacity: 1; } }
 
 /* ── Note card: the same footprint as an essay cover (a page from the same book), paper-coloured ── */
 .note-card {
@@ -287,7 +295,7 @@
   text-align: center;
 }
 .cv-items .card:is([data-type="articles"], [data-type="notes"]) { width: var(--card-w-cover); margin-bottom: 0; flex-shrink: 0; text-decoration: none; }
-.card:hover .essay-card { box-shadow: var(--shadow-2); }
+@media (hover: hover) { .card:hover .essay-card { box-shadow: var(--shadow-2); } }
 
 @media (max-width: 639px) {
   /* Phones: the note is cut to two smaller lines (three on wider screens). The
@@ -440,8 +448,9 @@
    on the right (the same page colour as the modal book), the spine groove on the left, and a cast shadow to the
    lower left. Pointing at it straightens it a little and lifts it. */
 .cv-items .card[data-type="reading"] .card-cover { border-radius: var(--r-xxs); isolation: isolate; transform: perspective(700px) rotateY(-4deg); transform-origin: left center; box-shadow: var(--book-shadow); }
-.cv-items .card[data-type="reading"]:hover .card-cover,
+
 .cv-items .card[data-type="reading"].kb-active .card-cover { transform: perspective(700px) rotateY(-7deg); box-shadow: var(--book-shadow-hover); }
+@media (hover: hover) { .cv-items .card[data-type="reading"]:hover .card-cover { transform: perspective(700px) rotateY(-7deg); box-shadow: var(--book-shadow-hover); } }
 .cv-items .card[data-type="reading"] .card-cover-img,
 .cv-items .card[data-type="reading"] .card-cover-blank { border-radius: var(--r-xxs); }
 .cv-items .card[data-type="reading"] .card-spine { border-radius: var(--r-xxs) 0 0 var(--r-xxs); width: 16px; background: linear-gradient(to right, var(--color-shade) 0, color-mix(in srgb, var(--color-shade) 40%, transparent) 6px, var(--color-shade-light) 8px, color-mix(in srgb, var(--color-shade) 40%, transparent) 10px, transparent 16px); }
@@ -461,18 +470,19 @@
 [data-theme="ink"] .gc--uses .gc-img { mix-blend-mode: multiply; }
 
 /* Scenes: a loose stack of photos, each with its own soft shadow and no border; hovering fans the stack out a little.
-   No title: the photos are the card. */
+   The title sits under the stack, centred, in the same print as the other cards' titles. */
+.sc-pile-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: var(--space-2); text-align: center; }
 .cv-items .card[data-type="scenes"] .sc-pile-img { box-sizing: border-box; border: 0; border-radius: var(--r-xxs); opacity: 1; box-shadow: var(--shadow-1); transition: transform var(--duration-ui) var(--ease-ui), box-shadow var(--duration-ui) var(--ease-ui); }
-.cv-items .card[data-type="scenes"]:hover .sc-pile-img { box-shadow: var(--shadow-2); }
-.cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(1) { transform: translate(-50%, -50%) rotate(-1deg); }
-.cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(2) { transform: translate(-50%, -50%) translate(-16px, -5px) rotate(-10deg); }
-.cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(3) { transform: translate(-50%, -50%) translate(16px, 3px) rotate(10deg); }
-.cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(4) { transform: translate(-50%, -50%) translate(-6px, 12px) rotate(-6deg); }
+@media (hover: hover) { .cv-items .card[data-type="scenes"]:hover .sc-pile-img { box-shadow: var(--shadow-2); } }
+@media (hover: hover) { .cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(1) { transform: translate(-50%, -50%) rotate(-1deg); } }
+@media (hover: hover) { .cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(2) { transform: translate(-50%, -50%) translate(-16px, -5px) rotate(-10deg); } }
+@media (hover: hover) { .cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(3) { transform: translate(-50%, -50%) translate(16px, 3px) rotate(10deg); } }
+@media (hover: hover) { .cv-items .card[data-type="scenes"]:hover .sc-pile-img:nth-child(4) { transform: translate(-50%, -50%) translate(-6px, 12px) rotate(-6deg); } }
 
 /* Bookmarks: the same box for every bookmark. Title on top with tight lines, then a description of three lines at most. */
-.cv-items .card[data-type="bookmarks"] .bm-card,
-.cv-items .card[data-type="bookmarks"]:hover .bm-card { box-shadow: var(--shadow-1); border-color: transparent; }
-.cv-items .card[data-type="bookmarks"]:hover .bm-card { box-shadow: var(--shadow-2); }
+.cv-items .card[data-type="bookmarks"] .bm-card { box-shadow: var(--shadow-1); border-color: transparent; }
+@media (hover: hover) { .cv-items .card[data-type="bookmarks"]:hover .bm-card { box-shadow: var(--shadow-1); border-color: transparent; } }
+@media (hover: hover) { .cv-items .card[data-type="bookmarks"]:hover .bm-card { box-shadow: var(--shadow-2); } }
 .cv-items .card[data-type="bookmarks"] .bm-body { justify-content: center; padding: var(--space-3) var(--space-4); }
 .cv-items .card[data-type="bookmarks"] .bm-title { flex: 0 0 auto; line-height: var(--lh-display); margin-bottom: var(--space-1); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .cv-items .card[data-type="bookmarks"] .bm-note { flex: 0 0 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; -webkit-mask-image: none; mask-image: none; }

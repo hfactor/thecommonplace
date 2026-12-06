@@ -1,12 +1,21 @@
+{{- /* A picture in a page's text. A local one gets its size, so the page keeps the room for it while it loads (no jump), a quiet
+       placeholder under it, and a gentle fade in once it arrives (page.css). The first picture loads straight away, the rest as
+       you reach them. A Scene's picture is a figure with its caption. */ -}}
 {{- $dest := .Destination -}}
 {{- $page := .Page -}}
+{{- $size := "" -}}
+{{- if and (hasPrefix $dest "/") (not (hasPrefix $dest "//")) -}}
+  {{- $path := printf "static%s" $dest -}}
+  {{- if fileExists $path -}}{{- with try (images.Config $path) -}}{{- with .Value -}}{{- $size = printf ` width="%d" height="%d"` .Width .Height -}}{{- end -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $load := cond (eq .Ordinal 0) `fetchpriority="high"` `loading="lazy"` -}}
 {{- if eq $page.Section "scenes" -}}
   {{- $tags := split .Title " " -}}
   {{- $split := in $tags "split" -}}
   <figure class="sc-photo{{ if $split }} sc-photo--split{{ end }}">
-    <img src="{{ $dest | safeURL }}" alt="{{ .Text }}" loading="lazy">
+    <img src="{{ $dest | safeURL }}" alt="{{ .Text }}"{{ $size | safeHTMLAttr }} {{ $load | safeHTMLAttr }} decoding="async" onload="this.classList.add('is-loaded')">
     {{- with .Text -}}<figcaption class="meta"><span class="sc-photo-caption">{{ . }}</span></figcaption>{{- end -}}
   </figure>
 {{- else -}}
-  <img src="{{ $dest | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+  <img src="{{ $dest | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ $size | safeHTMLAttr }} {{ $load | safeHTMLAttr }} decoding="async" onload="this.classList.add('is-loaded')">
 {{- end -}}

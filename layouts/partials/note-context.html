@@ -1,0 +1,27 @@
+{{- /* The foot of a note: where it lives. "Part of" lists the articles that bring this note in (![[Note]]), the way an article
+       lists its notes the other way round; "Linked from" lists the notes that point here with a [[link]]. Either is left out
+       when empty. Takes the note page. */ -}}
+{{- $note := . -}}
+{{- $file := $note.File.ContentBaseName -}}
+{{- $embed := printf "![[%s]]" $file -}}
+{{- $link := printf "[[%s]]" $note.Title -}}
+{{- $parts := slice -}}
+{{- range where site.RegularPages "Section" "articles" -}}
+  {{- if strings.Contains .RawContent $embed }}{{ $parts = $parts | append . }}{{ end -}}
+{{- end -}}
+{{- $from := slice -}}
+{{- range where site.RegularPages "Section" "notes" -}}
+  {{- if and (ne .File.ContentBaseName $file) (strings.Contains .RawContent $link) (not (strings.Contains .RawContent (printf "!%s" $link))) }}{{ $from = $from | append . }}{{ end -}}
+{{- end -}}
+{{- if or $parts $from }}
+<div class="note-context sp-text">
+  {{- with $parts }}
+  <h5>Part of</h5>
+  <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{- end }}
+  {{- with $from }}
+  <h5>Linked from</h5>
+  <ul>{{ range sort . "Title" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{- end }}
+</div>
+{{- end -}}

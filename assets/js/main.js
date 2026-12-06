@@ -342,8 +342,8 @@ function cardObjects() { return CARD_OBJECTS || (CARD_OBJECTS = {
   // An essay written here opens its page; one published elsewhere links out, with the place on its cover
   essay:   e => e.permalink ? [paperHTML(e, 'essay-card', 'essay-card-title'), e.permalink]
                             : [`<div class="essay-card"><span class="essay-card-title">${e.title}</span>${e.where ? `<span class="essay-card-where label">${e.where}</span>` : ''}${cardOut()}</div>`, 'out'],
-  // A trip: up to four photos in a pile, the title only on hover
-  scenes:  e => [`<div class="sc-pile">${(e.images || []).slice(0, 4).map((src, k) => `<img class="sc-pile-img" src="${src}" alt="" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('sc-pile-img--tall')" ${k === 0 ? imgLoad() : 'loading="lazy" decoding="async"'}>`).join('')}</div>`, e.permalink],
+  // A trip: up to four photos in a pile, and its title under them
+  scenes:  e => [`<div class="sc-pile">${(e.images || []).slice(0, 4).map((src, k) => `<img class="sc-pile-img" src="${src}" alt="" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('sc-pile-img--tall')" ${k === 0 ? imgLoad() : 'loading="lazy" decoding="async"'}>`).join('')}</div><span class="sc-pile-title">${e.title}</span>`, e.permalink],
   // A tile: a product standing on the page (Uses) or a floppy disk (Projects)
   product: e => e.type === 'projects' ? [floppyHTML(e), e.permalink || e.href || ''] : e.type !== 'uses' ? null : [`<div class="gc gc--uses"><div class="gc-img-wrap">${e.image ? `<img class="gc-img" src="${e.image}" alt="${e.title}" onload="var r=this.naturalHeight/this.naturalWidth;if(r>1.2||r<.83)this.classList.add('gc-img--off')" ${imgLoad()}>` : '<div class="gc-img-blank"></div>'}</div></div>`, 'sheet'],
 }); }
@@ -655,7 +655,8 @@ function buildCardView() {
 // ── List view ─────────────────────────────────────────────
 
 // A row of the Index. The quiet word at its right is the type on Everything; the Notes index needs none.
-const ixWord = e => (typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type) ? '' : (e.meta || typeCfg(e.type).label || '');
+// It is left out where it would only repeat: on a type's own page, and when the filter has picked one type.
+const ixWord = e => ((typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type) || window.__ixType) ? '' : (e.meta || typeCfg(e.type).label || '');
 
 function listRowHTML(e) {
   S[e.uid] = e;
@@ -717,6 +718,8 @@ function indexParts(entries, mode) {
     return { rail: '', cols: names.map(n => section(groups[n].sort(byTitle), n, `ix-c-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, n, ' ix-sec--named')).join('') };
   }
 
+  // A short list is not filed under letters: a few lines under their own big letters look spread out. Fifteen or more are.
+  if (entries.length < 15) return { rail: '', cols: `<section class="ix-sec ix-sec--keep">${rowsOf(entries.slice().sort(byTitle))}</section>` };
   const sorted = entries.slice().sort((a, b) => {
     const la = indexLetter(indexTitle(a)), lb = indexLetter(indexTitle(b));
     return indexOrder(la, lb) || byTitle(a, b);
@@ -737,7 +740,8 @@ function indexParts(entries, mode) {
 
 function buildIndex(entries, mode) {
   const p = indexParts(entries, mode);
-  const rail = p.rail ? `<nav class="ix-rail" id="ixRail" aria-label="Jump to letter">${p.rail}</nav>` : '';
+  // Always there, so a search can fill it; empty, it is hidden and takes no room
+  const rail = `<nav class="ix-rail" id="ixRail" aria-label="Jump to letter">${p.rail}</nav>`;
   // On a type's own page the line says what it searches, with a way back to all of it
   const L = typeof window.__LISTING__ !== 'undefined' ? window.__LISTING__ : null;
   const scope = L && L.type ? typeCfg(L.type).label : '';
@@ -804,6 +808,7 @@ function wireIndexSearch(entries, mode) {
   menu?.querySelectorAll('.pt-nav-link').forEach(link => link.addEventListener('click', e => {
     e.preventDefault();
     type = link.dataset.type;
+    window.__ixType = type && type !== 'archive' ? type : '';
     menu.querySelectorAll('.pt-nav-link').forEach(l => l.classList.toggle('pt-nav-link--active', l === link));
     document.getElementById('ixFilterLabel').textContent = link.dataset.label;
     refile();

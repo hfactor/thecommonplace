@@ -21,6 +21,9 @@
         <div class="sp-meta-row meta">
           <span class="sp-meta-left">
             <span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span>
+            {{- if and (eq .Section "notes") (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+            <span class="sp-sep">·</span> <span class="sp-meta-updated">Last updated {{ .Lastmod | dateFormat "2 January 2006" }}</span>
+            {{- end }}
             {{- partial "collaborators.html" . -}}
             {{- with $link -}}
             {{- $parsed := urls.Parse . -}}
@@ -41,6 +44,7 @@
       {{- if or (not $static) (strings.TrimSpace $content) }}
       <div class="sc-photos{{ if or $static (in (slice "notes" "articles" "scenes" "projects") .Section) }} sp-text{{ end }}">{{ with and (not $static) (.Params.image | default .Params.cover) }}<figure class="sc-photo"><img src="{{ . }}" alt="{{ $.Title }}"></figure>{{ end }}{{ $content | safeHTML }}</div>
       {{- end }}
+      {{- if eq .Section "notes" }}{{ partial "note-context.html" . }}{{ end }}
       {{- if eq .Section "scenes" }}
       <p class="sc-note meta">All sketches and photographs in Scenes are by Hiran Venugopalan, unless stated otherwise. The sketches are licensed under <a href="{{ partial "ref-url.html" "https://creativecommons.org/licenses/by-nc/4.0/" }}" target="_blank" rel="noopener">Creative Commons BY-NC 4.0</a>.</p>
       {{- end }}

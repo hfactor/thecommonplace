@@ -6,7 +6,7 @@
     render = "never"
     list = "never"
   [cascade.target]
-    path = "/cinema"
+    path = "/watching"
 [[cascade]]
   [cascade.build]
     render = "never"

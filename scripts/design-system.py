@@ -384,7 +384,7 @@ SAMPLES = {
     'tag': ('span', 'Reading', 'tag'), 'tag-pill': ('span', 'Portfolio', 'tag tag-pill'), 'tag-dot': ('span', 'New', 'tag tag-pill tag-dot'),
     'mark': ('span', '313', 'mark'),
     'anchor': ('raw', '<h3>A heading<a class="anchor" href="#" aria-label="Link to this section"></a></h3>', ''),
-    'embed-link': ('raw', '<h3>A note<a class="embed-link" href="#" aria-label="Open the note">↗</a></h3>', ''),
+    'embed-link': ('raw', '<h3>A note<a class="embed-link" href="#" aria-label="Open the note">→</a></h3>', ''),
 }
 
 

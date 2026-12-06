@@ -21,6 +21,8 @@ jobs:
       HUGO_VERSION: 0.161.1
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the whole history, so a note's last-updated date is the date it was last changed
 
       - name: Install Hugo
         run: |
