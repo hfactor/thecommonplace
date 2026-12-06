@@ -48,6 +48,7 @@
      line: the hairline around and between things. line-strong: a rule that should be seen (a quote, an avatar ring). ── */
   --line:        1px;
   --line-strong: 2px;
+  --line-icon:   1.3px;
 
   /* ── Border radius ──────────────────────────────── */
   --r-xxs:  2px;     /* paper edges: books, photos, notebooks */

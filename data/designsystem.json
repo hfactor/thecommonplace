@@ -291,8 +291,17 @@
   "id": "icons",
   "title": "Icons",
   "kind": "icon",
-  "note": "The whole icon set, from data/icons.json. One style: a 16 by 16 grid, a 1.5px line, round ends, no fill, the colour of the text around it. Two sizes, 16 and small (12). Templates draw one with the icon partial, scripts with icon(name).",
+  "note": "The whole icon set, from data/icons.json. One style: a 16 by 16 grid, a 1.3px line, every path inside 2 to 14 on half pixels, round ends, no fill, the colour of the text around it. Two sizes, 16 and small (12). Templates draw one with the icon partial, scripts with icon(name).",
   "rows": [
+   {
+    "name": "arrow-left",
+    "note": "",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M13 8H3M7 4L3 8l4 4\"/></svg>",
+    "defined": "",
+    "used": "",
+    "count": 0,
+    "short": ""
+   },
    {
     "name": "arrow-right",
     "note": "",
@@ -303,18 +312,9 @@
     "short": ""
    },
    {
-    "name": "back",
-    "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M10 3L5 8l5 5\"/></svg>",
-    "defined": "",
-    "used": "",
-    "count": 0,
-    "short": ""
-   },
-   {
     "name": "book",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3.5 3A1.5 1.5 0 0 1 5 1.5h7.5v10.5H5a1.5 1.5 0 0 0-1.5 1.5V3Z\"/><path d=\"M3.5 13.5A1.5 1.5 0 0 0 5 15h7.5v-3\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3.5 3.5A1.5 1.5 0 0 1 5 2h7.5v9H5a1.5 1.5 0 0 0-1.5 1.5z\"/><path d=\"M3.5 12.5A1.5 1.5 0 0 0 5 14h7.5v-3\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -375,15 +375,6 @@
     "short": ""
    },
    {
-    "name": "chat",
-    "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3 3h10a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H8.5L5.5 14v-2.5H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/></svg>",
-    "defined": "",
-    "used": "",
-    "count": 0,
-    "short": ""
-   },
-   {
     "name": "close",
     "note": "",
     "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\"/></svg>",
@@ -395,7 +386,7 @@
    {
     "name": "done",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"currentColor\"/><path d=\"M5 8.2l2 2 4-4.4\" style=\"stroke: var(--color-bg)\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"currentColor\"/><path d=\"M5 8l2 2 4-4.5\" style=\"stroke: var(--color-bg)\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -404,7 +395,7 @@
    {
     "name": "down",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3.5 6l4.5 4.5L12.5 6\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M4 6l4 4 4-4\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -413,7 +404,7 @@
    {
     "name": "download",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M8 2v8M5 7l3 3 3-3M3 13.5h10\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M8 2v9M4 7l4 4 4-4M3 14h10\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -422,7 +413,7 @@
    {
     "name": "ext",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M4.5 11.5l7-7M7.5 4.5h4v4\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -431,7 +422,7 @@
    {
     "name": "half",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M8 4a4 4 0 0 1 0 8z\" fill=\"currentColor\" stroke=\"none\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M8 4a4 4 0 0 1 0 8z\" fill=\"currentColor\" stroke=\"none\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -467,7 +458,7 @@
    {
     "name": "open",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6.25\" stroke-dasharray=\"2.2 2.2\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -476,7 +467,7 @@
    {
     "name": "play",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><rect x=\"1.75\" y=\"3\" width=\"12.5\" height=\"10\" rx=\"1.75\"/><path d=\"M6.75 6v4l3.25-2z\" fill=\"currentColor\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><rect x=\"2\" y=\"3\" width=\"12\" height=\"10\" rx=\"1.5\"/><path d=\"M6.5 6v4l3.5-2z\" fill=\"currentColor\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -503,7 +494,7 @@
    {
     "name": "star",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M8 1.5l1.9 4.1 4.6.5-3.4 3.1 1 4.5L8 11.4l-4.1 2.3 1-4.5L1.5 6.1l4.6-.5z\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M8 2.5L10 5.5l3.5 1-2.5 3 .5 3.5L8 11.5 4.5 13l.5-3.5-2.5-3 3.5-1z\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -512,16 +503,7 @@
    {
     "name": "theme",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M8 1.75a6.25 6.25 0 0 1 0 12.5z\" fill=\"currentColor\" stroke=\"none\"/></svg>",
-    "defined": "",
-    "used": "",
-    "count": 0,
-    "short": ""
-   },
-   {
-    "name": "up",
-    "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M8 13V3M4 7l4-4 4 4\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><circle cx=\"8\" cy=\"8\" r=\"6\"/><path d=\"M8 2a6 6 0 0 1 0 12z\" fill=\"currentColor\" stroke=\"none\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,

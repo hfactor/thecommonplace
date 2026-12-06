@@ -250,7 +250,7 @@ These are the details that make it feel finished. Each one follows from a belief
 
 **Previews.** A link from one note to another (written as `[[wikilinks]]`, as in Obsidian) shows a small preview card on hover, with the note's title and first lines, so a reader can peek before leaving the page. A long piece can bring a note in whole, with a quiet link back to it.
 
-**Icons.** One set, defined once, on a 16 grid with a 1.5 line, round ends, no fill, the colour of the text around them. Two sizes, 16 and 12. Never draw an icon inline. A toggle that opens and closes shows a plus and a minus. A dropdown that picks a value shows a down arrow in a bordered button.
+**Icons.** One set, defined once, on a 16 grid with a 1.3 line, every path inside 2 to 14 on half pixels, round ends, no fill, the colour of the text around them. Two sizes, 16 and 12. Never draw an icon inline. A toggle that opens and closes shows a plus and a minus. A dropdown that picks a value shows a down arrow in a bordered button.
 
 **Marks.** The site has one mark of its own: anything added in the last few weeks gets a small New tag in the index. Any other mark (hiran.in's ribbon on a recommended book) belongs to the thing that carries it.
 

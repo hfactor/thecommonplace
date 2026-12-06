@@ -524,7 +524,7 @@ loc, u = local_section(); sections.append(loc); all_unused += u
 import json as _json
 _icons = _json.load(open(os.path.join(ROOT, 'data', 'icons.json')))
 sections.insert(1, {'id': 'icons', 'title': 'Icons', 'kind': 'icon',
-    'note': 'The whole icon set, from data/icons.json. One style: a 16 by 16 grid, a 1.5px line, round ends, no fill, the colour of the text around it. Two sizes, 16 and small (12). Templates draw one with the icon partial, scripts with icon(name).',
+    'note': 'The whole icon set, from data/icons.json. One style: a 16 by 16 grid, a 1.3px line, every path inside 2 to 14 on half pixels, round ends, no fill, the colour of the text around it. Two sizes, 16 and small (12). Templates draw one with the icon partial, scripts with icon(name).',
     'rows': [{'name': n, 'note': '', 'sample': f'<svg class="icon" viewBox="0 0 16 16" style="width:24px;height:24px">{inner}</svg>', 'defined': '', 'used': '', 'count': 0, 'short': ''} for n, inner in _icons.items()]})
 
 # the heading levels h1 to h6, drawn the way content draws them (inside .sp-text)

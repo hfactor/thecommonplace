@@ -773,7 +773,7 @@ function buildIndex(entries, mode) {
   // On a type's own page the line says what it searches, with a way back to all of it
   const L = typeof window.__LISTING__ !== 'undefined' ? window.__LISTING__ : null;
   const scope = L && L.type ? typeCfg(L.type).label : '';
-  const back = scope ? `<a class="btn-icon ix-back" href="/everything/" aria-label="Back to Everything">${icon('back', 'icon-sm')}</a>` : '';
+  const back = scope ? `<a class="btn-icon ix-back" href="/everything/" aria-label="Back to Everything">${icon('arrow-left', 'icon-sm')}</a>` : '';
   const label = scope ? `Search ${scope}` : 'Search';
   const filter = scope ? '' : indexFilter(entries);
   return `<div class="ix"><div class="ix-find">${back}<input type="search" class="input-line" id="ixInput" placeholder="${label}" autocomplete="off" spellcheck="false" aria-label="${label}">${filter || `<span class="ix-found meta" id="ixFound">${entries.length}</span>`}</div>${rail}<div class="ix-cols" id="ixCols">${p.cols}</div></div>`;
