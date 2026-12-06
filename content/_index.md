@@ -3,14 +3,14 @@
 # the newsletter sign-up (an email field and a button; it opens Substack's subscribe page, filled in, in a small window), a closing line, then the contact button and a link to meet offline. The cards fill the right half.
 # The arrow after the name is a link to About; its title is what a screen reader says (on hover the arrow hops a step forward).
 intro: |
-  **Hiran Venugopalan.** Designer, maker, coffee brewer, often found around free software and the corners of the internet. [→](/about/ "Know more")
+  **Hiran Venugopalan.** Designer, maker, coffee brewer, often found around free software & the corners of the internet. [→](/about/ "Know more")
 
   This website is my notebook in public. An ongoing exercise in curiosity, with no particular agenda or order. The newsletter is a monthly catch-up on what’s been happening here.
 subscribe:
   label: Sign me up
   placeholder: Your email
   url: https://hiran.substack.com
-outro: Always up for good conversations, exchanging ideas and meeting new people. Drop me a line, or let’s meet over coffee.
+outro: Always up for good conversations, exchanging ideas & meeting new people. Drop me a line, or let’s meet over coffee.
 contact:
   label: Say hello
   url: /contact/

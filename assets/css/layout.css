@@ -140,6 +140,7 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 .home-avatar:hover .home-avatar-photo { opacity: 1; transform: scale(1.5); border-radius: var(--r); box-shadow: var(--shadow-3); }
 /* The arrow after the name: on hover or focus it hops a step forward, with a small overshoot, as if to say come along. Nothing
    around it moves; a phone just follows it */
+.home-more-wrap { white-space: nowrap; }   /* the last word and the arrow wrap as one, so the arrow never sits alone on a line */
 .home-more-arrow { display: inline-block; transition: transform var(--duration-ui) var(--ease-arrive); }
 .home-more:is(:hover, :focus-visible) .home-more-arrow { transform: translateX(var(--space-1)); }
 .home-action { margin-top: var(--space-6); }
