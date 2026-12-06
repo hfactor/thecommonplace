@@ -4,6 +4,6 @@
 {{- $canon := partialCached "notes-canon.html" site.Home "global" -}}
 {{- $notes := where site.RegularPages "Section" "notes" -}}
 <section class="embed sp-text">
-  <h2 id="{{ $id }}">{{ $note.Title }}<a class="embed-link" href="{{ $note.RelPermalink }}" aria-label="Open the note" title="Open the note">{{ partial "icon.html" (dict "name" "arrow-right" "class" "icon-sm") }}</a></h2>
+  <h2 id="{{ $id }}">{{ $note.Title }}<a class="embed-link" href="{{ $note.RelPermalink }}" aria-label="Open the note" data-tip="Open the note">{{ partial "icon.html" (dict "name" "arrow-right" "class" "icon-sm") }}</a></h2>
   {{ partial "wikilinks-resolve.html" (dict "content" $note.Content "canon" $canon "notes" $notes) }}
 </section>

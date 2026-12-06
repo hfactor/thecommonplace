@@ -72,10 +72,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const sub = by || from ? `<div class="al-line al-line--sub meta">${by}${by && from ? '<span class="al-dot" aria-hidden="true">·</span>' : ''}${from}</div>` : '';
     return `<li class="al-item">
       <div class="al-body">
-        <div class="al-line"><span class="al-type" title="${escapeHTML(kind)}" role="img" aria-label="${escapeHTML(kind)}">${(window.AL_KIND_ICONS || {})[kind] || ''}</span>${title}</div>
+        <div class="al-line"><span class="al-type" data-tip="${escapeHTML(kind)}" tabindex="0" role="img" aria-label="${escapeHTML(kind)}">${(window.AL_KIND_ICONS || {})[kind] || ''}</span>${title}</div>
         ${sub}
       </div>
-      <span class="al-state al-state--${st}" data-tip="${STATUS_LABEL[st]}" tabindex="0" role="img" aria-label="${STATUS_LABEL[st]}">${(window.AL_ICONS || {})[st] || ''}</span>
+      <span class="al-state tip-end al-state--${st}" data-tip="${STATUS_LABEL[st]}" tabindex="0" role="img" aria-label="${STATUS_LABEL[st]}">${(window.AL_ICONS || {})[st] || ''}</span>
     </li>`;
   }
 

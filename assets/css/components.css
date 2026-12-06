@@ -15,6 +15,49 @@
 .btn-ghost:hover:not(:disabled), .pt-nav--open > .btn-ghost { border-color: var(--color-text); }
 
 /* Anchor: a link to a heading itself, shown when the heading is pointed at (and faintly on a touch screen, which cannot point). The # is drawn here so no text leaks into summaries or feeds. */
+/* Tooltip ─ the one: a short dark label from the element's data-tip, above it. Shown when a real pointer is over it or the keyboard is on
+   it (a touch screen has no hover, so there it does not appear). .tip-below puts it under (where the room above is clipped),
+   .tip-end lines its right edge with the thing's (so it never runs off a column's edge). Use this, never a title="" on a thing
+   that matters and never a tooltip of a place's own. */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 50%;
+  width: max-content;
+  max-width: calc(var(--space-16) * 4);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-style: normal;
+  font-weight: var(--weight-normal);
+  line-height: var(--lh-normal);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  color: var(--color-bg);
+  background: var(--color-text);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(var(--space-half));
+  transition: opacity var(--duration-ui) var(--ease-ui), transform var(--duration-ui) var(--ease-ui);
+  z-index: var(--z-dialog);
+}
+.tip-below[data-tip]::after { bottom: auto; top: calc(100% + var(--space-2)); transform: translateX(-50%) translateY(calc(-1 * var(--space-half))); }
+.tip-end[data-tip]::after { left: auto; right: 0; transform: translateY(var(--space-half)); }
+[data-tip]:focus-visible::after { opacity: 1; transform: translateX(-50%); }
+.tip-below[data-tip]:focus-visible::after { transform: translateX(-50%); }
+.tip-end[data-tip]:focus-visible::after { transform: none; }
+@media (hover: hover) {
+  [data-tip]:hover::after { opacity: 1; transform: translateX(-50%); }
+  .tip-below[data-tip]:hover::after { transform: translateX(-50%); }
+  .tip-end[data-tip]:hover::after { transform: none; }
+}
+
 .anchor { margin-left: var(--space-2); font-weight: var(--weight-normal); color: var(--color-text-muted); text-decoration: none; opacity: 0; transition: opacity var(--duration-ui); }
 .anchor::before { content: "#"; }
 :is(h1, h2, h3, h4, h5, h6):hover > .anchor, .anchor:focus-visible { opacity: var(--opacity-muted); }

@@ -16,7 +16,7 @@
     <aside class="home-intro">
       <div class="home-col">
         {{- with resources.Get "img/hiran-head.svg" }}<div class="home-avatar" aria-hidden="true">{{ .Content | safeHTML }}<img class="home-avatar-photo" src="{{ "assets/img/hiran.png" | relURL }}" alt="" loading="lazy" decoding="async"></div>{{ end }}
-        {{- with .intro }}<div class="sp-text">{{ . | markdownify | replaceRE `\s*<a href="([^"]*)" title="([^"]*)">→</a>` `&nbsp;<a class="home-more" href="$1" aria-label="$2"><span class="home-more-arrow" aria-hidden="true">→</span></a>` | safeHTML }}</div>{{ end }}
+        {{- with .intro }}<div class="sp-text">{{ . | markdownify | replaceRE `\s*<a href="([^"]*)" title="([^"]*)">→</a>` `&nbsp;<a class="home-more tip-below" href="$1" aria-label="$2" data-tip="$2"><span class="home-more-arrow" aria-hidden="true">→</span></a>` | safeHTML }}</div>{{ end }}
         {{- with .subscribe }}
         {{- /* Sign up: our own field. Substack has no public way to subscribe from another site's form, so the email opens
                Substack's subscribe page, filled in, in a small window over this one (main.js); one tap there and it closes.

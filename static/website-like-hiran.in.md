@@ -246,6 +246,8 @@ These are the details that make it feel finished. Each one follows from a belief
 
 **Links.** A link in text is the accent colour, with an underline that appears on hover. Links in the interface (the bar, menus) are muted; on hover they turn the text colour, bold, on a soft round pill, the same in the bar and its menus. A link that leaves the site carries a small arrow (↗) after it, and outgoing links add `?ref=` with the site's domain (or `utm_source=` where a service expects it) so the other side knows where the visit came from. Card titles and modal titles are never links; the button in the modal's foot is.
 
+**Tooltips.** One. A short dark label from the element's own `data-tip`, above it, shown only where there is a pointer or a keyboard (a touch screen has no hover). Never a tooltip of a place's own, and never a native `title` on something that matters.
+
 **Previews.** A link from one note to another (written as `[[wikilinks]]`, as in Obsidian) shows a small preview card on hover, with the note's title and first lines, so a reader can peek before leaving the page. A long piece can bring a note in whole, with a quiet link back to it.
 
 **Icons.** One set, defined once, on a 16 grid with a 1.5 line, round ends, no fill, the colour of the text around them. Two sizes, 16 and 12. Never draw an icon inline. A toggle that opens and closes shows a plus and a minus. A dropdown that picks a value shows a down arrow in a bordered button.

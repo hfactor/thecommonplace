@@ -28,7 +28,7 @@ function updateFabIcons() {
   const barTheme = document.querySelector('.sf-theme-btn');
   if (barTheme) {
     const t = dark ? 'Switch to light theme' : 'Switch to dark theme';
-    barTheme.setAttribute('aria-label', t); barTheme.setAttribute('title', t);
+    barTheme.setAttribute('aria-label', t); barTheme.setAttribute('data-tip', t);
   }
 }
 

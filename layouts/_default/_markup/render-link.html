@@ -1,6 +1,6 @@
 {{- $href := .Destination -}}
 {{- if hasPrefix $href "http" -}}
-  <a href="{{ partial "ref-url.html" $href }}" target="_blank" rel="noopener"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+  <a href="{{ partial "ref-url.html" $href }}" target="_blank" rel="noopener"{{ with .Title }} data-tip="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- else -}}
-  <a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+  <a href="{{ $href }}"{{ with .Title }} data-tip="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- end -}}

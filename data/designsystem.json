@@ -30,6 +30,22 @@
     "used": "Also styles <code>.pt-nav--open &gt; .btn-ghost</code>"
    },
    {
+    "name": ".tip-below",
+    "note": "",
+    "does": "The tooltip (any element with data-tip shows one above it when a pointer is over it or the keyboard is on it). This puts it under, where the room above is clipped.",
+    "sample": "<span class=\"tip-below\" data-tip=\"Under it\">Point here</span>",
+    "defined": "",
+    "used": "Index and Log views, collaborators.html, everything-page.html, people-badge.html"
+   },
+   {
+    "name": ".tip-end",
+    "note": "",
+    "does": "The tooltip, with its right edge on the right edge of the thing, so it never runs off a column.",
+    "sample": "<span class=\"tip-end\" data-tip=\"Ends at its right edge\">Point here</span>",
+    "defined": "",
+    "used": "Antilibrary"
+   },
+   {
     "name": ".anchor",
     "note": "",
     "does": "A link to a heading itself. It shows when the heading is pointed at, and faintly on a touch screen.",
@@ -655,7 +671,7 @@
     "note": "",
     "sample": "<span style=\"font-family:var(--font);font-size:var(--text-lg);line-height:1.3\">The quick brown fox<br>മലയാളം</span>",
     "defined": "<code>&#x27;Work Sans&#x27;, var(--font-malayalam), -apple-system, sans-serif</code>",
-    "used": "<b>5</b> <code>html</code>, <code>button</code>, <code>.ix-big--local</code>, <code>.wikilink-dead::after</code>, <code>.row</code> ",
+    "used": "<b>5</b> <code>[data-tip]::after</code>, <code>html</code>, <code>button</code>, <code>.ix-big--local</code>, <code>.row</code> ",
     "count": 5,
     "short": "Work Sans, then Manjari"
    },
@@ -700,8 +716,8 @@
     "note": "",
     "sample": "<span style=\"font-weight:var(--weight-normal)\">The quick brown fox</span>",
     "defined": "<code>400</code>",
-    "used": "<b>10</b> <code>.people-tip</code>, <code>.al-from strong</code>, <code>.anchor</code>, <code>.btn-link</code>, <code>.tag-quiet</code>, <code>.dialog-optional</code>, <code>.wikilink-dead::after</code> <span class=\"none\">+3 more</span> ",
-    "count": 10,
+    "used": "<b>9</b> <code>.al-from strong</code>, <code>[data-tip]::after</code>, <code>.anchor</code>, <code>.btn-link</code>, <code>.tag-quiet</code>, <code>.dialog-optional</code>, <code>.tag-rec</code> <span class=\"none\">+2 more</span> ",
+    "count": 9,
     "short": "400"
    },
    {
@@ -709,8 +725,8 @@
     "note": "the only other weight: everything in Sora, and emphasis in Work Sans (bold words, buttons, labels)",
     "sample": "<span style=\"font-weight:var(--weight-semibold)\">The quick brown fox</span>",
     "defined": "<code>500</code>",
-    "used": "<b>23</b> <code>[data-tooltip]::after</code>, <code>.colo-name</code>, <code>.cl-name</code>, <code>.cl-facts</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.tag-pill</code> <span class=\"none\">+15 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 23,
+    "used": "<b>22</b> <code>.colo-name</code>, <code>.cl-name</code>, <code>.cl-facts</code>, <code>.bm-title</code>, <code>.floppy-name</code>, <code>.tag-pill</code>, <code>.pt-nav-link:hover</code> <span class=\"none\">+14 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 22,
     "short": "500"
    }
   ]
@@ -736,8 +752,8 @@
     "note": "the page default",
     "sample": "<span style=\"line-height:var(--lh-normal);font-size:var(--text-sm);display:block\">Two lines<br>of text</span>",
     "defined": "<code>1.45</code>",
-    "used": "<b>19</b> <code>.pc-gplace</code>, <code>.pc-text</code>, <code>.al-state::after</code>, <code>.cl-brand</code>, <code>.cl-facts</code>, <code>.floppy-name</code>, <code>textarea.input</code> <span class=\"none\">+11 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 19,
+    "used": "<b>18</b> <code>.pc-gplace</code>, <code>.pc-text</code>, <code>.cl-brand</code>, <code>.cl-facts</code>, <code>.floppy-name</code>, <code>[data-tip]::after</code>, <code>textarea.input</code> <span class=\"none\">+10 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 18,
     "short": "1.45"
    },
    {
@@ -763,8 +779,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-xs);line-height:1.1\">Aa</span>",
     "defined": "<code>12px</code>",
-    "used": "<b>17</b> <code>.pc-pin-label</code>, <code>.pc-seal-date</code>, <code>.pc-gfoot</code>, <code>.pc-text</code>, <code>.pc-lines</code>, <code>.pc-place</code>, <code>.pc-pin span</code> <span class=\"none\">+9 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 17,
+    "used": "<b>15</b> <code>.pc-pin-label</code>, <code>.pc-seal-date</code>, <code>.pc-gfoot</code>, <code>.pc-text</code>, <code>.pc-lines</code>, <code>.pc-place</code>, <code>.pc-pin span</code> <span class=\"none\">+7 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 15,
     "short": "12px"
    },
    {
@@ -772,8 +788,8 @@
     "note": "",
     "sample": "<span style=\"font-size:var(--text-sm);line-height:1.1\">Aa</span>",
     "defined": "<code>14px</code>",
-    "used": "<b>27</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.pc-text</code>, <code>.pc-arrived</code>, <code>.pc-gfoot</code>, <code>.pc-gplace</code>, <code>.bm-url</code> <span class=\"none\">+19 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 27,
+    "used": "<b>25</b> <code>.pc-text</code>, <code>.pc-arrived</code>, <code>.pc-gfoot</code>, <code>.pc-gplace</code>, <code>.bm-url</code>, <code>.floppy-name</code>, <code>.floppy-tagline</code> <span class=\"none\">+17 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 25,
     "short": "14px"
    },
    {
@@ -952,8 +968,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-half);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>2px</code>",
-    "used": "<b>10</b> <code>.pc-seal</code>, <code>.al-line--sub</code>, <code>.bm-url</code>, <code>.floppy-label-body</code>, <code>.site-footer</code>, <code>.sf-divider</code>, <code>.sp-text a[href^=&quot;http&quot;]::after</code> <span class=\"none\">+3 more</span> ",
-    "count": 10,
+    "used": "<b>13</b> <code>.pc-seal</code>, <code>.al-line--sub</code>, <code>.bm-url</code>, <code>.floppy-label-body</code>, <code>[data-tip]::after</code>, <code>.tip-below[data-tip]::after</code>, <code>.tip-end[data-tip]::after</code> <span class=\"none\">+6 more</span> ",
+    "count": 13,
     "short": "2px"
    },
    {
@@ -961,8 +977,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-1);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>4px</code>",
-    "used": "<b>36</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.al-f</code>, <code>.pc-seal</code>, <code>.al-body</code>, <code>.al-toggle</code>, <code>.crease--soft</code> <span class=\"none\">+28 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 36,
+    "used": "<b>34</b> <code>.al-f</code>, <code>.pc-seal</code>, <code>.al-body</code>, <code>.al-toggle</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code> <span class=\"none\">+26 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 34,
     "short": "4px"
    },
    {
@@ -970,8 +986,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>58</b> <code>[data-tooltip]::after</code>, <code>.colo-grid</code>, <code>.colo-card</code>, <code>.people-badges</code>, <code>.people-badges .people-badge</code>, <code>.people-tip</code>, <code>.pc-pin-label</code> <span class=\"none\">+50 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 58,
+    "used": "<b>56</b> <code>.colo-grid</code>, <code>.colo-card</code>, <code>.people-badges</code>, <code>.people-badges .people-badge</code>, <code>.pc-pin-label</code>, <code>.pc-gplace</code>, <code>.pc-seal</code> <span class=\"none\">+48 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 56,
     "short": "8px"
    },
    {
@@ -979,8 +995,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>52</b> <code>.colo-card</code>, <code>.colo-group-label</code>, <code>.people-grid</code>, <code>.al-form</code>, <code>.al-grid</code>, <code>.pc-gplace</code>, <code>.pc-gfoot</code> <span class=\"none\">+44 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 52,
+    "used": "<b>50</b> <code>.colo-card</code>, <code>.colo-group-label</code>, <code>.people-grid</code>, <code>.al-form</code>, <code>.al-grid</code>, <code>.pc-gplace</code>, <code>.pc-gfoot</code> <span class=\"none\">+42 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 50,
     "short": "12px"
    },
    {
@@ -988,8 +1004,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>56</b> <code>.colo-card</code>, <code>.colo-section-label</code>, <code>.al-form</code>, <code>.pc-msg</code>, <code>.pc-greeting .pc-msg</code>, <code>.pc-pin</code>, <code>.al-empty</code> <span class=\"none\">+48 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 56,
+    "used": "<b>57</b> <code>.colo-card</code>, <code>.colo-section-label</code>, <code>.al-form</code>, <code>.pc-msg</code>, <code>.pc-greeting .pc-msg</code>, <code>.pc-pin</code>, <code>.al-empty</code> <span class=\"none\">+49 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 57,
     "short": "16px"
    },
    {
@@ -997,8 +1013,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>51</b> <code>.colo-people-intro</code>, <code>.al-f--add .btn</code>, <code>.pc-cards</code>, <code>.pc-msg</code>, <code>.pc-addr</code>, <code>.pc-pin</code>, <code>.pc-greeting .pc-msg</code> <span class=\"none\">+43 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 51,
+    "used": "<b>52</b> <code>.colo-people-intro</code>, <code>.al-f--add .btn</code>, <code>.pc-cards</code>, <code>.pc-msg</code>, <code>.pc-addr</code>, <code>.pc-pin</code>, <code>.pc-greeting .pc-msg</code> <span class=\"none\">+44 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 52,
     "short": "24px"
    },
    {
@@ -1024,8 +1040,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-12);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>48px</code>",
-    "used": "<b>10</b> <code>.pt-nav--open .sf-nav-menu--grid</code>, <code>.cv-grouprow</code>, <code>.empty-state</code>, <code>.content--feed .cv-month</code>, <code>.home-intro</code>, <code>.home-avatar</code>, <code>.sc-note</code> <span class=\"none\">+3 more</span> ",
-    "count": 10,
+    "used": "<b>11</b> <code>.pt-nav--open .sf-nav-menu--grid</code>, <code>.cv-grouprow</code>, <code>.empty-state</code>, <code>.content--feed .cv-month</code>, <code>.home-intro</code>, <code>.home-avatar</code>, <code>.sc-note</code> <span class=\"none\">+4 more</span> ",
+    "count": 11,
     "short": "48px"
    },
    {
@@ -1033,8 +1049,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-16);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>64px</code>",
-    "used": "<b>14</b> <code>.pc-greeting .pc-msg</code>, <code>.pt-nav--open .sf-nav-menu--grid</code>, <code>.cv-jump</code>, <code>.cv-more</code>, <code>.content--home #cardView</code>, <code>.home-col</code>, <code>.home-avatar</code> <span class=\"none\">+6 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 14,
+    "used": "<b>15</b> <code>.pc-greeting .pc-msg</code>, <code>[data-tip]::after</code>, <code>.pt-nav--open .sf-nav-menu--grid</code>, <code>.cv-jump</code>, <code>.cv-more</code>, <code>.content--home #cardView</code>, <code>.home-col</code> <span class=\"none\">+7 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 15,
     "short": "64px"
    }
   ]
@@ -1060,8 +1076,8 @@
     "note": "Controls and small surfaces, like buttons, fields and chips",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-sm)\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>22</b> <code>[data-tooltip]::after</code>, <code>.people-tip</code>, <code>.al-form</code>, <code>.al-sk</code>, <code>.al-state::after</code>, <code>.al-toggle:focus-visible</code>, <code>.card-spine</code> <span class=\"none\">+14 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 22,
+    "used": "<b>18</b> <code>.al-form</code>, <code>.al-sk</code>, <code>.al-toggle:focus-visible</code>, <code>.card-spine</code>, <code>.bm-url</code>, <code>.gc-img-blank</code>, <code>.sc-pile-img</code> <span class=\"none\">+10 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 18,
     "short": "8px"
    },
    {
@@ -1114,8 +1130,8 @@
     "note": "Floating things, like menus, previews, the bar and tooltips",
     "sample": "<i class=\"sq\" style=\"box-shadow:var(--shadow-3);border-color:transparent\"></i>",
     "defined": "all <code>0 8px 40px rgba(0,0,0,0.18)</code><br>dark <code>0 8px 40px rgba(0,0,0,0.50)</code>",
-    "used": "<b>7</b> <code>.err404-link-badge</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.site-footer</code>, <code>.cv-jump</code>, <code>.home-avatar:hover .home-avatar-photo</code>, <code>.wl-preview</code> ",
-    "count": 7,
+    "used": "<b>8</b> <code>.err404-link-badge</code>, <code>[data-tip]::after</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.site-footer</code>, <code>.cv-jump</code>, <code>.home-avatar:hover .home-avatar-photo</code> <span class=\"none\">+1 more</span> ",
+    "count": 8,
     "short": "floating"
    }
   ]
@@ -1132,8 +1148,8 @@
     "note": "Every change in the interface, like a hover or a menu opening",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>0.2s</code>",
-    "used": "<b>74</b> <code>.home-col &gt; :nth-child(2)</code>, <code>.home-col &gt; :nth-child(3)</code>, <code>.home-col &gt; :nth-child(4)</code>, <code>.home-col &gt; :nth-child(5)</code>, <code>.content--home #cvTrack</code>, <code>[data-tooltip]::after</code>, <code>.colo-card</code> <span class=\"none\">+66 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 74,
+    "used": "<b>70</b> <code>.home-col &gt; :nth-child(2)</code>, <code>.home-col &gt; :nth-child(3)</code>, <code>.home-col &gt; :nth-child(4)</code>, <code>.home-col &gt; :nth-child(5)</code>, <code>.content--home #cvTrack</code>, <code>.colo-card</code>, <code>.people-avatar</code> <span class=\"none\">+62 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 70,
     "short": "0.2s"
    },
    {
@@ -1150,8 +1166,8 @@
     "note": "The usual curve",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>cubic-bezier(0.4, 0, 0.2, 1)</code>",
-    "used": "<b>19</b> <code>.app &gt; :not(.site-footer)</code>, <code>.home-col &gt; *</code>, <code>.people-avatar</code>, <code>.gc-img</code>, <code>.essay-card</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code> <span class=\"none\">+12 more</span> ",
-    "count": 19,
+    "used": "<b>20</b> <code>.app &gt; :not(.site-footer)</code>, <code>.home-col &gt; *</code>, <code>.people-avatar</code>, <code>.gc-img</code>, <code>.essay-card</code>, <code>.floppy-rw</code>, <code>.cv-items .card[data-type=&quot;scenes&quot;] .sc-pile-img</code> <span class=\"none\">+13 more</span> ",
+    "count": 20,
     "short": "the usual curve"
    },
    {
@@ -1177,8 +1193,8 @@
     "note": "Hints and dimmed rows",
     "sample": "",
     "defined": "<code>0.4</code>",
-    "used": "<b>10</b> <code>0%</code>, <code>.sp-sep</code>, <code>.cl-brew</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.cv-jumpable .cv-month[data-group] .cv-label:hover</code>, <code>.cv-wheel button[data-none]</code> <span class=\"none\">+3 more</span> ",
-    "count": 10,
+    "used": "<b>9</b> <code>0%</code>, <code>.sp-sep</code>, <code>.anchor</code>, <code>.embed-link</code>, <code>.cv-jumpable .cv-month[data-group] .cv-label:hover</code>, <code>.cv-wheel button[data-none]</code>, <code>.cv-grouprow-name:hover</code> <span class=\"none\">+2 more</span> ",
+    "count": 9,
     "short": "0.4"
    },
    {
@@ -1186,8 +1202,8 @@
     "note": "Secondary icons and notes",
     "sample": "",
     "defined": "<code>0.6</code>",
-    "used": "<b>16</b> <code>.al-dot</code>, <code>.al-type</code>, <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code> <span class=\"none\">+9 more</span> ",
-    "count": 16,
+    "used": "<b>15</b> <code>.al-dot</code>, <code>.card:active</code>, <code>.cl-brand</code>, <code>.sc-pile-img:nth-child(2)</code>, <code>.sc-pile-img:nth-child(3)</code>, <code>.sc-pile-img:nth-child(4)</code>, <code>.essay-card-where</code> <span class=\"none\">+8 more</span> ",
+    "count": 15,
     "short": "0.6"
    }
   ]
@@ -1348,8 +1364,8 @@
     "note": "Anything raised inside a page: a sticky rail, a sticker, a tooltip",
     "sample": "",
     "defined": "<code>20</code>",
-    "used": "<b>7</b> <code>.people-tip</code>, <code>.site-footer</code>, <code>.cv-grouprow</code>, <code>.home-avatar:hover</code>, <code>.ix-rail</code>, <code>.wikilink-dead::after</code>, <code>.wl-preview</code> ",
-    "count": 7,
+    "used": "<b>5</b> <code>.site-footer</code>, <code>.cv-grouprow</code>, <code>.home-avatar:hover</code>, <code>.ix-rail</code>, <code>.wl-preview</code> ",
+    "count": 5,
     "short": "20"
    },
    {
@@ -1357,7 +1373,7 @@
     "note": "Menus and dialogs",
     "sample": "",
     "defined": "<code>400</code>",
-    "used": "<b>4</b> <code>[data-tooltip]::after</code>, <code>.dialog-backdrop</code>, <code>.pt-nav</code>, <code>.cv-jump</code> ",
+    "used": "<b>4</b> <code>[data-tip]::after</code>, <code>.dialog-backdrop</code>, <code>.pt-nav</code>, <code>.cv-jump</code> ",
     "count": 4,
     "short": "400"
    },
@@ -1393,8 +1409,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
     "defined": "all <code>var(--color-window-line)</code><br>light <code>#dae3dd</code><br>dark <code>#27302c</code>",
-    "used": "<b>33</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+25 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 33,
+    "used": "<b>34</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+26 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 34,
     "short": ""
    },
    {
@@ -1402,8 +1418,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text)\"></i>",
     "defined": "all <code>var(--color-window-ink)</code><br>light <code>#151c18</code><br>dark <code>#e6ebe7</code>",
-    "used": "<b>50</b> <code>[data-tooltip]::after</code>, <code>.colo-name</code>, <code>.people-tip</code>, <code>a.al-title:hover</code>, <code>.al-from strong</code>, <code>.al-state::after</code>, <code>.al-state--collected</code> <span class=\"none\">+42 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 50,
+    "used": "<b>46</b> <code>.colo-name</code>, <code>a.al-title:hover</code>, <code>.al-from strong</code>, <code>.al-state--collected</code>, <code>.cl-go-mark</code>, <code>.bm-ext:hover</code>, <code>.bm-title</code> <span class=\"none\">+38 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 46,
     "short": ""
    },
    {
@@ -1411,8 +1427,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-text-muted)\"></i>",
     "defined": "all <code>var(--color-window-ink-muted)</code><br>light <code>#525e57</code><br>dark <code>#9ea8a2</code>",
-    "used": "<b>44</b> <code>.people-avatar-init</code>, <code>.al-type</code>, <code>.al-state--suggested</code>, <code>.al-toggle-ico</code>, <code>.bm-url</code>, <code>.bm-ext</code>, <code>.anchor</code> <span class=\"none\">+36 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 44,
+    "used": "<b>45</b> <code>.people-avatar-init</code>, <code>.al-type</code>, <code>.al-state--suggested</code>, <code>.al-toggle-ico</code>, <code>.bm-url</code>, <code>.bm-ext</code>, <code>.anchor</code> <span class=\"none\">+37 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 45,
     "short": ""
    },
    {
@@ -1447,8 +1463,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-bg)\"></i>",
     "defined": "light <code>#f5f8f6</code><br>dark <code>#111614</code>",
-    "used": "<b>26</b> <code>[data-tooltip]::after</code>, <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.people-tip</code>, <code>.al-state::after</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+17 more</span> <span class=\"none\">in icons.json, approach.html</span>",
-    "count": 26,
+    "used": "<b>22</b> <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-go-mark</code>, <code>.btn-primary:hover:not(:disabled)</code> <span class=\"none\">+13 more</span> <span class=\"none\">in icons.json, approach.html</span>",
+    "count": 22,
     "short": ""
    },
    {
@@ -1474,8 +1490,8 @@
     "note": "a raised surface, not a light block",
     "sample": "<i class=\"sw\" style=\"background:var(--color-selected)\"></i>",
     "defined": "light <code>var(--color-text)</code><br>dark <code>color-mix(in srgb, var(--color-text) 14%, var(--color-surface))</code>",
-    "used": "<b>3</b> <code>.pt-nav-link--active</code>, <code>.sf-link--active</code>, <code>.sf-link--active:hover</code> ",
-    "count": 3,
+    "used": "<b>4</b> <code>.pt-nav-link--active</code>, <code>.pt-nav-link--active:hover</code>, <code>.sf-link--active</code>, <code>.sf-link--active:hover</code> ",
+    "count": 4,
     "short": ""
    },
    {

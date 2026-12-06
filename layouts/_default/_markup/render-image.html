@@ -17,5 +17,5 @@
     {{- with .Text -}}<figcaption class="meta"><span class="sc-photo-caption">{{ . }}</span></figcaption>{{- end -}}
   </figure>
 {{- else -}}
-  <img src="{{ $dest | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ $size | safeHTMLAttr }} {{ $load | safeHTMLAttr }} decoding="async" onload="this.classList.add('is-loaded')">
+  <img src="{{ $dest | safeURL }}" alt="{{ .Text }}"{{ $size | safeHTMLAttr }} {{ $load | safeHTMLAttr }} decoding="async" onload="this.classList.add('is-loaded')">
 {{- end -}}

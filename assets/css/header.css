@@ -85,7 +85,7 @@
 .pt-nav-link:hover { color: var(--color-text); background: var(--color-bg); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
 /* The page you are on: the bar's own active pill (.sf-link--active), the same inside a menu */
 .pt-nav-link--active { color: var(--color-selected-ink); background: var(--color-selected); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
-.pt-nav-link--active:hover { color: var(--color-selected-ink); }
+.pt-nav-link--active:hover { color: var(--color-selected-ink); background: var(--color-selected); }   /* the pill stays the pill when pointed at, so its word stays readable */
 .pt-nav-link--active .mark { color: inherit; }   /* the count on the pill reads in the pill's own ink */
 
 /* Half-filled theme glyph flips in ink mode so it shows the current state. */

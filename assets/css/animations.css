@@ -22,35 +22,6 @@
   .home-col > *, .content--home #cvTrack { animation: none; }
 }
 
-/* Custom tooltips */
-[data-tooltip] { position: relative; }
-[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: calc(100% + 7px);
-  left: 50%;
-  transform: translateX(-50%) translateY(3px);
-  background: var(--color-text);
-  color: var(--color-bg);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--r-sm);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--duration-ui), transform var(--duration-ui);
-  z-index: var(--z-dialog);
-}
-/* Touch has no real hover — a tap simulates one that only clears on the
-   next tap elsewhere, so tooltips would otherwise get stuck open after
-   a single tap. Only reveal them on devices with genuine hover. */
-@media (hover: hover) {
-  [data-tooltip]:hover::after {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-}
 
 @keyframes fade-in  { from { opacity: 0; }                to { opacity: 1; } }
 @keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }

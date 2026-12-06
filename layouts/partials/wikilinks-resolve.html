@@ -11,5 +11,5 @@
     {{- $content      = replaceRE $pattern $replacement $content -}}
   {{- end -}}
 {{- end -}}
-{{- $content = replaceRE `\[\[([^\]]+)\]\]` `<span class="wikilink-dead">$1</span>` $content -}}
+{{- $content = replaceRE `\[\[([^\]]+)\]\]` `<span class="wikilink-dead" data-tip="Private link">$1</span>` $content -}}
 {{- $content | safeHTML -}}

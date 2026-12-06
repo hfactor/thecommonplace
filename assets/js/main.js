@@ -244,6 +244,27 @@ function floppySticker() {
 // cards are rebuilt. The Scenes pile only spends it on its front photo.
 const EAGER_IMAGES = 6;
 let _eagerLeft = EAGER_IMAGES;
+// A long strip of lazy covers shows blanks when you move quickly: the browser only starts a lazy picture close to the edge of the
+// screen. So each picture is told to load once it is within two screens of view, in either direction, before you get to it.
+// The strip scrolls inside its own box, so that box is what the margin is measured from.
+let _warm = null;
+function scrollerOf(el) {
+  for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+    const cs = getComputedStyle(p);
+    if (/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) return p;
+  }
+  return null;
+}
+function warmCovers(root) { if (_warm) root.querySelectorAll('img[loading="lazy"]').forEach(img => _warm.observe(img)); }
+function watchCovers() {
+  const track = document.getElementById('cvTrack');
+  if (!track || !('IntersectionObserver' in window)) return;
+  _warm = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.loading = 'eager'; _warm.unobserve(en.target); } }), { root: scrollerOf(track), rootMargin: '100% 200% 100% 200%' });
+  warmCovers(track);
+  new MutationObserver(() => warmCovers(track)).observe(track, { childList: true, subtree: true });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchCovers); else watchCovers();
+
 function imgLoad() {
   if (_eagerLeft > 0) { _eagerLeft--; return 'loading="eager" fetchpriority="high" decoding="async"'; }
   return 'loading="lazy" decoding="async"';
@@ -294,7 +315,7 @@ function labelHTML(e) {
   const tried = new Set(e.tried || []), best = new Set(e.best || []);
   const brews = (tried.size || best.size)
     ? `<div class="cl-brews" aria-label="Brewed with: ${BREWS.filter(([k]) => tried.has(k) || best.has(k)).map(([k, n]) => n + (best.has(k) ? ' (recommended)' : '')).join(', ')}">` +
-      `<span class="cl-brew-set" aria-hidden="true">${BREWS.map(([k, n]) => `<span class="cl-brew${tried.has(k) || best.has(k) ? ' is-tried' : ''}${best.has(k) ? ' is-best' : ''}" title="${n}${best.has(k) ? ', recommended' : tried.has(k) ? ', tried' : ', not tried'}">${icon('brew-' + k)}${best.has(k) ? icon('star', 'icon-sm cl-star') : ''}</span>`).join('')}</span>` +
+      `<span class="cl-brew-set" aria-hidden="true">${BREWS.map(([k, n]) => `<span class="cl-brew${tried.has(k) || best.has(k) ? ' is-tried' : ''}${best.has(k) ? ' is-best' : ''}" data-tip="${n}${best.has(k) ? ', recommended' : tried.has(k) ? ', tried' : ', not tried'}">${icon('brew-' + k)}${best.has(k) ? icon('star', 'icon-sm cl-star') : ''}</span>`).join('')}</span>` +
     `</div>`
     : '';
   return `<div class="card-label" style="--label-color:var(--color-label-${(Math.max(rank, 0) % 3) + 1});--cl-name-size:${size.toFixed(1)}px">` +
@@ -378,7 +399,7 @@ function placeCards(track, list) {
     col.querySelector('.cv-items').insertAdjacentHTML('beforeend', cardHTML(e, i));
   });
   if (typeof MORE !== 'undefined' && shown < MORE.months) {
-    track.insertAdjacentHTML('beforeend', `<button type="button" class="cv-more" aria-label="Show more" data-tip="Show more">${icon('arrow-right')}</button>`);
+    track.insertAdjacentHTML('beforeend', `<button type="button" class="cv-more tip-below" aria-label="Show more" data-tip="Show more">${icon('arrow-right')}</button>`);
     track.lastElementChild.addEventListener('click', addMore);
   }
 }
@@ -658,6 +679,13 @@ function buildCardView() {
 // It is left out where it would only repeat: on a type's own page, and when the filter has picked one type.
 const ixWord = e => ((typeof window.__LISTING__ !== 'undefined' && window.__LISTING__.type) || window.__ixType) ? '' : (e.meta || typeCfg(e.type).label || '');
 
+// A row whose title is cut short shows the whole title in the one tooltip (data-tip on its line); a title that fits shows none.
+document.addEventListener('mouseover', e => {
+  const text = e.target.closest && e.target.closest('.l-title-text');
+  if (!text) return;
+  if (text.scrollWidth > text.clientWidth) text.parentElement.dataset.tip = text.textContent; else delete text.parentElement.dataset.tip;
+});
+
 function listRowHTML(e) {
   S[e.uid] = e;
   const title = e.localTitle || e.title || '';
@@ -672,7 +700,7 @@ function listRowHTML(e) {
   }
   const ext   = external ? `<span class="l-ext">${ICO.ext}</span>` : '';
   const fresh = e._new ? '<span class="tag tag-pill tag-dot ix-new">New</span>' : '';
-  const body  = `<div class="l-title row"><span class="l-title-text" title="${title.replace(/"/g, '&quot;')}">${title}</span>${fresh}${ext}</div><span class="tag">${ixWord(e)}</span>`;
+  const body  = `<div class="l-title row"><span class="l-title-text">${title}</span>${fresh}${ext}</div><span class="tag">${ixWord(e)}</span>`;
   const dataUid = `data-uid="${e.uid}"`;
 
   if (href) {

@@ -12,12 +12,6 @@
 }
 .sp-meta-left { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 1; min-width: 0; white-space: nowrap; overflow: visible; }
 
-/* Tooltip below avatar in project meta (sp-body clips upward overflow) */
-.sp-meta-left .people-tip {
-  bottom: auto;
-  top: calc(100% + 6px);
-}
-
 
 /* ─── Scenes — photo blog grid: every photo is full-width by default.
    Two photos only share a row when BOTH are explicitly marked to
@@ -154,6 +148,7 @@
 .al-from a,
 .bm-note a,
 .ds-beliefs a,
+.note-context a,
 .wikilink {
   color: var(--color-accent);
   text-decoration-line: underline;
@@ -170,13 +165,17 @@
 .al-from a:hover,
 .bm-note a:hover,
 .ds-beliefs a:hover,
+.note-context a:hover,
 .wikilink:hover { text-decoration-color: var(--color-accent); transition-duration: var(--duration-ui); }
+
+/* The foot of a note: where it lives. Two quiet lines under a hairline, the label in muted text and the notes it points to as links */
+.note-context { margin-top: var(--space-12); padding-top: var(--space-4); border-top: var(--line) solid var(--color-border); display: grid; gap: var(--space-2); }
+.note-context p { margin: 0; }
+.note-context-label { color: var(--color-text-muted); margin-right: var(--space-1); }
 
 /* Wiki-links */
 .wikilink { display: inline; white-space: normal; cursor: pointer; }
 .wikilink-dead { position: relative; color: var(--color-text-muted); text-decoration: none; cursor: default; }
-.wikilink-dead::after { content: 'Private link'; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--color-text); color: var(--color-bg); font-family: var(--font); font-size: var(--text-sm); font-weight: var(--weight-normal); padding: var(--space-1) var(--space-2); border-radius: var(--r-sm); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--duration-ui); z-index: var(--z-page); }
-.wikilink-dead:hover::after { opacity: 1; }
 
 /* Notes pages — shared scroll + reading layout */
 .notes-scroll-area {

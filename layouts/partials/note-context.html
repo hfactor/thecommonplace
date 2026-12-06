@@ -14,14 +14,12 @@
   {{- if and (ne .File.ContentBaseName $file) (strings.Contains .RawContent $link) (not (strings.Contains .RawContent (printf "!%s" $link))) }}{{ $from = $from | append . }}{{ end -}}
 {{- end -}}
 {{- if or $parts $from }}
-<div class="note-context sp-text">
+<div class="note-context meta">
   {{- with $parts }}
-  <h5>Part of</h5>
-  <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  <p><span class="note-context-label">Part of</span>{{ range $i, $p := . }}{{ if $i }}, {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ end }}</p>
   {{- end }}
   {{- with $from }}
-  <h5>Linked from</h5>
-  <ul>{{ range sort . "Title" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  <p><span class="note-context-label">Linked from</span>{{ range $i, $p := sort . "Title" }}{{ if $i }}, {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ end }}</p>
   {{- end }}
 </div>
 {{- end -}}

@@ -20,9 +20,12 @@
 
         <div class="sp-meta-row meta">
           <span class="sp-meta-left">
+            {{- if eq .Section "notes" }}
+            {{- $day := .Lastmod.Day -}}
+            {{- $nth := cond (and (ge $day 11) (le $day 13)) "th" (index (slice "th" "st" "nd" "rd" "th" "th" "th" "th" "th" "th") (mod $day 10)) -}}
+            <span class="sp-meta-date">Last updated on {{ $day }}{{ $nth }} {{ .Lastmod | dateFormat "Jan 2006" }}</span>
+            {{- else }}
             <span class="sp-meta-date">{{ .Date | dateFormat "January 2006" }}</span>
-            {{- if and (eq .Section "notes") (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
-            <span class="sp-sep">·</span> <span class="sp-meta-updated">Last updated {{ .Lastmod | dateFormat "2 January 2006" }}</span>
             {{- end }}
             {{- partial "collaborators.html" . -}}
             {{- with $link -}}

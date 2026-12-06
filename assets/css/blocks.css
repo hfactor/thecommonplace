@@ -33,8 +33,6 @@
 .people-avatar-init { width: 36px; height: 36px; border-radius: var(--r-round); background: var(--color-surface); border: var(--line-strong) solid var(--color-bg); display: flex; align-items: center; justify-content: center; font-size: var(--text-base); color: var(--color-text-muted); }
 .people-badge:hover .people-avatar,
 .people-badge:hover .people-avatar-init { transform: translateY(-3px); }
-.people-tip { position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); background: var(--color-text); color: var(--color-bg); padding: var(--space-1) var(--space-2); border-radius: var(--r-sm); white-space: nowrap; font-size: var(--text-sm); font-weight: var(--weight-normal); opacity: 0; pointer-events: none; transition: opacity var(--duration-ui); z-index: var(--z-page); }
-.people-badge:hover .people-tip { opacity: 1; }
 
 
 /* ─── Antilibrary — public list of what I haven't read, watched or listened
@@ -177,7 +175,7 @@
 .al-line { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .al-line--sub { flex-wrap: wrap; row-gap: var(--space-half); }
 .al-dot { opacity: var(--opacity-muted); }
-.al-type { display: inline-flex; color: var(--color-text-muted); opacity: var(--opacity-muted); }
+.al-type { display: inline-flex; color: color-mix(in srgb, var(--color-text-muted) 60%, transparent); }   /* dimmed by colour, not opacity, so its tooltip is not dimmed with it */
 .al-type svg { display: block; }
 .al-title { transition: color var(--duration-ui); }
 a.al-title { text-decoration: none; }
@@ -187,29 +185,6 @@ a.al-title:hover { color: var(--color-text); }
 .al-title .l-ext { margin-left: var(--space-2); vertical-align: 1px; }
 a.al-title:hover .l-ext { opacity: 1; }
 .al-state { position: relative; display: inline-flex; flex: 0 0 auto; cursor: default; }
-/* Hover/focus tooltip explaining the status. Right-aligned to the icon so it
-   never runs off the edge of the reading column. */
-.al-state::after {
-  content: attr(data-tip);
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 8px);
-  width: max-content;
-  max-width: 280px;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-xs);
-  line-height: var(--lh-normal);
-  text-align: left;
-  color: var(--color-bg);
-  background: var(--color-text);
-  border-radius: var(--r-sm);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(2px);
-  transition: opacity var(--duration-ui), transform var(--duration-ui);
-  z-index: 2;
-}
-.al-state:hover::after, .al-state:focus-visible::after { opacity: 1; transform: none; }
 .al-state:focus-visible { outline: var(--line-strong) solid var(--color-accent); outline-offset: 3px; border-radius: var(--r-round); }
 .al-state svg { display: block; }
 .al-state--suggested { color: var(--color-text-muted); }
