@@ -3,7 +3,6 @@
 <script>
 window.__LISTING__ = {
   type:     {{ with .Params.listingType }}{{ . | jsonify | safeJS }}{{ else }}null{{ end }},
-  filters:  {{ with .Params.filters }}{{ . | jsonify | safeJS }}{{ else }}{}{{ end }},
   cardsOnly: true   // a type's page is cards; the Index is on Everything
 };
 </script>

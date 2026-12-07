@@ -48,16 +48,6 @@
     "build" (dict "list" "never" "render" "always")
     "params" (dict "year" $year)
   ) -}}
-  {{- /* A plain list of the year's months, kept for testing */ -}}
-  {{- $.AddPage (dict
-    "path"  (printf "%s/list" $year)
-    "kind"  "page"
-    "type"  "months"
-    "layout" "yearlist"
-    "title" (printf "Months of %s" $year)
-    "build" (dict "list" "never" "render" "always")
-    "params" (dict "year" $year "noindex" true)
-  ) -}}
 {{- end -}}
 
 {{- /* Everything older than the first year has one page between it */ -}}

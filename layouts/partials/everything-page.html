@@ -50,9 +50,9 @@
 {{- if $index }}{{ range $key, $_ := partialCached "entry-months.html" . "global" }}{{ $months = $months | append $key }}{{ end }}{{ end -}}
 <script>
 {{- if $index }}
-window.__LISTING__ = { type: null, filters: {}, indexOnly: true, months: {{ sort $months "value" "desc" | jsonify | safeJS }}, earlier: {{ partialCached "earlier-page.html" . "global" | jsonify | safeJS }} };
+window.__LISTING__ = { type: null, indexOnly: true, months: {{ sort $months "value" "desc" | jsonify | safeJS }}, earlier: {{ partialCached "earlier-page.html" . "global" | jsonify | safeJS }} };
 {{- else }}
-window.__LISTING__ = { type: null, filters: {}, cardsOnly: true, step: 2 };
+window.__LISTING__ = { type: null, cardsOnly: true, step: 2 };
 {{- end }}
 </script>
 {{ if $index }}{{ partialCached "page-data.html" . "global" }}{{ else }}{{ partialCached "home-data.html" . "global" }}{{ end }}

@@ -252,12 +252,14 @@
 {{/* ── Views (data/views.yaml): the saved filters of a section. No date, so they sit under their own "views" key, like the static pages. They are in the Index only (indexOnly). ── */}}
 {{- if or (eq $lt "") (eq $lt "views") -}}
 {{- range hugo.Data.views -}}
+  {{- $section := index (split (strings.TrimPrefix "/" .url) "/") 0 -}}
+  {{- $label := "" -}}{{- range where hugo.Data.types "id" $section }}{{ $label = .label }}{{ end -}}
   {{- $entry := dict
     "uid"       (printf "views/%s" (urlize .title))
     "type"      "views"
     "day"       0
     "title"     .title
-    "meta"      .meta
+    "meta"      $label
     "indexOnly" true
     "permalink" .url
   -}}

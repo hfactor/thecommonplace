@@ -41,9 +41,10 @@ const _urlF = {
   language:    _urlParams.get('language') || '',
   genre:       _urlParams.get('genre') || '',
   subCategory: _urlParams.get('subcategory') || '',
+  category:    _urlParams.get('category') || '',
   recommended: /^(1|yes|true)$/i.test(_urlParams.get('recommended') || ''),
 };
-const _hasUrlF = !!(_urlF.language || _urlF.genre || _urlF.subCategory || _urlF.recommended);
+const _hasUrlF = !!(_urlF.language || _urlF.genre || _urlF.subCategory || _urlF.category || _urlF.recommended);
 
 function injectQBackBtn() {
   if (!_urlQ && !_hasUrlF) return;
@@ -67,17 +68,11 @@ function entryMatches(e) {
     const L = window.__LISTING__;
     if (L.type && e.type !== L.type) return false;
     if (!L.type && !typeCfg(e.type).in_everything) return false;
-    const f = L.filters || {};
-    if (f.language    && e.language    !== f.language)    return false;
-    if (f.genre       && e.genre       !== f.genre)       return false;
-    if (f.category    && e.category    !== f.category)    return false;
-    if (f.subcategory && e.subCategory !== f.subcategory) return false;
-    if (f.recommended && !isRec(e))                       return false;
-    if (f.year        && e.year        !== String(f.year)) return false;
   }
   if (_urlF.language    && (e.language    || '').toLowerCase() !== _urlF.language.toLowerCase())    return false;
   if (_urlF.genre       && (e.genre       || '').toLowerCase() !== _urlF.genre.toLowerCase())       return false;
   if (_urlF.subCategory && (e.subCategory || '').toLowerCase() !== _urlF.subCategory.toLowerCase()) return false;
+  if (_urlF.category    && (e.category    || '').toLowerCase() !== _urlF.category.toLowerCase())    return false;
   if (_urlF.recommended && !isRec(e)) return false;
   if (_urlQ) {
     const q = _urlQ.toLowerCase();

@@ -81,9 +81,7 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 .cv-head--pick { z-index: 1; }
 .cv-pick { background: none; border: 0; padding: 0; font-size: inherit; text-transform: none; pointer-events: auto; cursor: pointer; transition: color var(--duration-ui); }
 .cv-pick:hover { color: var(--color-accent); }
-/* Previous and next sit beside the name, each with the place it goes as hover text */
-.cv-head--pick { display: flex; align-items: center; gap: var(--space-4); }
-/* The name may run off the top of the screen; the arrows never do, so they sit on its lower edge */
+.cv-head--pick { display: flex; align-items: center; }
 /* The jump: press a group's big name and this small panel opens from it. A log has two wheels (year, month) and Go; a list has a table of contents. */
 .cv-jumpable .cv-month[data-group] .cv-label { pointer-events: auto; cursor: pointer; transition: opacity var(--duration-ui); }
 .cv-jumpable .cv-month[data-group] .cv-label:hover { opacity: var(--opacity-faint); }
@@ -210,7 +208,6 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   .cv-more { margin: var(--space-8) 0 0; transform: rotate(90deg); }   /* the cards run down the page, so it points down */
   .cv-more[data-tip]::after { content: none; }   /* the arrow is turned, so its tooltip is left out */
   .content--period #cvTrack { padding-top: var(--space-16); }   /* room for the name in the corner */
-  .cv-head--pick { gap: var(--space-3); }
 }
 
 

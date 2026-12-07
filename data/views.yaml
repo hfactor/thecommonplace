@@ -1,26 +1,45 @@
-# Views, in the Everything Index only: the saved filters of a section (the address carries the filter).
-# One line each: title, url, kind (always view), and meta (the small line under the title: the section it filters).
+# Views, in the Everything Index only: a saved filter of a section. To add one, add two lines: a title and the filtered address.
+# Reading takes ?genre= ?language= ?recommended=yes (join them with &), Uses ?subcategory=, Bookmarks ?category=; any section takes ?q=. The section's name under
+# the title comes from the address.
+- title: Comics
+  url: /reading/?genre=Comics
+- title: Fiction
+  url: /reading/?genre=Fiction
+- title: Non-Fiction
+  url: /reading/?genre=Non-Fiction
+- title: English Non-Fiction
+  url: /reading/?language=English&genre=Non-Fiction
+- title: Malayalam Books
+  url: /reading/?language=Malayalam
+- title: Malayalam Fiction
+  url: /reading/?language=Malayalam&genre=Fiction
+- title: Malayalam Recommendations
+  url: /reading/?language=Malayalam&recommended=yes
 - title: Malayalam Fiction Recommendations
   url: /reading/?language=Malayalam&genre=Fiction&recommended=yes
-  kind: view
-  meta: Reading
 - title: English Fiction Recommendations
   url: /reading/?language=English&genre=Fiction&recommended=yes
-  kind: view
-  meta: Reading
 - title: Comic Recommendations
   url: /reading/?genre=Comics&recommended=yes
-  kind: view
-  meta: Reading
 - title: Non-Fiction Recommendations
   url: /reading/?genre=Non-Fiction&recommended=yes
-  kind: view
-  meta: Reading
 - title: Brewing Tools
-  url: /uses/?q=Brewing
-  kind: view
-  meta: Uses
+  url: /uses/?subcategory=Brewing
 - title: Analog Tools
-  url: /uses/?q=Analog
-  kind: view
-  meta: Uses
+  url: /uses/?subcategory=Analog
+- title: Carry Things
+  url: /uses/?subcategory=Carry
+- title: Devices
+  url: /uses/?subcategory=Device
+- title: Bookmarked Finds
+  url: /bookmarks/?category=Finds
+- title: Bookmarks on Making
+  url: /bookmarks/?category=Making
+- title: Bookmarks on Thinking
+  url: /bookmarks/?category=Thinking
+- title: Bookmarked Tools
+  url: /bookmarks/?category=Tools
+- title: Bookmarks on Working
+  url: /bookmarks/?category=Working
+- title: Bookmarks on Writing
+  url: /bookmarks/?category=Writing

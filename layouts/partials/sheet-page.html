@@ -12,7 +12,7 @@
 {{ partial "site-footer.html" . }}
 </div>
 <script>
-window.__LISTING__ = { type: {{ $type }}, filters: {}, cardsOnly: true };
+window.__LISTING__ = { type: {{ $type }}, cardsOnly: true };
 {{- with $self }}
 window.__SELF_ENTRY__ = {{ . | jsonify | safeJS }};
 {{- end }}

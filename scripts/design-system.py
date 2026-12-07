@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the design system and writes its full inventory to data/designsystem.json and the review to data/designreview.json.
+"""Checks the design system and writes its full inventory to data/designsystem.json, and prints the checks.
 
 Nothing here is a hand-kept list. Every token is discovered from tokens.css and objects.css, every local variable from the
 other stylesheets, every shared class from components.css and the dialog classes. "Used in" is found by searching the
@@ -631,10 +631,10 @@ def review():
     return groups
 
 
-REV = review()
-for grp in REV:
+for grp in review():
     for it in grp['items']:
-        it['action'] = re.sub(r'`([^`]+)`', r'<code>\1</code>', ESC(it['action']).replace('&#x27;', "'"))
-with open('data/designreview.json', 'w') as f:
-    json.dump(REV, f, indent=1, ensure_ascii=False)
-print('wrote data/designreview.json')
+        if it['action'] != 'Passing':
+            print(f"{grp['title']}: {it['finding']}")
+    if grp['title'].startswith('Passing'):
+        failed = sum(it['action'] != 'Passing' for it in grp['items'])
+        print(f"CHECKS: {len(grp['items'])} run, {failed} failing")

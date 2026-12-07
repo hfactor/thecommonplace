@@ -9,12 +9,6 @@
       -}}
       {{- range hugo.Data.pages }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "Page") }}{{ end -}}
       {{- range hugo.Data.types }}{{ if not (in (slice "pages" "views") .id) }}{{ $rows = $rows | append (dict "title" .label "url" (relURL (printf "%s/" .id)) "kind" "Section") }}{{ end }}{{ end -}}
-      {{- /* Category pages: the filtered pages under a section, named "Section · Category" */ -}}
-      {{- range where (where site.Pages "Kind" "section") "Params.filters" "!=" nil -}}
-        {{- $page := . -}}
-        {{- $section := "" -}}{{- range hugo.Data.types }}{{ if eq .id $page.Params.listingType }}{{ $section = .label }}{{ end }}{{ end -}}
-        {{- range $page.Params.filters }}{{ $rows = $rows | append (dict "title" (printf "%s · %v" $section .) "url" $page.RelPermalink "kind" "Category") }}{{ end -}}
-      {{- end -}}
       {{- range where site.RegularPages "Section" "articles" }}{{ $rows = $rows | append (dict "title" .Title "url" .RelPermalink "kind" "Article") }}{{ end -}}
       {{- range hugo.Data.views }}{{ $rows = $rows | append (dict "title" .title "url" (relURL .url) "kind" "List") }}{{ end -}}
       {{- range $key, $_ := partialCached "entry-months.html" . "global" }}{{ $y := substr $key 0 4 }}{{ if not (where $rows "title" $y) }}{{ $rows = $rows | append (dict "title" $y "url" (relURL (printf "%s/" $y)) "kind" "Year") }}{{ end }}{{ end -}}
@@ -22,7 +16,7 @@
       {{- $sorted := slice -}}
       {{- range $rows }}{{ $sorted = $sorted | append (merge . (dict "key" (lower .title))) }}{{ end -}}
 
-      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Categories" "kind" "Category") (dict "name" "Articles" "kind" "Article") (dict "name" "Lists" "kind" "List") (dict "name" "Years" "kind" "Year") (dict "name" "Feeds" "kind" "Feed") -}}
+      {{- $groups := slice (dict "name" "Pages" "kind" "Page") (dict "name" "Sections" "kind" "Section") (dict "name" "Articles" "kind" "Article") (dict "name" "Lists" "kind" "List") (dict "name" "Years" "kind" "Year") (dict "name" "Feeds" "kind" "Feed") -}}
       {{- /* Drawn like the Index view: each group a big ghost name over its rows, in columns. */ -}}
       <div class="ix">
         <div class="ix-cols">

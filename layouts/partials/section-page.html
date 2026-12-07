@@ -7,90 +7,19 @@
 */}}
 
 {{- $lt   := .Params.listingType -}}
-{{- $filt := .Params.filters | default dict -}}
 {{- $icoExt := partial "icon.html" (dict "name" "ext" "class" "icon-sm") -}}
 
-{{/* ── Collect + filter items ───────────────────────── */}}
+{{/* ── Collect items ────────────────────────────────── */}}
 
+{{- /* Uses comes from its data file; every other type is the pages of its section, newest first */ -}}
 {{- $pages     := slice -}}
 {{- $yamlItems := slice -}}
-
-{{- if eq $lt "reading" -}}
-  {{- range .Site.RegularPages.ByDate -}}
-    {{- $p := . -}}
-    {{- if and (eq $p.Section "reading") (ne (index $p.Params "reading-status") "reading") (ne $p.Params.layout "listing") -}}
-      {{- $match := true -}}
-      {{- with index $filt "genre" -}}{{- if ne $p.Params.genre . -}}{{- $match = false -}}{{- end -}}{{- end -}}
-      {{- with index $filt "recommended" -}}
-        {{- $r := or (eq $p.Params.recommended true) (eq (lower (printf "%v" (default "" $p.Params.recommended))) "yes") -}}
-        {{- if not $r -}}{{- $match = false -}}{{- end -}}
-      {{- end -}}
-      {{- with index $filt "year" -}}
-        {{- if ne (dateFormat "2006" $p.Date) (printf "%v" .) -}}{{- $match = false -}}{{- end -}}
-      {{- end -}}
-      {{- if $match -}}{{- $pages = $pages | append $p -}}{{- end -}}
-    {{- end -}}
+{{- if eq $lt "uses" -}}
+  {{- $yamlItems = hugo.Data.things -}}
+{{- else -}}
+  {{- range where site.RegularPages "Section" $lt -}}
+    {{- if ne (index .Params "reading-status") "reading" -}}{{- $pages = $pages | append . -}}{{- end -}}
   {{- end -}}
-
-{{- else if eq $lt "watching" -}}
-  {{- range .Site.RegularPages.ByDate -}}
-    {{- $p := . -}}
-    {{- if and (eq $p.Section "watching") (ne $p.Params.layout "listing") -}}
-      {{- $pages = $pages | append $p -}}
-    {{- end -}}
-  {{- end -}}
-
-{{- else if eq $lt "coffee" -}}
-  {{- range .Site.RegularPages.ByDate -}}
-    {{- $p := . -}}
-    {{- if and (eq $p.Section "coffee") (ne $p.Params.layout "listing") -}}
-      {{- $pages = $pages | append $p -}}
-    {{- end -}}
-  {{- end -}}
-
-{{- else if eq $lt "bookmarks" -}}
-  {{- range .Site.RegularPages.ByDate -}}
-    {{- $p := . -}}
-    {{- if eq $p.Section "bookmarks" -}}
-      {{- $match := true -}}
-      {{- with index $filt "category" -}}{{- if ne $p.Params.category . -}}{{- $match = false -}}{{- end -}}{{- end -}}
-      {{- if $match -}}{{- $pages = $pages | append $p -}}{{- end -}}
-    {{- end -}}
-  {{- end -}}
-
-{{- else if eq $lt "projects" -}}
-  {{- range .Site.RegularPages.ByDate.Reverse -}}
-    {{- $p := . -}}
-    {{- if and (eq $p.Section "projects") (ne $p.Params.layout "listing") -}}
-      {{- $match := true -}}
-      {{- with index $filt "category" -}}{{- if ne $p.Params.category . -}}{{- $match = false -}}{{- end -}}{{- end -}}
-      {{- if $match -}}{{- $pages = $pages | append $p -}}{{- end -}}
-    {{- end -}}
-  {{- end -}}
-
-{{- else if eq $lt "uses" -}}
-  {{- range hugo.Data.things -}}
-    {{- $item := . -}}
-    {{- $match := true -}}
-    {{- with index $filt "subCategory" -}}{{- if ne (default "Other" $item.subCategory) . -}}{{- $match = false -}}{{- end -}}{{- end -}}
-    {{- if $match -}}{{- $yamlItems = $yamlItems | append $item -}}{{- end -}}
-  {{- end -}}
-
-{{- else if eq $lt "articles" -}}
-  {{- range where .Site.RegularPages "Section" "articles" -}}{{- $pages = $pages | append . -}}{{- end -}}
-
-{{- else if eq $lt "scenes" -}}
-  {{- range .Site.RegularPages.ByDate -}}
-    {{- $p := . -}}
-    {{- if eq $p.Section "scenes" -}}{{- $pages = $pages | append $p -}}{{- end -}}
-  {{- end -}}
-
-{{- else if eq $lt "notes" -}}
-  {{- range where site.RegularPages "Section" "notes" -}}
-    {{- $yamlItems = $yamlItems | append (dict "kind" "note" "title" .Title "permalink" .RelPermalink "date" .Date) -}}
-  {{- end -}}
-  {{- $yamlItems = sort $yamlItems "date" "desc" -}}
-
 {{- end -}}
 
 {{/* ── Page shell ────────────────────────────────────── */}}
@@ -100,7 +29,7 @@
 
 <main class="content content--feed">
   {{/* Every entry on this page as a plain link: crawlable, and the whole page for no-JS visitors. Entries with their
-       own page link there; Uses link to the product; Notes link to their pages. */}}
+       own page link there; Uses link to the product. */}}
   <nav class="sr-only entry-links" aria-label="{{ .Title }}">
     <ul>
       {{- range $pages }}
