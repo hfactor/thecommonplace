@@ -1,0 +1,609 @@
+# Coffees tasted, one block each. Add them with the /add-coffee skill, or by hand:
+#
+# - title: Attikan Estate                 # required
+#   roaster: blue-tokai                   # required: an id in roasters.yaml
+#   link: https://...                     # the rest is optional; a label with no link opens nothing
+#   origin: BR Hills
+#   process: Washed
+#   roast: Medium dark
+#   tried: [moka, indian-filter]          # cold-brew, aeropress, pour-over, switch, indian-filter, moka
+#   best: [indian-filter]                 # the ones you liked: a subset of tried
+
+- title: Doi Saket
+  roaster: common-man
+  origin: Thailand
+  process: Anaerobic Natural
+  roast: Medium
+  tried: [pour-over, switch, cold-brew]
+  best: [cold-brew]
+
+- title: Baarbara Estate
+  roaster: siolim
+  origin: Chikmagalur
+  process: Washed
+  tried: [pour-over, switch]
+  best: [pour-over]
+
+- title: Highland Blues
+  roaster: black-poetry
+  link: https://blackpoetry.in/collections/coffee-beans/products/highland-blues
+  origin: Coorg
+  process: Washed
+  tried: [pour-over, switch, aeropress]
+  best: [pour-over]
+
+- title: Golden Verse
+  roaster: black-poetry
+  link: https://blackpoetry.in/collections/coffee-beans/products/harmonic-hills-copy
+  origin: Chikmagalur
+  process: Natural
+  roast: Medium
+  tried: [pour-over, switch, aeropress]
+  best: [pour-over]
+
+- title: Pink Bloom
+  roaster: caramelly
+  link: https://caramelly.in/products/caramelly-pink-bourbon-coffee
+  origin: Chikmagalur
+  process: Natural
+  roast: Light medium
+  tried: [cold-brew, aeropress, pour-over]
+  best: [cold-brew]
+
+- title: Satva
+  roaster: veer-attikan
+  link: https://www.veerattikan.com/products/satva
+  origin: BR Hills
+  tried: [pour-over, aeropress]
+  best: [pour-over, aeropress]
+
+- title: Nyari AB
+  roaster: acoustics
+  origin: Kenya
+  process: Washed
+  tried: [aeropress, switch, pour-over]
+  best: [switch]
+
+- title: Bantu Secret
+  roaster: bacha
+  link: https://bachacoffee.com/sg/en/single-origin/bantu-secret-coffee_C400
+  origin: Congo
+  process: Washed
+  roast: Medium
+  tried: [pour-over]
+
+- title: Sierra Madre
+  roaster: bacha
+  link: https://bachacoffee.com/sg/en/single-origin/sierra-madre-coffee_C3000
+  origin: Guatemala
+  process: Washed
+  roast: Medium
+  tried: [pour-over, aeropress]
+  best: [pour-over]
+
+- title: The Lumen Blend
+  roaster: tulum
+  link: https://www.tulum.coffee/products/lumen
+  origin: India
+  roast: Light medium
+  tried: [cold-brew, aeropress, pour-over, switch, indian-filter, moka]
+  best: [aeropress]
+
+- title: Khe Sanh
+  roaster: coc-legacy
+  origin: Quang Tri, Vietnam
+  tried: [pour-over, aeropress]
+  best: [pour-over, aeropress]
+
+- title: Dak Nong
+  roaster: coc-legacy
+  origin: Dak Nong, Vietnam
+  tried: [aeropress, pour-over, switch]
+  best: [switch]
+
+- title: Sia Blend
+  roaster: the-coffee-club
+  origin: Thailand
+  tried: [pour-over, aeropress]
+
+- title: Salawara
+  roaster: siolim
+  tried: [pour-over, aeropress]
+  best: [aeropress]
+
+- title: Balmaadi Wild
+  roaster: marcs
+  link: https://www.auroville.com/products/balmaadi-wild
+  roast: Medium
+  tried: [pour-over, switch, aeropress]
+  best: [pour-over, switch, aeropress]
+
+- title: Ratnagiri AAA
+  roaster: siolim
+  origin: Chikmagalur
+  process: Washed
+  tried: [pour-over, switch, aeropress]
+  best: [aeropress]
+
+- title: Super Naturals
+  roaster: ground-up
+  process: Natural
+  roast: Light medium
+  tried: [aeropress, pour-over]
+  best: [aeropress, pour-over]
+
+- title: Say Hello to Mellow
+  roaster: maverick-farmer
+  link: https://www.maverickandfarmer.com/products/say-hello-to-mellow
+  origin: Coorg
+  process: Washed
+  roast: Light
+  tried: [pour-over, aeropress, moka]
+  best: [aeropress, moka]
+
+- title: Clouds in My Coffee
+  roaster: maverick-farmer
+  link: https://www.maverickandfarmer.com/products/clouds-in-my-coffee
+  origin: Coorg
+  process: Monsooned
+  roast: Light medium
+  tried: [pour-over, aeropress, moka]
+  best: [pour-over, aeropress]
+
+- title: Parama
+  roaster: maverick-farmer
+  link: https://www.maverickandfarmer.com/products/parama
+  origin: Coorg
+  process: Mixed
+  roast: Medium
+  tried: [pour-over, aeropress, moka]
+  best: [moka]
+
+- title: Anaerobic Naturals
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/anaerobic-naturals-four
+  origin: BR Hills
+  process: Anaerobic Natural
+  roast: Light medium
+  tried: [pour-over, aeropress, moka]
+  best: [pour-over, aeropress]
+
+- title: Frogmouth
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/frogmouth
+  origin: The Nilgiris
+  process: Washed
+  roast: Medium
+  tried: [pour-over, aeropress, moka]
+  best: [aeropress]
+
+- title: Wanderoo
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/wanderoo
+  origin: BR Hills
+  process: Washed
+  roast: Medium
+  tried: [pour-over, aeropress, moka]
+  best: [moka]
+
+- title: Luna
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/luna
+  origin: Wayanad
+  process: Natural
+  roast: Dark
+  tried: [pour-over, aeropress, switch, moka, indian-filter]
+  best: [indian-filter]
+
+- title: Whistling Schoolboy
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/filter-coffee
+  origin: Karnataka, Kerala and Gujarat
+  roast: Medium dark
+  tried: [pour-over, aeropress, indian-filter, cold-brew]
+  best: [indian-filter, cold-brew]
+
+- title: Potter Wasp
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/potter-wasp
+  origin: BR Hills
+  process: Honey
+  roast: Light medium
+  tried: [pour-over, aeropress, switch, moka]
+  best: [aeropress, switch]
+
+- title: Loris
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/loris
+  origin: BR Hills
+  process: Washed
+  roast: Dark
+  tried: [pour-over, aeropress, moka]
+
+- title: Otter
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/otter
+  origin: Karnataka and Kerala
+  roast: Medium dark
+  tried: [pour-over, aeropress, moka, indian-filter]
+  best: [moka, indian-filter]
+
+- title: Tiger Beetle
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/tiger-beetle
+  origin: BR Hills
+  process: Washed
+  roast: Medium
+  tried: [pour-over, aeropress, moka]
+  best: [aeropress]
+
+- title: Jumping Ant
+  roaster: black-baza
+  link: https://www.blackbazacoffee.com/products/jumping-ant
+  origin: BR Hills
+  process: Washed
+  roast: Light
+  tried: [pour-over, aeropress, switch, moka, indian-filter, cold-brew]
+  best: [pour-over, aeropress]
+
+- title: Yellow Honey
+  roaster: black-baza
+  origin: BR Hills
+  process: Honey
+  tried: [pour-over, aeropress]
+  best: [pour-over, aeropress]
+
+- title: Two Step Fermentation
+  roaster: black-baza
+  tried: [pour-over, aeropress]
+
+- title: Lot 4
+  roaster: vithai
+  link: https://vithaicoffee.in/shop/34d2de62-7ea1-4c8e-b44b-d1b7875cda45
+  origin: Palamalai
+  process: Anaerobic Natural
+  roast: Medium
+  tried: [pour-over, aeropress, switch, moka]
+  best: [pour-over, aeropress]
+
+- title: Veeramani
+  roaster: vithai
+  link: https://vithaicoffee.in/shop/4955881a-53dc-4045-a5dc-f715bc4ecb6f
+  origin: Kadugudadi
+  process: Hydro Natural
+  roast: Light medium
+  tried: [pour-over, aeropress, switch, moka]
+  best: [pour-over, aeropress, switch]
+
+- title: Karunai Raj
+  roaster: vithai
+  link: https://vithaicoffee.in/shop/6365fe8b-7dbe-4fa2-a268-2b5b78e6b452
+  origin: Adukkam
+  process: Anaerobic Natural
+  roast: Light
+  tried: [pour-over, aeropress, switch]
+  best: [aeropress]
+
+- title: Sathyendran
+  roaster: vithai
+  link: https://vithaicoffee.in/shop/57b77d97-f789-4423-9b14-e81cb12870c6
+  origin: Yercaud
+  process: Washed
+  roast: Light
+  tried: [pour-over, aeropress, switch]
+  best: [pour-over, aeropress]
+
+- title: Lot 5
+  roaster: vithai
+  link: https://vithaicoffee.in/shop/97944aba-25ef-49cb-9492-e753dde5b6b1
+  origin: Devakattuodai
+  process: Anaerobic Natural
+  roast: Light
+  tried: [pour-over, aeropress, switch]
+  best: [aeropress]
+
+- title: 2026 Mix
+  roaster: vithai
+  link: https://vithaicoffee.in/shop/a5ceb991-0599-4e79-849f-172455eb9956
+  origin: Palani Hills
+  process: Mixed
+  roast: Dark
+  tried: [pour-over, aeropress, switch, moka, indian-filter]
+  best: [pour-over, switch, moka]
+
+- title: Lot 6
+  roaster: vithai
+  link: https://vithaicoffee.in/shop/c743b174-b670-4c8e-b146-9a73b3d99ecf
+  origin: Thandikudi
+  process: Hydro Natural
+  roast: Light
+  tried: [pour-over, aeropress, switch]
+  best: [pour-over, aeropress]
+
+- title: Silver Oak
+  roaster: blue-tokai
+  link: https://bluetokaicoffee.com/products/silver-oak-cafe-blend
+  origin: Karnataka
+  process: Mixed
+  roast: Medium
+  tried: [aeropress, pour-over, moka]
+  best: [moka]
+
+- title: Raxidi Lobo Estate
+  roaster: blue-tokai
+  link: https://bluetokaicoffee.com/products/raxidi-lobo-estate-anaerobic-naturals
+  process: Anaerobic Natural
+  roast: Medium
+  tried: [aeropress, pour-over, moka]
+
+- title: Vienna Roast
+  roaster: blue-tokai
+  link: https://bluetokaicoffee.com/products/vienna-roast
+  origin: Karnataka and Tamil Nadu
+  process: Washed
+  roast: Dark
+  tried: [aeropress, pour-over, moka]
+
+- title: Attikan Estate
+  roaster: blue-tokai
+  link: https://bluetokaicoffee.com/products/attikan-estate
+  origin: BR Hills
+  process: Washed
+  roast: Medium dark
+  tried: [aeropress, pour-over, moka]
+  best: [pour-over]
+
+- title: Hidden Falls
+  roaster: blue-tokai
+  process: Natural
+  roast: Light
+  tried: [aeropress, pour-over, moka]
+  best: [pour-over]
+
+- title: M S Estate
+  roaster: blue-tokai
+  link: https://bluetokaicoffee.com/products/m-s-estate
+  origin: Karnataka
+  process: Washed
+  roast: Medium
+  tried: [aeropress, pour-over, moka]
+  best: [moka]
+
+- title: Nagarajan
+  roaster: vithai
+  origin: Edamalai
+  process: Anaerobic Natural
+  roast: Light
+  tried: [aeropress, pour-over]
+  best: [aeropress, pour-over]
+
+- title: Loro Verde
+  roaster: common-man
+  origin: Peru
+  tried: [aeropress, switch]
+  best: [aeropress, switch]
+
+- title: August Rush
+  roaster: corridor-seven
+  link: https://corridorseven.coffee/products/august-rush
+  origin: India
+  process: Mixed
+  roast: Medium
+  tried: [pour-over, moka, aeropress]
+  best: [moka]
+
+- title: March Mellow
+  roaster: corridor-seven
+  link: https://corridorseven.coffee/products/marching
+  process: Mixed
+  roast: Light medium
+  tried: [pour-over, indian-filter, aeropress]
+  best: [pour-over, indian-filter]
+
+- title: Baarbara Estate
+  roaster: corridor-seven
+  link: https://corridorseven.coffee/products/baarbara
+  origin: Chikmagalur
+  process: Washed
+  roast: Medium
+  tried: [pour-over, moka, aeropress]
+
+- title: San Jorge
+  roaster: nuri-toplar
+  origin: Costa Rica
+  tried: [pour-over, aeropress, moka]
+
+- title: Senhor Niquinho
+  roaster: aliena
+  origin: Brazil
+  tried: [pour-over]
+  best: [pour-over]
+
+- title: Anjuna Blend
+  roaster: siolim
+  link: https://www.siolim.coffee/products/anjuna-blend
+  tried: [pour-over, aeropress]
+
+- title: Pearls of Africa
+  roaster: berliner-kaffeekontor
+  link: https://www.yellow-star-coffee.de/en/p/kenia-pearls-of-africa-250g-bean
+  origin: Kenya
+  process: Washed
+  roast: Medium
+  tried: [pour-over, aeropress, moka]
+  best: [aeropress, moka]
+
+- title: Anugraha Estate
+  roaster: percup
+  link: https://www.percup.coffee/washed-coffee-beans-anughraha-estate
+  origin: Kodaikanal
+  process: Washed
+  roast: Light
+  tried: [pour-over, aeropress, moka]
+
+- title: Micro Climate
+  roaster: araku
+  link: https://www.arakucoffee.in/products/micro-climate
+  origin: Araku Valley
+  roast: Medium
+  tried: [pour-over, aeropress]
+
+- title: Guji
+  roaster: grey-box
+  origin: Ethiopia
+  roast: Medium
+  tried: [pour-over, aeropress, switch, moka]
+  best: [switch]
+
+- title: Mundo Novo
+  roaster: alchemist
+  origin: Campo das Vertentes, Brazil
+  process: Natural
+  tried: [pour-over, switch]
+  best: [pour-over, switch]
+
+- title: El Puente Geisha
+  roaster: tim-wendelboe
+  link: https://timwendelboe.no/products/finca-el-puente-geisha
+  origin: Honduras
+  process: Washed
+  tried: [pour-over]
+  best: [pour-over]
+
+- title: Salawara Naturals #02
+  roaster: half-light
+  origin: Salawara Estate
+  process: Anaerobic Natural
+  roast: Light
+  tried: [pour-over, aeropress]
+  best: [aeropress]
+
+- title: Basankhan Estate
+  roaster: corridor-seven
+  process: Washed
+  roast: Medium dark
+  tried: [pour-over, aeropress]
+
+- title: Kogilahalla Estate
+  roaster: agastya
+  process: Anaerobic Natural
+  roast: Light
+  tried: [pour-over, aeropress]
+
+- title: Kent Microlot
+  roaster: agastya
+  process: Natural
+  roast: Light
+  tried: [pour-over, aeropress]
+
+- title: Crimson Spirit
+  roaster: fraction-9
+  link: https://www.fraction9coffee.com/products/crimson-spirit-kalyancool-estate
+  origin: Kalyancool Estate
+  process: Honey
+  roast: Light medium
+  tried: [pour-over, aeropress]
+  best: [pour-over]
+
+- title: Peachwhirl
+  roaster: fraction-9
+  origin: Ratnagiri Estate
+  process: Natural
+  roast: Light medium
+  tried: [pour-over, aeropress]
+
+- title: Double Ferment
+  roaster: vui
+  origin: Bababudangiri
+  roast: Light medium
+  tried: [pour-over, aeropress]
+
+- title: Fazenda Sertao
+  roaster: acoustics
+  origin: Brazil
+  tried: [pour-over, aeropress]
+  best: [pour-over, aeropress]
+
+- title: Anugraha Naturals
+  roaster: percup
+  origin: Kodaikanal
+  process: Natural
+  roast: Light medium
+  tried: [pour-over, aeropress]
+
+- title: Yunnan Pu'er
+  roaster: grey-box
+  origin: Yunnan, China
+  tried: [pour-over, aeropress]
+  best: [aeropress]
+
+- title: Old Kent Estate
+  roaster: big-cup
+  origin: Coorg
+  process: Washed
+  roast: Medium
+  tried: [pour-over, aeropress]
+
+- title: Mooleh Manay Honey
+  roaster: naivo
+  link: https://naivo.in/product/mooleh-manay-honey/
+  origin: Mooleh Manay Estate
+  process: Honey
+  tried: [pour-over, aeropress]
+
+- title: Liberica Naturals
+  roaster: agastya
+  link: https://www.agastyacoffee.com/product-page/excelsa-coffea-liberica
+  origin: Coorg
+  process: Natural
+  roast: Medium
+  tried: [pour-over, aeropress, moka]
+
+- title: El Frutal
+  roaster: alchemist
+  origin: Guatemala
+  process: Washed
+  tried: [pour-over, switch]
+  best: [pour-over, switch]
+
+- title: Filter Coffee
+  roaster: misty-mountain
+  link: https://www.mistymountain.in/products/filter-coffee
+  origin: Coorg
+  roast: Dark
+  tried: [indian-filter]
+
+- title: Dulapur
+  roaster: namura
+  origin: Dulapur, Thailand
+  process: Honey
+  roast: Light
+  tried: [pour-over, switch]
+
+- title: Premium Blend
+  roaster: narasus
+  link: https://narasuscoffee.in/products/coffee-products/filter-coffee-pure/premium-blendpu
+  tried: [indian-filter]
+
+- title: N.Special
+  roaster: narasus
+  link: https://narasuscoffee.in/products/coffee-products/filter-coffee-pure/n-special-coffee
+  tried: [indian-filter]
+  best: [indian-filter]
+
+- title: Master Extra Strong
+  roaster: narasus
+  link: https://narasuscoffee.in/products/coffee-products/instant-coffee/master-extra-strong-coffee
+  tried: [indian-filter]
+
+- title: Speciality Blend
+  roaster: cothas
+  link: https://cothas.com/collections/filter-coffee/products/specialty-blend
+  roast: Medium
+  tried: [indian-filter]
+  best: [indian-filter]
+
+- title: Premium Blend
+  roaster: cothas
+  link: https://cothas.com/collections/filter-coffee/products/premium-blend-500gm
+  tried: [indian-filter]

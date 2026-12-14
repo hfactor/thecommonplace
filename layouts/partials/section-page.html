@@ -11,11 +11,13 @@
 
 {{/* ── Collect items ────────────────────────────────── */}}
 
-{{- /* Uses comes from its data file; every other type is the pages of its section, newest first */ -}}
+{{- /* Uses and Coffee come from their data files; every other type is the pages of its section, newest first */ -}}
 {{- $pages     := slice -}}
 {{- $yamlItems := slice -}}
 {{- if eq $lt "uses" -}}
   {{- $yamlItems = hugo.Data.things -}}
+{{- else if eq $lt "coffee" -}}
+  {{- $yamlItems = hugo.Data.coffee -}}
 {{- else -}}
   {{- range where site.RegularPages "Section" $lt -}}
     {{- if ne (index .Params "reading-status") "reading" -}}{{- $pages = $pages | append . -}}{{- end -}}

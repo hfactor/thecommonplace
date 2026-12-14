@@ -359,7 +359,7 @@
    {
     "name": "brew-pour-over",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3.3 3.2h9.4c.3 0 .5.3.3.6L9.6 9.6c-.1.2-.3.4-.6.4H7c-.3 0-.5-.2-.6-.4L3 3.8c-.2-.3 0-.6.3-.6zM12.4 4.4c1.6 0 1.8 2.8-.3 3M6.8 10l-.2 1.6M9.2 10l.2 1.6M4.8 12.4c1.6.6 4.8.6 6.4 0\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3 3h10L9.3 9.8H6.7zM6.1 5.2l1 2.6M9.9 5.2l-1 2.6M8 11.7v.6M8 14h.01\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -368,7 +368,7 @@
    {
     "name": "brew-switch",
     "note": "",
-    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3.2 2.6h9.6c.3 0 .4.3.3.5L9.8 7.7c-.1.2-.3.3-.5.3H6.7c-.2 0-.4-.1-.5-.3L2.9 3.1c-.1-.2 0-.5.3-.5zM5.4 8v3.6c0 .7.6 1.2 1.2 1.2h2.8c.7 0 1.2-.5 1.2-1.2V8M10.6 9.6h1.6c.4 0 .7.3.7.7M4.6 14h6.8\"/></svg>",
+    "sample": "<svg class=\"icon\" viewBox=\"0 0 16 16\" style=\"width:24px;height:24px\"><path d=\"M3 2.6h10L9.8 6.8H6.2zM8 6.8v1.8M6.9 10.6a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0M9.1 10.6h3.4M8 12.4v1.4\"/></svg>",
     "defined": "",
     "used": "",
     "count": 0,
@@ -959,8 +959,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-1);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>4px</code>",
-    "used": "<b>34</b> <code>.al-f</code>, <code>.pc-seal</code>, <code>.al-body</code>, <code>.al-toggle</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code> <span class=\"none\">+26 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 34,
+    "used": "<b>35</b> <code>.al-f</code>, <code>.pc-seal</code>, <code>.al-body</code>, <code>.al-toggle</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code> <span class=\"none\">+27 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 35,
     "short": "4px"
    },
    {
@@ -1229,8 +1229,8 @@
     "note": "A small glyph",
     "sample": "",
     "defined": "<code>16px</code>",
-    "used": "<b>4</b> <code>.al-sk-ico</code>, <code>.al-sk-state</code>, <code>.bm-ext</code>, <code>.icon</code> ",
-    "count": 4,
+    "used": "<b>5</b> <code>.al-sk-ico</code>, <code>.al-sk-state</code>, <code>.cl-brew .cl-star</code>, <code>.bm-ext</code>, <code>.icon</code> ",
+    "count": 5,
     "short": "16px"
    },
    {
@@ -1238,8 +1238,8 @@
     "note": "the small size of an icon",
     "sample": "",
     "defined": "<code>12px</code>",
-    "used": "<b>3</b> <code>.cl-brew .cl-star</code>, <code>.icon-sm</code>, <code>.btn svg</code> ",
-    "count": 3,
+    "used": "<b>2</b> <code>.icon-sm</code>, <code>.btn svg</code> ",
+    "count": 2,
     "short": "12px"
    },
    {

@@ -2,3 +2,9 @@
 {{- range $old, $new := hugo.Data.redirects }}
   {{- $.AddPage (dict "path" (strings.TrimPrefix "/" $old) "kind" "page" "title" $old "url" $old "layout" "redirect" "params" (dict "redirectTo" $new) "sitemap" (dict "disable" true)) }}
 {{- end }}
+{{- /* A roaster's address on the Coffee page: /coffee/alchemist/ opens /coffee/ at that roaster's group. The name is made
+       into an address by the rule in groupSlug (assets/js/main.js): lower case, no apostrophes, other marks as hyphens. */ -}}
+{{- range hugo.Data.roasters }}
+  {{- $slug := replaceRE `^-|-$` "" (replaceRE `[^a-z0-9]+` "-" (replace (lower .name) "'" "")) }}
+  {{- $.AddPage (dict "path" (printf "coffee/%s" $slug) "kind" "page" "title" .name "url" (printf "/coffee/%s/" $slug) "layout" "redirect" "params" (dict "redirectTo" (printf "/coffee/#%s" $slug)) "sitemap" (dict "disable" true)) }}
+{{- end }}

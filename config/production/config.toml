@@ -1,16 +1,9 @@
 
-# Watching and Coffee have no entries yet, so their pages are not built in production (the addresses are 404s), and they stay
-# out of the menu. Delete these two blocks when each gets its first real entry.
+# Watching has no entries yet, so its page is not built in production (the address is a 404), and it stays out of the
+# menu. Delete this block when it gets its first real entry.
 [[cascade]]
   [cascade.build]
     render = "never"
     list = "never"
   [cascade.target]
     path = "/watching"
-[[cascade]]
-  [cascade.build]
-    render = "never"
-    list = "never"
-  [cascade.target]
-    path = "/coffee"
-

@@ -27,7 +27,6 @@ ignoreFiles = [
   articles  = "/:contentbasename"   # an article sits at the root, named after its file
   reading   = "/reading/:slug"
   watching  = "/watching/:slug"
-  coffee    = "/coffee/:slug"
   bookmarks = "/bookmarks/:slug"
 
 [params]

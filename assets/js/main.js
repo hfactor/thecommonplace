@@ -292,8 +292,6 @@ function pasteMarks(seed) {
   return `<svg class="poster-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`;
 }
 
-// The site's Recommended ribbon, kept inside the label so it moves with it
-const RIBBON = `<svg class="card-rec" viewBox="0 0 12 28" xmlns="http://www.w3.org/2000/svg" aria-label="Recommended"><path d="M0 0h12v28l-6-6-6 6z" fill="currentColor"/></svg>`;
 // The brewing methods, always all six and in this order, so labels can be read across
 const BREWS = [['cold-brew', 'Cold brew'], ['aeropress', 'AeroPress'], ['pour-over', 'Pour over'], ['switch', 'Switch'], ['indian-filter', 'Indian filter'], ['moka', 'Moka pot']];
 
@@ -318,8 +316,7 @@ function labelHTML(e) {
     `<div class="cl-name">${esc(e.title)}</div>` +
     (facts ? `<div class="cl-facts">${facts}</div>` : '') +
     brews +
-    (e.recommended ? RIBBON : '') +
-    `<span class="cl-go" aria-hidden="true"><span class="cl-go-mark">${ICO.ext}</span></span>` +
+    (e.link ? `<span class="cl-go" aria-hidden="true"><span class="cl-go-mark">${ICO.ext}</span></span>` : '') +
   `</div>`;
 }
 
@@ -330,8 +327,10 @@ function labelHTML(e) {
 //   open 'sheet'   the card opens its sheet over the list
 //   open 'out'     the card is a link that leaves the site (e.link)
 //   open a path    the card is a link to a page of the site
+//   open 'still'   nothing to open (a coffee with no link yet)
 function cardShell(e, idx, obj, open) {
   const at = `data-uid="${e.uid}" data-type="${e.type}" style="--i:${idx || 0}"`;
+  if (open === 'still') return `<div class="card" ${at}>${obj}</div>`;
   if (open === 'sheet') return `<div class="card" ${at} onclick="openSheet(this.dataset.uid)">${obj}</div>`;
   if (open === 'out')   return `<a class="card" ${at} href="${withRef(e.link || '')}" target="_blank" rel="noopener">${obj}</a>`;
   return `<a class="card" ${at} href="${open}"${e.type === 'scenes' ? ` aria-label="${e.title}"` : ''}>${obj}</a>`;
@@ -351,7 +350,7 @@ function cardObjects() { return CARD_OBJECTS || (CARD_OBJECTS = {
   book:    e => [`<div class="card-cover">${cardImg(e.image, e.localTitle || e.title, 'card-cover-img', 'card-cover-blank')}<div class="card-spine"></div>${cardRec(e)}${cardExt(e.link)}</div>`, 'sheet'],
   poster:  e => (wallPasteFilter(), [`<div class="card-poster">${cardImg(e.image, e.title, 'card-poster-img', 'card-poster-blank')}${pasteMarks(e.uid)}${cardRec(e)}${cardOut()}</div>`, 'out']),
   // A coffee has no sheet: the label is a link to the roaster
-  label:   e => [labelHTML(e), 'out'],
+  label:   e => [labelHTML(e), e.link ? 'out' : 'still'],
   browser: e => [`<div class="bm-card"><div class="bm-bar"><div class="bm-dots"><span></span><span></span><span></span></div><span class="bm-url">${e.domain || ''}</span><a class="bm-ext" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a></div><div class="bm-body"><div class="bm-title">${e.title}</div>${e.summary ? `<div class="bm-note meta">${e.summary}</div>` : ''}</div></div>`, 'sheet'],
   // Paper: a note is a page, an essay a notebook cover. One object, two kinds
   note:    e => [paperHTML(e, 'note-card', 'note-card-title'), e.permalink],
@@ -428,6 +427,10 @@ function addMore() {
 // groups: [key, label, count].
 // Scroll to a group. On a phone the months far off are not laid out yet (content-visibility), so the first jump can land short;
 // a second one, once the browser has laid out where it landed, puts the group exactly at the top.
+// A group's name as it is written in an address: Marc's is marcs, Maverick & Farmer is maverick-farmer
+// (the same rule is in content/redirects/_content.gotmpl).
+const groupSlug = name => (name || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function goTo(col) {
   if (!col) return;
   const at = { inline: 'start', block: 'start' };
@@ -605,6 +608,7 @@ function buildCardView() {
     const entries = filteredKeys.flatMap(k =>
       (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
     );
+    if (entries.length && typeCfg(entries[0].type).sort === 'title') entries.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
     if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
     entries.forEach(e => { S[e.uid] = e; });
     track.innerHTML = `<div class="cv-month"><div class="cv-items">${entries.map((e, i) => cardHTML(e, i)).join('')}</div></div>`;
@@ -631,6 +635,12 @@ function buildCardView() {
       return `<div class="cv-month" data-group="${cat}" data-label="${cat}"><div class="cv-label display">${cat}</div><div class="cv-items">${cards}</div></div>`;
     }).join('');
     renderJump(names.map(n => [n, n, byCat[n].length]));
+    // An address such as /coffee/alchemist/ comes here as /coffee/#alchemist: open at that group, once.
+    const want = location.hash.slice(1);
+    if (want && !track._hashDone) {
+      track._hashDone = true;
+      goTo([...track.querySelectorAll('.cv-month[data-group]')].find(c => groupSlug(c.dataset.group) === want));
+    }
     return;
   }
 

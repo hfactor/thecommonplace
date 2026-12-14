@@ -91,7 +91,7 @@
   in_dropdown: true
   card_template: label
   on_click: external   # no modal: the label opens the coffee's page
-  group_by: category   # by roaster
+  group_by: category   # grouped by roaster (the entry's category is its roaster's name), A to Z inside each
   sort: title
   dated: false         # when a coffee was tasted does not matter: no date, no month, not in the year and month pages
 

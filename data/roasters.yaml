@@ -1,0 +1,188 @@
+# Each roaster once; a coffee in coffee.yaml names it by this id. Only name is required; city, country and link are optional.
+#
+# blue-tokai:
+#   name: Blue Tokai
+#   country: India
+
+common-man:
+  name: CMCR
+  link: https://commonmancoffeeroasters.com
+
+siolim:
+  name: Siolim
+  city: Indore
+  country: India
+  link: https://www.siolim.coffee
+
+black-poetry:
+  name: Black Poetry
+  city: Bengaluru
+  country: India
+  link: https://blackpoetry.in
+
+caramelly:
+  name: Caramelly
+  country: India
+  link: https://caramelly.in
+
+veer-attikan:
+  name: Veer Attikan
+  country: India
+  link: https://www.veerattikan.com
+
+acoustics:
+  name: Acoustics
+  city: Singapore
+  country: Singapore
+
+bacha:
+  name: Bacha Coffee
+  link: https://bachacoffee.com
+
+tulum:
+  name: Tulum
+  city: Mumbai
+  country: India
+  link: https://www.tulum.coffee
+
+coc-legacy:
+  name: C. O. C
+  city: Hanoi
+  country: Vietnam
+
+the-coffee-club:
+  name: The Coffee Club
+
+marcs:
+  name: Marc's
+  city: Auroville
+  country: India
+
+ground-up:
+  name: Ground Up
+
+maverick-farmer:
+  name: Maverick & Farmer
+  city: Bengaluru
+  country: India
+  link: https://www.maverickandfarmer.com
+
+black-baza:
+  name: Black Baza
+  city: Bengaluru
+  country: India
+  link: https://www.blackbazacoffee.com
+
+vithai:
+  name: Vithai
+  city: Chennai
+  country: India
+  link: https://vithaicoffee.in
+
+blue-tokai:
+  name: Blue Tokai
+  city: New Delhi
+  country: India
+  link: https://bluetokaicoffee.com
+
+corridor-seven:
+  name: Corridor 7
+  city: Nagpur
+  country: India
+  link: https://corridorseven.coffee
+
+nuri-toplar:
+  name: Nuri Toplar
+  city: Istanbul
+  country: Turkey
+  link: https://nuritoplar.com
+
+aliena:
+  name: Aliena
+  city: Rome
+  country: Italy
+
+berliner-kaffeekontor:
+  name: Berliner Kaffeekontor
+  country: Germany
+  link: https://www.yellow-star-coffee.de/en
+
+percup:
+  name: Percup
+  city: Hyderabad
+  country: India
+  link: https://www.percup.coffee
+
+araku:
+  name: Araku
+  country: India
+  link: https://www.arakucoffee.in
+
+grey-box:
+  name: Grey Box
+  country: China
+  link: http://www.greyboxcoffee.com
+
+alchemist:
+  name: Alchemist
+  country: China
+  link: https://alchemist.global
+
+tim-wendelboe:
+  name: Tim Wendelboe
+  city: Oslo
+  country: Norway
+  link: https://timwendelboe.no
+
+half-light:
+  name: Half Light
+  city: Jaipur
+  country: India
+  link: https://halflightcoffee.com
+
+agastya:
+  name: Agastya
+  city: Madikeri
+  country: India
+  link: https://www.agastyacoffee.com
+
+fraction-9:
+  name: Fraction 9
+  country: India
+  link: https://www.fraction9coffee.com
+
+vui:
+  name: VUI
+
+big-cup:
+  name: Big Cup
+  country: India
+  link: https://www.bigcup.in
+
+naivo:
+  name: Naivo
+  city: Bengaluru
+  country: India
+  link: https://naivo.in
+
+misty-mountain:
+  name: Misty Mountain
+  city: Peermade
+  country: India
+  link: https://www.mistymountain.in
+
+namura:
+  name: Namura
+  country: Thailand
+
+narasus:
+  name: Narasu's
+  city: Salem
+  country: India
+  link: https://narasuscoffee.in
+
+cothas:
+  name: Cothas
+  city: Bengaluru
+  country: India
+  link: https://cothas.com

@@ -66,34 +66,29 @@
 
 {{/* ── Coffee ────────────────────────────────────────── */}}
 {{- if or (eq $lt "") (eq $lt "coffee") -}}
-{{- range where $page.Site.RegularPages "Section" "coffee" -}}
-  {{- if ne .Params.layout "listing" -}}
-    {{- $key := "coffee" -}}   {{- /* no date: a coffee is not in a month */ -}}
-    {{- $uid := printf "coffee/%s" .File.ContentBaseName -}}
-    {{- /* The roaster is named once in data/roasters.yaml; the coffee takes its name, city, country and site from there */ -}}
-    {{- $r := index (hugo.Data.roasters | default dict) (printf "%v" (default "" .Params.roaster)) | default dict -}}
-    {{- $entry := dict
-      "uid"         $uid
-      "type"        "coffee"
-      "day"         0
-      "title"       .Title
-      "roaster"     (default (printf "%v" (default "" .Params.roaster)) $r.name)
-      "category"    (default (printf "%v" (default "" .Params.roaster)) $r.name)
-      "city"        (default "" $r.city)
-      "country"     (default "" $r.country)
-      "origin"      (default "" .Params.origin)
-      "process"     (default "" .Params.process)
-      "roast"       (default "" .Params.roast)
-      "tried"       (default (slice) .Params.tried)
-      "best"        (default (slice) .Params.best)
-      "recommended" (gt (len (default (slice) .Params.best)) 0)
-      "link"        (default (default "" $r.link) .Params.link)
-      "content"     (printf "%s" .Content)
-    -}}
-    {{- $existing := slice -}}
-    {{- with index $months $key -}}{{- $existing = . -}}{{- end -}}
-    {{- $months = merge $months (dict $key ($existing | append $entry)) -}}
-  {{- end -}}
+{{- range hugo.Data.coffee -}}
+  {{- $id := printf "%v" (default "" .roaster) -}}
+  {{- /* The roaster is named once in data/roasters.yaml; the coffee takes its name, city, country and site from there */ -}}
+  {{- $r := index (hugo.Data.roasters | default dict) $id | default dict -}}
+  {{- $entry := dict
+    "uid"         (printf "coffee/%s" (urlize (printf "%s %s" $id .title)))
+    "type"        "coffee"
+    "day"         0
+    "title"       (default "" .title)
+    "roaster"     (default $id $r.name)
+    "category"    (default $id $r.name)
+    "city"        (default "" $r.city)
+    "country"     (default "" $r.country)
+    "origin"      (default "" .origin)
+    "process"     (default "" .process)
+    "roast"       (default "" .roast)
+    "tried"       (default (slice) .tried)
+    "best"        (default (slice) .best)
+    "link"        (default (default "" $r.link) .link)
+  -}}
+  {{- $existing := slice -}}
+  {{- with index $months "coffee" -}}{{- $existing = . -}}{{- end -}}
+  {{- $months = merge $months (dict "coffee" ($existing | append $entry)) -}}   {{- /* no date: a coffee is not in a month */ -}}
 {{- end -}}
 {{- end -}}
 
