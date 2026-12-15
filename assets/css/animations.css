@@ -8,6 +8,9 @@
    sits outside it: it is solid from the first paint, and its background no
    longer fades in a beat after its labels. */
 .app > :not(.site-footer) { animation: page-in var(--duration-page) var(--ease-ui) backwards; }
+/* Uses has no page fade: while a layer fades, the products' white (multiply) cannot see the page and shows as boxes that vanish
+   when the fade ends. */
+.app > .content:has(.gc--uses) { animation: none; }
 
 /* Home arrives in steps, not in one shot: the head, the intro, the sign-up, the closing line, the buttons, then the cards,
    each a beat after the last. The page itself does not fade, so the steps are seen. */

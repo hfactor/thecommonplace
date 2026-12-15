@@ -139,6 +139,7 @@
    filled star standing out of the upper right of a recommended one. */
 .cl-brews { position: relative; display: flex; align-items: center; gap: var(--space-2); padding-top: var(--space-2); }
 .cl-brews::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--line); background: linear-gradient(90deg, var(--label-rule) 0 36%, transparent 36% 37.4%, var(--label-rule) 37.4% 81%, transparent 81% 82%, var(--label-rule) 82% 100%); }
+@media (max-width: 639px) { .card-label { aspect-ratio: 16 / 9; } }   /* taller on a phone, so the lines never run into each other */
 .cl-brew-set { display: flex; gap: var(--space-2); }
 .cl-brew { position: relative; display: flex; align-items: center; justify-content: center; width: calc(var(--space-6) + var(--space-1)); height: calc(var(--space-6) + var(--space-1)); color: color-mix(in srgb, currentColor 40%, transparent); }   /* not tried: dimmed by colour, so its tooltip is not dimmed with it */
 .cl-brew .icon { width: var(--size-badge); height: var(--size-badge); stroke-width: var(--line); }

@@ -134,7 +134,7 @@
 @media (max-width: 639px) {
   :root {
     --card-w-book: 130px;
-    --card-w-label: 280px;
+    --card-w-label: 312px;
     --card-w-cover: 120px;
     --card-w-bookmark: 220px;
     --card-h-bookmark: 176px;

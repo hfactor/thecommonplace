@@ -192,8 +192,9 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   .content--feed .cv-items .card[data-type="scenes"] { margin: 0; }
   /* The whole timeline is in the page at once, so let the browser skip layout
      and paint for months that are far off-screen; it remembers each month's
-     real height once it has been seen. */
-  .content--feed .cv-month { content-visibility: auto; contain-intrinsic-size: auto 1300px; }
+     real height once it has been seen. Not for a month holding a product (Uses): content-visibility isolates what is
+     inside, and the product's white could no longer drop out (multiply) against the page. */
+  .content--feed .cv-month:not(:has(.gc--uses)) { content-visibility: auto; contain-intrinsic-size: auto 1300px; }
   .content--feed .cv-month { scroll-margin-top: var(--space-12); }
   .cv-grouprow { top: 0; left: 0; right: 0; gap: var(--space-8); padding: var(--space-3) var(--space-6); background: var(--color-bg); }
   .content--feed:has(.cv-grouprow) #cvTrack { padding-top: var(--space-16); }

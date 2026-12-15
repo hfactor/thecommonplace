@@ -1282,7 +1282,7 @@
     "name": "--card-w-label",
     "note": "A coffee label, lying on its side",
     "sample": "",
-    "defined": "all <code>320px</code><br>all <code>280px</code>",
+    "defined": "all <code>320px</code><br>all <code>312px</code>",
     "used": "<b>2</b> <code>.cv-items .card[data-type=&quot;coffee&quot;]</code> <span class=\"none\">in approach.html</span>",
     "count": 2,
     "short": "320px"
