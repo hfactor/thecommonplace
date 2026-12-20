@@ -1,0 +1,134 @@
+# Personal Web — one entry per site, shown alphabetically on /personal-web/.
+# title: the site or person's name
+# url:   the site's home page (https://…), never a single page of it
+# tags:  optional list from: Portfolio, Blog, Digital Garden (a site can have more than one),
+#        shown under the title. Photography, art, projects and resume sites are all Portfolio.
+- title: Abhigyan Trips
+  url: https://abhi.now/
+  tags: [Blog]
+- title: Abhinav Sarkar
+  url: https://abhinavsarkar.net/
+  tags: [Blog]
+- title: Ajay Menon
+  url: https://ajm0.dev/
+  tags: [Portfolio, Blog]
+- title: Akhil Unnikrishnan
+  url: https://akhilunnikrishnan.com/
+  tags: [Blog]
+- title: Akshay S Dinesh
+  url: https://asd.learnlearn.in/
+  tags: [Blog]
+- title: Anand Subramanian
+  url: https://theanand.com/
+  tags: [Blog]
+- title: Anish Anilkumar
+  url: https://anishanilkumar.com/
+  tags: [Portfolio]
+- title: Anoop Sethumadhavan
+  url: https://www.anoopsethu.in/
+  tags: [Portfolio]
+- title: Ark Arjun
+  url: https://arkives.in/
+  tags: [Blog, Portfolio]
+- title: Arun Sajeev
+  url: https://www.inspiredmonster.com/
+  tags: [Portfolio]
+- title: Balasankar C
+  url: https://balasankarc.in/
+  tags: [Blog]
+- title: Binny V A
+  url: https://binnyva.com/
+  tags: [Portfolio, Digital Garden]
+- title: Christin George
+  url: https://christingeorge.com/
+  tags: [Digital Garden]
+- title: Deepak Thomas
+  url: https://think.dj/
+  tags: [Portfolio]
+- title: Deepu Pradeep
+  url: https://deepupradeep.com/
+  tags: [Portfolio, Blog]
+- title: Derek Sivers
+  url: https://sive.rs/
+  tags: [Blog]
+- title: Drew
+  url: https://drew.coffee/
+  tags: [Blog]
+- title: Ershad Kunnakkadan
+  url: https://ershadk.com/
+  tags: [Portfolio]
+- title: Habeeb Rahman
+  url: https://habeebkasite.vercel.app/
+  tags: [Portfolio]
+- title: Hari Shanker R
+  url: https://hari.blog/
+  tags: [Blog]
+- title: InspiredMonster OS
+  url: https://www.inspiredos.com/
+  tags: [Portfolio]
+- title: Jatan Mehta
+  url: https://jatan.space/
+  tags: [Blog]
+- title: Jishnu Mohan
+  url: https://j15h.nu/
+  tags: [Portfolio]
+- title: Jithin V Mohan
+  url: https://jithinvmohan.wordpress.com/
+  tags: [Blog]
+- title: Kailash Nadh
+  url: https://nadh.in/
+  tags: [Portfolio, Blog]
+- title: Kavya Manohar
+  url: https://kavyamanohar.com/
+  tags: [Blog]
+- title: Kenneth Mark Dsouza
+  url: https://ken.cv/
+  tags: [Portfolio]
+- title: Mehar
+  url: https://wiki.meharmp.in/
+  tags: [Digital Garden]
+- title: Melvin Thambi
+  url: https://www.melvinthambi.com/
+  tags: [Portfolio]
+- title: Mihir Pathak
+  url: https://learningwala.in/
+  tags: [Portfolio]
+- title: Nandaja
+  url: https://nandaja.com/
+  tags: [Portfolio]
+- title: Narayan Babu
+  url: https://www.nyn.me/
+  tags: [Blog, Portfolio]
+- title: Navendu Pottekkat
+  url: https://navendu.me/
+  tags: [Blog]
+- title: Niyas V
+  url: https://www.niyasv.com/
+  tags: [Portfolio]
+- title: Rajeesh KV
+  url: https://rajeeshknambiar.wordpress.com/
+  tags: [Blog]
+- title: Rajeev R
+  url: https://www.rajveer.ink/
+  tags: [Blog]
+- title: Rasmus Andersson
+  url: https://rsms.me/
+  tags: [Portfolio]
+- title: Sanjay Krishna
+  url: https://sjaykh.in/
+  tags: [Blog, Digital Garden]
+- title: Santhosh Thottingal
+  url: https://thottingal.in/
+  tags: [Blog, Digital Garden, Portfolio]
+- title: Steph Ango
+  url: https://stephango.com/
+  tags: [Blog, Portfolio]
+- title: Stultus
+  url: https://stultus.in/
+  tags: [Blog, Digital Garden]
+- title: Tanvi Bhakta
+  url: https://tanvibhakta.in/
+  tags: [Portfolio, Blog]
+- title: Thejesh GN
+  url: https://thejeshgn.com/
+  tags: [Blog]

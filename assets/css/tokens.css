@@ -84,6 +84,7 @@
   --card-w-bookmark:     260px;   /* a bookmark's browser window */
   --card-h-bookmark:     190px;   /* the same for every bookmark */
   --card-w-floppy:       220px;   /* a project's floppy disk */
+  --card-w-site:         240px;   /* a cell of the table of personal websites */
   --card-w-product-wide: 240px;   /* a product on the page (Uses) */
 
   /* ── Spacing · a 4px grid with one half step ────────

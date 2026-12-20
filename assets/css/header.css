@@ -81,6 +81,7 @@
 .sf-nav:has(.sf-nav-menu--grid) { position: static; }
 .sf-nav-menu--grid { max-width: none; padding: var(--space-3); bottom: calc(100% + var(--space-2)); }
 .pt-nav--open .sf-nav-menu--grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: calc(var(--space-16) + var(--space-12)); column-gap: var(--space-1); }
+.sf-nav-menu--grid .pt-nav-link { white-space: nowrap; }   /* a two-word name stays on its line */
 /* On hover a menu item takes the bar's own hover (.sf-link:hover): a soft round pill behind the word, in the text colour and bold */
 .pt-nav-link:hover { color: var(--color-text); background: var(--color-bg); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
 /* The page you are on: the bar's own active pill (.sf-link--active), the same inside a menu */

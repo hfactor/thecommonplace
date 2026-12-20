@@ -92,6 +92,21 @@
 {{- end -}}
 {{- end -}}
 
+{{/* ── Personal Web ──────────────────────────────────── */}}
+{{- if or (eq $lt "") (eq $lt "personal-web") -}}
+{{- range hugo.Data.personalweb -}}
+  {{- $entry := dict
+    "uid"      (printf "personal-web/%s" (urlize .title))
+    "type"     "personal-web"
+    "day"      0
+    "title"    .title
+    "link"     .url
+    "domain"   (replaceRE `^www\.` "" (urls.Parse .url).Host)
+  -}}
+  {{- $months = merge $months (dict "personal-web" ((index $months "personal-web" | default slice) | append $entry)) -}}
+{{- end -}}
+{{- end -}}
+
 {{/* ── Bookmarks ──────────────────────────────────────── */}}
 {{- if or (eq $lt "") (eq $lt "bookmarks") -}}
 {{- range $page.Site.RegularPages -}}

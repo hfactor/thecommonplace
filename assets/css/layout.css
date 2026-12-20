@@ -117,7 +117,8 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 /* ── Home: the intro is half a screen wide and the first thing in the cards' sideways scroll, so it moves away as you
    scroll. A narrow column at its centre: the head drawing (as in the bar), the intro, the newsletter button, a closing line
    and the contact button ── */
-.content--home #cardView { display: flex; }
+/* A section with an opening column (.content--intro, Personal Web) is laid out the same way */
+:is(.content--home, .content--intro) #cardView { display: flex; }
 /* A sideways scroller clips what rises above it, and the intro nearly fills its height: give it room above and below to
    draw in (for the photo behind the head and its shadow), taken back by the margins, so nothing inside moves */
 @media (min-width: 640px) {
@@ -158,7 +159,8 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 .home-col .sp-text a[href$="/about/"] { color: var(--color-text-muted); opacity: var(--opacity-muted); text-decoration: none; transition: opacity var(--duration-ui); }
 .home-col .sp-text a[href$="/about/"]:hover { opacity: 1; }
 .home-outro { margin-top: var(--space-10); }
-.content--home #cvTrack { flex-shrink: 0; padding-left: 0; }
+:is(.content--home, .content--intro) #cvTrack { flex-shrink: 0; padding-left: 0; }
+.content--intro .home-intro { overflow-y: auto; }   /* the open form scrolls inside the column */
 
 /* ── List view ────────────────────────────────────── */
 #lView { display: none; height: 100%; overflow-y: auto; padding: var(--space-8) max(var(--space-8), calc((100% - var(--content-w)) / 2)) var(--clear-bar); }
@@ -200,7 +202,7 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   .content--feed:has(.cv-grouprow) #cvTrack { padding-top: var(--space-16); }
   .content--feed:has(.cv-grouprow) .cv-month { scroll-margin-top: calc(var(--space-16) + var(--space-8)); }
   /* Home on a phone: the intro sits above the cards, and the page scrolls down */
-  .content--home #cardView { flex-direction: column; }
+  :is(.content--home, .content--intro) #cardView { flex-direction: column; }
   .home-intro { flex: none; justify-content: flex-start; padding: var(--space-12) var(--space-6) 0; }
   .home-col { max-width: none; }
   /* The same order as on a desktop (intro, sign-up, closing line, buttons). The head is smaller to make room */

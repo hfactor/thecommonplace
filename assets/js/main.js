@@ -320,6 +320,12 @@ function labelHTML(e) {
   `</div>`;
 }
 
+// A personal website is one cell of a table: its own icon and the name
+function siteHTML(e) {
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<div class="site-row"><img class="site-ico" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(e.domain)}&sz=64" width="20" height="20" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="site-name row">${esc(e.title)}</span><span class="site-go" aria-hidden="true">${ICO.ext}</span></div>`;
+}
+
 // ── Cards: one shell, one object ───────────────────────────────────────
 // Every card is the same shell (the frame, its order and its click) around one object, the thing itself: a book, a poster,
 // a browser window, a label, a 16:9 picture, a paper page or cover, a photo pile, a product or a floppy. A new type adds
@@ -352,6 +358,8 @@ function cardObjects() { return CARD_OBJECTS || (CARD_OBJECTS = {
   // A coffee has no sheet: the label is a link to the roaster
   label:   e => [labelHTML(e), e.link ? 'out' : 'still'],
   browser: e => [`<div class="bm-card"><div class="bm-bar"><div class="bm-dots"><span></span><span></span><span></span></div><span class="bm-url">${e.domain || ''}</span><a class="bm-ext" href="${withRef(e.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICO.ext}</a></div><div class="bm-body"><div class="bm-title">${e.title}</div>${e.summary ? `<div class="bm-note meta">${e.summary}</div>` : ''}</div></div>`, 'sheet'],
+  // A personal website: a cell of a table
+  site:    e => [siteHTML(e), 'out'],
   // Paper: a note is a page, an essay a notebook cover. One object, two kinds
   note:    e => [paperHTML(e, 'note-card', 'note-card-title'), e.permalink],
   // An essay written here opens its page; one published elsewhere links out, with the place on its cover
@@ -609,6 +617,8 @@ function buildCardView() {
       (DATA[k] || []).filter(e => entryMatches(e)).sort((a, b) => b.day - a.day)
     );
     if (entries.length && typeCfg(entries[0].type).sort === 'title') entries.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+    // random: a new order on every visit, kept while the page is open
+    if (entries.length && typeCfg(entries[0].type).sort === 'random') entries.sort((a, b) => (a._rand ??= Math.random()) - (b._rand ??= Math.random()));
     if (!entries.length) { track.innerHTML = `<div class="cv-empty">${emptyState()}</div>`; return; }
     entries.forEach(e => { S[e.uid] = e; });
     track.innerHTML = `<div class="cv-month"><div class="cv-items">${entries.map((e, i) => cardHTML(e, i)).join('')}</div></div>`;

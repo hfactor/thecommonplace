@@ -11,7 +11,7 @@
     "does": "The frame all three buttons share: shape, border, font and the press. It is never used on its own.",
     "sample": "<span class=\"none\">the frame, no sample</span>",
     "defined": "border: <b>var(--line) solid transparent</b><br>border-radius: <b>var(--r-sm)</b>",
-    "used": "404.html, Antilibrary, Index and Log views, Post Cards, Sheets, Work, approach.html, archive.js, dialog.html, everything-page.html, sheet-entry.html, work-dialog.html <span class=\"none\">(styled in blocks.css, sheet.css, type.css, work.css)</span>"
+    "used": "404.html, Antilibrary, Index and Log views, Post Cards, Sheets, Work, approach.html, archive.js, dialog.html, everything-page.html, section-intro.html, sheet-entry.html, work-dialog.html <span class=\"none\">(styled in blocks.css, sheet.css, type.css, work.css)</span>"
    },
    {
     "name": ".btn-primary",
@@ -91,7 +91,7 @@
     "does": "A hidden field that only bots fill in. People never see it.",
     "sample": "<span class=\"none\">out of sight</span>",
     "defined": "height: <b>1px</b>",
-    "used": "dialog.js, Antilibrary, dialog.html"
+    "used": "dialog.js, Antilibrary, dialog.html, section-intro.html"
    },
    {
     "name": ".tag",
@@ -977,8 +977,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-3);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>49</b> <code>.colo-card</code>, <code>.colo-group-label</code>, <code>.people-grid</code>, <code>.al-form</code>, <code>.al-grid</code>, <code>.pc-gplace</code>, <code>.pc-gfoot</code> <span class=\"none\">+41 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 49,
+    "used": "<b>50</b> <code>.colo-card</code>, <code>.colo-group-label</code>, <code>.people-grid</code>, <code>.al-form</code>, <code>.al-grid</code>, <code>.pc-gplace</code>, <code>.pc-gfoot</code> <span class=\"none\">+42 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 50,
     "short": "12px"
    },
    {
@@ -986,8 +986,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>54</b> <code>.colo-card</code>, <code>.colo-section-label</code>, <code>.al-form</code>, <code>.pc-msg</code>, <code>.pc-greeting .pc-msg</code>, <code>.pc-pin</code>, <code>.al-empty</code> <span class=\"none\">+46 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 54,
+    "used": "<b>55</b> <code>.colo-card</code>, <code>.colo-section-label</code>, <code>.al-form</code>, <code>.pc-msg</code>, <code>.pc-greeting .pc-msg</code>, <code>.pc-pin</code>, <code>.al-empty</code> <span class=\"none\">+47 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 55,
     "short": "16px"
    },
    {
@@ -1004,8 +1004,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-8);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>32px</code>",
-    "used": "<b>45</b> <code>.colo-grid</code>, <code>.colo-group</code>, <code>.colo-group + .colo-group</code>, <code>.al-wrap</code>, <code>.al-form</code>, <code>.al-select</code>, <code>.pc-msg</code> <span class=\"none\">+35 more</span> <span class=\"none\">in approach.html, period-page.html, section-page.html</span>",
-    "count": 45,
+    "used": "<b>46</b> <code>.colo-grid</code>, <code>.colo-group</code>, <code>.colo-group + .colo-group</code>, <code>.al-wrap</code>, <code>.al-form</code>, <code>.al-select</code>, <code>.pc-msg</code> <span class=\"none\">+36 more</span> <span class=\"none\">in approach.html, period-page.html, section-page.html</span>",
+    "count": 46,
     "short": "32px"
    },
    {
@@ -1049,8 +1049,8 @@
     "note": "The edge of paper things: books, photos and notebooks",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-xxs)\"></i>",
     "defined": "<code>2px</code>",
-    "used": "<b>22</b> <code>.err404-board</code>, <code>.err404-board::before</code>, <code>.dialog.sk-modal img</code>, <code>.sk-item img</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-cover-img</code> <span class=\"none\">+15 more</span> ",
-    "count": 22,
+    "used": "<b>23</b> <code>.err404-board</code>, <code>.err404-board::before</code>, <code>.dialog.sk-modal img</code>, <code>.sk-item img</code>, <code>.card-cover</code>, <code>.card-cover::before</code>, <code>.card-cover-img</code> <span class=\"none\">+16 more</span> ",
+    "count": 23,
     "short": "2px"
    },
    {
@@ -1130,8 +1130,8 @@
     "note": "Every change in the interface, like a hover or a menu opening",
     "sample": "<div class=\"dur\" style=\"transition:transform var(--duration-ui) var(--ease-ui)\"></div>",
     "defined": "<code>0.2s</code>",
-    "used": "<b>70</b> <code>.home-col &gt; :nth-child(2)</code>, <code>.home-col &gt; :nth-child(3)</code>, <code>.home-col &gt; :nth-child(4)</code>, <code>.home-col &gt; :nth-child(5)</code>, <code>.content--home #cvTrack</code>, <code>.colo-card</code>, <code>.people-avatar</code> <span class=\"none\">+62 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 70,
+    "used": "<b>72</b> <code>.home-col &gt; :nth-child(2)</code>, <code>.home-col &gt; :nth-child(3)</code>, <code>.home-col &gt; :nth-child(4)</code>, <code>.home-col &gt; :nth-child(5)</code>, <code>.content--home #cvTrack</code>, <code>.colo-card</code>, <code>.people-avatar</code> <span class=\"none\">+64 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 72,
     "short": "0.2s"
    },
    {
@@ -1247,8 +1247,8 @@
     "note": "A round badge or icon button",
     "sample": "",
     "defined": "<code>20px</code>",
-    "used": "<b>6</b> <code>.people-avatar--sm</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-brew .icon</code>, <code>.sheet-close .icon</code>, <code>.wl-preview-open</code> ",
-    "count": 6,
+    "used": "<b>7</b> <code>.people-avatar--sm</code>, <code>.card-cover .card-ext</code>, <code>.card-poster .card-ext</code>, <code>.cl-brew .icon</code>, <code>.site-ico</code>, <code>.sheet-close .icon</code>, <code>.wl-preview-open</code> ",
+    "count": 7,
     "short": "20px"
    },
    {
@@ -1333,6 +1333,15 @@
     "short": "220px"
    },
    {
+    "name": "--card-w-site",
+    "note": "a cell of the table of personal websites",
+    "sample": "",
+    "defined": "<code>240px</code>",
+    "used": "<b>1</b> <code>.cv-items .card[data-type=&quot;personal-web&quot;]</code> ",
+    "count": 1,
+    "short": "240px"
+   },
+   {
     "name": "--card-w-product-wide",
     "note": "A product on the page (Uses)",
     "sample": "",
@@ -1391,8 +1400,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-border)\"></i>",
     "defined": "all <code>var(--color-window-line)</code><br>light <code>#dae3dd</code><br>dark <code>#27302c</code>",
-    "used": "<b>34</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+26 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 34,
+    "used": "<b>35</b> <code>.colo-card</code>, <code>.colo-card:hover</code>, <code>.al-form</code>, <code>.al-empty</code>, <code>.al-items</code>, <code>.al-item</code>, <code>.err404-board</code> <span class=\"none\">+27 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 35,
     "short": ""
    },
    {
@@ -1490,8 +1499,8 @@
     "note": "a dimmed light",
     "sample": "<i class=\"sw\" style=\"background:var(--color-fill)\"></i>",
     "defined": "light <code>var(--color-text)</code><br>dark <code>color-mix(in srgb, var(--color-text) 78%, var(--color-bg))</code>",
-    "used": "<b>3</b> <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.ix .l-row:hover</code> ",
-    "count": 3,
+    "used": "<b>5</b> <code>.card:hover .site-row</code>, <code>.card.kb-active .site-row</code>, <code>.btn-primary</code>, <code>.btn-primary:hover:not(:disabled)</code>, <code>.ix .l-row:hover</code> ",
+    "count": 5,
     "short": ""
    },
    {
@@ -1499,8 +1508,8 @@
     "note": "",
     "sample": "<i class=\"sw\" style=\"background:var(--color-fill-ink)\"></i>",
     "defined": "light <code>var(--color-bg)</code><br>dark <code>var(--color-bg)</code>",
-    "used": "<b>2</b> <code>.btn-primary</code>, <code>.ix .l-row:hover .l-title</code> ",
-    "count": 2,
+    "used": "<b>4</b> <code>.card:hover .site-row</code>, <code>.card.kb-active .site-row</code>, <code>.btn-primary</code>, <code>.ix .l-row:hover .l-title</code> ",
+    "count": 4,
     "short": ""
    }
   ]

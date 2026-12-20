@@ -18,6 +18,8 @@
   {{- $yamlItems = hugo.Data.things -}}
 {{- else if eq $lt "coffee" -}}
   {{- $yamlItems = hugo.Data.coffee -}}
+{{- else if eq $lt "personal-web" -}}
+  {{- range sort hugo.Data.personalweb "title" }}{{ $yamlItems = $yamlItems | append (dict "title" .title "href" .url) }}{{ end -}}
 {{- else -}}
   {{- range where site.RegularPages "Section" $lt -}}
     {{- if ne (index .Params "reading-status") "reading" -}}{{- $pages = $pages | append . -}}{{- end -}}
@@ -29,7 +31,7 @@
 
 {{ partial "page-nav.html" (dict "page" . "ctx" "section" "activeType" $lt) }}
 
-<main class="content content--feed">
+<main class="content content--feed{{ if .Params.intro }} content--intro{{ end }}">
   {{/* Every entry on this page as a plain link: crawlable, and the whole page for no-JS visitors. Entries with their
        own page link there; Uses link to the product. */}}
   <nav class="sr-only entry-links" aria-label="{{ .Title }}">
@@ -51,6 +53,9 @@
   <noscript><style>.entry-links.sr-only { position: static; width: auto; height: auto; margin: var(--space-8); clip: auto; overflow: visible; white-space: normal; }</style></noscript>
 
   <div id="cardView">
+    {{- if .Params.intro }}
+    {{ partial "section-intro.html" . }}
+    {{- end }}
     <div id="cvTrack"></div>
   </div>
 

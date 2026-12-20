@@ -1,0 +1,16 @@
+{{- /* A section's opening column, at the left of its cards as on Home: the title, the page's text and, for Personal Web, a one-line
+       form to suggest a site (assets/js/personalweb.js). Takes the section page. */ -}}
+<aside class="home-intro">
+  <div class="home-col" id="pwWrap" data-endpoint="{{ site.Params.formsDeployment }}">
+    <h1 class="title">{{ .Title }}</h1>
+    <div class="sp-text home-action">{{ .Content }}</div>
+    {{- /* One line, as the sign-up on Home: the link and a button */}}
+    <form id="pwForm" class="home-action home-subscribe" autocomplete="off" novalidate>
+      <label class="sr-only" for="pwLink">A personal website to suggest</label>
+      <input class="home-email field" id="pwLink" type="url" name="link" maxlength="500" placeholder="Suggest a site" required>
+      <button type="submit" class="btn btn-primary home-send">Send</button>
+      <input type="text" name="hp_check" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
+    </form>
+    <p class="al-msg meta home-action" id="pwMsg" role="status" hidden></p>
+  </div>
+</aside>

@@ -6,12 +6,12 @@
 # in_everything: whether this type's entries appear in the Everything feed
 # in_dropdown:   whether this type appears in the bar's Everything menu (once it has an entry)
 # card_template: the object inside the one card shell (CARD_OBJECTS in main.js) — book | poster | label | browser |
-#                note | essay | scenes | product
+#                note | essay | scenes | product | site
 # on_click:      what happens when a card/row is clicked — sheet | external | page
 # The two views: Log (the cards, newest first) and Index (the A to Z list). The choice is remembered across pages.
 # group_by:      Grouping — month (the logs) | category (a list, by context) | none
 # dated:         false = the entries have no date that matters: they make no month and stay out of the year and month pages.
-# sort:          title = inside a group, A to Z. Left out, newest first.
+# sort:          title = inside a group, A to Z. random = a new order on every visit (with group_by: none). Left out, newest first.
 # index_group:   category = the Index groups by category (Notes). Left out, it is A to Z under a letter (Everything).
 #                The Index is only on Everything; Notes is a plain list, and every other page shows cards.
 #
@@ -94,6 +94,17 @@
   group_by: category   # grouped by roaster (the entry's category is its roaster's name), A to Z inside each
   sort: title
   dated: false         # when a coffee was tasted does not matter: no date, no month, not in the year and month pages
+
+- id: personal-web
+  kind: list
+  label: Personal Web
+  in_everything: true
+  in_dropdown: true
+  card_template: site
+  on_click: external   # no modal: the label opens the site
+  group_by: none       # one run
+  sort: random         # a new order on every visit; the Index stays A to Z
+  dated: false
 
 - id: notes
   kind: list
