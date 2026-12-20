@@ -13,3 +13,4 @@ outputs: ["HTML", "SectionData"]
 #   Finds     something I'm sharing to watch, listen to, play or browse: music, films, videos, archives, maps, places, games
 # Each has a page of its own (a folder here with a filter); add one only if none of the six fits.
 ---
+A [del.icio.us](<https://en.wikipedia.org/wiki/Delicious_(website)>) fan boy, I still enjoy collecting interesting corners of the internet. It's a habit that never quite went away. I save things I stumble upon, things people share and things I know I'll want to find again, usually with a little note on why I kept them.

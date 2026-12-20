@@ -456,7 +456,8 @@ function groupRow(track, groups) {
   const place = () => {   // on a wide screen the row sits where the first group's name is; on a phone it is pinned along the top (CSS)
     if (isVerticalFeed()) { row.style.left = row.style.top = row.style.maxWidth = ''; return; }
     const r = cols()[0]?.querySelector('.cv-label')?.getBoundingClientRect();
-    if (r) { row.style.left = r.left + 'px'; row.style.top = r.top + 'px'; row.style.maxWidth = (innerWidth - r.left) + 'px'; }
+    if (r) { const x = Math.max(r.left, 48);   // follows its group past the opening column, then stays at the left edge
+      row.style.left = x + 'px'; row.style.top = r.top + 'px'; row.style.maxWidth = (innerWidth - x) + 'px'; }
   };
   const mark = () => {
     const vertical = isVerticalFeed();
@@ -473,7 +474,7 @@ function groupRow(track, groups) {
     if (b) goTo(cols().find(c => c.dataset.group === b.dataset.go));
   });
   const scroller = isVerticalFeed() ? window : document.getElementById('cardView');
-  scroller.addEventListener('scroll', mark, { passive: true });
+  scroller.addEventListener('scroll', () => { place(); mark(); }, { passive: true });
   window.addEventListener('resize', place);
   place(); mark();
 }

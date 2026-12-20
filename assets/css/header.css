@@ -76,11 +76,11 @@
 }
 .pt-nav-link[hidden] { display: none; }
 /* The Everything menu: the types in two columns of five, read down the first column, then the second. The columns are a fixed
-   112 wide (the longest word, bold, fits), so the menu never shifts when an item turns bold on hover. It opens from the bar's left end (not
+   144 wide (the longest name, Personal Web, fits bold with room either side), so the menu never shifts when an item turns bold on hover. It opens from the bar's left end (not
    from its button), so the wide panel stays on a phone's screen */
 .sf-nav:has(.sf-nav-menu--grid) { position: static; }
 .sf-nav-menu--grid { max-width: none; padding: var(--space-3); bottom: calc(100% + var(--space-2)); }
-.pt-nav--open .sf-nav-menu--grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: calc(var(--space-16) + var(--space-12)); column-gap: var(--space-1); }
+.pt-nav--open .sf-nav-menu--grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: calc(var(--space-16) * 2 + var(--space-4)); column-gap: var(--space-1); }
 .sf-nav-menu--grid .pt-nav-link { white-space: nowrap; }   /* a two-word name stays on its line */
 /* On hover a menu item takes the bar's own hover (.sf-link:hover): a soft round pill behind the word, in the text colour and bold */
 .pt-nav-link:hover { color: var(--color-text); background: var(--color-bg); border-radius: var(--r-round); font-weight: var(--weight-semibold); }

@@ -14,3 +14,4 @@ cascade:
     sitemap:
       disable: true
 ---
+Films and series I could talk about for far too long, if you let me. A personal record of things I've watched, favourites I've revisited and discoveries worth passing along.

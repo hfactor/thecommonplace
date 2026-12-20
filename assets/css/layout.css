@@ -117,7 +117,7 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
 /* ── Home: the intro is half a screen wide and the first thing in the cards' sideways scroll, so it moves away as you
    scroll. A narrow column at its centre: the head drawing (as in the bar), the intro, the newsletter button, a closing line
    and the contact button ── */
-/* A section with an opening column (.content--intro, Personal Web) is laid out the same way */
+/* A section page opens with a column too (.content--intro) and is laid out the same way */
 :is(.content--home, .content--intro) #cardView { display: flex; }
 /* A sideways scroller clips what rises above it, and the intro nearly fills its height: give it room above and below to
    draw in (for the photo behind the head and its shadow), taken back by the margins, so nothing inside moves */
@@ -203,6 +203,9 @@ a.cv-label { pointer-events: auto; text-decoration: none; }
   .content--feed:has(.cv-grouprow) .cv-month { scroll-margin-top: calc(var(--space-16) + var(--space-8)); }
   /* Home on a phone: the intro sits above the cards, and the page scrolls down */
   :is(.content--home, .content--intro) #cardView { flex-direction: column; }
+  /* The row of group names is pinned along the top, so the opening column starts below it and the cards follow straight on */
+  .content--intro:has(.cv-grouprow) .home-intro { padding-top: var(--space-16); }
+  .content--intro:has(.cv-grouprow) #cvTrack { padding-top: var(--space-8); }
   .home-intro { flex: none; justify-content: flex-start; padding: var(--space-12) var(--space-6) 0; }
   .home-col { max-width: none; }
   /* The same order as on a desktop (intro, sign-up, closing line, buttons). The head is smaller to make room */

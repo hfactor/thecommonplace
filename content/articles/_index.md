@@ -14,3 +14,4 @@ outputs: ["HTML", "RSS"]
 #     disable: true
 # Its card then links out, with `where` printed on the cover.
 ---
+Long-form writing on ideas, observations and subjects I've found myself drawn to. Some began as notes, others were written for the [newsletter](https://hiran.substack.com). A few thoughts that grew into something longer.
