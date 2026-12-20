@@ -959,8 +959,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-1);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>4px</code>",
-    "used": "<b>35</b> <code>.al-f</code>, <code>.pc-seal</code>, <code>.al-body</code>, <code>.al-toggle</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code> <span class=\"none\">+27 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 35,
+    "used": "<b>36</b> <code>.al-f</code>, <code>.pc-seal</code>, <code>.al-body</code>, <code>.al-toggle</code>, <code>.crease--soft</code>, <code>.card-label</code>, <code>.cl-brew</code> <span class=\"none\">+28 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 36,
     "short": "4px"
    },
    {
@@ -968,8 +968,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-2);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>8px</code>",
-    "used": "<b>56</b> <code>.colo-grid</code>, <code>.colo-card</code>, <code>.people-badges</code>, <code>.people-badges .people-badge</code>, <code>.pc-pin-label</code>, <code>.pc-gplace</code>, <code>.pc-seal</code> <span class=\"none\">+48 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 56,
+    "used": "<b>55</b> <code>.colo-grid</code>, <code>.colo-card</code>, <code>.people-badges</code>, <code>.people-badges .people-badge</code>, <code>.pc-pin-label</code>, <code>.pc-gplace</code>, <code>.pc-seal</code> <span class=\"none\">+47 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 55,
     "short": "8px"
    },
    {
@@ -986,8 +986,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-4);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>16px</code>",
-    "used": "<b>56</b> <code>.colo-card</code>, <code>.colo-section-label</code>, <code>.al-form</code>, <code>.pc-msg</code>, <code>.pc-greeting .pc-msg</code>, <code>.pc-pin</code>, <code>.al-empty</code> <span class=\"none\">+48 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 56,
+    "used": "<b>55</b> <code>.colo-card</code>, <code>.colo-section-label</code>, <code>.al-form</code>, <code>.pc-msg</code>, <code>.pc-greeting .pc-msg</code>, <code>.pc-pin</code>, <code>.al-empty</code> <span class=\"none\">+47 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 55,
     "short": "16px"
    },
    {
@@ -995,8 +995,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-6);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>24px</code>",
-    "used": "<b>52</b> <code>.colo-people-intro</code>, <code>.al-f--add .btn</code>, <code>.pc-cards</code>, <code>.pc-msg</code>, <code>.pc-addr</code>, <code>.pc-pin</code>, <code>.pc-greeting .pc-msg</code> <span class=\"none\">+44 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 52,
+    "used": "<b>53</b> <code>.colo-people-intro</code>, <code>.al-f--add .btn</code>, <code>.pc-cards</code>, <code>.pc-msg</code>, <code>.pc-addr</code>, <code>.pc-pin</code>, <code>.pc-greeting .pc-msg</code> <span class=\"none\">+45 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 53,
     "short": "24px"
    },
    {
@@ -1031,8 +1031,8 @@
     "note": "",
     "sample": "<i style=\"display:block;height:12px;width:var(--space-16);background:var(--color-text);border-radius:2px\"></i>",
     "defined": "<code>64px</code>",
-    "used": "<b>16</b> <code>.pc-greeting .pc-msg</code>, <code>[data-tip]::after</code>, <code>.pt-nav--open .sf-nav-menu--grid</code>, <code>.cv-jump</code>, <code>.cv-more</code>, <code>.content--home #cardView</code>, <code>.home-col</code> <span class=\"none\">+8 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 16,
+    "used": "<b>15</b> <code>.pc-greeting .pc-msg</code>, <code>[data-tip]::after</code>, <code>.cv-jump</code>, <code>.cv-more</code>, <code>.content--home #cardView</code>, <code>.home-col</code>, <code>.home-avatar</code> <span class=\"none\">+7 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 15,
     "short": "64px"
    }
   ]
@@ -1067,8 +1067,8 @@
     "note": "Panels, like cards, dialogs, sheets and menus",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r)\"></i>",
     "defined": "<code>12px</code>",
-    "used": "<b>11</b> <code>.colo-card</code>, <code>.bm-card</code>, <code>.essay-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.cv-jump</code> <span class=\"none\">+3 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 11,
+    "used": "<b>13</b> <code>.colo-card</code>, <code>.bm-card</code>, <code>.essay-card</code>, <code>[data-theme=&quot;ink&quot;] .gc--uses .gc-img-wrap</code>, <code>.sheet</code>, <code>.pt-nav-menu</code>, <code>.site-footer:has(.sf-nav.pt-nav--open .sf-nav-menu--grid)</code> <span class=\"none\">+5 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 13,
     "short": "12px"
    },
    {
@@ -1076,8 +1076,8 @@
     "note": "Pills and circles",
     "sample": "<i class=\"sq\" style=\"border-radius:var(--r-round)\"></i>",
     "defined": "<code>999px</code>",
-    "used": "<b>24</b> <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.al-sk-state</code>, <code>.pc-seal</code>, <code>.al-state:focus-visible</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+16 more</span> <span class=\"none\">in approach.html</span>",
-    "count": 24,
+    "used": "<b>25</b> <code>.people-avatar</code>, <code>.people-avatar-init</code>, <code>.al-sk-state</code>, <code>.pc-seal</code>, <code>.al-state:focus-visible</code>, <code>.err404-link-badge</code>, <code>.card-cover .card-ext</code> <span class=\"none\">+17 more</span> <span class=\"none\">in approach.html</span>",
+    "count": 25,
     "short": "999px"
    }
   ]

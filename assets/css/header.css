@@ -75,13 +75,13 @@
   transition: color var(--duration-ui), background var(--duration-ui);
 }
 .pt-nav-link[hidden] { display: none; }
-/* The Everything menu: the types in two columns of five, read down the first column, then the second. The columns are a fixed
-   144 wide (the longest name, Personal Web, fits bold with room either side), so the menu never shifts when an item turns bold on hover. It opens from the bar's left end (not
-   from its button), so the wide panel stays on a phone's screen */
+/* The Everything menu is the bar grown upward: the same width and surface, joined to it, the two squared to one panel while
+   it is open. The types sit in two columns of five, read down the first column, then the second */
 .sf-nav:has(.sf-nav-menu--grid) { position: static; }
-.sf-nav-menu--grid { max-width: none; padding: var(--space-3); bottom: calc(100% + var(--space-2)); }
-.pt-nav--open .sf-nav-menu--grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: calc(var(--space-16) * 2 + var(--space-4)); column-gap: var(--space-1); }
-.sf-nav-menu--grid .pt-nav-link { white-space: nowrap; }   /* a two-word name stays on its line */
+.site-footer:has(.sf-nav.pt-nav--open .sf-nav-menu--grid) { border-radius: 0 0 var(--r) var(--r); }
+.sf-nav-menu.sf-nav-menu--grid { left: 0; bottom: 100%; width: 100%; max-width: none; padding: var(--space-3) var(--space-1) var(--space-6); border-radius: var(--r) var(--r) 0 0; clip-path: inset(-48px -48px 0); transform: translateY(6px); }
+.pt-nav--open .sf-nav-menu--grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-1); max-height: 80vh; transform: none; }
+.sf-nav-menu--grid .pt-nav-link { white-space: nowrap; border-radius: var(--r-round); }
 /* On hover a menu item takes the bar's own hover (.sf-link:hover): a soft round pill behind the word, in the text colour and bold */
 .pt-nav-link:hover { color: var(--color-text); background: var(--color-bg); border-radius: var(--r-round); font-weight: var(--weight-semibold); }
 /* The page you are on: the bar's own active pill (.sf-link--active), the same inside a menu */
