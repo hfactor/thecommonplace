@@ -3,7 +3,7 @@ title: Why Poor Don't Kill Us
 localTitle:
 author: ' Manu Joseph'
 date: 2026-01-22
-language:
+language: English
 genre: Non-Fiction
 recommended: false
 image: /img/reading/why-poor-dont-kill-us.jpg
