@@ -13,6 +13,7 @@
 {{- if and (not .Params.description) (not $isHome) .Summary -}}
   {{- $desc = .Summary | plainify | htmlUnescape | truncate 160 -}}
 {{- end -}}
+{{- if and .IsPage (eq .Section "articles") -}}{{- $desc = partial "article-summary.html" . | truncate 160 -}}{{- end -}}
 
 {{- /* OG image — absolute URL */}}
 {{- $image := .Params.ogImage | default site.Params.ogImage | default "" -}}

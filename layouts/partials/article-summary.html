@@ -1,0 +1,14 @@
+{{- /* An article's opening lines, as plain text, for its card, its feed item and its share text: the description, else the
+       start of its text. An article built from notes (![[Note name]]) reads from the first note, never the raw brackets.
+       Takes the article page; returns a string (not truncated). */ -}}
+{{- $text := .Params.description | default "" -}}
+{{- if not $text -}}
+  {{- $src := . -}}
+  {{- with findRESubmatch `^\s*!\[\[([^\]]+)\]\]` .RawContent 1 -}}
+    {{- with site.GetPage (printf "/notes/%s" (index (index . 0) 1)) -}}{{- $src = . -}}{{- end -}}
+  {{- end -}}
+  {{- $text = $src.Summary | plainify | htmlUnescape -}}
+  {{- $text = replaceRE `!?\[\[(?:[^\]|]*\|)?([^\]]+)\]\]` "$1" $text -}}
+  {{- $text = trim (replaceRE `\s+` " " $text) " " -}}
+{{- end -}}
+{{- return $text -}}
