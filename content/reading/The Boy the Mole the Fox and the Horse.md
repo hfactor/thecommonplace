@@ -3,7 +3,7 @@ title: "The Boy, the Mole, the Fox and the Horse"
 author: Charlie Mackesy
 date: 2026-12-22
 language: English
-genre: Fiction
+genre: Comics
 recommended: true
 image: /img/reading/the-boy-the-mole-the-fox-and-the-horse.jpg
 link: https://link.amazon/B0fkeCyau
